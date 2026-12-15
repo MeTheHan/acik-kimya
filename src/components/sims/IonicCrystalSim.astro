@@ -1,0 +1,316 @@
+---
+// Dört Kristal Katı Türü: İyonik, Kovalent Ağ, Metalik ve Moleküler Katılar
+---
+
+<ak-ionic-crys class="widget">
+  <div class="widget-header">💎 Simülasyon: 4 Kristal Katı Türü, Sıcaklık ve Elektrik İletkenliği</div>
+  <div class="widget-body">
+    <canvas aria-label="İyonik, kovalent ağ, metalik ve moleküler kristal örgülerin sıcaklığa bağlı davranışı"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-solid="ionic">🧂 İyonik (NaCl)</button>
+        <button type="button" class="btn-secondary" data-solid="covalent">💎 Kovalent Ağ (Elmas)</button>
+        <button type="button" class="btn-secondary" data-solid="metallic">🪙 Metalik (Cu)</button>
+        <button type="button" class="btn-secondary" data-solid="molecular">❄️ Moleküler (Buz)</button>
+      </div>
+      <div class="control">
+        <label>Sıcaklık T <output data-for="temp" data-unit="K"></output></label>
+        <input type="range" name="temp" min="50" max="4000" step="25" value="300" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Erime Noktası: <b data-r="tm">1074 K</b></span>
+      <span class="readout">Faz: <b data-r="phase">Katı</b></span>
+      <span class="readout">İletkenlik: <b data-r="cond">Katıda Yalıtkan</b></span>
+      <span class="readout">Mekanik: <b data-r="mech">Sert ama Kırılgan</b></span>
+    </div>
+    <p class="sim-note">Sıcaklık erime noktasını aştığında kristal örgü dağılır. Özellikle <b>NaCl</b> eridiğinde iyonlar serbest kaldığı için elektrik iletkenliğinin nasıl açıldığına dikkat et!</p>
+  </div>
+</ak-ionic-crys>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  type SolidKey = 'ionic' | 'covalent' | 'metallic' | 'molecular';
+
+  interface SolidData {
+    title: string;
+    bond: string;
+    tm: number;
+    solidCond: string;
+    liquidCond: string;
+    mech: string;
+    note: string;
+  }
+
+  const SOLIDS: Record<SolidKey, SolidData> = {
+    ionic: {
+      title: 'İyonik Katı — NaCl',
+      bond: 'Elektrostatik iyonik bağ (Na⁺ · Cl⁻)',
+      tm: 1074,
+      solidCond: 'İletmez (iyonlar sabit)',
+      liquidCond: 'İyi iletir (serbest iyonlar)',
+      mech: 'Sert ama kırılgan',
+      note: 'Darbeyle aynı yüklü iyonlar karşılaşıp birbirini iter.',
+    },
+    covalent: {
+      title: 'Kovalent Ağ Katısı — Elmas (C)',
+      bond: '3B kovalent bağ ağı (sp³)',
+      tm: 3820,
+      solidCond: 'Yalıtkan (serbest e⁻ yok)',
+      liquidCond: 'Yalıtkan (bağlar kopar)',
+      mech: 'Aşırı sert, kırılgan',
+      note: 'Erime için tüm güçlü C–C kovalent bağları kopmalıdır.',
+    },
+    metallic: {
+      title: 'Metalik Katı — Bakır (Cu)',
+      bond: 'Metalik bağ (Cu²⁺ + elektron denizi)',
+      tm: 1358,
+      solidCond: 'Çok iyi iletir (serbest e⁻)',
+      liquidCond: 'İyi iletir (serbest e⁻)',
+      mech: 'Tel ve levha hâline gelir',
+      note: 'Elektron denizi katmanlar kayarken bağı koparmaz.',
+    },
+    molecular: {
+      title: 'Moleküler Katı — Buz (H₂O)',
+      bond: 'Zayıf moleküller arası H-bağı',
+      tm: 273,
+      solidCond: 'İletmez (nötr moleküller)',
+      liquidCond: 'Çok zayıf / iletmez',
+      mech: 'Yumuşak, düşük T_m',
+      note: 'Erime sırasında kovalent O–H bağları değil H-bağları kopar.',
+    },
+  };
+
+  class AkIonicCrys extends HTMLElement {
+    private rafId = 0;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-solid]');
+      let activeSolid: SolidKey = 'ionic';
+      let cv = fitCanvas(canvas, 0.46);
+      let tAnim = 0;
+
+      const tempIn = bindRange(this, 'temp', () => updateReadouts(), 0);
+
+      const updateReadouts = () => {
+        const s = SOLIDS[activeSolid];
+        const T = tempIn();
+        const melted = T >= s.tm;
+        out('tm').textContent = `${s.tm} K (${s.tm - 273} °C)`;
+        out('phase').textContent = melted ? 'Erimiş / Sıvı 🔥' : 'Kristal Katı 🧊';
+        out('cond').textContent = melted ? s.liquidCond : s.solidCond;
+        out('mech').textContent = s.mech;
+      };
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          activeSolid = b.dataset.solid as SolidKey;
+          updateReadouts();
+        });
+      });
+
+      const drawFrame = () => {
+        tAnim += 0.05;
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const s = SOLIDS[activeSolid];
+        const T = tempIn();
+        const melted = T >= s.tm;
+        const vib = melted ? 14 : Math.min(5, (T / s.tm) * 4.5);
+
+        // Sol kutu: mikroskobik örgü
+        const bx = 16, by = 16, bw = W * 0.54, bh = H - 32;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = melted ? c.danger : c.border;
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeRect(bx, by, bw, bh);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(bx + 2, by + 2, bw - 4, bh - 4);
+        ctx.clip();
+
+        const cols = 5, rows = 4;
+        const dx = bw / (cols + 1);
+        const dy = bh / (rows + 1);
+
+        // Metalik elektron denizi arka planı
+        if (activeSolid === 'metallic') {
+          ctx.fillStyle = 'rgba(59, 130, 246, 0.12)';
+          ctx.fillRect(bx, by, bw, bh);
+          for (let e = 0; e < 24; e++) {
+            const ex = bx + ((e * 47 + tAnim * 28) % (bw - 10)) + 5;
+            const ey = by + ((e * 31 + Math.sin(tAnim + e) * 14) % (bh - 12)) + 6;
+            ctx.beginPath();
+            ctx.arc(ex, ey, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = c.primary;
+            ctx.fill();
+          }
+        }
+
+        // Parçacık konumları
+        const nodes: { x: number; y: number; r: number; c: number }[] = [];
+        for (let r = 0; r < rows; r++) {
+          for (let col = 0; col < cols; col++) {
+            const seed = r * 7 + col * 13;
+            const ox = melted ? Math.sin(tAnim * 1.4 + seed) * 18 : Math.sin(tAnim * 3 + seed) * vib;
+            const oy = melted ? Math.cos(tAnim * 1.2 + seed * 1.3) * 15 : Math.cos(tAnim * 2.7 + seed) * vib;
+            nodes.push({
+              x: bx + (col + 1) * dx + ox,
+              y: by + (r + 1) * dy + oy,
+              r,
+              c: col,
+            });
+          }
+        }
+
+        // Bağ çizgileri (katı hâlde veya kovalent ağda)
+        if (!melted) {
+          ctx.lineWidth = activeSolid === 'covalent' ? 2.4 : 1.2;
+          ctx.strokeStyle = activeSolid === 'molecular' ? c.primary : c.muted;
+          if (activeSolid === 'molecular') ctx.setLineDash([4, 4]);
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            if (a.c < cols - 1) {
+              const b = nodes[i + 1];
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+            if (a.r < rows - 1) {
+              const b = nodes[i + cols];
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+          ctx.setLineDash([]);
+        }
+
+        // Parçacıkları çiz
+        nodes.forEach((n) => {
+          if (activeSolid === 'ionic') {
+            const isCat = (n.r + n.c) % 2 === 0;
+            const rad = isCat ? 8 : 11;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
+            ctx.fillStyle = isCat ? c.primary : c.success;
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 10px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(isCat ? '+' : '−', n.x, n.y);
+          } else if (activeSolid === 'covalent') {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 8, 0, Math.PI * 2);
+            ctx.fillStyle = c.text;
+            ctx.fill();
+            ctx.fillStyle = c.bg;
+            ctx.font = 'bold 9px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('C', n.x, n.y);
+          } else if (activeSolid === 'metallic') {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 10, 0, Math.PI * 2);
+            ctx.fillStyle = '#d97706';
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 9px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Cu²⁺', n.x, n.y);
+          } else {
+            // H2O molekülü
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 7, 0, Math.PI * 2);
+            ctx.fillStyle = c.danger;
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(n.x - 7, n.y + 6, 4, 0, Math.PI * 2);
+            ctx.arc(n.x + 7, n.y + 6, 4, 0, Math.PI * 2);
+            ctx.fillStyle = c.border;
+            ctx.fill();
+          }
+        });
+        ctx.restore();
+
+        // Sağ bilgi paneli
+        const px = W * 0.60;
+        const py = 28;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText(s.title, px, py);
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '12px system-ui, sans-serif';
+        ctx.fillText(s.bond, px, py + 22);
+
+        // Sıcaklık termometre çubuğu
+        const barY = py + 44;
+        const barW = W * 0.36;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.fillRect(px, barY, barW, 14);
+        ctx.strokeRect(px, barY, barW, 14);
+        ctx.fillStyle = melted ? c.danger : c.primary;
+        ctx.fillRect(px + 1, barY + 1, (barW - 2) * Math.min(1, T / 4000), 12);
+
+        // Erime noktası işareti
+        const tmX = px + (s.tm / 4000) * barW;
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(tmX, barY - 4); ctx.lineTo(tmX, barY + 18); ctx.stroke();
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(`T = ${T} K  (Erime: ${s.tm} K)`, px, barY + 32);
+
+        // İletkenlik lambası göstergesi
+        const conducts = (activeSolid === 'metallic') || (activeSolid === 'ionic' && melted);
+        const lampY = barY + 62;
+        ctx.beginPath();
+        ctx.arc(px + 10, lampY, 9, 0, Math.PI * 2);
+        ctx.fillStyle = conducts ? '#facc15' : c.border;
+        ctx.fill();
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.fillText(conducts ? 'Elektrik Akımı: İLETİYOR 💡' : 'Elektrik Akımı: YALITKAN', px + 26, lampY + 4);
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '11.5px system-ui, sans-serif';
+        ctx.fillText(s.note, px, lampY + 30);
+
+        this.rafId = requestAnimationFrame(drawFrame);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.46); }).observe(canvas);
+      window.addEventListener('af-theme-change', updateReadouts);
+      updateReadouts();
+      this.rafId = requestAnimationFrame(drawFrame);
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.rafId);
+    }
+  }
+  if (!customElements.get('ak-ionic-crys')) customElements.define('ak-ionic-crys', AkIonicCrys);
+</script>
+
+<style>
+  ak-ionic-crys { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

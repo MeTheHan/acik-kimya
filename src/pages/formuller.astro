@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mathHtml } from '../utils/math';
+import { url } from '../utils/paths';
+
+const sections = [
+  {
+    title: '⚛️ Atom ve Periyodik Sistem',
+    items: [
+      { name: 'Kütle Numarası & İyon Yükü', eq: '$A = Z + N, \\qquad q = Z - e^-$', lesson: 'atom-ve-periyodik-sistem/01-atom-modelleri-ve-izotoplar' },
+      { name: 'Katman Elektron Kapasitesi', eq: '$N_{\\text{maks}} = 2n^2$', lesson: 'atom-ve-periyodik-sistem/02-kuantum-sayilari-ve-orbitaller' },
+      { name: 'Ortalama Atom Kütlesi', eq: '$M_{\\text{ort}} = \\dfrac{\\sum m_i \\cdot \\%_i}{100}$', lesson: 'atom-ve-periyodik-sistem/01-atom-modelleri-ve-izotoplar' },
+    ],
+  },
+  {
+    title: '🧲 Kimyasal Türler ve Bağlar',
+    items: [
+      { name: 'Bağ Polaritesi', eq: '$\\Delta\\text{EN} = |\\text{EN}_B - \\text{EN}_A|$ ($\\ge 1{,}7 \\to$ İyonik)', lesson: 'kimyasal-baglar/01-iyonik-ve-kovalent-baglar' },
+      { name: 'VSEPR Bağ Açıları', eq: '$AX_2: 180^\\circ,\\ AX_3: 120^\\circ,\\ AX_4: 109{,}5^\\circ,\\ AX_3E: 107^\\circ,\\ AX_2E_2: 104{,}5^\\circ$', lesson: 'kimyasal-baglar/02-lewis-ve-vsepr-geometrisi' },
+      { name: 'Zayıf Etkileşim Güç Sırası', eq: '$\\text{H-Bağı (F, O, N)} > \\text{Dipol–Dipol} > \\text{London}$', lesson: 'kimyasal-baglar/03-molekuller-arasi-etkilesimler' },
+    ],
+  },
+  {
+    title: '⚖️ Mol Kavramı ve Stokiyometri',
+    items: [
+      { name: 'Mol Köprüsü', eq: '$n = \\dfrac{m}{M_A} = \\dfrac{N}{N_A} = \\dfrac{V_{\\text{NŞA}}}{22{,}4}$', lesson: 'mol-ve-stokiyometri/01-mol-ve-avogadro' },
+      { name: 'Yüzde Verim', eq: '$\\%\\text{Verim} = \\dfrac{\\text{Gerçek Verim}}{\\text{Teorik Verim}} \\times 100$', lesson: 'mol-ve-stokiyometri/03-sinirlayici-bilesen-ve-verim' },
+    ],
+  },
+  {
+    title: '🎈 Maddenin Hâlleri ve Gazlar',
+    items: [
+      { name: 'İdeal Gaz Yasası', eq: '$P V = n R T, \\qquad \\dfrac{P_1 V_1}{n_1 T_1} = \\dfrac{P_2 V_2}{n_2 T_2}$', lesson: 'gazlar-ve-haller/01-ideal-gaz-yasasi' },
+      { name: 'Dalton Kısmi Basıncı', eq: '$P_i = X_i P_{\\text{top}} = \\dfrac{n_i}{n_{\\text{top}}} P_{\\text{top}}$', lesson: 'gazlar-ve-haller/02-kismi-basinc-ve-difuzyon' },
+      { name: 'Graham Difüzyon Yasası', eq: '$\\dfrac{v_1}{v_2} = \\sqrt{\\dfrac{M_2}{M_1}}$', lesson: 'gazlar-ve-haller/02-kismi-basinc-ve-difuzyon' },
+      { name: 'Gibbs Faz Kuralı', eq: '$F = C - P + 2$', lesson: 'gazlar-ve-haller/03-faz-diyagramlari' },
+    ],
+  },
+  {
+    title: '🧪 Sıvı Çözeltiler ve Koligatif Özellikler',
+    items: [
+      { name: 'Molarite & Seyreltme', eq: '$M = \\dfrac{n}{V_{\\text{L}}}, \\qquad M_1 V_1 = M_2 V_2$', lesson: 'cozeltiler/01-molarite-ve-seyreltme' },
+      { name: 'Henry Gaz Çözünürlüğü', eq: '$C = k_H \\cdot P$', lesson: 'cozeltiler/02-cozunurluk-ve-sicaklik' },
+      { name: 'Kaynama & Donma Değişimi', eq: '$\\Delta T_k = K_k m i, \\qquad \\Delta T_d = K_d m i$', lesson: 'cozeltiler/03-koligatif-ozellikler' },
+    ],
+  },
+  {
+    title: '🔥 Kimyasal Enerji ve Termokimya',
+    items: [
+      { name: 'Tepkime Entalpisi', eq: '$\\Delta H = H_{\\text{ürün}} - H_{\\text{giren}}$', lesson: 'termokimya/01-entalpi-ekzotermik-endotermik' },
+      { name: 'Bağ Enerjisi & Hess', eq: '$\\Delta H = \\sum E_{\\text{kırılan}} - \\sum E_{\\text{oluşan}}, \\quad \\Delta H_{\\text{net}} = \\sum \\Delta H_i$', lesson: 'termokimya/02-hess-yasasi-ve-bag-enerjisi' },
+      { name: 'Gibbs Serbest Enerjisi', eq: '$\\Delta G = \\Delta H - T\\Delta S$ ($\\Delta G < 0 \\to$ İstemli)', lesson: 'termokimya/03-gibbs-serbest-enerjisi' },
+    ],
+  },
+  {
+    title: '⏱️ Kimyasal Tepkimelerde Hız',
+    items: [
+      { name: 'Aktifleşme Enerjisi & ΔH', eq: '$\\Delta H = E_{ai} - E_{ag}$', lesson: 'tepkime-hizi/01-carpisma-teorisi-ve-aktivasyon' },
+      { name: 'Hız Yasası & 1. Derece Yarı Ömür', eq: '$r = k[A]^m[B]^n, \\qquad t_{1/2} = \\dfrac{0{,}693}{k}$', lesson: 'tepkime-hizi/02-hiz-denklemi-ve-derece' },
+      { name: 'Arrhenius Denklemi', eq: '$k = A e^{-E_a / RT}$', lesson: 'tepkime-hizi/03-arrhenius-ve-katalizor' },
+    ],
+  },
+  {
+    title: '🔄 Kimyasal Denge ve K_çç',
+    items: [
+      { name: 'Denge Sabitleri K_c & K_p', eq: '$K_c = \\dfrac{[C]^c[D]^d}{[A]^a[B]^b}, \\qquad K_p = K_c(RT)^{\\Delta n}$', lesson: 'kimyasal-denge/01-denge-sabiti-kc-kp' },
+      { name: 'Çözünürlük Çarpımı K_çç', eq: '$XY \\to s^2, \\quad XY_2 \\to 4s^3, \\quad Q_{\\text{çç}} > K_{\\text{çç}} \\to \\text{Çökme}$', lesson: 'kimyasal-denge/03-cozunurluk-dengesi-kcc' },
+    ],
+  },
+  {
+    title: '🧫 Asitler, Bazlar ve pH',
+    items: [
+      { name: 'pH, pOH ve Su Dengesi (25 °C)', eq: '$\\text{pH} = -\\log[\\text{H}^+], \\qquad \\text{pH} + \\text{pOH} = 14$', lesson: 'asit-baz-ph/01-ph-poh-ve-kuvvetli-asitler' },
+      { name: 'Zayıf Asit & Tampon (Henderson)', eq: '$[\\text{H}^+] \\approx \\sqrt{K_a C_a}, \\qquad \\text{pH} = \\text{p}K_a + \\log\\dfrac{[\\text{A}^-]}{[\\text{HA}]}$', lesson: 'asit-baz-ph/02-zayif-asit-baz-ve-tampon' },
+      { name: 'Titrasyon Eşdeğerlik Noktası', eq: '$M_a V_a z_a = M_b V_b z_b$', lesson: 'asit-baz-ph/03-titrasyon-egrileri' },
+    ],
+  },
+  {
+    title: '🔋 Elektrokimya ve Piller',
+    items: [
+      { name: 'Standart Pil Potansiyeli & Nernst', eq: '$E^\\circ_{\\text{pil}} = E^\\circ_{\\text{katot}} - E^\\circ_{\\text{anot}}, \\qquad E = E^\\circ - \\dfrac{0{,}059}{n}\\log Q$', lesson: 'elektrokimya/02-galvanik-pil-ve-nernst' },
+      { name: 'Faraday Elektroliz Yasası', eq: '$Q = I \\cdot t, \\qquad m = \\dfrac{Q \\cdot M_A}{z \\cdot 96\\,500}$', lesson: 'elektrokimya/03-elektroliz-ve-faraday' },
+    ],
+  },
+  {
+    title: '🌿 Organik Kimya Temelleri',
+    items: [
+      { name: 'Hidrokarbon Genel Formülleri', eq: '$\\text{Alkan: } C_nH_{2n+2}, \\quad \\text{Alken: } C_nH_{2n}, \\quad \\text{Alkin: } C_nH_{2n-2}$', lesson: 'organik-kimya/01-hibritleme-ve-hidrokarbonlar' },
+      { name: 'Hibritleşme & Açık Zincir σ Bağı', eq: '$sp^3\\ (109{,}5^\\circ),\\ sp^2\\ (120^\\circ),\\ sp\\ (180^\\circ); \\quad \\sigma = \\text{Atom} - 1$', lesson: 'organik-kimya/01-hibritleme-ve-hidrokarbonlar' },
+    ],
+  },
+  {
+    title: '🌈 Kuantum Kimyası ve Spektroskopi',
+    items: [
+      { name: 'Bohr Hidrojen Enerji Düzeyleri', eq: '$E_n = -\\dfrac{13{,}6}{n^2}\\ \\text{eV}, \\qquad \\Delta E = h\\nu = \\dfrac{hc}{\\lambda}$', lesson: 'kuantum-kimyasi/01-atom-spektrumlari-ve-bohr' },
+      { name: 'MO Bağ Derecesi', eq: '$\\text{BD} = \\dfrac{N_{\\text{bağlayıcı}} - N_{\\text{karşıt}}}{2}$', lesson: 'kuantum-kimyasi/02-molekuler-orbital-teorisi' },
+      { name: 'Beer–Lambert Yasası (UV-Vis)', eq: '$A = \\varepsilon \\cdot b \\cdot c, \\qquad T = 10^{-A}$', lesson: 'kuantum-kimyasi/03-ir-ve-uv-vis-spektroskopi' },
+    ],
+  },
+  {
+    title: '💎 Katı Hal ve Kristal Yapılar',
+    items: [
+      { name: 'Birim Hücre Yoğunluğu', eq: '$d = \\dfrac{Z \\cdot M_A}{N_A \\cdot a^3}$ ($Z = 1, 2, 4$)', lesson: 'kati-hal-kristaller/01-kristal-orguler-ve-birim-hucre' },
+      { name: 'Kübik Hücre Kenar–Yarıçap (a–r)', eq: '$\\text{SC: } a=2r, \\quad \\text{BCC: } a=\\dfrac{4r}{\\sqrt{3}}, \\quad \\text{FCC: } a=2\\sqrt{2}\\,r$', lesson: 'kati-hal-kristaller/01-kristal-orguler-ve-birim-hucre' },
+      { name: 'Bragg X-Işını Kırınımı & Örgü Enerjisi', eq: '$n\\lambda = 2d\\sin\\theta, \\qquad U \\propto \\dfrac{|q_1 q_2|}{r_0}$', lesson: 'kati-hal-kristaller/02-iyonik-metalik-kovalent-katilar' },
+    ],
+  },
+  {
+    title: '☢️ Nükleer Kimya ve Radyoaktivite',
+    items: [
+      { name: 'Radyoaktif Bozunma & Yarı Ömür', eq: '$N(t) = N_0 \\left(\\dfrac{1}{2}\\right)^{t / t_{1/2}}, \\qquad t_{1/2} = \\dfrac{\\ln 2}{\\lambda} \\approx \\dfrac{0{,}693}{\\lambda}$', lesson: 'nukleer-kimya/02-yari-omur-ve-karbon-tarihleme' },
+      { name: 'Kütle–Enerji Eşdeğerliği (Bağlanma)', eq: '$\\Delta E = \\Delta m\\,c^2, \\qquad 1\\ \\text{akb} \\approx 931{,}5\\ \\text{MeV}$', lesson: 'nukleer-kimya/03-kutle-defekti-fisyon-ve-fuzyon' },
+    ],
+  },
+  {
+    title: '🧬 Hidrokarbonlar ve Stereokimya',
+    items: [
+      { name: 'Maksimum Stereoizomer Sayısı', eq: '$N_{\\text{maks}} = 2^n$ ($n$: kiral merkez sayısı)', lesson: 'hidrokarbonlar-stereokimya/02-kiralite-ve-enantiyomerler' },
+      { name: 'Özgül Çevirme Açısı (Polarimetre)', eq: '$[\\alpha] = \\dfrac{\\alpha_{\\text{göz}}}{l \\cdot c}$', lesson: 'hidrokarbonlar-stereokimya/02-kiralite-ve-enantiyomerler' },
+    ],
+  },
+  {
+    title: '⚙️ Organik Tepkime Mekanizmaları',
+    items: [
+      { name: 'S_N2 ve S_N1 Hız Denklemleri', eq: '$r_{\\text{SN2}} = k[\\text{RX}][\\text{Nu}^-], \\qquad r_{\\text{SN1}} = k[\\text{RX}]$', lesson: 'organik-mekanizmalar/01-nukleofil-elektrofil-ve-sn2-sn1' },
+      { name: 'E2 ve E1 Hız Denklemleri', eq: '$r_{\\text{E2}} = k[\\text{RX}][\\text{Baz}], \\qquad r_{\\text{E1}} = k[\\text{RX}]$', lesson: 'organik-mekanizmalar/02-eliminasyon-e1-e2-ve-zaitsev' },
+    ],
+  },
+  {
+    title: '⬡ Karboniller ve Aromatik Kimya',
+    items: [
+      { name: 'Hückel Aromatiklik Kuralı', eq: '$N_{\\pi} = 4n + 2 \\quad (n = 0, 1, 2, \\dots \\Rightarrow 2, 6, 10, 14\\ \\pi\\ e^-)$', lesson: 'karbonil-aromatik/03-benzen-aromatiklik-ve-eas' },
+      { name: 'Fischer Esterleşme Dengesi', eq: '$\\text{RCOOH} + \\text{R’OH} \\xrightleftharpoons{\\text{H}^+} \\text{RCOOR’} + \\text{H}_2\\text{O}$', lesson: 'karbonil-aromatik/02-karboksilik-asitler-ve-esterler' },
+    ],
+  },
+  {
+    title: '👑 Anorganik ve Koordinasyon Kimyası',
+    items: [
+      { name: 'Oktahedral Kristal Alan Enerjisi (CFSE)', eq: '$\\text{CFSE} = (-0{,}4\\,n_{t_{2g}} + 0{,}6\\,n_{e_g})\\,\\Delta_o$', lesson: 'koordinasyon-kimyasi/02-kristal-alan-kurami-ve-renkler' },
+      { name: 'Foton Enerjisi ve Kompleks Rengi', eq: '$\\Delta_o = \\dfrac{h c}{\\lambda_{\\text{soğurulan}}}$', lesson: 'koordinasyon-kimyasi/02-kristal-alan-kurami-ve-renkler' },
+    ],
+  },
+  {
+    title: '📡 Analitik ve Enstrümantal Kimya',
+    items: [
+      { name: 'IR Titreşim Dalga Sayısı (Hooke)', eq: '$\\tilde{\\nu} = \\dfrac{1}{2\\pi c}\\sqrt{\\dfrac{k}{\\mu}}$', lesson: 'analitik-enstrumantal/01-ir-spektroskopisi-ve-fonksiyonel-gruplar' },
+      { name: 'TLC Alıkonma Faktörü (R_f)', eq: '$R_f = \\dfrac{d_{\\text{madde}}}{d_{\\text{çözücü}}} \\quad (0 < R_f < 1)$', lesson: 'analitik-enstrumantal/03-kromatografi-ve-kalibrasyon-analizi' },
+    ],
+  },
+  {
+    title: '🧬 Biyokimya ve Yaşam Molekülleri',
+    items: [
+      { name: 'İzoelektrik Nokta (Nötr Amino Asit)', eq: '$\\text{pI} = \\dfrac{\\text{p}K_{a1} + \\text{p}K_{a2}}{2}$', lesson: 'biyokimya/01-amino-asitler-ve-protein-yapisi' },
+      { name: 'Michaelis–Menten Enzim Kinetiği', eq: '$v = \\dfrac{V_{\\max}\\,[S]}{K_m + [S]}$', lesson: 'biyokimya/02-enzim-kinetigi-ve-michaelis-menten' },
+      { name: 'DNA Chargaff Kuralı', eq: '$\\%\\text{A} = \\%\\text{T}, \\quad \\%\\text{G} = \\%\\text{C}, \\quad \\text{A}+\\text{T}+\\text{G}+\\text{C}=100\\%$', lesson: 'biyokimya/03-karbonhidratlar-lipitler-ve-dna' },
+    ],
+  },
+  {
+    title: '🫧 Yüzey Kimyası, Kolloidler ve Kataliz',
+    items: [
+      { name: 'Langmuir Adsorpsiyon İzotermi', eq: '$\\theta = \\dfrac{K P}{1 + K P}$', lesson: 'yuzey-kimyasi-kataliz/01-adsorpsiyon-ve-langmuir-izotermi' },
+    ],
+  },
+  {
+    title: '🌍 Çevre ve Yeşil Kimya',
+    items: [
+      { name: 'Yeşil Kimya Atom Ekonomisi (%AE)', eq: '$\\%\\text{AE} = \\dfrac{M_{\\text{hedef ürün}}}{\\sum M_{\\text{girenler}}} \\times 100$', lesson: 'cevre-yesil-kimya/03-yesil-kimya-ve-atom-ekonomisi' },
+      { name: 'Sheldon E-Faktörü', eq: '$E = \\dfrac{\\text{Toplam Atık Kütlesi (kg)}}{\\text{Hedef Ürün Kütlesi (kg)}}$', lesson: 'cevre-yesil-kimya/03-yesil-kimya-ve-atom-ekonomisi' },
+    ],
+  },
+  {
+    title: '📊 İstatistiksel Termodinamik ve Kimyasal Potansiyel',
+    items: [
+      { name: 'Boltzmann Dağılımı & Bölüşüm Fonksiyonu', eq: '$\\dfrac{N_i}{N_0} = \\dfrac{g_i}{g_0} e^{-\\Delta E / k_B T}, \\qquad q = \\sum g_i e^{-\\varepsilon_i / k_B T}$', lesson: 'istatistiksel-termodinamik/01-boltzmann-dagilimi-ve-bolusum-fonksiyonu' },
+      { name: 'Boltzmann İstatistiksel Entropisi', eq: '$S = k_B \\ln W, \\qquad \\Delta S = n R \\ln\\dfrac{V_2}{V_1}$', lesson: 'istatistiksel-termodinamik/02-mikrodurumlar-ve-istatistiksel-entropi' },
+      { name: 'Kimyasal Potansiyel & Aktivite', eq: '$\\mu_i = \\mu_i^\\circ + R T \\ln a_i, \\qquad \\left(\\dfrac{\\partial \\mu}{\\partial T}\\right)_P = -S_m$', lesson: 'istatistiksel-termodinamik/03-kimyasal-potansiyel-ve-faz-dengesi' },
+    ],
+  },
+  {
+    title: '🔬 Polimer ve Nanomalzeme Kimyası',
+    items: [
+      { name: 'Polimerizasyon Derecesi & PDI', eq: '$DP = \\dfrac{M_n}{M_0}, \\qquad \\text{PDI} = \\dfrac{M_w}{M_n} \\ge 1$', lesson: 'polimer-nanomalzeme/01-polimer-mimarisi-ve-camsi-gecis' },
+      { name: 'Nano Yüzey/Hacim & Kuantum Sınırlandırma', eq: '$\\dfrac{S}{V} = \\dfrac{6}{d}, \\qquad E_g(R) = E_{g,\\text{bulk}} + \\dfrac{h^2}{8\\mu R^2}$', lesson: 'polimer-nanomalzeme/02-nanokimya-ve-kuantum-noktalari' },
+    ],
+  },
+  {
+    title: '💊 Organometalik ve İlaç (Medisinal) Kimya',
+    items: [
+      { name: '18-Elektron Kuralı (Nötr Yöntem)', eq: '$N_{\\text{top}} = e^-_{\\text{metal (grup no)}} + \\sum e^-_{\\text{ligand}} - q = 18$', lesson: 'organometalik-ilac-kimyasi/01-organometalik-kimya-ve-18-elektron-kurali' },
+      { name: 'Lipinski’nin 5 Kuralı (Ro5)', eq: '$M_A \\le 500,\\quad \\log P \\le 5,\\quad \\text{HBD} \\le 5,\\quad \\text{HBA} \\le 10$', lesson: 'organometalik-ilac-kimyasi/03-ilac-tasarimi-ve-lipinski-kurali' },
+    ],
+  },
+];
+
+const constants = [
+  ['Avogadro sayısı', '$N_A$', '$6{,}022 \\times 10^{23}\\ \\text{mol}^{-1}$'],
+  ['İdeal gaz sabiti', '$R$', '$0{,}082\\ \\text{L}\\cdot\\text{atm/(mol}\\cdot\\text{K)} = 22{,}4/273$'],
+  ['NŞA ($0^\\circ\\text{C}, 1\\ \\text{atm}$) 1 mol gaz hacmi', '$V_{\\text{NŞA}}$', '$22{,}4\\ \\text{L/mol}$'],
+  ['Standart atmosfer basıncı', '$1\\ \\text{atm}$', '$760\\ \\text{mmHg} = 101{,}325\\ \\text{kPa}$'],
+  ['Mutlak sıcaklık dönüşümü', '$T(\\text{K})$', '$T(^\\circ\\text{C}) + 273{,}15$'],
+  ['Sık kullanılan atom kütleleri', '$M_A$', '$\\text{H}=1,\\ \\text{C}=12,\\ \\text{N}=14,\\ \\text{O}=16,\\ \\text{Na}=23,\\ \\text{S}=32,\\ \\text{Cl}=35{,}5$'],
+];
+---
+
+<BaseLayout title="Kimya Formül Kağıdı" description="Lise ve üniversite kimyasının tüm temel formülleri ve sabitleri tek sayfada.">
+  <div class="container">
+    <div class="top-row">
+      <div>
+        <h1>📋 Kimya Formül Kağıdı</h1>
+        <p class="lead">{sections.length} ünitenin tüm temel kimya denklemleri ve sabitleri tek sayfada. Sınav öncesi yazdırabilir veya PDF olarak kaydedebilirsin.</p>
+      </div>
+      <button class="btn no-print" id="print-btn">🖨️ Yazdır / PDF Kaydet</button>
+    </div>
+
+    <div class="grid">
+      {
+        sections.map((sec) => (
+          <section class="fcard card">
+            <h2>{sec.title}</h2>
+            <ul class="flist">
+              {sec.items.map((it) => (
+                <li>
+                  <div class="fname">
+                    <a href={url(`/ders/${it.lesson}/`)}>{it.name}</a>
+                  </div>
+                  <div class="feq" set:html={mathHtml(it.eq)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <section class="card consts">
+      <h2>🔢 Temel Kimyasal Sabitler</h2>
+      <table>
+        <thead>
+          <tr><th>Sabit</th><th>Sembol</th><th>Değer</th></tr>
+        </thead>
+        <tbody>
+          {
+            constants.map(([n, s, v]) => (
+              <tr>
+                <td set:html={mathHtml(n)} />
+                <td set:html={mathHtml(s)} />
+                <td set:html={mathHtml(v)} />
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .top-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .top-row h1 { margin: 0; }
+  .lead { color: var(--text-muted); margin: 0.4em 0 0; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .fcard h2 { margin-top: 0; font-size: 1.15rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45em; }
+  .flist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+  .flist li { display: flex; flex-direction: column; gap: 0.2rem; }
+  .fname a { font-size: 0.86rem; font-weight: 600; color: var(--text-muted); }
+  .fname a:hover { color: var(--primary); }
+  .feq { font-size: 1rem; overflow-x: auto; }
+  .consts { margin-top: 1.5rem; overflow-x: auto; }
+  .consts h2 { margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5em 0.75em; text-align: left; }
+  th { background: var(--surface-2); }
+  @media print {
+    .no-print, :global(.site-header), :global(.site-footer) { display: none !important; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>

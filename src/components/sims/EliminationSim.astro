@@ -1,0 +1,167 @@
+---
+// Eliminasyon (E2/E1) ve Zaitsev vs Hofmann Ürün Dağılımı Simülasyonu
+---
+
+<ak-elim class="widget">
+  <div class="widget-header">🔥 Simülasyon: E2 Eliminasyon — Zaitsev vs Hofmann ve Sıcaklık Etkisi</div>
+  <div class="widget-body">
+    <canvas aria-label="Baz hacmi ve sıcaklığa göre Zaitsev ve Hofmann alken ürün dağılımı ve enerji diyagramı"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-base="small">Küçük Baz (EtO⁻ / NaOEt)</button>
+        <button type="button" class="btn-secondary" data-base="bulky">Hacimli Baz (t-BuO⁻ / KOtBu)</button>
+      </div>
+      <div class="control">
+        <label>Sıcaklık (T) <output data-for="temp" data-unit="°C"></output></label>
+        <input type="range" name="temp" min="20" max="100" step="5" value="65" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Ana Alken: <b data-r="major">2-Metil-2-büten (Zaitsev)</b></span>
+      <span class="readout">Zaitsev / Hofmann: <b data-r="ratio">%80 / %20</b></span>
+      <span class="readout">E2 / Sₙ2 Yarışı: <b data-r="race">Eliminasyon Baskın</b></span>
+    </div>
+    <p class="sim-note" data-r="note">2-Bromo-2-metilbütan ile küçük baz (EtO⁻) daha kararlı, çok sübstitüe Zaitsev alkenini; hacimli baz (t-BuO⁻) ise sterik olarak erişilebilir uç hidrojeni koparıp Hofmann alkenini verir.</p>
+  </div>
+</ak-elim>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  type BaseType = 'small' | 'bulky';
+
+  class AkElim extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const baseBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-base]'));
+      let base: BaseType = 'small';
+      const tempIn = bindRange(this, 'temp', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.5);
+
+      baseBtns.forEach((b) => b.addEventListener('click', () => {
+        baseBtns.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        base = b.dataset.base as BaseType;
+        draw();
+      }));
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const T = tempIn();
+        // Sıcaklık arttıkça eliminasyon payı (ΔS > 0 yüzünden) artar
+        const elimShare = Math.min(98, Math.round((base === 'bulky' ? 78 : 42) + (T - 20) * 0.65));
+        const zaitsevPct = base === 'small' ? 80 : 25;
+        const hofmannPct = 100 - zaitsevPct;
+
+        // SOL PANEL: Ürün Dağılım Çubukları (2-bromo-2-metilbütan eliminasyonu)
+        const lx = 24, ly = 26, lw = W * 0.46, lh = H - 52;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.fillRect(lx, ly, lw, lh);
+        ctx.strokeRect(lx, ly, lw, lh);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Alken Ürün Dağılımı (2-Br-2-Me-bütan)', lx + 10, ly + 18);
+
+        const barX = lx + 12, maxBarW = lw - 24;
+
+        // Zaitsev çubuğu
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText(`Zaitsev (3-sübstitüe iç alken) — %${zaitsevPct}`, barX, ly + 46);
+        ctx.fillStyle = base === 'small' ? c.success : c.muted;
+        ctx.fillRect(barX, ly + 52, (maxBarW * zaitsevPct) / 100, 22);
+
+        // Hofmann çubuğu
+        ctx.fillStyle = c.text;
+        ctx.fillText(`Hofmann (2-sübstitüe uç alken) — %${hofmannPct}`, barX, ly + 98);
+        ctx.fillStyle = base === 'bulky' ? c.primary : c.muted;
+        ctx.fillRect(barX, ly + 104, (maxBarW * hofmannPct) / 100, 22);
+
+        // Sıcaklık -> E2 vs SN2 göstergesi
+        ctx.fillStyle = c.text;
+        ctx.fillText(`Sıcaklık (${fmt(T, 0)} °C): Eliminasyon Payı %${elimShare}`, barX, ly + 150);
+        ctx.fillStyle = c.danger;
+        ctx.fillRect(barX, ly + 156, (maxBarW * elimShare) / 100, 16);
+        ctx.fillStyle = c.border;
+        ctx.fillRect(barX + (maxBarW * elimShare) / 100, ly + 156, (maxBarW * (100 - elimShare)) / 100, 16);
+
+        // SAĞ PANEL: Aktivasyon Enerjisi Karşılaştırması
+        const rx = W * 0.54, ry = 26, rw = W * 0.43, rh = H - 52;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Geçiş Hâli Enerji Karşılaştırması', rx + 10, ry + 18);
+
+        const y0 = ry + rh * 0.58;
+        const yZ = ry + rh * 0.84; // Zaitsev daha kararlı (düşük enerji)
+        const yH = ry + rh * 0.74; // Hofmann biraz daha yüksek enerjili
+        const peakZ = base === 'small' ? ry + rh * 0.30 : ry + rh * 0.16;
+        const peakH = base === 'small' ? ry + rh * 0.18 : ry + rh * 0.30;
+
+        // Zaitsev eğrisi (yeşil)
+        ctx.strokeStyle = c.success;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(rx + 14, y0);
+        ctx.bezierCurveTo(rx + rw * 0.32, y0, rx + rw * 0.38, peakZ, rx + rw * 0.50, peakZ);
+        ctx.bezierCurveTo(rx + rw * 0.65, peakZ, rx + rw * 0.76, yZ, rx + rw - 14, yZ);
+        ctx.stroke();
+
+        // Hofmann eğrisi (mavi)
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(rx + 14, y0);
+        ctx.bezierCurveTo(rx + rw * 0.32, y0, rx + rw * 0.38, peakH, rx + rw * 0.50, peakH);
+        ctx.bezierCurveTo(rx + rw * 0.65, peakH, rx + rw * 0.76, yH, rx + rw - 14, yH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = c.success;
+        ctx.fillText('Zaitsev yolu', rx + rw * 0.50, peakZ - 6);
+        ctx.fillStyle = c.primary;
+        ctx.fillText('Hofmann yolu', rx + rw * 0.50, peakH - 6);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = c.success;
+        ctx.fillText('Zaitsev (daha kararlı)', rx + rw - 8, yZ + 12);
+        ctx.fillStyle = c.primary;
+        ctx.fillText('Hofmann', rx + rw - 8, yH - 6);
+
+        out('major').textContent = base === 'small' ? '2-Metil-2-büten (Zaitsev)' : '2-Metil-1-büten (Hofmann)';
+        out('ratio').textContent = `%${zaitsevPct} / %${hofmannPct}`;
+        out('race').textContent = elimShare >= 70 ? 'Eliminasyon (E2) Baskın 🔥' : 'Sₙ2 + E2 Karışık';
+        out('note').textContent = base === 'small'
+          ? 'Küçük EtO⁻ bazı iç karbondaki β-hidrojene kolayca ulaşır; en kararlı (çok sübstitüe) Zaitsev alkeninin aktivasyon enerjisi daha düşüktür.'
+          : 'Hacimli t-BuO⁻ bazı kalabalık iç karbona yaklaşamaz; daha düşük engelli uç β-hidrojeni kopararak Hofmann alkenini ana ürün yapar!';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.5); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-elim')) customElements.define('ak-elim', AkElim);
+</script>
+
+<style>
+  ak-elim { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

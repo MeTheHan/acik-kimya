@@ -1,0 +1,428 @@
+---
+// 18-Elektron Kuralı ve Organometalik Kompleks Simülasyonu (Nötr Ligand Yöntemi)
+---
+
+<ak-e18 class="widget">
+  <div class="widget-header">⚛️ Simülasyon: 18-Elektron Kuralı ve Organometalik Kompleksler</div>
+  <div class="widget-body">
+    <canvas aria-label="Organometalik kompleks geometrisi ve 18-elektron sayım göstergesi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-c="ferrocene">🥪 Ferrosen [Fe(Cp)₂]</button>
+        <button type="button" class="btn-secondary" data-c="crco6">🔷 Cr(CO)₆</button>
+        <button type="button" class="btn-secondary" data-c="nico4">🔺 Ni(CO)₄</button>
+        <button type="button" class="btn-secondary" data-c="wilkinson">⚡ Wilkinson [RhCl(PPh₃)₃]</button>
+        <button type="button" class="btn-secondary" data-c="vaska">🔬 Vaska [IrCl(CO)(PPh₃)₂]</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Metal Değerlik: <b data-r="metal">Fe (8 e⁻)</b></span>
+      <span class="readout">Ligand Katkısı: <b data-r="lig">2 × η⁵-Cp (10 e⁻)</b></span>
+      <span class="readout">Toplam: <b data-r="tot">18 e⁻</b></span>
+      <span class="readout">Durum: <b data-r="st">18 e⁻ Kararlı ✓</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Ferrosen iki siklopentadienil (η⁵-Cp) halkası arasına sıkışmış bir demir atomundan oluşan sandviç bileşiğidir: 8 + 2×5 = 18 e⁻ ile olağanüstü kararlıdır.</p>
+  </div>
+</ak-e18>
+
+<script>
+  import { fitCanvas, fmt, themeColors } from '../../scripts/canvas';
+
+  interface ComplexDef {
+    id: string;
+    name: string;
+    formula: string;
+    metal: string;
+    group: number;
+    metalE: number;
+    ligDesc: string;
+    ligParts: { label: string; e: number; color: string }[];
+    totalE: number;
+    geom: 'sandwich' | 'oct' | 'tet' | 'sq-wilk' | 'sq-vaska';
+    geomLabel: string;
+    status: string;
+    stable: boolean;
+    note: string;
+  }
+
+  const COMPLEXES: Record<string, ComplexDef> = {
+    ferrocene: {
+      id: 'ferrocene',
+      name: 'Ferrosen',
+      formula: '[Fe(η⁵-C₅H₅)₂]',
+      metal: 'Fe',
+      group: 8,
+      metalE: 8,
+      ligDesc: '2 × η⁵-Cp (10 e⁻)',
+      ligParts: [{ label: '2 × η⁵-Cp', e: 10, color: '#f59f00' }],
+      totalE: 18,
+      geom: 'sandwich',
+      geomLabel: 'Sandviç (η⁵-haptisite)',
+      status: '18 e⁻ Kararlı ✓',
+      stable: true,
+      note: 'Ferrosen, iki siklopentadienil (η⁵-Cp) halkası arasına sıkışmış bir demir atomundan oluşan sandviç bileşiğidir: 8 + 2×5 = 18 e⁻ ile olağanüstü kararlıdır.',
+    },
+    crco6: {
+      id: 'crco6',
+      name: 'Krom hekzakarbonil',
+      formula: 'Cr(CO)₆',
+      metal: 'Cr',
+      group: 6,
+      metalE: 6,
+      ligDesc: '6 × CO (12 e⁻)',
+      ligParts: [{ label: '6 × CO', e: 12, color: '#339af0' }],
+      totalE: 18,
+      geom: 'oct',
+      geomLabel: 'Oktahedral',
+      status: '18 e⁻ Kararlı ✓',
+      stable: true,
+      note: 'Cr(CO)₆ oktahedral bir karbonil kompleksidir. Her CO nötr yöntemde 2 e⁻ verir ve π-geri bağlanma ile metaldeki elektron yoğunluğunu dengeler: 6 + 12 = 18 e⁻.',
+    },
+    nico4: {
+      id: 'nico4',
+      name: 'Nikel tetrakarbonil',
+      formula: 'Ni(CO)₄',
+      metal: 'Ni',
+      group: 10,
+      metalE: 10,
+      ligDesc: '4 × CO (8 e⁻)',
+      ligParts: [{ label: '4 × CO', e: 8, color: '#339af0' }],
+      totalE: 18,
+      geom: 'tet',
+      geomLabel: 'Tetrahedral',
+      status: '18 e⁻ Kararlı ✓',
+      stable: true,
+      note: 'Mond prosesinde nikel saflaştırılmasında kullanılan Ni(CO)₄ tetrahedral yapıdadır: 10 (Ni) + 4×2 (CO) = 18 e⁻.',
+    },
+    wilkinson: {
+      id: 'wilkinson',
+      name: 'Wilkinson Katalizörü',
+      formula: '[RhCl(PPh₃)₃]',
+      metal: 'Rh',
+      group: 9,
+      metalE: 9,
+      ligDesc: 'Cl (1 e⁻) + 3 × PPh₃ (6 e⁻)',
+      ligParts: [
+        { label: 'Cl (X-tipi)', e: 1, color: '#40c057' },
+        { label: '3 × PPh₃ (L)', e: 6, color: '#ae3ec9' },
+      ],
+      totalE: 16,
+      geom: 'sq-wilk',
+      geomLabel: 'Kare Düzlem (d⁸)',
+      status: '16 e⁻ Katalitik Aktif ⚡',
+      stable: false,
+      note: 'Wilkinson katalizörü 9 + 1 + 6 = 16 e⁻ ile koordinatif olarak doymamıştır! Bu 2 elektronluk boşluk, H₂ ve alkenlerin metale bağlanmasını (hidrojenasyon) mümkün kılar.',
+    },
+    vaska: {
+      id: 'vaska',
+      name: 'Vaska Kompleksi',
+      formula: '[IrCl(CO)(PPh₃)₂]',
+      metal: 'Ir',
+      group: 9,
+      metalE: 9,
+      ligDesc: 'Cl (1) + CO (2) + 2×PPh₃ (4)',
+      ligParts: [
+        { label: 'Cl', e: 1, color: '#40c057' },
+        { label: 'CO', e: 2, color: '#339af0' },
+        { label: '2 × PPh₃', e: 4, color: '#ae3ec9' },
+      ],
+      totalE: 16,
+      geom: 'sq-vaska',
+      geomLabel: 'Kare Düzlem (d⁸)',
+      status: '16 e⁻ Katalitik Aktif ⚡',
+      stable: false,
+      note: 'Vaska kompleksi 9 + 1 + 2 + 4 = 16 e⁻ yapısıyla tersinir oksidatif katılma (örneğin H₂ veya O₂ bağlama) yaparak 18 e⁻ oktahedral komplekse dönüşebilir.',
+    },
+  };
+
+  class AkE18 extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const btns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-c]'));
+      let currentKey = 'ferrocene';
+      let cv = fitCanvas(canvas, 0.48);
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          currentKey = b.dataset.c!;
+          btns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      const drawAtom = (
+        ctx: CanvasRenderingContext2D,
+        x: number,
+        y: number,
+        r: number,
+        fill: string,
+        label: string,
+        textColor = '#fff',
+      ) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+        ctx.stroke();
+        ctx.fillStyle = textColor;
+        ctx.font = `bold ${r > 20 ? 15 : 11}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y);
+        ctx.restore();
+      };
+
+      const drawCpRing = (ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number, col: string) => {
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+          const x = cx + Math.cos(ang) * rx;
+          const y = cy + Math.sin(ang) * ry;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = col + '33';
+        ctx.fill();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        // Aromatik iç halka (delokalize π bulutu)
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx * 0.48, ry * 0.48, 0, 0, Math.PI * 2);
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const cmp = COMPLEXES[currentKey];
+        ctx.clearRect(0, 0, W, H);
+
+        const leftW = W * 0.52;
+        const cx = leftW * 0.5;
+        const cy = H * 0.52;
+
+        // Sol panel başlığı
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${cmp.name} — ${cmp.formula}`, cx, 20);
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(cmp.geomLabel, cx, 36);
+
+        const drawBond = (x1: number, y1: number, x2: number, y2: number, dashed = false) => {
+          ctx.save();
+          ctx.strokeStyle = c.muted;
+          ctx.lineWidth = dashed ? 1.8 : 2.6;
+          if (dashed) ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        const scale = Math.min(leftW, H) * 0.32;
+
+        if (cmp.geom === 'sandwich') {
+          const topY = cy - scale * 0.62;
+          const botY = cy + scale * 0.62;
+          const rx = scale * 0.72;
+          const ry = scale * 0.25;
+          // 5'er η⁵ kesikli bağ çizgisi
+          for (let i = 0; i < 5; i++) {
+            const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+            drawBond(cx, cy, cx + Math.cos(ang) * rx, topY + Math.sin(ang) * ry, true);
+            drawBond(cx, cy, cx + Math.cos(ang) * rx, botY + Math.sin(ang) * ry, true);
+          }
+          drawCpRing(ctx, cx, botY, rx, ry, '#f59f00');
+          drawAtom(ctx, cx, cy, 22, c.primary, 'Fe');
+          drawCpRing(ctx, cx, topY, rx, ry, '#f59f00');
+
+          ctx.fillStyle = '#f59f00';
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('η⁵-Cp (5 e⁻)', cx + rx + 6, topY + 4);
+          ctx.fillText('η⁵-Cp (5 e⁻)', cx + rx + 6, botY + 4);
+        } else if (cmp.geom === 'oct') {
+          const pts = [
+            { x: cx, y: cy - scale, lbl: 'CO' },
+            { x: cx, y: cy + scale, lbl: 'CO' },
+            { x: cx - scale * 0.92, y: cy - scale * 0.34, lbl: 'CO' },
+            { x: cx + scale * 0.92, y: cy - scale * 0.34, lbl: 'CO' },
+            { x: cx - scale * 0.92, y: cy + scale * 0.34, lbl: 'CO' },
+            { x: cx + scale * 0.92, y: cy + scale * 0.34, lbl: 'CO' },
+          ];
+          pts.forEach((p) => drawBond(cx, cy, p.x, p.y));
+          drawAtom(ctx, cx, cy, 22, c.primary, 'Cr');
+          pts.forEach((p) => drawAtom(ctx, p.x, p.y, 16, '#339af0', p.lbl));
+        } else if (cmp.geom === 'tet') {
+          const pts = [
+            { x: cx, y: cy - scale, lbl: 'CO' },
+            { x: cx - scale * 0.92, y: cy + scale * 0.45, lbl: 'CO' },
+            { x: cx + scale * 0.92, y: cy + scale * 0.45, lbl: 'CO' },
+            { x: cx + scale * 0.35, y: cy + scale * 0.85, lbl: 'CO' },
+          ];
+          pts.forEach((p) => drawBond(cx, cy, p.x, p.y));
+          drawAtom(ctx, cx, cy, 22, c.primary, 'Ni');
+          pts.forEach((p) => drawAtom(ctx, p.x, p.y, 16, '#339af0', p.lbl));
+        } else if (cmp.geom === 'sq-wilk' || cmp.geom === 'sq-vaska') {
+          const isWilk = cmp.geom === 'sq-wilk';
+          const pts = isWilk
+            ? [
+                { x: cx, y: cy - scale * 0.9, lbl: 'Cl', col: '#40c057' },
+                { x: cx, y: cy + scale * 0.9, lbl: 'PPh₃', col: '#ae3ec9' },
+                { x: cx - scale * 0.95, y: cy, lbl: 'PPh₃', col: '#ae3ec9' },
+                { x: cx + scale * 0.95, y: cy, lbl: 'PPh₃', col: '#ae3ec9' },
+              ]
+            : [
+                { x: cx, y: cy - scale * 0.9, lbl: 'Cl', col: '#40c057' },
+                { x: cx, y: cy + scale * 0.9, lbl: 'CO', col: '#339af0' },
+                { x: cx - scale * 0.95, y: cy, lbl: 'PPh₃', col: '#ae3ec9' },
+                { x: cx + scale * 0.95, y: cy, lbl: 'PPh₃', col: '#ae3ec9' },
+              ];
+          // Kare düzlem vurgusu
+          ctx.save();
+          ctx.strokeStyle = c.border;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          ctx.lineTo(pts[3].x, pts[3].y);
+          ctx.lineTo(pts[1].x, pts[1].y);
+          ctx.lineTo(pts[2].x, pts[2].y);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+
+          pts.forEach((p) => drawBond(cx, cy, p.x, p.y));
+          drawAtom(ctx, cx, cy, 22, c.primary, cmp.metal);
+          pts.forEach((p) => drawAtom(ctx, p.x, p.y, 18, p.col, p.lbl));
+        }
+
+        // Sağ panel: 18-Elektron Gösterge ve Dağılım
+        const rx = leftW + 14;
+        const rw = W - rx - 16;
+
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(rx, 16, rw, H - 32, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('18-Elektron Sayımı (Nötr Yöntem)', rx + 12, 36);
+
+        // Yığılmış çubuk (0..20 arası, 18'de hedef çizgisi)
+        const barX = rx + 12;
+        const barY = 52;
+        const barW = rw - 24;
+        const barH = 26;
+        const maxE = 20;
+
+        ctx.fillStyle = c.bg;
+        ctx.fillRect(barX, barY, barW, barH);
+        ctx.strokeStyle = c.border;
+        ctx.strokeRect(barX, barY, barW, barH);
+
+        let curX = barX;
+        const segs = [
+          { label: `${cmp.metal} (${cmp.metalE}e⁻)`, e: cmp.metalE, color: c.primary },
+          ...cmp.ligParts.map((p) => ({ label: `${p.label} (${p.e}e⁻)`, e: p.e, color: p.color })),
+        ];
+
+        segs.forEach((s) => {
+          const sw = (s.e / maxE) * barW;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(curX, barY, sw, barH);
+          if (sw > 24) {
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 10px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${s.e}`, curX + sw / 2, barY + 16);
+          }
+          curX += sw;
+        });
+
+        // 18 e⁻ hedef çizgisi
+        const x18 = barX + (18 / maxE) * barW;
+        ctx.strokeStyle = c.success;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x18, barY - 6);
+        ctx.lineTo(x18, barY + barH + 6);
+        ctx.stroke();
+        ctx.fillStyle = c.success;
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('18 e⁻', x18, barY + barH + 17);
+
+        // Döküm listesi
+        let ly = barY + barH + 34;
+        segs.forEach((s) => {
+          ctx.fillStyle = s.color;
+          ctx.fillRect(barX, ly - 8, 10, 10);
+          ctx.fillStyle = c.text;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(s.label, barX + 16, ly);
+          ly += 18;
+        });
+
+        // Durum rozeti
+        const badgeY = Math.max(ly + 8, H - 56);
+        ctx.fillStyle = cmp.stable ? c.success + '22' : '#f59f0028';
+        ctx.strokeStyle = cmp.stable ? c.success : '#f59f00';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(barX, badgeY, barW, 28, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = cmp.stable ? c.success : '#e67700';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Toplam: ${fmt(cmp.totalE, 0)} e⁻ — ${cmp.status}`, barX + barW / 2, badgeY + 18);
+
+        // Readouts güncelle
+        out('metal').textContent = `${cmp.metal} (Grup ${cmp.group} → ${cmp.metalE} e⁻)`;
+        out('lig').textContent = cmp.ligDesc;
+        out('tot').textContent = `${cmp.totalE} e⁻`;
+        out('st').textContent = cmp.status;
+        out('note').textContent = cmp.note;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-e18')) customElements.define('ak-e18', AkE18);
+</script>
+
+<style>
+  ak-e18 { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-row button.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

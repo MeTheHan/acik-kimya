@@ -1,0 +1,311 @@
+---
+// Fischer Esterleşmesi, Su Ayrılma Mekanizması, Le Chatelier Verimi ve Meyve Aromaları
+---
+
+<ak-ester class="widget">
+  <div class="widget-header">🍍 Simülasyon: Fischer Esterleşmesi ve Meyve Aromaları Laboratuvarı</div>
+  <div class="widget-body">
+    <canvas aria-label="Karboksilik asit ve alkolden ester oluşumu, su ayrılması ve aroma sonucu"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Karboksilik Asit (–OH verir)</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" data-acid="formic">Formik (HCOOH)</button>
+          <button type="button" class="btn-secondary active" data-acid="acetic">Asetik (CH₃COOH)</button>
+          <button type="button" class="btn-secondary" data-acid="butyric">Bütirik (C₃H₇COOH)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>Alkol (–H verir)</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" data-alc="methanol">Metanol (CH₃OH)</button>
+          <button type="button" class="btn-secondary" data-alc="ethanol">Etanol (C₂H₅OH)</button>
+          <button type="button" class="btn-secondary active" data-alc="isopentanol">İzopentanol (C₅H₁₁OH)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>Denge Kontrolü (Le Chatelier)</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" data-water="off">⚖️ Standart Denge (%67)</button>
+          <button type="button" class="btn-secondary" data-water="on">💧 Suyu Uzaklaştır (%96)</button>
+        </div>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Ester: <b data-r="iupac">İzopentil etanoat</b></span>
+      <span class="readout">Denge Verimi: <b data-r="yield">%67</b></span>
+      <span class="readout">Aroma: <b data-r="aroma">🍌 Olgun Muz</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Oksijen-18 izotop deneyleri, ayrılan H₂O molekülündeki –OH grubunun karboksilik asitten, –H atomunun ise alkolden geldiğini kanıtlamıştır.</p>
+  </div>
+</ak-ester>
+
+<script>
+  import { fitCanvas, arrow, themeColors } from '../../scripts/canvas';
+
+  type AcidKey = 'formic' | 'acetic' | 'butyric';
+  type AlcKey = 'methanol' | 'ethanol' | 'isopentanol';
+
+  const ACIDS: Record<AcidKey, { r: string; stem: string; label: string }> = {
+    formic: { r: 'H', stem: 'metanoat', label: 'Formik Asit' },
+    acetic: { r: 'CH₃', stem: 'etanoat', label: 'Asetik Asit' },
+    butyric: { r: 'C₃H₇', stem: 'bütanoat', label: 'Bütirik Asit' },
+  };
+
+  const ALCS: Record<AlcKey, { r: string; prefix: string; label: string }> = {
+    methanol: { r: 'CH₃', prefix: 'Metil', label: 'Metanol' },
+    ethanol: { r: 'C₂H₅', prefix: 'Etil', label: 'Etanol' },
+    isopentanol: { r: 'C₅H₁₁', prefix: 'İzopentil', label: 'İzopentanol' },
+  };
+
+  const AROMAS: Record<string, { emoji: string; scent: string; color: string }> = {
+    'formic-methanol': { emoji: '🧪', scent: 'Tatlı Eterimsi', color: '#6366f1' },
+    'formic-ethanol': { emoji: '🥃', scent: 'Rom & Ahududu', color: '#b45309' },
+    'formic-isopentanol': { emoji: '🫐', scent: 'Erik & Böğürtlen', color: '#7c3aed' },
+    'acetic-methanol': { emoji: '💅', scent: 'Tatlı Çözücü', color: '#ec4899' },
+    'acetic-ethanol': { emoji: '🍏', scent: 'Yeşil Elma & Armut', color: '#16a34a' },
+    'acetic-isopentanol': { emoji: '🍌', scent: 'Olgun Muz', color: '#ca8a04' },
+    'butyric-methanol': { emoji: '🍎', scent: 'Kırmızı Elma', color: '#dc2626' },
+    'butyric-ethanol': { emoji: '🍍', scent: 'Taze Ananas', color: '#d97706' },
+    'butyric-isopentanol': { emoji: '🍐', scent: 'Armut & Kayısı', color: '#65a30d' },
+  };
+
+  class AkEster extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let acid: AcidKey = 'acetic';
+      let alc: AlcKey = 'isopentanol';
+      let removeWater = false;
+      let cv = fitCanvas(canvas, 0.48);
+
+      const acidBtns = this.querySelectorAll<HTMLButtonElement>('[data-acid]');
+      const alcBtns = this.querySelectorAll<HTMLButtonElement>('[data-alc]');
+      const waterBtns = this.querySelectorAll<HTMLButtonElement>('[data-water]');
+
+      const syncWaterBtns = () => {
+        waterBtns.forEach((b) => {
+          b.classList.toggle('active', (b.dataset.water === 'on') === removeWater);
+        });
+      };
+      syncWaterBtns();
+
+      acidBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          acid = b.dataset.acid as AcidKey;
+          acidBtns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+      alcBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          alc = b.dataset.alc as AlcKey;
+          alcBtns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+      waterBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          removeWater = b.dataset.water === 'on';
+          syncWaterBtns();
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const a = ACIDS[acid];
+        const l = ALCS[alc];
+        const aroma = AROMAS[`${acid}-${alc}`];
+        const yieldPct = removeWater ? 96 : 67;
+
+        ctx.clearRect(0, 0, W, H);
+
+        const yMid = H * 0.36;
+
+        // 1. Karboksilik Asit: R - C(=O) - OH
+        const xAcid = W * 0.16;
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(a.label, xAcid, 18);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${a.r}—C`, xAcid - 18, yMid);
+        // =O üstte
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.fillText('‖', xAcid - 3, yMid - 15);
+        ctx.fillStyle = c.danger;
+        ctx.fillText('O', xAcid - 3, yMid - 28);
+
+        // -OH kutusu (asitten kopan)
+        const ohX = xAcid + 22;
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.16)';
+        ctx.strokeStyle = c.danger;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(ohX - 18, yMid - 13, 36, 26, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = c.danger;
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.fillText('–OH', ohX, yMid);
+
+        // + işareti
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 16px system-ui, sans-serif';
+        ctx.fillText('+', W * 0.285, yMid);
+
+        // 2. Alkol: H - O - R'
+        const xAlc = W * 0.39;
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText(l.label, xAlc, 18);
+
+        // H kutusu (alkolden kopan)
+        const hX = xAlc - 34;
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.16)';
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(hX - 13, yMid - 13, 26, 26, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = c.primary;
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.fillText('H', hX, yMid);
+
+        // -O-R' kısmı (alkol oksijeni esterde kalır!)
+        ctx.fillStyle = c.success;
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText(`–¹⁸O–${l.r}`, xAlc + 14, yMid);
+
+        // Su ayrılma köprüsü (asitten OH + alkolden H -> H2O)
+        const h2oX = (ohX + hX) / 2;
+        const h2oY = yMid + 46;
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(ohX, yMid + 14);
+        ctx.lineTo(ohX, h2oY - 12);
+        ctx.lineTo(hX, h2oY - 12);
+        ctx.lineTo(hX, yMid + 14);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = removeWater ? c.primary : c.muted;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.fillText(removeWater ? '💧 –H₂O (Uzaklaştırıldı!)' : '💧 + H₂O (Ayrılan su)', h2oX, h2oY + 4);
+
+        // 3. Denge Oku (H2SO4, Δ)
+        const ax1 = W * 0.51;
+        const ax2 = W * 0.63;
+        arrow(ctx, ax1, yMid - 5, ax2, yMid - 5, c.primary, '', removeWater ? 3.2 : 2.2);
+        arrow(ctx, ax2, yMid + 6, removeWater ? ax2 - (ax2 - ax1) * 0.45 : ax1, yMid + 6, c.muted, '', 1.8);
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText('H₂SO₄, Δ', (ax1 + ax2) / 2, yMid - 20);
+
+        // 4. Oluşan Ester + Aroma Kartı
+        const ex = W * 0.81;
+        const cardW = Math.min(205, W * 0.34);
+        const cardH = H * 0.56;
+        const cardX = ex - cardW / 2;
+        const cardY = H * 0.10;
+
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = aroma.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(cardX, cardY, cardW, cardH, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = aroma.color;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText('OLUŞAN ESTER', ex, cardY + 18);
+
+        // Ester formülü
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.fillText(`${a.r}—C(=O)—`, ex - 22, cardY + cardH * 0.42);
+        ctx.fillStyle = c.success;
+        ctx.fillText(`¹⁸O–${l.r}`, ex + 38, cardY + cardH * 0.42);
+
+        // Aroma etiketi
+        ctx.font = '22px system-ui, sans-serif';
+        ctx.fillText(aroma.emoji, ex - 48, cardY + cardH * 0.74);
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(aroma.scent, ex - 30, cardY + cardH * 0.74);
+        ctx.textAlign = 'center';
+
+        // 5. Alt Verim Çubuğu (Le Chatelier)
+        const barX = W * 0.08;
+        const barW = W * 0.84;
+        const barY = H * 0.78;
+        const barH = 18;
+
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(barX, barY, barW, barH, 9);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = removeWater ? c.success : c.primary;
+        ctx.beginPath();
+        ctx.roundRect(barX, barY, barW * (yieldPct / 100), barH, 9);
+        ctx.fill();
+
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText(`Ester Verimi: %${yieldPct}`, barX + (barW * yieldPct) / 200, barY + barH / 2 + 0.5);
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(
+          removeWater
+            ? 'Le Chatelier: H₂O uzaklaştırılınca denge ürünler (ester) yönüne kayar!'
+            : 'Tersinir denge: Eşmolar karışımda verim yaklaşık %67 seviyesinde kalır.',
+          W / 2,
+          H - 10
+        );
+
+        // Readout güncelle
+        out('iupac').textContent = `${l.prefix} ${a.stem}`;
+        out('yield').textContent = `%${yieldPct}`;
+        out('aroma').textContent = `${aroma.emoji} ${aroma.scent}`;
+        out('note').textContent = removeWater
+          ? `Dean-Stark tuzağıyla H₂O uzaklaştırıldığında denge sağa kayar ve ${l.prefix.toLowerCase()} ${a.stem} verimi %67'den %96'ya fırlar!`
+          : `Alkoldeki işaretli ¹⁸O oksijeni ester molekülüne geçer; su molekülü karboksilik asidin –OH grubu ile alkolün –H atomundan oluşur.`;
+      };
+
+      new ResizeObserver(() => {
+        cv = fitCanvas(canvas, 0.48);
+        draw();
+      }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-ester')) customElements.define('ak-ester', AkEster);
+</script>
+
+<style>
+  ak-ester { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

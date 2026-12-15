@@ -1,0 +1,85 @@
+---
+// Aktifleşme Enerjisi (Ea) ve Katalizörün Etkisi (ΔH Değişmez!)
+---
+
+<ak-activ class="widget">
+  <div class="widget-header">⛰️ Simülasyon: Aktifleşme Enerjisi (E_a) ve Katalizör</div>
+  <div class="widget-body">
+    <canvas aria-label="Katalizörsüz ve katalizörlü tepkime aktifleşme enerjisi tepesi karşılaştırması"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Katalizör E_a düşüşü <output data-for="cat" data-unit="kJ"></output></label>
+        <input type="range" name="cat" min="0" max="50" step="5" value="25" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Katalizörsüz E_a = <b>80 kJ</b></span>
+      <span class="readout">Katalizörlü E_a = <b data-r="ea">55</b> kJ</span>
+      <span class="readout">Tepkime ΔH = <b>−30 kJ (Değişmez!)</b></span>
+    </div>
+    <p class="sim-note">Katalizör tepkimeye daha düşük enerjili <b>alternatif bir yol (tünel)</b> açarak aktifleşme enerjisini (E_a) düşürür ve tepkimeyi hızlandırır; ancak giren ve ürün enerjilerini yani <b>ΔH'yi asla değiştirmez!</b></p>
+  </div>
+</ak-activ>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  class AkActiv extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const catIn = bindRange(this, 'cat', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const drop = catIn();
+        const hg = 50, hu = 20, peak0 = 130, peakCat = peak0 - drop;
+        const padL = 40, padR = 18, padT = 18, padB = 24;
+        const Y = (e: number) => padT + (1 - e / 150) * (H - padT - padB);
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+        const x1 = padL + 14, x2 = W * 0.3, x3 = W * 0.72, x4 = W - padR - 10;
+
+        // Katalizörsüz tepe (kesikli gri/kırmızı)
+        ctx.strokeStyle = '#e03131'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x1, Y(hg)); ctx.lineTo(x2, Y(hg));
+        ctx.bezierCurveTo(x2 + 30, Y(peak0), x3 - 30, Y(peak0), x3, Y(hu));
+        ctx.lineTo(x4, Y(hu));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Katalizörlü yol (yeşil)
+        ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(x1, Y(hg)); ctx.lineTo(x2, Y(hg));
+        ctx.bezierCurveTo(x2 + 30, Y(peakCat), x3 - 30, Y(peakCat), x3, Y(hu));
+        ctx.lineTo(x4, Y(hu));
+        ctx.stroke();
+
+        ctx.fillStyle = '#e03131'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('Katalizörsüz (E_a = 80 kJ)', W * 0.51, Y(peak0) + 12);
+        ctx.fillStyle = '#0ca678';
+        ctx.fillText(`Katalizörlü (E_a = ${80 - drop} kJ)`, W * 0.51, Y(peakCat) + 26);
+
+        out('ea').textContent = String(80 - drop);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-activ')) customElements.define('ak-activ', AkActiv);
+</script>
+
+<style>
+  ak-activ { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

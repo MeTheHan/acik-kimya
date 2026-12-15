@@ -1,0 +1,130 @@
+---
+title: İyonik ve Kovalent Bağlar, Bağ Polaritesi
+description: Atomlar neden bağ yapar? Elektron alışverişi (iyonik) ile elektron ortaklaşması (kovalent) arasındaki sürekli geçiş.
+unit: kimyasal-baglar
+order: 1
+duration: 14
+level: Temel
+objectives:
+  - İyonik, polar kovalent ve apolar kovalent bağları elektronegatiflik farkıyla ($\Delta\text{EN}$) sınıflandırmak
+  - Oktet ve dublet kuralını kullanarak basit bileşik oluşumunu açıklamak
+  - İyonik ve kovalent bileşiklerin temel fiziksel özelliklerini karşılaştırmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import BondPolaritySim from '../../../components/sims/BondPolaritySim.astro';
+
+## Atomlar neden yalnız durmak yerine bağ kurar?
+
+Doğadaki her sistem yüksek enerjili ve tedirgin bir hâlden daha düşük enerjili, huzurlu bir hâle geçmek ister — tıpkı yokuşun tepesindeki bir topun aşağı yuvarlanıp durması gibi. Periyodik tablodaki **soygazlar (8A)** hariç çoğu atomun en dış katmanı eksik kalmıştır; bu yüzden tek başlarına kararsızdırlar.
+
+Atomlar en yakın soygazın tam dolu ve kararlı elektron düzenine (çoğunlukla $8$ elektron = **oktet**, Hidrojen ve Lityum gibi küçük atomlar için $2$ elektron = **dublet**) ulaşmak için birbirleriyle anlaşma yaparlar. Bunu iki arkadaşın bir kitabı elde etme yöntemine benzetebilirsin:
+1. **İyonik Bağ (Elektron Alışverişi — Metal + Ametal):** Metalin dış kabuğunda 1–2 "fazlalık" elektron vardır, ametalin ise 1–2 eksiği. Metal elektronunu gönüllü olarak ametele verir; kendisi artı yüklü katyon ($+$), ametal ise eksi yüklü anyon ($-$) olur. Zıt yükler mıknatıs gibi güçlü elektrostatik kuvvetle kenetlenir (ör. $\text{Na}^+\text{Cl}^-$ sofra tuzu).
+2. **Kovalent Bağ (Elektron Ortaklaşması — Ametal + Ametal):** İki ametalin ikisi de elektron ister, hiçbiri elindekinden vazgeçmek istemez. Çözüm: elektronlarını ortaya koyup **ortaklaşa** kullanırlar! Bu ortaklaşma eşit güçteyse **apolar**, biri daha güçlü çekiyorsa **polar** olur (halat çekme oyunu gibi!).
+3. **Metalik Bağ (Elektron Denizi — Metal + Metal):** Metal atomları değerlik elektronlarını ortak bir "elektron denizine" bırakır; artı yüklü metal katyonları bu serbest elektron denizi içinde yüzer. Metallerin elektriği iletmesi, parlak olması ve tel-levha hâline gelebilmesi bu yüzdendir.
+
+## Üç güçlü bağı yan yana karşılaştıralım
+
+| Özellik | İyonik Bağ | Kovalent Bağ | Metalik Bağ |
+| :--- | :--- | :--- | :--- |
+| **Kimler Arasında?** | Metal + Ametal | Ametal + Ametal | Metal + Metal |
+| **Elektron Davranışı** | Elektron alışverişi (aktarım) | Elektron ortaklaşması | Serbest elektron denizi |
+| **Yapı Birimi** | Kristal örgü (molekül değil!) | Bağımsız moleküller (veya ağ) | Metalik kristal |
+| **Oda Koşullarında Hâl** | Katı (yüksek erime noktası) | Gaz, sıvı veya yumuşak katı | Katı ($\text{Hg}$ hariç) |
+| **Elektrik İletkenliği** | Katı: **Hayır**; Sıvı/Suda: **Evet** | Genellikle **Hayır** | Katı ve sıvıda **Çok iyi** |
+| **Örnekler** | $\text{NaCl}, \text{MgO}, \text{CaCl}_2$ | $\text{H}_2\text{O}, \text{CO}_2, \text{N}_2$ | $\text{Fe}, \text{Cu}, \text{Au}$ |
+
+## Halat çekme oyunu: Elektronegatiflik farkı ($\Delta\text{EN}$)
+
+Kovalent bir bağda iki atomun ortak elektronları çekme yarışı yaptığını hayal et. Her atomun "halat çekme gücü" onun **elektronegatifliği ($\text{EN}$)**dir. İki atomun güç farkına ($\Delta\text{EN}$) bakarak bağın hangi sınıfa girdiğini anında buluruz:
+
+<Callout type="formul" title="Elektronegatiflik Farkı (ΔEN) ile Bağ Sınıflandırması">
+$$
+\Delta\text{EN} = |\text{EN}_B - \text{EN}_A|
+$$
+- **$\Delta\text{EN} = 0$** (aynı ametaller, ör. $\text{Cl}-\text{Cl}, \text{O}=\text{O}$): **Apolar Kovalent** (halat tam ortada, kutup yok).
+- **$0 < \Delta\text{EN} < 1{,}7$** (farklı ametaller, ör. $\text{H}-\text{O}, \text{C}-\text{O}$): **Polar Kovalent** (elektronlar güçlü olana kayar; kısmi yükler $\delta^+$ ve $\delta^-$ doğar).
+- **$\Delta\text{EN} \ge 1{,}7$** (ör. $\text{Na}-\text{Cl}$, $\Delta\text{EN} = 2{,}23$): **İyonik Bağ** (güçlü taraf halatı tamamen koparıp alır).
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: İyonik tuzlar katı hâlde elektrik iletir mi?">
+**Hayır!** Sofra tuzu ($\text{NaCl}$) kristalinde $\text{Na}^+$ ve $\text{Cl}^-$ iyonları 3 boyutlu örgüde sıkıca kilitlidir ve yerlerinden oynayamaz — elektrik akımı için **hareketli** yük gerekir. Ancak tuz **suda çözündüğünde** veya **eritildiğinde** iyonlar özgürleşip yüzmeye başlar ve elektriği çok iyi iletir! Ayrıca iyonik bileşikler için "$\text{NaCl}$ molekülü" değil, **birim hücre / iyonik kristal** ifadesi kullanılır.
+</Callout>
+
+## Simülasyonla keşfet: Elektron bulutu nasıl kayar?
+
+1. Her iki atomun elektronegatifliğini eşit yap ($\text{EN}_A = 2{,}5,\ \text{EN}_B = 2{,}5$): $\Delta\text{EN} = 0$ olduğunda elektron bulutunun iki çekirdek arasında tam simetrik (**Apolar Kovalent**) dağıldığını gör.
+2. $\text{EN}_B$'yi $3{,}5$'e çıkar ($\Delta\text{EN} = 1{,}0$): bulutun B atomuna doğru kaydığını, A tarafında kısmi pozitif ($\delta^+$) ve B tarafında kısmi negatif ($\delta^-$) kutupların doğduğunu (**Polar Kovalent**) izle.
+3. $\text{EN}_A = 0{,}9$ (Sodyum) ve $\text{EN}_B = 3{,}2$ (Klor) yap: $\Delta\text{EN} = 2{,}3 \ge 1{,}7$ sınırını geçince elektron bulutunun neredeyse tamamen B atomuna aktarıldığını ve bağın **İyonik** karaktere geçtiğini gözlemle!
+
+<BondPolaritySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+İyonik ve kovalent bağlar birbirinden kopuk iki ayrı dünya değil, elektron paylaşımının tam simetrisinden ($\Delta\text{EN} = 0$) tam elektron aktarımına ($\Delta\text{EN} \ge 1{,}7$) uzanan **tek bir sürekli spektrumdur**!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Born–Landé Örgü Enerjisi">
+İyonik kristallerin yüksek erime noktasının kaynağı güçlü **örgü enerjisidir**. Coulomb yasasından türeyen Born–Landé ilişkisine göre $U_{\text{örgü}} \propto \dfrac{|q_+ q_-|}{r_+ + r_-}$; yani iyon yükleri büyüdükçe (ör. $\text{Mg}^{2+}\text{O}^{2-}$ vs $\text{Na}^+\text{Cl}^-$) ve iyon yarıçapları küçüldükçe örgü enerjisi ve erime noktası dramatik biçimde yükselir ($\text{MgO}: 2852^\circ\text{C}$, $\text{NaCl}: 801^\circ\text{C}$).
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): H–F bağının türü ve kutupları">
+Hidrojenin elektronegatifliği $2{,}2$, Flor'unki $4{,}0$'dır. $\text{H}-\text{F}$ bağının elektronegatiflik farkını hesapla ve hangi ucun kısmi negatif ($\delta^-$) olduğunu belirle.
+
+<Fragment slot="cozum">
+Elektronegatiflik farkını hesaplayalım:
+$$
+\Delta\text{EN} = |4{,}0 - 2{,}2| = 1{,}8
+$$
+İkisi de **ametal** olduğu için $\text{H}-\text{F}$ gerçekte **çok güçlü polar kovalent** bir bağdır (hatta $\Delta\text{EN} = 1{,}8$ ile iyonik sınırındadır!). Elektronegatifliği çok daha büyük olan **Flor ($\text{F}$)** bağ elektronlarını kendine çektiği için **$\delta^-$**, Hidrojen ise **$\delta^+$** yüklüdür.
+
+**Kontrol:** $4{,}0 - 2{,}2 = 1{,}8$ ve $\text{EN}_{\text{F}} > \text{EN}_{\text{H}}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Hem iyonik hem kovalent bağ içeren bileşik">
+Aşağıdaki bileşiklerden hangisi yapısında **hem iyonik hem de polar kovalent bağ** barındırır: $\text{NaCl}$, $\text{H}_2\text{O}$, $\text{NaOH}$? Nedenini açıkla.
+
+<Fragment slot="cozum">
+Her bileşiği atom türlerine göre parçalayalım:
+- **$\text{NaCl}$:** Sadece metal ($\text{Na}^+$) + ametal ($\text{Cl}^-$) → yalnızca **iyonik bağ**.
+- **$\text{H}_2\text{O}$:** Sadece ametaller ($\text{H}$ ve $\text{O}$) → yalnızca **polar kovalent bağ**.
+- **$\text{NaOH}$ (Sodyum hidroksit):** Metal katyonu ($\text{Na}^+$) ile çok atomlu kök anyonu ($\text{OH}^-$) arasında **iyonik bağ** vardır. Ama $\text{OH}^-$ kökünün *kendi içinde* oksijen ve hidrojen (iki farklı ametal) **polar kovalent bağ** ile bağlıdır!
+
+**Sınav İpucu:** İçinde $\text{OH}^-, \text{NO}_3^-, \text{SO}_4^{2-}, \text{CO}_3^{2-}, \text{NH}_4^+$ gibi çok atomlu kök bulunan tüm tuz ve bazlarda hem iyonik hem kovalent bağ bir aradadır!
+
+**Kontrol:** $\text{Na}^+ \cdots [\text{O}-\text{H}]^-$ → 1 iyonik + 1 polar kovalent bağ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki moleküllerden hangisinde atomlar arasındaki bağ **apolar kovalent**tir?"
+  options={["HCl", "H₂O", "N₂", "NaCl"]}
+  answer={2}
+  explanation="$\text{N}_2$ molekülünde aynı iki azot atomu bağ yaptığı için $\Delta\text{EN} = 0$'dır ve bağ tamamen **apolar kovalenttir**."
+/>
+
+<NumericQuestion
+  question="Karbonun elektronegatifliği $2{,}5$, Oksijenin $3{,}5$'tir. $\text{C}-\text{O}$ bağının elektronegatiflik farkı $\Delta\text{EN}$ kaçtır?"
+  answer={1}
+  tolerance={0.05}
+  unit=""
+  hint="$\Delta\text{EN} = |3{,}5 - 2{,}5|$"
+  explanation="$\Delta\text{EN} = 3{,}5 - 2{,}5 = 1{,}0$ (polar kovalent)."
+/>
+
+<NumericQuestion
+  question="Kalsiyum ($\text{Ca}^{2+}$) ve Klorür ($\text{Cl}^-$) iyonlarından oluşan nötr $\text{CaCl}_x$ bileşiğinde $x$ kaç olmalıdır?"
+  answer={2}
+  unit=""
+  hint="Toplam yük sıfır olmalı: $+2 + x(-1) = 0$."
+  explanation="Bir $\text{Ca}^{2+}$ iyonunu dengelemek için $2$ adet $\text{Cl}^-$ gerekir: $\text{CaCl}_2$."
+/>
+
+## Özet
+
+- İyonik bağ elektron alışverişiyle (metal + ametal), kovalent bağ elektron ortaklaşmasıyla (ametal + ametal), metalik bağ ise serbest elektron deniziyle oluşur.
+- $\Delta\text{EN}$ büyüdükçe bağın polaritesi ve iyonik karakteri artar; $\text{NaOH}$ gibi çok atomlu kök içeren bileşikler hem iyonik hem kovalent bağ taşır.
+- İyonik bileşikler katı hâlde elektriği iletmez, yalnızca sıvı (erimiş) veya sulu çözelti hâlinde iletir.

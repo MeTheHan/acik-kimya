@@ -1,0 +1,104 @@
+---
+// Moleküller Arası Etkileşimler: Hidrojen Bağı, Dipol–Dipol, London ve Kaynama Noktası
+---
+
+<ak-imf class="widget">
+  <div class="widget-header">💧 Simülasyon: Moleküller Arası Kuvvetler ve Kaynama Noktası</div>
+  <div class="widget-body">
+    <canvas aria-label="CH4, HCl, NH3, HF ve H2O moleküllerinin kaynama noktaları karşılaştırması"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Ortam Sıcaklığı T <output data-for="T" data-unit="°C"></output></label>
+        <input type="range" name="T" min="-180" max="120" step="5" value="25" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Sıcaklık: <b data-r="t">25 °C</b></span>
+      <span class="readout">Sıvı Hâldekiler: <b data-r="liq">H₂O</b></span>
+      <span class="readout">Gaz Hâldekiler: <b data-r="gas">CH₄, HCl, NH₃, HF</b></span>
+    </div>
+    <p class="sim-note">Sıcaklığı −180 °C'den +120 °C'ye sürükle! Molekül kütleleri neredeyse aynı olduğu hâlde <b>H₂O (+100 °C)</b>'nun <b>CH₄ (−161 °C)</b>'ten 261 °C daha yüksekte kaynamasının sırrı güçlü <b>hidrojen bağlarıdır</b>!</p>
+  </div>
+</ak-imf>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  const SUBS = [
+    { name: 'CH₄', bp: -161, imf: 'London', col: '#868e96' },
+    { name: 'HCl', bp: -85, imf: 'Dipol–Dipol', col: '#1971c2' },
+    { name: 'NH₃', bp: -33, imf: 'H-Bağı', col: '#7048e8' },
+    { name: 'HF', bp: 20, imf: 'H-Bağı', col: '#f08c00' },
+    { name: 'H₂O', bp: 100, imf: 'Güçlü H-Bağı (4)', col: '#0ca678' },
+  ];
+
+  class AkImf extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const TIn = bindRange(this, 'T', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.48);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const T = TIn();
+        const padL = 46, padR = 16, padT = 24, padB = 38;
+        const ph = H - padT - padB;
+        const yOf = (t: number) => padT + ((120 - t) / 300) * ph;
+
+        // 0 °C çizgisi
+        ctx.strokeStyle = c.border; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(padL, yOf(0)); ctx.lineTo(W - padR, yOf(0)); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Sütunlar
+        const cw = (W - padL - padR) / SUBS.length;
+        const liqs: string[] = [], gases: string[] = [];
+        SUBS.forEach((s, i) => {
+          const x = padL + i * cw + cw * 0.16;
+          const bw = cw * 0.68;
+          const yTop = yOf(s.bp);
+          const yBot = H - padB;
+          const isGas = T >= s.bp;
+          (isGas ? gases : liqs).push(s.name);
+
+          ctx.fillStyle = s.col;
+          ctx.globalAlpha = isGas ? 0.32 : 0.88;
+          ctx.beginPath(); ctx.roundRect(x, yTop, bw, yBot - yTop, [6, 6, 0, 0]); ctx.fill();
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = c.text; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(s.name, x + bw / 2, yBot + 16);
+          ctx.fillStyle = c.muted; ctx.font = '10px system-ui';
+          ctx.fillText(s.imf, x + bw / 2, yBot + 30);
+          ctx.fillStyle = c.text; ctx.font = 'bold 11px system-ui';
+          ctx.fillText(`${s.bp}°C`, x + bw / 2, yTop - 6);
+        });
+
+        // Seçili sıcaklık çizgisi
+        const yT = yOf(T);
+        ctx.strokeStyle = '#e03131'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(padL, yT); ctx.lineTo(W - padR, yT); ctx.stroke();
+        ctx.fillStyle = '#e03131'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'right';
+        ctx.fillText(`${T}°C`, padL - 5, yT + 4);
+
+        out('t').textContent = `${T} °C`;
+        out('liq').textContent = liqs.length ? liqs.join(', ') : 'Yok (Hepsi gaz)';
+        out('gas').textContent = gases.length ? gases.join(', ') : 'Yok (Hepsi sıvı)';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-imf')) customElements.define('ak-imf', AkImf);
+</script>
+
+<style>
+  ak-imf { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

@@ -1,0 +1,147 @@
+---
+title: "Amino Asitler, Zwitteriyon ve Protein Yapısı"
+description: Amino asitlerin genel yapısı, zwitteriyon dengesi, izoelektrik nokta (pI), peptit bağı oluşumu ve proteinlerin dört basamaklı üç boyutlu mimarisi.
+unit: biyokimya
+order: 1
+duration: 16
+level: Temel
+objectives:
+  - Amino asitlerin pH'a bağlı protonasyon durumunu, zwitteriyon yapısını ve izoelektrik nokta (pI) hesaplamasını kavramak
+  - Peptit bağının kondenzasyon tepkimesiyle nasıl oluştuğunu ve kısmi çift bağ karakterini açıklamak
+  - Proteinlerin birincil, ikincil, üçüncül ve dördüncül yapılarını ve denatürasyon mekanizmasını ayırt etmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import AminoAcidZwitterSim from '../../../components/sims/AminoAcidZwitterSim.astro';
+
+## Yumurta tavada neden bembeyaz ve katı olur?
+
+Sabah kahvaltısında şeffaf ve akışkan bir yumurta akını kızgın tavaya kırdığında birkaç saniye içinde opak, bembeyaz ve katı bir kütleye dönüştüğünü görürsün. Üstelik tavayı soğutsan bile yumurta bir daha eski şeffaf hâline dönemez. Peki tavadaki ısının değiştirdiği şey nedir? Yumurta akının yaklaşık %10'u **albümin** adı verilen proteinlerden oluşur. Soğuk yumurtada bu proteinler ince bir yün yumağı gibi kusursuz biçimde katlanmıştır; ısı enerjisi verdiğinde bu yumakları bir arada tutan zayıf bağlar kopar, zincirler açılır ve birbirine dolanarak katı bir ağ örer. İşte bu olaya **denatürasyon** denir.
+
+Proteinler hücrenin hem inşaat tuğlaları hem de akıllı makineleridir: kas liflerini oluşturan aktin-miyozinden, kanda oksijen taşıyan hemoglobine ve bağışıklık sistemindeki antikorlara kadar neredeyse her işin arkasında onlar vardır. Bu muazzam çeşitliliğin tamamı, doğada yalnızca **$20$ farklı standart $\alpha$-amino asit** yapı taşının farklı sıralarla birbirine eklenmesiyle üretilir — tıpkı alfabedeki $29$ harfle milyonlarca farklı kitap yazılabilmesi gibi!
+
+### Amino Asitlerin Anatomisi ve Zwitteriyon Dengesi
+
+Standart bir $\alpha$-amino asit, merkezde bulunan bir $\alpha$-karbon atomuna ($C_\alpha$) bağlı dört gruptan oluşur: bazik bir **amino grubu** ($-\text{NH}_2$), asidik bir **karboksil grubu** ($-\text{COOH}$), bir hidrojen atomu ($-\text{H}$) ve amino aside kimliğini kazandıran **yan zincir ($-\text{R}$)**. Glisin ($\text{R} = -\text{H}$) dışındaki tüm standart amino asitlerin $\alpha$-karbonu dört farklı gruba bağlı olduğu için **kiral** (asimetrik) merkezdir ve canlı organizmalardaki proteinlerde neredeyse tamamen **L-enantiomer** formunda bulunurlar.
+
+Aynı molekül içinde hem asidik ($-\text{COOH}$) hem de bazik ($-\text{NH}_2$) grup bulunması olağanüstü bir sonuç doğurur: nötr sulu çözeltide karboksil grubu protonunu amino grubuna devreder. Böylece molekül aynı anda hem pozitif ($-\text{NH}_3^+$) hem de negatif ($-\text{COO}^-$) yük taşır. Toplam yükü sıfır olan bu çift kutuplu iyonik yapıya Almanca "melez iyon" anlamına gelen **zwitteriyon** denir. Zwitteriyon karakteri, amino asitlerin tıpkı iyonik tuzlar gibi suda iyi çözünmesini ve erime noktalarının beklenmedik derecede yüksek ($200\ ^\circ\text{C}$ üzeri) olmasını açıklar.
+
+Ortamın pH değeri değiştirildiğinde amino asidin net yükü de değişir. Net elektrik yükünün tam olarak **sıfır** olduğu karakteristik pH değerine **izoelektrik nokta ($\text{pI}$)** adı verilir. Biyokimyacılar, protein ve amino asit karışımlarını ayırmak için **elektroforez** adı verilen elektrik alan tekniğini kullanır: $\text{pH} < \text{pI}$ iken molekül net pozitif yüklüdür ve negatif elektroda (**katoda**) göçer; $\text{pH} > \text{pI}$ iken net negatif yüklüdür ve pozitif elektroda (**anoda**) göçer; tam $\text{pH} = \text{pI}$ noktasında ise elektrik alanda hareket etmeden durur.
+
+<Callout type="formul" title="İzoelektrik Nokta (pI) Hesabı">
+Yan zinciri iyonlaşmayan (nötr) bir amino asit için izoelektrik nokta, karboksil ($pK_{a1}$) ve amino ($pK_{a2}$) gruplarının aritmetik ortalamasıdır:
+$$
+\text{pI} = \frac{pK_{a1} + pK_{a2}}{2}
+$$
+**Asidik veya bazik yan zincirli amino asitlerde genel kural:** Zwitteriyon (net yük $= 0$) yapısını **sağdan ve soldan çevreleyen iki $pK_a$ değerinin** ortalaması alınır:
+- **Asidik yan zincir** (ör. Glutamik asit): $\text{pI} = \dfrac{pK_{a1} + pK_{aR}}{2}$
+- **Bazik yan zincir** (ör. Lizin): $\text{pI} = \dfrac{pK_{a2} + pK_{aR}}{2}$
+</Callout>
+
+### Peptit Bağı ve Proteinlerin Dört Katmanlı Mimarisi
+
+İki amino asit bir araya geldiğinde, birinin karboksil grubu ($-\text{COOH}$) ile diğerinin amino grubu ($-\text{NH}_2$) arasından $1\ \text{mol}$ su ($\text{H}_2\text{O}$) ayrılır ve kovalent bir amit bağı olan **peptit bağı** ($-\text{CO}-\text{NH}-$) kurulur. Bu tepkime bir **kondenzasyon (dehidrasyon)** tepkimesidir. Peptit bağındaki azotun ortaklanmamış elektron çifti karbonil oksijeniyle rezonansa girdiği için $\text{C}-\text{N}$ bağı kısmi çift bağ karakteri kazanır; bu nedenle peptit düzlemi **sert ve düzlemseldir**, etrafında serbestçe dönemez. Bu sertlik, protein zincirinin rastgele değil, belirli geometrilerle katlanmasını sağlar.
+
+| Yapı Düzeyi | Temel Tanım | Hakim Bağlar / Etkileşimler | Biyolojik Örnek |
+| :--- | :--- | :--- | :--- |
+| **Birincil ($1^\circ$)** | Amino asitlerin genetik koda göre doğrusal dizilimi | Kovalent **peptit bağları** | İnsülinin $51$ amino asitlik dizisi |
+| **İkincil ($2^\circ$)** | Zincirin yerel düzenli katlanmaları ($\alpha$-heliks, $\beta$-tabaka) | Omurga $\text{C}=\text{O} \cdots \text{H}-\text{N}$ **hidrojen bağları** | Keratin ($\alpha$-heliks), ipek fibroin ($\beta$-tabaka) |
+| **Üçüncül ($3^\circ$)** | Tek bir polipeptit zincirinin tam 3B küresel katlanması | Hidrofobik etki, iyonik (tuz köprüsü), H-bağı, **disülfit ($-\text{S}-\text{S}-$)** | Miyoglobin, çoğu enzim |
+| **Dördüncül ($4^\circ$)** | Birden fazla polipeptit alt biriminin birleşmesi | Alt birimler arası non-kovalent etkileşimler ve disülfit bağları | Hemoglobin ($2\alpha + 2\beta$ alt birim) |
+
+<Callout type="dikkat" title="Sınav tuzağı: Denatürasyonda hangi bağlar kopmaz?">
+Yüksek sıcaklık, aşırı pH değişimi veya ağır metal iyonları bir proteini **denatüre** ettiğinde proteinin biyolojik işlevi kaybolur; çünkü $2^\circ$, $3^\circ$ ve $4^\circ$ yapıyı koruyan zayıf etkileşimler (hidrojen bağları, hidrofobik etkileşimler, tuz köprüleri) bozulur. Ancak denatürasyon sırasında kovalent **peptit bağları kopmaz**; yani proteinin **birincil ($1^\circ$) yapısı korunur!** Peptit bağlarının kopması için asit/baz veya proteaz enzimiyle **hidroliz** gerekir.
+</Callout>
+
+## Simülasyonla keşfet: pH değiştikçe zwitteriyon ve elektroforez yönü
+
+Aşağıdaki simülasyonda farklı amino asitleri seçerek 3 adımlı deneyi uygula:
+
+1. **Glisin'in izoelektrik dengesini gör:** Başlangıçta **Glisin ($\text{pI} = 6{,}0$)** seçili ve $\text{pH} = 6{,}0$ iken $-\text{NH}_3^+$ ve $-\text{COO}^-$ gruplarının yüklerinin birbirini dengelediğini, net yükün $0{,}00$ olduğunu ve elektroforez okunun durduğunu incele.
+2. **Ortamı asidik ve bazik uçlara kaydır:** Sürgüyü $\text{pH} = 1{,}5$ değerine çek; karboksil grubunun protonlanarak $-\text{COOH}$ hâline geçtiğini, net yükün $+1$'e yaklaştığını ve molekülün **katoda (−)** doğru göç ettiğini gözlemle. Ardından $\text{pH} = 11{,}5$'e çıkarak **anoda (+)** göçü gör.
+3. **Asidik ve bazik yan zincirleri karşılaştır:** **Glutamik Asit ($\text{pI} = 3{,}2$)** ve **Lizin ($\text{pI} = 9{,}7$)** butonlarına tıkla. Fizyolojik kan pH'ında ($\text{pH} = 7{,}4$) Glutamik asidin net negatif (anoda göçer), Lizinin ise net pozitif (katoda göçer) yüklü olduğunu doğrula.
+
+<AminoAcidZwitterSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Her amino asit kendi $\text{pI}$ değerinin altında **katyon ($+$)**, üzerinde ise **anyon ($-$)** gibi davranır. Bu yüzden fizyolojik pH'ta ($7{,}4$) asidik yan zincirli amino asitler (Glu, Asp) negatif yüklü, bazik yan zincirli amino asitler (Lys, Arg) pozitif yüklüdür; elektroforez bu farkı kullanarak proteinleri ayırır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Ramachandran diyagramı ve hidrofobik çöküş">
+Peptit bağı ($\omega \approx 180^\circ$) düzlemsel olduğundan, bir polipeptit omurgasının uzaydaki kıvrılması yalnızca $C_\alpha$ etrafındaki iki torsiyon açısıyla ($\phi$ ve $\psi$) belirlenir. Sterik engeller nedeniyle bu açıların izin verilen bölgeleri **Ramachandran diyagramında** yalnızca birkaç dar adada toplanır ($\alpha$-heliks ve $\beta$-tabaka bölgeleri). Üçüncül yapının temel termodinamik itici gücü ise **hidrofobik etkidir**: polar olmayan yan zincirler suyla temastan kaçıp proteinin merkezine gömülürken çevredeki düzenli su kafesleri serbest kalır ve sistemin entropisi ($\Delta S_{\text{su}} > 0$) artarak katlanmayı kendiliğinden ($\Delta G < 0$) hâle getirir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Nötr bir amino asidin izoelektrik noktası">
+Alanin amino asidinin karboksil grubu için $pK_{a1} = 2{,}34$ ve amino grubu için $pK_{a2} = 9{,}69$ olarak ölçülmüştür. Yan zinciri ($-\text{CH}_3$) iyonlaşmayan alaninin izoelektrik noktasını ($\text{pI}$) hesaplayınız ve $\text{pH} = 10{,}5$ tamponunda hangi elektroda göç edeceğini belirtiniz.
+
+<Fragment slot="cozum">
+**1. Adım — Formülü belirle:**
+Alaninin yan zinciri nötr olduğundan $\text{pI}$ değeri iki $pK_a$'nın aritmetik ortalamasıdır:
+$$
+\text{pI} = \frac{pK_{a1} + pK_{a2}}{2}
+$$
+
+**2. Adım — Değerleri yerine koy:**
+$$
+\text{pI} = \frac{2{,}34 + 9{,}69}{2} = \frac{12{,}03}{2} = 6{,}015 \approx 6{,}02
+$$
+
+**3. Adım — Elektroforez yönünü bul:**
+Ortam $\text{pH} = 10{,}5 > \text{pI}\ (6{,}02)$ olduğu için alanin proton kaybeder ve net **negatif ($-$)** yük kazanır. Negatif yüklü anyon, zıt yüklü pozitif elektroda yani **anoda ($+$)** doğru göç eder. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Üç iyonlaşabilir gruplu amino asitte pI">
+Asidik bir amino asit olan aspartik asidin $pK_a$ değerleri $pK_{a1} = 1{,}88$ ($\alpha\text{-COOH}$), $pK_{aR} = 3{,}65$ (yan zincir $-\text{COOH}$) ve $pK_{a2} = 9{,}60$ ($\alpha\text{-NH}_3^+$) şeklindedir. Aspartik asidin izoelektrik noktası ($\text{pI}$) kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Üç $pK_a$ değerinin tamamının ortalamasını almak klasik bir hatadır! Doğru yöntem, molekülün net yükünün $0$ olduğu (zwitteriyon) aralığı çevreleyen **iki** $pK_a$'yı seçmektir.
+
+**1. Adım — pH arttıkça net yük basamaklarını yaz:**
+- $\text{pH} < 1{,}88$: tüm gruplar protonlu $\implies$ net yük $= +1$.
+- $1{,}88 < \text{pH} < 3{,}65$: $\alpha\text{-COOH}$ proton verir ($-\text{COO}^-$), yan zincir hâlâ $-\text{COOH}$ $\implies$ net yük $= 0$ (**zwitteriyon bölgesi!**).
+- $3{,}65 < \text{pH} < 9{,}60$: yan zincir de proton verir $\implies$ net yük $= -1$.
+- $\text{pH} > 9{,}60$: $\alpha\text{-NH}_3^+$ proton verir $\implies$ net yük $= -2$.
+
+**2. Adım — Zwitteriyon bölgesini çevreleyen iki $pK_a$'nın ortalamasını al:**
+$$
+\text{pI} = \frac{pK_{a1} + pK_{aR}}{2} = \frac{1{,}88 + 3{,}65}{2} = \frac{5{,}53}{2} = 2{,}765 \approx 2{,}77
+$$
+
+**Kontrol:** Asidik bir amino asidin izoelektrik noktası doğal olarak asidik bölgede ($2{,}77 < 7$) çıkmalıdır. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir protein yüksek sıcaklıkta denatüre edildiğinde aşağıdakilerden hangisi kesinlikle BOZULMAZ?"
+  options={["Üçüncül yapıdaki hidrofobik etkileşimler", "İkincil yapıdaki omurga hidrojen bağları", "Birincil yapıdaki kovalent peptit bağları", "Dördüncül yapıdaki alt birim etkileşimleri"]}
+  answer={2}
+  explanation="Denatürasyon proteinin 3 boyutlu katlanmasını (2°, 3° ve 4° yapıları) sağlayan zayıf bağları bozar; ancak amino asit dizilimini tutan kovalent peptit bağları (1° yapı) korunur."
+/>
+
+<NumericQuestion
+  question="Nötr yan zincirli lösin amino asidinin $pK_{a1} = 2{,}36$ ve $pK_{a2} = 9{,}60$ olduğuna göre izoelektrik noktası ($\text{pI}$) kaçtır?"
+  answer={5.98}
+  tolerance={0.05}
+  unit="pH"
+  hint="Nötr yan zincirli amino asitlerde $\text{pI} = (pK_{a1} + pK_{a2}) / 2$ formülünü kullan."
+  explanation="$\text{pI} = (2{,}36 + 9{,}60) / 2 = 11{,}96 / 2 = 5{,}98$."
+/>
+
+<NumericQuestion
+  question="Bazik bir amino asit olan lizinin $pK_{a1} = 2{,}18$, $pK_{a2} = 8{,}95$ ve $pK_{aR} = 10{,}53$'tür. Lizinin izoelektrik noktası ($\text{pI}$) kaçtır?"
+  answer={9.74}
+  tolerance={0.05}
+  unit="pH"
+  hint="Bazik amino asitlerde zwitteriyon formu en yüksek iki $pK_a$ değerinin arasında yer alır: $(pK_{a2} + pK_{aR}) / 2$."
+  explanation="$\text{pI} = (8{,}95 + 10{,}53) / 2 = 19{,}48 / 2 = 9{,}74$."
+/>
+
+## Özet
+
+- Standart $\alpha$-amino asitler sulu ortamda **zwitteriyon** ($+\text{H}_3\text{N}-\text{CHR}-\text{COO}^-$) yapısında bulunur; net yükün sıfır olduğu pH değerine **izoelektrik nokta ($\text{pI}$)** denir.
+- Elektroforezde $\text{pH} < \text{pI}$ iken amino asit katoda ($-$), $\text{pH} > \text{pI}$ iken anoda ($+$) göçer; $\text{pH} = \text{pI}$'da durur.
+- Amino asitler **peptit bağlarıyla** birleşerek proteinlerin $1^\circ, 2^\circ, 3^\circ$ ve $4^\circ$ yapılarını oluşturur; denatürasyon üç boyutlu işlevi yok eder ama $1^\circ$ peptit bağlarını koparmaz.

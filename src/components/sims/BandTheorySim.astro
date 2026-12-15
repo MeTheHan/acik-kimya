@@ -1,0 +1,280 @@
+---
+// Bant Kuramı ve Yarı İletkenler: İletken, Yarı İletken, Katkılı (n/p) ve Yalıtkan
+---
+
+<ak-band class="widget">
+  <div class="widget-header">⚡ Simülasyon: Enerji Bantları, Yasak Bant Aralığı (E_g) ve Sıcaklık</div>
+  <div class="widget-body">
+    <canvas aria-label="Valans bandı, iletim bandı, bant aralığı ve elektron geçişleri diyagramı"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-mat="metal">Metal (E_g = 0)</button>
+        <button type="button" class="btn-secondary" data-mat="si">Saf Yarı İletken Si</button>
+        <button type="button" class="btn-secondary" data-mat="ntype">n-Tipi Katkılı (Si+P)</button>
+        <button type="button" class="btn-secondary" data-mat="ptype">p-Tipi Katkılı (Si+B)</button>
+        <button type="button" class="btn-secondary" data-mat="insulator">Yalıtkan (Elmas)</button>
+      </div>
+      <div class="control">
+        <label>Sıcaklık T <output data-for="temp" data-unit="K"></output></label>
+        <input type="range" name="temp" min="50" max="1000" step="25" value="300" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Bant Aralığı (E_g): <b data-r="eg">0,0 eV</b></span>
+      <span class="readout">İletim e⁻ Yoğunluğu: <b data-r="ne">Çok Yüksek</b></span>
+      <span class="readout">İletkenlik (σ): <b data-r="sig">Yüksek (T↑ → σ↓)</b></span>
+    </div>
+    <p class="sim-note"><b>Kritik fark:</b> Sıcaklık arttıkça metallerde örgü titreşimi yüzünden iletkenlik <b>azalır</b>; yarı iletkenlerde ise daha fazla elektron bant aralığını atladığı için iletkenlik <b>artar</b>!</p>
+  </div>
+</ak-band>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  type MatKey = 'metal' | 'si' | 'ntype' | 'ptype' | 'insulator';
+
+  interface MatSpec {
+    label: string;
+    eg: number;
+    gapFrac: number; // görsel boşluk oranı
+    doping?: 'n' | 'p';
+  }
+
+  const MATS: Record<MatKey, MatSpec> = {
+    metal: { label: 'Metal (İletken — Bakır)', eg: 0.0, gapFrac: 0.0 },
+    si: { label: 'Saf (İçsel) Yarı İletken — Silisyum', eg: 1.1, gapFrac: 0.24 },
+    ntype: { label: 'n-Tipi Yarı İletken (Si + P Donör)', eg: 1.1, gapFrac: 0.24, doping: 'n' },
+    ptype: { label: 'p-Tipi Yarı İletken (Si + B Akseptör)', eg: 1.1, gapFrac: 0.24, doping: 'p' },
+    insulator: { label: 'Yalıtkan — Elmas', eg: 5.5, gapFrac: 0.44 },
+  };
+
+  class AkBand extends HTMLElement {
+    private rafId = 0;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-mat]');
+      let activeMat: MatKey = 'metal';
+      let cv = fitCanvas(canvas, 0.48);
+      let phase = 0;
+
+      const tempIn = bindRange(this, 'temp', () => updateReadouts(), 0);
+
+      const excitedCount = (mat: MatKey, T: number) => {
+        if (mat === 'metal') return 14;
+        if (mat === 'insulator') return 0;
+        if (mat === 'si') return Math.max(0, Math.min(9, Math.round(((T - 120) / 880) * 9)));
+        return Math.max(2, Math.min(12, Math.round(3 + (T / 1000) * 9)));
+      };
+
+      const updateReadouts = () => {
+        const m = MATS[activeMat];
+        const T = tempIn();
+        const n = excitedCount(activeMat, T);
+        out('eg').textContent = activeMat === 'ntype'
+          ? '1,1 eV (Donör ΔE ≈ 0,05 eV)'
+          : activeMat === 'ptype'
+            ? '1,1 eV (Akseptör ΔE ≈ 0,05 eV)'
+            : `${fmt(m.eg, 1)} eV`;
+
+        if (activeMat === 'metal') {
+          out('ne').textContent = 'Çok Yüksek (~10²² cm⁻³)';
+          out('sig').textContent = T > 500 ? 'Yüksek ama T↑ ile azaldı' : 'Çok Yüksek (T↑ → σ↓)';
+        } else if (activeMat === 'insulator') {
+          out('ne').textContent = 'Sıfıra Yakın';
+          out('sig').textContent = 'Yalıtkan (e⁻ atlayamaz)';
+        } else {
+          out('ne').textContent = `${n} aktif taşıyıcı (T = ${T} K)`;
+          out('sig').textContent = n >= 7 ? 'Yüksek (T↑ → σ↑)' : n >= 3 ? 'Orta (T↑ → σ↑)' : 'Düşük (Soğuk)';
+        }
+      };
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          activeMat = b.dataset.mat as MatKey;
+          updateReadouts();
+        });
+      });
+
+      const drawFrame = () => {
+        phase += 0.04;
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const m = MATS[activeMat];
+        const T = tempIn();
+        const nExc = excitedCount(activeMat, T);
+
+        // Sol enerji ekseni
+        const axX = 42;
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(axX, H - 22);
+        ctx.lineTo(axX, 20);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(axX, 16); ctx.lineTo(axX - 5, 25); ctx.lineTo(axX + 5, 25); ctx.closePath();
+        ctx.fillStyle = c.muted;
+        ctx.fill();
+        ctx.save();
+        ctx.translate(18, H / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('ENERJİ (E)', 0, 0);
+        ctx.restore();
+
+        // Bant koordinatları
+        const bx = 64, bw = W * 0.48;
+        const topY = 26, botY = H - 24;
+        const totalH = botY - topY;
+        const gapH = m.gapFrac * totalH;
+        const bandH = (totalH - gapH) / 2;
+
+        const cbY = topY;
+        const vbY = topY + bandH + gapH;
+
+        // İletim Bandı
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.14)';
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(bx, cbY, bw, bandH);
+        ctx.strokeRect(bx, cbY, bw, bandH);
+
+        // Değerlik (Valans) Bandı
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.20)';
+        ctx.strokeStyle = c.success;
+        ctx.fillRect(bx, vbY, bw, bandH);
+        ctx.strokeRect(bx, vbY, bw, bandH);
+
+        // Metalde örtüşme etiketi
+        if (activeMat === 'metal') {
+          ctx.fillStyle = 'rgba(59, 130, 246, 0.25)';
+          ctx.fillRect(bx, cbY + bandH - 12, bw, 24);
+        }
+
+        // Bant isimleri
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11.5px system-ui';
+        ctx.textAlign = 'left';
+        ctx.fillText('İletim Bandı (CB)', bx + 8, cbY + 16);
+        ctx.fillText('Değerlik (Valans) Bandı (VB)', bx + 8, vbY + bandH - 8);
+
+        // Yasak Bant Aralığı göstergesi
+        if (gapH > 4) {
+          const midX = bx + bw + 18;
+          ctx.strokeStyle = c.danger;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(midX, cbY + bandH);
+          ctx.lineTo(midX, vbY);
+          ctx.stroke();
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 11px system-ui';
+          ctx.fillText(`E_g = ${fmt(m.eg, 1)} eV`, midX + 6, cbY + bandH + gapH / 2 + 4);
+        }
+
+        // Katkı (Donör / Akseptör) düzeyi
+        if (m.doping === 'n') {
+          const dy = cbY + bandH + 10;
+          ctx.save();
+          ctx.strokeStyle = c.accent;
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(bx + 6, dy); ctx.lineTo(bx + bw - 6, dy); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = c.accent;
+          ctx.font = 'bold 10.5px system-ui';
+          ctx.fillText('Donör Düzeyi (P)', bx + bw - 102, dy - 4);
+        } else if (m.doping === 'p') {
+          const ay = vbY - 10;
+          ctx.save();
+          ctx.strokeStyle = c.danger;
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(bx + 6, ay); ctx.lineTo(bx + bw - 6, ay); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 10.5px system-ui';
+          ctx.fillText('Akseptör Düzeyi (B)', bx + bw - 114, ay - 4);
+        }
+
+        // Valans bandı elektronları ve boşluklar (deşikler)
+        const totalSlots = 12;
+        const speed = activeMat === 'metal' ? Math.max(0.4, 2.2 - T / 700) : 1.4;
+        for (let i = 0; i < totalSlots; i++) {
+          const ex = bx + 16 + ((i * (bw - 32)) / (totalSlots - 1));
+          const ey = vbY + 22 + (i % 2) * 18;
+          const isHole = activeMat !== 'metal' && activeMat !== 'ntype' && i < nExc;
+          ctx.beginPath();
+          ctx.arc(ex, ey, 5.5, 0, Math.PI * 2);
+          if (isHole) {
+            ctx.strokeStyle = c.danger;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = c.success;
+            ctx.fill();
+          }
+        }
+
+        // İletim bandındaki serbest elektronlar (hareketli)
+        for (let i = 0; i < nExc; i++) {
+          const xFlow = bx + 14 + (((i * 37 + phase * 26 * speed) % (bw - 28)));
+          const yFlow = cbY + 28 + Math.sin(phase * 2 + i) * (bandH * 0.25);
+          ctx.beginPath();
+          ctx.arc(xFlow, yFlow, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = c.primary;
+          ctx.fill();
+        }
+
+        // Sağ açıklama kutusu
+        const rx = bx + bw + 95;
+        if (rx < W - 40) {
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 12.5px system-ui';
+          ctx.fillText(m.label, rx, 44);
+
+          ctx.fillStyle = c.muted;
+          ctx.font = '11.5px system-ui';
+          const lines =
+            activeMat === 'metal'
+              ? ['Bantlar çakışık (E_g = 0).', 'Oda sıcaklığında bile bol', 'serbest elektron vardır.', 'T↑ → örgü titreşimi↑ → σ↓']
+              : activeMat === 'insulator'
+                ? ['Yasak aralık çok geniş.', 'Isıl enerji (kT) elektronu', 'iletim bandına çıkaramaz.', 'Elektrik akımı geçmez.']
+                : activeMat === 'ntype'
+                  ? ['5A grubu P atomu fazla e⁻', 'verir (çoğunluk taşıyıcı: e⁻).', 'İletim bandına geçiş çok', 'düşük enerjiyle gerçekleşir.']
+                  : activeMat === 'ptype'
+                    ? ['3A grubu B atomu boşluk', '(deşik, +) oluşturur.', 'Çoğunluk taşıyıcı: deşik.', 'T↑ → iletkenlik artar.']
+                    : ['Oda sıcaklığında az sayıda', 'e⁻ iletim bandına geçer.', 'Isıtıldıkça taşıyıcı sayısı', 'üstel artar (T↑ → σ↑).'];
+
+          lines.forEach((ln, idx) => ctx.fillText(ln, rx, 70 + idx * 19));
+        }
+
+        this.rafId = requestAnimationFrame(drawFrame);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); }).observe(canvas);
+      window.addEventListener('af-theme-change', updateReadouts);
+      updateReadouts();
+      this.rafId = requestAnimationFrame(drawFrame);
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.rafId);
+    }
+  }
+  if (!customElements.get('ak-band')) customElements.define('ak-band', AkBand);
+</script>
+
+<style>
+  ak-band { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

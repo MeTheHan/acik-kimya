@@ -1,0 +1,122 @@
+---
+title: Lewis Yapıları ve VSEPR Molekül Geometrisi
+description: Su molekülü neden düz bir çizgi değil de 104,5° kırık doğrudur? VSEPR kuramı, bağ açıları ve molekül polarlığı.
+unit: kimyasal-baglar
+order: 2
+duration: 16
+level: Orta
+objectives:
+  - Lewis nokta yapısından merkez atomdaki bağ ve ortaklanmamış elektron çiftlerini ($AX_mE_n$) belirlemek
+  - VSEPR kuramıyla doğrusal, üçgen düzlem, düzgün dörtyüzlü, üçgen piramit ve kırık doğru geometrilerini tahmin etmek
+  - Bağ polarlığı ile molekül polarlığı arasındaki farkı ayırt etmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import VseprSim from '../../../components/sims/VseprSim.astro';
+
+## $\text{CO}_2$ düz bir çizgiyken $\text{H}_2\text{O}$ neden bükülmüştür?
+
+İkisine de kağıt üzerinde baktığında 3 atomlu ($AX_2$ görünümünde) moleküller! Oysa karbondioksit ($\text{O}=\text{C}=\text{O}$) cetvel gibi **$180^\circ$ doğrusal** ve apolarken, su ($\text{H}-\text{O}-\text{H}$) **$104{,}5^\circ$ kırık doğru** ve çok güçlü bir polar moleküldür. Hatta bu küçük bükülme olmasaydı su oda sıcaklığında gaz olur ve Dünya'da yaşam hiç başlayamazdı!
+
+Peki suyu büken gizli el nedir? Bunu **balon deneyi** gibi hayal et: birbirine bağlanmış 2 şişirilmiş balonu serbest bırakırsan birbirini en uzağa iter ve $180^\circ$ düz bir çizgi olurlar. 3 balon bağlarsan $120^\circ$ açılı bir üçgen oluştururlar; 4 balon bağlarsan 3 boyutta $109{,}5^\circ$ açılı bir piramit (düzgün dörtyüzlü) şeklini alırlar. İşte **VSEPR (Değerlik Katmanı Elektron Çifti İtmesi)** kuramı tam olarak budur: merkez atom etrafındaki tüm elektron bulutları (eksi yüklü balonlar gibi) birbirinden olabildiğince uzağa kaçmak ister!
+
+## Lewis yapısından 3 boyutlu şekle 3 adımda ulaş
+
+Bir molekülün şeklini tahmin etmek için şu zihinsel reçeteyi izle:
+1. **Merkez atomu ($A$) seç:** Genellikle en az sayıda bulunan ve en çok bağ yapan atomdur (ör. $\text{CH}_4$'te $\text{C}$, $\text{H}_2\text{O}$'da $\text{O}$).
+2. **Bağ yapan grupları ($X$) say:** Merkez atoma kaç atom bağlı? (Çift veya üçlü bağlar tek bir elektron grubu/balonu sayılır!)
+3. **Ortaklanmamış elektron çiftlerini ($E$) say:** Merkez atomun bağ yapmaya katılmayan "görünmez" elektron çiftleri vardır. Suda oksijenin 6 değerlik elektronundan 2'si hidrojenlerle bağ yapar, kalan 4 elektron = **$2$ ortaklanmamış çift ($E_2$)** oluşturur! İşte suyu $180^\circ$'den $104{,}5^\circ$'ye büken bu iki görünmez şişkin balondur!
+
+| VSEPR Kodu | Bağ Grubu ($X$) | Ortaklanmamış Çift ($E$) | Molekül Geometrisi | Bağ Açısı | Molekül Polarlığı | Örnek |
+| :---: | :---: | :---: | :--- | :---: | :---: | :--- |
+| **$AX_2$** | $2$ | $0$ | Doğrusal | $180^\circ$ | Apolar (simetrik) | $\text{CO}_2, \text{BeH}_2$ |
+| **$AX_3$** | $3$ | $0$ | Üçgen Düzlem | $120^\circ$ | Apolar (simetrik) | $\text{BF}_3, \text{SO}_3$ |
+| **$AX_4$** | $4$ | $0$ | Düzgün Dörtyüzlü | $109{,}5^\circ$ | Apolar (simetrik) | $\text{CH}_4, \text{CCl}_4$ |
+| **$AX_3E$** | $3$ | $1$ | Üçgen Piramit | $107^\circ$ | **Polar** | $\text{NH}_3, \text{PH}_3$ |
+| **$AX_2E_2$** | $2$ | $2$ | Kırık Doğru (Açısal) | $104{,}5^\circ$ | **Polar** | $\text{H}_2\text{O}, \text{H}_2\text{S}$ |
+
+<Callout type="formul" title="Temel VSEPR Geometrileri ve İtme Gücü">
+Elektron çiftleri arasındaki itme sırası:
+$$
+\text{İtme Gücü: } \quad E\text{–}E \ > \ E\text{–}X \ > \ X\text{–}X
+$$
+- Merkez atomda **$E = 0$** ve tüm bağlı atomlar ($X$) özdeşse, şekil tam simetriktir → **Apolar molekül**.
+- Merkez atomda **$E \ge 1$** varsa (ör. $AX_3E, AX_2E_2$) veya bağlı atomlar farklıysa (ör. $\text{CH}_3\text{Cl}$), simetri bozulur → **Polar molekül**.
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Polar bağ içeren her molekül polar mıdır?">
+**Hayır!** Bu, sınavların en sevdiği tuzaktır. $\text{CO}_2$ ve $\text{CCl}_4$ moleküllerindeki tekil bağlar ($\text{C}=\text{O}$ ve $\text{C}-\text{Cl}$) açıkça **polardır**; ancak molekül tamamen **simetrik** olduğu için zıt yönlü çekim vektörleri tıpkı eşit güçte halat çeken iki takım gibi birbirini sıfırlar ve **molekülün tamamı apolar** olur!
+</Callout>
+
+## Simülasyonla keşfet: Ortaklanmamış çiftler açıyı nasıl sıkıştırır?
+
+1. Sırayla **$\text{CH}_4$ (Dörtyüzlü)** → **$\text{NH}_3$ (Piramit)** → **$\text{H}_2\text{O}$ (Kırık Doğru)** düğmelerine bas; üçünde de toplam elektron grubu sayısının $4$ olduğuna dikkat et.
+2. Merkez atomdaki sarı ortaklanmamış elektron çiftlerinin ($0 \to 1 \to 2$) artmasıyla bağ açısının **$109{,}5^\circ \to 107^\circ \to 104{,}5^\circ$** nasıl daraldığını adım adım gözlemle!
+3. **$\text{CO}_2$**'ye geç: oksijen atomları elektronları güçlü çekse de $180^\circ$ doğrusal simetri sayesinde dipol oklarının birbirini nasıl sıfırladığını gör!
+
+<VseprSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Bağ elektron çifti ($X$) iki çekirdek arasında gergin bir ip gibi tutulurken, ortaklanmamış elektron çifti ($E$) tek bir çekirdeğe bağlıdır ve daha şişkin bir alan kaplar. Bu yüzden her eklenen ortaklanmamış çift, komşu bağları birkaç derece daha sıkıştırır ($109{,}5^\circ \to 107^\circ \to 104{,}5^\circ$)!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Dipol Momenti ($\vec{\mu}$)">
+Bir molekülün net polaritesi bağ dipollerinin vektörel toplamı olan **dipol momenti** ile ölçülür: $\vec{\mu}_{\text{net}} = \sum \vec{\mu}_i$ (birimi Debye, $1\ \text{D} = 3{,}34 \times 10^{-30}\ \text{C}\cdot\text{m}$). Suyun kırık doğru geometrisi nedeniyle net dipol momenti $\mu = 1{,}85\ \text{D}$ iken doğrusal $\text{CO}_2$'ninki tam $\mu = 0\ \text{D}$'dir; bu yüzden su polar çözücülerin kralıdır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Amonyak (NH₃) VSEPR gösterimi ve polarlığı">
+Azotun ($Z = 7$, 5A grubu) $5$ değerlik elektronu vardır. 3 Hidrojenle bağ yapan $\text{NH}_3$ molekülünün $AX_mE_n$ gösterimini, geometrisini ve polarlığını belirle.
+
+<Fragment slot="cozum">
+1. Merkez atom Azot ($A$), $5$ değerlik elektronundan $3$'ünü üç Hidrojenle tekli bağ kurmak için kullanır → **$X_3$**.
+2. Geriye kalan $5 - 3 = 2$ elektron = **$1$ ortaklanmamış çift ($E$)**.
+3. VSEPR gösterimi: **$AX_3E$** → Geometri: **Üçgen Piramit**, bağ açısı $\approx 107^\circ$.
+4. Merkez atomda ortaklanmamış çift bulunduğu için simetri bozulur → **Polar molekül**.
+
+**Kontrol:** $3 \text{ bağ} \times 2 + 2 \text{ (ortaklanmamış)} = 8$ elektron (oktet tamam!) ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): CCl₄ vs CHCl₃ (Kloroform) karşılaştırması">
+Hem $\text{CCl}_4$ hem de $\text{CHCl}_3$ moleküllerinin merkez atomu Karbon ($4\text{A}$) olup ikisi de $AX_4$ (düzgün dörtyüzlü) geometrisine sahiptir. Buna rağmen neden biri **apolar**, diğeri **polar** moleküldür?
+
+<Fragment slot="cozum">
+İki molekülün de merkez karbonunda ortaklanmamış çift yoktur ($E = 0$); ancak simetri için **bağlı atomların da özdeş olması** şarttır!
+- **$\text{CCl}_4$ (Karbon tetraklorür):** Karbona bağlı 4 atomun dördü de $\text{Cl}$'dir. Düzgün dörtyüzlünün 4 köşesinden eşit kuvvetle çekilen dipol vektörleri tam birbirini sıfırlar ($\vec{\mu}_{\text{net}} = 0$) → **Apolar molekül** (bağları polar olmasına rağmen!).
+- **$\text{CHCl}_3$ (Kloroform):** 3 köşede yüksek elektronegatiflikli $\text{Cl}$ ($3{,}16$), 1 köşede ise $\text{H}$ ($2{,}20$) vardır. Köşelerdeki çekim güçleri eşit olmadığı için vektörler birbirini sıfırlayamaz ($\vec{\mu}_{\text{net}} \ne 0$) → **Polar molekül**.
+
+**Kontrol:** $\text{CCl}_4$: 4 özdeş köşe (simetrik, apolar); $\text{CHCl}_3$: simetri bozuk (polar) ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="$\text{CH}_4$ ($109{,}5^\circ$), $\text{NH}_3$ ($107^\circ$) ve $\text{H}_2\text{O}$ ($104{,}5^\circ$) moleküllerinde bağ açısının giderek küçülmesinin nedeni nedir?"
+  options={["Hidrojen sayısının azalması", "Merkez atomdaki ortaklanmamış elektron çiftlerinin bağ elektronlarını daha güçlü itmesi", "Oksijenin daha ağır olması", "Çift bağ oluşması"]}
+  answer={1}
+  explanation="Ortaklanmamış elektron çiftleri ($E$) yalnızca bir çekirdek tarafından tutulduğu için daha geniş alana yayılır ve bağ çiftlerini sıkıştırarak bağ açısını küçültür."
+/>
+
+<NumericQuestion
+  question="VSEPR gösterimi $AX_3$ olan düzlemsel $\text{BF}_3$ molekülünde $\text{F}-\text{B}-\text{F}$ bağ açısı kaç derecedir?"
+  answer={120}
+  unit="°"
+  hint="Bir düzlemde $360^\circ$ üç eşit parçaya bölünür."
+  explanation="$360^\circ / 3 = 120^\circ$ (Üçgen Düzlem)."
+/>
+
+<NumericQuestion
+  question="Su ($\text{H}_2\text{O}$) molekülünde oksijen (6A) üzerinde kaç adet **ortaklanmamış elektron çifti ($E$)** vardır?"
+  answer={2}
+  unit="çift"
+  hint="Oksijenin 6 değerlik elektronundan 2'si bağ yapar; kalan 4 elektron kaç çifttir?"
+  explanation="$6 - 2 = 4$ elektron = $2$ ortaklanmamış elektron çifti ($AX_2E_2$)."
+/>
+
+## Özet
+
+- VSEPR kuramına göre molekül şeklini merkez atomdaki bağ grupları ($X$) ve ortaklanmamış elektron çiftleri ($E$) arasındaki itme belirler ($E\text{–}E > E\text{–}X > X\text{–}X$).
+- Ortaklanmamış çift arttıkça bağ açısı daralır: $\text{CH}_4\ (109{,}5^\circ) > \text{NH}_3\ (107^\circ) > \text{H}_2\text{O}\ (104{,}5^\circ)$.
+- Polar bağlara rağmen merkez atomda $E = 0$ ve bağlı tüm gruplar özdeşse molekül **apolardır** ($\text{CO}_2, \text{BF}_3, \text{CCl}_4$).

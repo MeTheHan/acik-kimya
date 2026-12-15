@@ -1,0 +1,162 @@
+---
+title: "Zayıf Asit-Baz Dengesi ve Tampon Çözeltiler"
+description: Kısmen iyonlaşan zayıf asit ve bazlarda Ka, Kb dengeleri, %5 ihmal kuralı ve pH değişimine direnen tampon çözeltiler (Henderson–Hasselbalch).
+unit: asit-baz-ph
+order: 2
+duration: 18
+level: Orta
+objectives:
+  - Zayıf asit ($K_a$) ve zayıf baz ($K_b$) iyonlaşma dengelerini kurarak çözelti pH'ını hesaplamak
+  - Tampon çözeltilerin eşlenik asit-baz çifti sayesinde eklenen asit ve baza nasıl direndiğini açıklamak
+  - Henderson–Hasselbalch eşitliğini kullanarak tampon çözeltilerin pH değişimini hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import BufferSim from '../../../components/sims/BufferSim.astro';
+
+## Neden limon suyu içince kanımızın pH'ı değişmiyor?
+
+Kuvvetli bir asidi ($\text{HCl}$) suya attığında tüm moleküller anında protonunu ($\text{H}^+$) bırakır — tıpkı cebindeki tüm parayı bir anda dağıtan bir kişi gibi. Oysa doğadaki asitlerin büyük çoğunluğu (sirke asidi $\text{CH}_3\text{COOH}$, limonun sitrik asidi, karbonik asit $\text{H}_2\text{CO}_3$) **zayıf asittir**: suya girdiklerinde moleküllerinin yalnızca küçük bir kısmı (genellikle %1–5'i) iyonlaşır, geri kalanı bütün hâlinde kalır ve bir **kimyasal denge** kurulur.
+
+Şimdi bu fikri bir adım ileri taşıyalım. Bir arabanın süspansiyon (amortisör) sistemi nasıl yoldaki çukurları emip sürüşü sarsıntısız tutuyorsa, kimyada da pH sıçramalarını emen "kimyasal amortisörler" vardır: **tampon çözeltiler**. İnsan kanının pH'ı $7{,}35$–$7{,}45$ gibi daracık bir aralıkta kalmak zorundadır; $7{,}0$'ın altına inmesi veya $7{,}8$'in üstüne çıkması hayati tehlike yaratır. Bir bardak ekşi limonata içtiğinde bile kan pH'ının neredeyse kıpırdamamasının sırrı, kandaki zayıf asit–eşlenik baz çiftidir ($\text{H}_2\text{CO}_3 / \text{HCO}_3^-$).
+
+### Kuvvetli, Zayıf ve Tampon Sistemlerin Karşılaştırması
+
+| Sistem Türü | İyonlaşma Davranışı | Temel Bağıntı | Az Miktar Asit/Baz Eklenince pH | Tipik Örnek |
+| :--- | :--- | :--- | :--- | :--- |
+| **Kuvvetli Asit / Baz** | %100 tek yönlü ($\to$) | $[\text{H}^+] = z_a M_a$ | Hızlı değişir | $\text{HCl}$, $\text{NaOH}$ |
+| **Zayıf Asit ($\text{HA}$)** | Kısmi denge ($\rightleftharpoons$) | $K_a = \dfrac{[\text{H}^+][\text{A}^-]}{[\text{HA}]}$ | Orta düzeyde değişir | $\text{CH}_3\text{COOH}$, $\text{HF}$ |
+| **Zayıf Baz ($\text{B}$)** | Kısmi denge ($\rightleftharpoons$) | $K_b = \dfrac{[\text{BH}^+][\text{OH}^-]}{[\text{B}]}$ | Orta düzeyde değişir | $\text{NH}_3$, $\text{C}_5\text{H}_5\text{N}$ |
+| **Tampon Çözelti** | Zayıf asit + eşlenik baz tuzu | $\text{pH} = \text{p}K_a + \log\dfrac{[\text{A}^-]}{[\text{HA}]}$ | **Neredeyse sabit kalır!** | $\text{CH}_3\text{COOH} + \text{CH}_3\text{COONa}$ |
+
+### Tampon Nasıl Çalışır? Çift Yönlü Savunma
+
+Bir tampon çözeltide iki koruyucu görevli aynı anda hazır bekler: **zayıf asit ($\text{HA}$)** ve onun **eşlenik baz iyonu ($\text{A}^-$)**.
+- Dışarıdan kuvvetli **asit ($\text{H}^+$)** gelirse, çözeltideki baz görevlisi ($\text{A}^-$) onu hemen yakalar: $\text{A}^- + \text{H}^+ \to \text{HA}$.
+- Dışarıdan kuvvetli **baz ($\text{OH}^-$)** gelirse, bu kez asit görevlisi ($\text{HA}$) devreye girer: $\text{HA} + \text{OH}^- \to \text{A}^- + \text{H}_2\text{O}$.
+
+Her iki durumda da gelen saldırgan iyon anında etkisizleştirilir ve $[\text{A}^-] / [\text{HA}]$ oranı çok az değiştiği için pH neredeyse sabit kalır.
+
+<Callout type="formul" title="Zayıf Asit Dengesi ve Henderson–Hasselbalch">
+Zayıf $\text{HA}$ asidi ($C_a$ başlangıç derişimi) için iyonlaşma çok küçükse ($x \ll C_a$):
+$$
+K_a = \frac{x^2}{C_a - x} \approx \frac{x^2}{C_a} \implies [\text{H}^+] = x \approx \sqrt{K_a \cdot C_a}
+$$
+Eşlenik asit–baz çifti için $25\ ^\circ\text{C}$'ta: $K_a \cdot K_b = K_{\text{su}} = 10^{-14}$.
+
+**Tampon Çözelti (Henderson–Hasselbalch Eşitliği):**
+$$
+\text{pH} = \text{p}K_a + \log\frac{[\text{A}^-]}{[\text{HA}]} = \text{p}K_a + \log\frac{n_{\text{baz}}}{n_{\text{asit}}}
+$$
+*(Aynı kapta hacimler eşit olduğundan derişim oranı yerine doğrudan mol oranı yazılabilir!)*
+</Callout>
+
+<Callout type="dikkat" title="Her asit + tuz karışımı tampon değildir ve ihmalin sınırı vardır!">
+Bir karışımın tampon olması için **zayıf** bir asit ile onun eşlenik baz tuzu (veya zayıf baz ile eşlenik asit tuzu) gerekir. Örneğin $\text{HCl} + \text{NaCl}$ karışımı **tampon değildir**, çünkü $\text{Cl}^-$ iyonu $\text{H}^+$ yakalayamaz! Ayrıca zayıf asitte $C_a - x \approx C_a$ ihmalini yalnızca iyonlaşma yüzdesi **%5'ten küçükse** ($x / C_a < 0{,}05$) kullanabilirsin; aksi hâlde ikinci dereceden denklemi çözmek gerekir.
+</Callout>
+
+## Simülasyonla keşfet: Tampon çözelti vs. saf su
+
+Aşağıdaki simülasyonda $1\ \text{L}$ hacimde $100\ \text{mmol}\ \text{HA}$ ve $100\ \text{mmol}\ \text{A}^-$ içeren bir asetat tamponu ($\text{p}K_a = 4{,}76$) ile saf su yan yana duruyor. Sürgüyü 3 adımda test et:
+
+1. **Başlangıç dengesini oku:** Eklenen miktar $0\ \text{mmol}$ iken $[\text{A}^-] = [\text{HA}]$ olduğundan $\log(1) = 0$ ve tampon pH'ının tam **$\text{p}K_a = 4{,}76$** olduğunu, saf suyun ise **$7{,}00$** olduğunu gör.
+2. **Kuvvetli baz ekle:** Sürgüyü **$+20\ \text{mmol}$** konumuna kaydır. Saf suyun pH'ı anında **$12{,}30$** gibi aşırı bazik bir değere fırlarken, tampon çözeltinin yalnızca **$4{,}94$**'e ($+0{,}18$ birim!) kıpırdadığını izle.
+3. **Kuvvetli asit ekle:** Şimdi sürgüyü sola, **$-40\ \text{mmol}$** konumuna çek. Saf su **$1{,}40$** ile kuvvetli asit seviyesine çökerken, tamponun hâlâ **$4{,}39$** civarında direndiğini gözlemle!
+
+<BufferSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Aynı miktar kuvvetli asit veya baz eklendiğinde saf suyun pH'ı $5$–$6$ birim birden sıçrarken, tampon çözelti yalnızca onda birler basamağında değişir. Çünkü eklenen $+20\ \text{mmol}\ \text{OH}^-$ sadece $20\ \text{mmol}\ \text{HA}$'yı $\text{A}^-$'ye dönüştürür: oran $100/100 = 1$'den $120/80 = 1{,}5$'e çıkar ve $\log(1{,}5) \approx 0{,}18$'dir!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Etkili tampon aralığı ve tampon kapasitesi">
+Bir tampon çözelti, asit ve baz bileşenlerinin oranı $1/10$ ile $10/1$ arasında kaldığı sürece — yani **$\text{pH} = \text{p}K_a \pm 1$** aralığında — etkilidir. **Tampon kapasitesi ($\beta$)**, pH'ı $1$ birim değiştirmek için gereken kuvvetli asit/baz miktarıdır ve iki şeye bağlıdır: (1) bileşenlerin mutlak derişiminin yüksek olmasına, (2) $[\text{A}^-]/[\text{HA}]$ oranının $1$'e yakın olmasına (en yüksek kapasite $\text{pH} = \text{p}K_a$ noktasındadır).
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Zayıf asit çözeltisinin pH hesabı">
+$25\ ^\circ\text{C}$'ta $0{,}1\ \text{M}$ derişimli zayıf $\text{HA}$ asidinin iyonlaşma sabiti $K_a = 1{,}0 \times 10^{-5}$'tir. Çözeltinin $\text{pH}$ değeri ve iyonlaşma yüzdesi kaçtır?
+
+<Fragment slot="cozum">
+**1. Adım — Denge tablosunu (B-D-S) kur:**
+$\text{HA}(suda) \rightleftharpoons \text{H}^+(suda) + \text{A}^-(suda)$
+- Başlangıç: $[\text{HA}] = 0{,}1\ \text{M}$, $[\text{H}^+] = 0$, $[\text{A}^-] = 0$
+- Denge: $[\text{HA}] = 0{,}1 - x$, $[\text{H}^+] = x$, $[\text{A}^-] = x$
+
+**2. Adım — $K_a$ bağıntısında $x$'i ihmal ederek çöz:**
+$$
+K_a = \frac{x^2}{0{,}1 - x} \approx \frac{x^2}{0{,}1} = 10^{-5} \implies x^2 = 10^{-6} \implies x = [\text{H}^+] = 10^{-3}\ \text{M}
+$$
+
+**3. Adım — pH'ı ve ihmal geçerliliğini hesapla:**
+$$
+\text{pH} = -\log(10^{-3}) = 3
+$$
+İyonlaşma yüzdesi: $\dfrac{10^{-3}}{0{,}1} \times 100 = \%1$.
+
+**Kontrol:** İyonlaşma yüzdesi $\%1 < \%5$ olduğundan ihmalimiz tamamen geçerlidir! ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Tampon çözeltiye kuvvetli baz eklenmesi">
+$0{,}2\ \text{M}\ \text{CH}_3\text{COOH}$ ($\text{p}K_a = 4{,}76$) ve $0{,}2\ \text{M}\ \text{CH}_3\text{COONa}$ içeren $1\ \text{L}$ tampon çözeltiye, hacim değişimi ihmal edilerek **$0{,}1\ \text{mol}$ katı $\text{NaOH}$** ekleniyor. Yeni $\text{pH}$ değeri kaç olur? ($\log 3 \approx 0{,}48$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Eklenen $\text{NaOH}$ doğrudan pH'ı belirlemez; önce tampondaki zayıf asit ($\text{CH}_3\text{COOH}$) ile **%100 nötralleşme tepkimesi** verir! Yani $\text{HA}$ molü azalırken $\text{A}^-$ molü **aynı miktarda artar**.
+
+**1. Adım — Stokiyometrik tepkime sonrası yeni molleri bul:**
+$$
+\text{CH}_3\text{COOH} + \text{OH}^- \to \text{CH}_3\text{COO}^- + \text{H}_2\text{O}
+$$
+- Kalan asit: $n_{\text{HA}} = 0{,}2 - 0{,}1 = 0{,}1\ \text{mol}$
+- Oluşan eşlenik baz: $n_{\text{A}^-} = 0{,}2 + 0{,}1 = 0{,}3\ \text{mol}$
+
+**2. Adım — Henderson–Hasselbalch eşitliğini uygula:**
+$$
+\text{pH} = \text{p}K_a + \log\frac{n_{\text{A}^-}}{n_{\text{HA}}} = 4{,}76 + \log\frac{0{,}3}{0{,}1} = 4{,}76 + \log 3
+$$
+$$
+\text{pH} = 4{,}76 + 0{,}48 = 5{,}24
+$$
+
+**Kontrol:** Çözeltiye baz eklendiği için pH başlangıçtaki $4{,}76$'dan biraz yükseldi ($5{,}24$), ama saf suya $0{,}1\ \text{mol}\ \text{NaOH}$ eklenseydi pH $13$ olurdu — tampon işini yaptı! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki sulu karışımlardan hangisi bir tampon çözelti oluşturur?"
+  options={[
+    "0,1 M HCl ve 0,1 M NaCl",
+    "0,1 M NH₃ ve 0,1 M NH₄Cl",
+    "0,1 M NaOH ve 0,1 M KOH",
+    "0,1 M HNO₃ ve 0,1 M KNO₃"
+  ]}
+  answer={1}
+  explanation="Tampon çözelti için zayıf bir asit/baz ile onun eşlenik tuzu gerekir. $\text{NH}_3$ zayıf bir baz, $\text{NH}_4\text{Cl}$ ise onun eşlenik asidi olan $\text{NH}_4^+$ iyonunu içeren tuzudur."
+/>
+
+<NumericQuestion
+  question="$25\ ^\circ\text{C}$'ta $0{,}4\ \text{M}$ derişimli zayıf $\text{HX}$ asidinin $K_a = 2{,}5 \times 10^{-6}$'dır. Bu çözeltinin pH değeri kaçtır?"
+  answer={3}
+  tolerance={0.05}
+  unit="pH"
+  hint="$[\text{H}^+] = \sqrt{K_a \cdot C_a} = \sqrt{2{,}5 \times 10^{-6} \times 0{,}4} = \sqrt{10^{-6}}$."
+  explanation="$[\text{H}^+] = \sqrt{10^{-6}} = 10^{-3}\ \text{M} \implies \text{pH} = -\log(10^{-3}) = 3$."
+/>
+
+<NumericQuestion
+  question="$\text{p}K_a = 4{,}76$ olan bir tampon çözeltide $[\text{A}^-] = 0{,}5\ \text{M}$ ve $[\text{HA}] = 0{,}05\ \text{M}$ ise çözeltinin pH değeri kaçtır?"
+  answer={5.76}
+  tolerance={0.05}
+  unit="pH"
+  hint="$\text{pH} = 4{,}76 + \log(0{,}5 / 0{,}05) = 4{,}76 + \log(10)$."
+  explanation="Oran $0{,}5 / 0{,}05 = 10$ ve $\log(10) = 1$ olduğundan $\text{pH} = 4{,}76 + 1 = 5{,}76$."
+/>
+
+## Özet
+
+- **Zayıf asit ve bazlar** suda kısmen iyonlaşır; ihmal geçerliyse ($<\%5$) $[\text{H}^+] \approx \sqrt{K_a \cdot C_a}$ ve $[\text{OH}^-] \approx \sqrt{K_b \cdot C_b}$ kullanılır.
+- **Tampon çözeltiler** zayıf bir asit (veya baz) ile onun eşlenik tuzundan oluşur; dışarıdan eklenen $\text{H}^+$ ve $\text{OH}^-$ iyonlarını nötralleştirerek pH'ı korur.
+- **Henderson–Hasselbalch** bağıntısı ($\text{pH} = \text{p}K_a + \log([\text{A}^-]/[\text{HA}])$), tampon pH'ını hesaplamanın en hızlı yoludur; $[\text{A}^-] = [\text{HA}]$ iken $\text{pH} = \text{p}K_a$ olur.

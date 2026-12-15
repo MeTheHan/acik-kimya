@@ -1,0 +1,288 @@
+---
+// Kızılötesi (IR) Spektrometresi: 4000 -> 400 cm^-1 Geçirgenlik (%T) ve Fonksiyonel Grup Analizi
+---
+
+<ak-ir class="widget">
+  <div class="widget-header">📡 Simülasyon: Kızılötesi (IR) Spektroskopisi ve Fonksiyonel Grup Pikleri</div>
+  <div class="widget-body">
+    <canvas aria-label="4000 ile 400 cm^-1 arası kızılötesi geçirgenlik spektrumu"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Molekül Seçimi</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary active" data-mol="etanol">Etanol (–OH)</button>
+          <button type="button" class="btn-secondary" data-mol="aseton">Aseton (C=O)</button>
+          <button type="button" class="btn-secondary" data-mol="asetik">Asetik Asit (–OH + C=O)</button>
+          <button type="button" class="btn-secondary" data-mol="hekzin">1-Hekzin (C≡C &amp; ≡C–H)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>Dalga Sayısı Probu <output data-for="wn" data-unit="cm⁻¹"></output></label>
+        <input type="range" name="wn" min="400" max="4000" step="10" value="3330" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Dalga Sayısı (ν̃): <b data-r="wn">3330 cm⁻¹</b></span>
+      <span class="readout">Geçirgenlik (%T): <b data-r="tr">%31</b></span>
+      <span class="readout">Bölge: <b data-r="reg">Fonksiyonel Grup Bölgesi</b></span>
+      <span class="readout">Olası Bağ Titreşimi: <b data-r="vib">O–H gerilme (geniş, H-bağı)</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Etanolde hidrojen bağları nedeniyle 3330 cm⁻¹ civarında çok geniş ve yuvarlak bir O–H gerilme bandı görülür.</p>
+  </div>
+</ak-ir>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  interface IrPeak {
+    pos: number;
+    width: number;
+    depth: number; // 0..0.9
+    label?: string;
+    desc?: string;
+  }
+
+  interface IrMol {
+    name: string;
+    formula: string;
+    peaks: IrPeak[];
+    note: string;
+  }
+
+  const MOLS: Record<string, IrMol> = {
+    etanol: {
+      name: 'Etanol',
+      formula: 'CH₃CH₂OH',
+      peaks: [
+        { pos: 3330, width: 220, depth: 0.72, label: 'O–H (geniş)', desc: 'O–H gerilme (geniş, H-bağı)' },
+        { pos: 2970, width: 55, depth: 0.56, label: 'C–H (sp³)', desc: 'sp³ C–H gerilme' },
+        { pos: 2880, width: 45, depth: 0.36, desc: 'sp³ C–H gerilme' },
+        { pos: 1420, width: 40, depth: 0.32, desc: 'C–H eğilme (parmak izi)' },
+        { pos: 1050, width: 42, depth: 0.64, label: 'C–O', desc: 'C–O gerilme (parmak izi)' },
+        { pos: 880, width: 35, depth: 0.35, desc: 'İskelet titreşimi (parmak izi)' },
+      ],
+      note: 'Etanolde hidrojen bağları nedeniyle 3330 cm⁻¹ civarında çok geniş ve yuvarlak bir O–H gerilme bandı görülür; C=O piki yoktur.',
+    },
+    aseton: {
+      name: 'Aseton',
+      formula: 'CH₃COCH₃',
+      peaks: [
+        { pos: 2960, width: 50, depth: 0.34, label: 'C–H', desc: 'sp³ C–H gerilme' },
+        { pos: 1715, width: 26, depth: 0.86, label: 'C=O (1715)', desc: 'C=O karbonil gerilme (keskin, çok şiddetli)' },
+        { pos: 1365, width: 32, depth: 0.52, desc: 'CH₃ eğilme (parmak izi)' },
+        { pos: 1220, width: 34, depth: 0.58, desc: 'C–C–C gerilme (parmak izi)' },
+        { pos: 900, width: 30, depth: 0.25, desc: 'İskelet titreşimi (parmak izi)' },
+      ],
+      note: 'Asetonun imzası 1715 cm⁻¹ civarındaki jilet gibi keskin ve çok şiddetli C=O karbonil pikidir; 3300 cm⁻¹ civarı tamamen boştur.',
+    },
+    asetik: {
+      name: 'Asetik Asit',
+      formula: 'CH₃COOH',
+      peaks: [
+        { pos: 3050, width: 360, depth: 0.72, label: 'O–H (asit)', desc: 'Karboksilik asit O–H gerilme (çok geniş, 2500–3300)' },
+        { pos: 1710, width: 28, depth: 0.88, label: 'C=O (1710)', desc: 'Karboksilik asit C=O gerilme (şiddetli)' },
+        { pos: 1410, width: 35, depth: 0.48, desc: 'O–H eğilme (parmak izi)' },
+        { pos: 1290, width: 40, depth: 0.66, label: 'C–O', desc: 'C–O gerilme (parmak izi)' },
+        { pos: 940, width: 45, depth: 0.45, desc: 'O–H düzlem dışı eğilme (parmak izi)' },
+      ],
+      note: 'Asetik asitte hem 2500–3300 cm⁻¹ aralığına yayılan dev bir O–H bandı hem de 1710 cm⁻¹ civarında şiddetli C=O piki bir arada bulunur!',
+    },
+    hekzin: {
+      name: '1-Hekzin',
+      formula: 'HC≡C(CH₂)₃CH₃',
+      peaks: [
+        { pos: 3310, width: 22, depth: 0.68, label: '≡C–H (3310)', desc: 'Uç alkin ≡C–H gerilme (keskin!)' },
+        { pos: 2945, width: 65, depth: 0.64, label: 'C–H (sp³)', desc: 'sp³ C–H gerilme' },
+        { pos: 2120, width: 22, depth: 0.34, label: 'C≡C (2120)', desc: 'Alkin C≡C üçlü bağ gerilme' },
+        { pos: 1460, width: 35, depth: 0.38, desc: 'CH₂ eğilme (parmak izi)' },
+        { pos: 635, width: 30, depth: 0.54, desc: '≡C–H eğilme (parmak izi)' },
+      ],
+      note: '1-Hekzinde 3310 cm⁻¹ piki O–H değil, uç alkin ≡C–H gerilmesidir — çok keskin oluşu ve 2120 cm⁻¹ C≡C pikiyle eşleşmesiyle hemen ayırt edilir!',
+    },
+  };
+
+  class AkIr extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let molKey = 'etanol';
+      const wnIn = bindRange(this, 'wn', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.5);
+
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-mol]');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          molKey = b.dataset.mol!;
+          draw();
+        });
+      });
+
+      const transmittanceAt = (mol: IrMol, wn: number) => {
+        let abs = 0.03; // taban çizgisi
+        for (const p of mol.peaks) {
+          const d = (wn - p.pos) / p.width;
+          abs += p.depth / (1 + d * d);
+        }
+        return Math.max(4, Math.min(97, (1 - Math.min(0.95, abs)) * 100));
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const mol = MOLS[molKey];
+        const probeWn = wnIn();
+
+        ctx.clearRect(0, 0, W, H);
+
+        const padL = 46;
+        const padR = 18;
+        const padT = 28;
+        const padB = 38;
+        const pw = W - padL - padR;
+        const ph = H - padT - padB;
+
+        // 4000 solda -> 400 sağda
+        const xOf = (wn: number) => padL + ((4000 - wn) / 3600) * pw;
+        const yOf = (tr: number) => padT + ((100 - tr) / 100) * ph;
+
+        // Parmak izi bölgesi (1500 - 400 cm^-1) arka plan dolgusu
+        const x1500 = xOf(1500);
+        ctx.save();
+        ctx.fillStyle = 'rgba(134, 142, 150, 0.12)';
+        ctx.fillRect(x1500, padT, padL + pw - x1500, ph);
+        ctx.strokeStyle = c.border;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x1500, padT);
+        ctx.lineTo(x1500, padT + ph);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 10px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Fonksiyonel Grup Bölgesi (4000–1500)', (padL + x1500) / 2, padT + 14);
+        ctx.fillText('Parmak İzi (1500–400)', (x1500 + padL + pw) / 2, padT + 14);
+        ctx.restore();
+
+        // Çerçeve ve ızgara
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(padL, padT, pw, ph);
+
+        // X ekseni işaretleri
+        ctx.fillStyle = c.muted;
+        ctx.font = '10px system-ui';
+        ctx.textAlign = 'center';
+        [4000, 3500, 3000, 2500, 2000, 1500, 1000, 500].forEach((wn) => {
+          const x = xOf(wn);
+          ctx.beginPath();
+          ctx.moveTo(x, padT + ph);
+          ctx.lineTo(x, padT + ph + 4);
+          ctx.stroke();
+          ctx.fillText(String(wn), x, padT + ph + 16);
+        });
+        ctx.font = 'bold 11px system-ui';
+        ctx.fillText('Dalga Sayısı, ν̃ (cm⁻¹)', padL + pw / 2, H - 6);
+
+        // Y ekseni işaretleri
+        ctx.textAlign = 'right';
+        ctx.font = '10px system-ui';
+        [100, 50, 0].forEach((tr) => {
+          const y = yOf(tr);
+          ctx.fillText(`${tr}%`, padL - 6, y + 3);
+        });
+        ctx.save();
+        ctx.translate(14, padT + ph / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Geçirgenlik (%T)', 0, 0);
+        ctx.restore();
+
+        // Spektrum eğrisi
+        ctx.save();
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let wn = 4000; wn >= 400; wn -= 8) {
+          const x = xOf(wn);
+          const y = yOf(transmittanceAt(mol, wn));
+          if (wn === 4000) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Pik etiketleri
+        ctx.save();
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 10px system-ui';
+        ctx.textAlign = 'center';
+        mol.peaks.forEach((p) => {
+          if (!p.label) return;
+          const px = xOf(p.pos);
+          const py = yOf(transmittanceAt(mol, p.pos));
+          ctx.fillText(p.label, px, Math.min(padT + ph - 6, py + 14));
+        });
+        ctx.restore();
+
+        // Prob dikey çizgisi
+        const probeX = xOf(probeWn);
+        const probeTr = transmittanceAt(mol, probeWn);
+        const probeY = yOf(probeTr);
+        ctx.save();
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(probeX, padT);
+        ctx.lineTo(probeX, padT + ph);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(probeX, probeY, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = c.accent;
+        ctx.fill();
+        ctx.restore();
+
+        // Başlık
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${mol.name} (${mol.formula})`, padL, 18);
+
+        // En yakın piki bul
+        let best: IrPeak | null = null;
+        let bestDist = Infinity;
+        for (const p of mol.peaks) {
+          const dist = Math.abs(probeWn - p.pos);
+          if (dist < Math.max(p.width * 1.15, 70) && dist < bestDist) {
+            best = p;
+            bestDist = dist;
+          }
+        }
+
+        out('wn').textContent = `${probeWn} cm⁻¹`;
+        out('tr').textContent = `%${Math.round(probeTr)}`;
+        out('reg').textContent = probeWn >= 1500 ? 'Fonksiyonel Grup Bölgesi' : 'Parmak İzi Bölgesi';
+        out('vib').textContent = best?.desc ?? 'Güçlü soğurma yok (taban çizgisi)';
+        out('note').textContent = mol.note;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.5); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-ir')) customElements.define('ak-ir', AkIr);
+</script>
+
+<style>
+  ak-ir { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

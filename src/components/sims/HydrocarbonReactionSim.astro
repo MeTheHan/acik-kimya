@@ -1,0 +1,343 @@
+---
+// Hidrokarbon Tepkimeleri: Markovnikov Katılması ve Bromlu Su Ayıracı Laboratuvarı
+---
+
+<ak-hc-rxn class="widget">
+  <div class="widget-header">🧪 Simülasyon: Markovnikov Katılması ve Bromlu Su Testi</div>
+  <div class="widget-body">
+    <canvas aria-label="Hidrokarbon tepkime mekanizması, karbokatyon kararlılığı ve bromlu su renk değişimi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-rxn="hbr">Propen + HBr (Markovnikov)</button>
+        <button type="button" class="btn-secondary" data-rxn="br2">Propen + Br₂ (Bromlu Su)</button>
+        <button type="button" class="btn-secondary" data-rxn="alkane">Etan + Br₂ (Karanlık)</button>
+        <button type="button" class="btn-secondary" data-rxn="alkyne">Etin + 2 H₂ (Katalitik)</button>
+      </div>
+      <div class="control">
+        <label>Tepkime İlerlemesi <output data-for="prog" data-unit="%"></output></label>
+        <input type="range" name="prog" min="0" max="100" step="2" value="50" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Tepkime: <b data-r="type">Elektrofilik Katılma</b></span>
+      <span class="readout">Ara Ürün: <b data-r="inter">2° Karbokatyon (Kararlı)</b></span>
+      <span class="readout">Ana Ürün: <b data-r="prod">2-Bromopropan (%90)</b></span>
+      <span class="readout">Gözlem: <b data-r="obs">π bağı kırılır</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Sürgüyü %0'dan %100'e kaydırarak π bağının kırılışını, karbokatyon ara ürününün oluşumunu ve ana/yan ürün dağılımını adım adım izle.</p>
+  </div>
+</ak-hc-rxn>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  type RxnKey = 'hbr' | 'br2' | 'alkane' | 'alkyne';
+
+  interface RxnInfo {
+    title: string;
+    type: string;
+    inter: string;
+    prod: string;
+    obs0: string;
+    obs1: string;
+    note: string;
+  }
+
+  const RXNS: Record<RxnKey, RxnInfo> = {
+    hbr: {
+      title: 'CH₃–CH=CH₂ + HBr → 2-Bromopropan (Ana) + 1-Bromopropan (Yan)',
+      type: 'Elektrofilik Katılma (Markovnikov)',
+      inter: '2° Karbokatyon (daha kararlı)',
+      prod: '2-Bromopropan (%90) / 1-Br (%10)',
+      obs0: 'H⁺ elektrofili π bağına yaklaşır',
+      obs1: 'H⁺ bol H içeren C’ye, Br⁻ ise 2° C’ye bağlandı',
+      note: 'Markovnikov kuralı: H atomu zaten daha fazla H içeren çift bağlı karbona katılır; çünkü oluşan 2° karbokatyon, 1° karbokatyona göre çok daha kararlıdır.',
+    },
+    br2: {
+      title: 'CH₃–CH=CH₂ + Br₂ (turuncu) → 1,2-Dibromopropan (renksiz)',
+      type: 'Bromlu Su Katılma Testi',
+      inter: 'Halkalı Bromonyum İyonu',
+      prod: '1,2-Dibromopropan (%100)',
+      obs0: 'Turuncu-kahverengi Br₂ çözeltisi',
+      obs1: 'Renk tamamen açıldı → Doymamışlık POZİTİF!',
+      note: 'Alkenler oda sıcaklığında karanlıkta bile bromlu suyun turuncu-kahverengi rengini hızla giderir. Bu test doymamış hidrokarbonların klasik ayıracıdır.',
+    },
+    alkane: {
+      title: 'CH₃–CH₃ + Br₂ (karanlık, UV yok) → Tepkime Yok',
+      type: 'Doymuş Alkan — Karanlıkta Tepkime Yok',
+      inter: 'Oluşmaz (π bağı yok)',
+      prod: 'Tepkime gerçekleşmez',
+      obs0: 'Turuncu Br₂ çözeltisi',
+      obs1: 'Renk DEĞİŞMEZ (UV ışığı gerekir)',
+      note: 'Alkanlarda yalnızca güçlü σ (sigma) bağları vardır. Karanlıkta bromla tepkime vermezler; ancak UV ışığı altında radikalik yer değiştirme (sübstitüsyon) yaparlar.',
+    },
+    alkyne: {
+      title: 'H–C≡C–H + 2 H₂ —(Ni/Pd)→ CH₃–CH₃',
+      type: 'Katalitik Hidrojenlenme (2 Basamak)',
+      inter: 'Eten (CH₂=CH₂) ara ürünü',
+      prod: 'Etan (CH₃–CH₃)',
+      obs0: '1 σ + 2 π bağı (üçlü bağ)',
+      obs1: 'Her iki π bağı da doyuruldu → Alkan',
+      note: 'Alkinlerde 2 adet π bağı bulunduğundan tam doyurma için 2 mol H₂ gerekir. Lindlar katalizörü kullanılırsa tepkime alken (cis-alken) aşamasında durdurulabilir.',
+    },
+  };
+
+  class AkHcRxn extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const btns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-rxn]'));
+      let mode: RxnKey = 'hbr';
+      const progIn = bindRange(this, 'prog', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.52);
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          mode = b.dataset.rxn as RxnKey;
+          draw();
+        });
+      });
+
+      const drawAtom = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, label: string, fill: string, textCol = '#fff') => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.fillStyle = textCol;
+        ctx.font = `bold ${r > 15 ? 12 : 10}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y + 0.5);
+      };
+
+      const drawBond = (ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, order: number, col: string, alpha = 1) => {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.6;
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        if (order === 1) {
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        } else if (order === 2) {
+          for (const s of [-3.5, 3.5]) {
+            ctx.beginPath(); ctx.moveTo(x1 + nx * s, y1 + ny * s); ctx.lineTo(x2 + nx * s, y2 + ny * s); ctx.stroke();
+          }
+        } else {
+          for (const s of [-6, 0, 6]) {
+            ctx.beginPath(); ctx.moveTo(x1 + nx * s, y1 + ny * s); ctx.lineTo(x2 + nx * s, y2 + ny * s); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      };
+
+      const drawTube = (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, fillCol: string, label: string, c: ReturnType<typeof themeColors>) => {
+        ctx.save();
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 2;
+        ctx.fillStyle = fillCol;
+        ctx.beginPath();
+        ctx.roundRect(x, y + h * 0.28, w, h * 0.72, [0, 0, w / 2, w / 2]);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, [4, 4, w / 2, w / 2]);
+        ctx.stroke();
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x + w / 2, y + h + 15);
+        ctx.restore();
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const p = progIn() / 100;
+        const info = RXNS[mode];
+        ctx.clearRect(0, 0, W, H);
+
+        // Üst başlık şeridi
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(info.title, W / 2, 22);
+
+        const cy = H * 0.48;
+
+        if (mode === 'hbr') {
+          // Sol/orta molekül: CH3 - CH = CH2 + H-Br
+          const x1 = W * 0.16, x2 = W * 0.34, x3 = W * 0.52;
+          const piAlpha = Math.max(0, 1 - p * 2.2);
+          drawBond(ctx, x1, cy, x2, cy, 1, c.text);
+          drawBond(ctx, x2, cy, x3, cy, 1, c.text);
+          if (piAlpha > 0.05) {
+            ctx.save();
+            ctx.strokeStyle = c.accent;
+            ctx.lineWidth = 3;
+            ctx.globalAlpha = piAlpha;
+            ctx.beginPath(); ctx.moveTo(x2, cy - 8); ctx.lineTo(x3, cy - 8); ctx.stroke();
+            ctx.restore();
+          }
+
+          // H+ hareketi C3'e doğru (p: 0 -> 0.5)
+          const hProg = Math.min(1, p * 2);
+          const hx = x3 + (1 - hProg) * 18;
+          const hy = cy - 68 + hProg * 28;
+          if (hProg > 0.75) drawBond(ctx, x3, cy, hx, hy, 1, c.success, (hProg - 0.75) * 4);
+
+          // Br- hareketi C2'ye doğru (p: 0.5 -> 1.0)
+          const brProg = Math.max(0, (p - 0.45) / 0.55);
+          const brx = x2 + (1 - brProg) * 58;
+          const bry = cy + 68 - brProg * 26;
+          if (brProg > 0.65) drawBond(ctx, x2, cy, brx, bry, 1, c.danger, (brProg - 0.65) / 0.35);
+
+          drawAtom(ctx, x1, cy, 17, 'CH₃', c.muted);
+          drawAtom(ctx, x2, cy, 17, 'CH', c.primary);
+          drawAtom(ctx, x3, cy, 17, 'CH₂', c.primary);
+          drawAtom(ctx, hx, hy, 12, 'H⁺', c.success);
+          drawAtom(ctx, brx, bry, 14, 'Br⁻', c.danger);
+
+          // Ara ürün karbokatyon vurgusu (p: 0.35 - 0.75)
+          if (p >= 0.3 && p <= 0.8) {
+            ctx.fillStyle = c.danger;
+            ctx.font = 'bold 13px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('⊕ 2° Karbokatyon', x2, cy - 28);
+          }
+
+          // Sağda ürün dağılım çubukları
+          const bx = W * 0.68, bw = W * 0.27;
+          ctx.fillStyle = c.surface;
+          ctx.strokeStyle = c.border;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.roundRect(bx - 10, 44, bw + 20, H - 68, 8); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 12px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Ürün Dağılımı (Markovnikov)', bx, 66);
+
+          const majorW = bw * 0.9 * Math.max(0.15, p);
+          const minorW = bw * 0.1 * Math.max(0.15, p);
+          ctx.fillStyle = c.success;
+          ctx.fillRect(bx, 86, majorW, 20);
+          ctx.fillStyle = c.text;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.fillText('2-Bromopropan (2° C) — %90', bx, 81);
+
+          ctx.fillStyle = c.muted;
+          ctx.fillRect(bx, 134, minorW, 20);
+          ctx.fillStyle = c.text;
+          ctx.fillText('1-Bromopropan (1° C) — %10', bx, 129);
+
+          ctx.fillStyle = c.muted;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.fillText('Kararlılık: 3° > 2° > 1°', bx, H - 36);
+        } else if (mode === 'br2' || mode === 'alkane') {
+          const isAlkene = mode === 'br2';
+          const x1 = W * 0.18, x2 = W * 0.36, x3 = W * 0.54;
+
+          if (isAlkene) {
+            drawBond(ctx, x1, cy, x2, cy, 1, c.text);
+            drawBond(ctx, x2, cy, x3, cy, 1, c.text);
+            const piAlpha = Math.max(0, 1 - p * 1.6);
+            if (piAlpha > 0.05) {
+              ctx.save(); ctx.strokeStyle = c.accent; ctx.lineWidth = 3; ctx.globalAlpha = piAlpha;
+              ctx.beginPath(); ctx.moveTo(x2, cy - 8); ctx.lineTo(x3, cy - 8); ctx.stroke(); ctx.restore();
+            }
+            const br1y = cy - 66 + p * 26;
+            const br2y = cy + 66 - p * 26;
+            if (p > 0.6) {
+              drawBond(ctx, x2, cy, x2, br1y, 1, c.danger, (p - 0.6) / 0.4);
+              drawBond(ctx, x3, cy, x3, br2y, 1, c.danger, (p - 0.6) / 0.4);
+            }
+            drawAtom(ctx, x1, cy, 17, 'CH₃', c.muted);
+            drawAtom(ctx, x2, cy, 17, 'CH', c.primary);
+            drawAtom(ctx, x3, cy, 17, 'CH₂', c.primary);
+            drawAtom(ctx, x2, br1y, 14, 'Br', '#d9480f');
+            drawAtom(ctx, x3, br2y, 14, 'Br', '#d9480f');
+          } else {
+            drawBond(ctx, x1 + 30, cy, x2 + 40, cy, 1, c.text);
+            drawAtom(ctx, x1 + 30, cy, 18, 'CH₃', c.primary);
+            drawAtom(ctx, x2 + 40, cy, 18, 'CH₃', c.primary);
+            // Br2 yaklaşır ama geri seker
+            const bounce = Math.sin(p * Math.PI) * 16;
+            drawBond(ctx, x2 + 5, cy - 58 + bounce, x2 + 45, cy - 58 + bounce, 1, '#d9480f');
+            drawAtom(ctx, x2 + 5, cy - 58 + bounce, 13, 'Br', '#d9480f');
+            drawAtom(ctx, x2 + 45, cy - 58 + bounce, 13, 'Br', '#d9480f');
+            ctx.fillStyle = c.danger;
+            ctx.font = 'bold 12px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('✗ π bağı yok — karanlıkta tepkime olmaz', (x1 + x2) / 2 + 35, cy + 52);
+          }
+
+          // Sağda deney tüpü (Bromlu Su rengi)
+          const r = 217, g = 72, b = 15;
+          const fade = isAlkene ? 1 - p * 0.92 : 0.85;
+          const tubeFill = `rgba(${r}, ${g}, ${b}, ${fade.toFixed(2)})`;
+          drawTube(ctx, W * 0.76, 52, 52, H - 96, tubeFill, isAlkene ? (p > 0.7 ? 'Renksiz ✓' : 'Turuncu → Açılıyor') : 'Turuncu (Sabit)', c);
+        } else {
+          // Etin + 2 H2 -> Eten -> Etan
+          const x1 = W * 0.28, x2 = W * 0.54;
+          const order = p < 0.35 ? 3 : p < 0.75 ? 2 : 1;
+          drawBond(ctx, x1, cy, x2, cy, order, c.primary);
+          drawAtom(ctx, x1, cy, 18, p < 0.35 ? 'CH' : p < 0.75 ? 'CH₂' : 'CH₃', c.primary);
+          drawAtom(ctx, x2, cy, 18, p < 0.35 ? 'CH' : p < 0.75 ? 'CH₂' : 'CH₃', c.primary);
+
+          // Katalizör yüzeyi
+          ctx.fillStyle = c.border;
+          ctx.fillRect(W * 0.14, cy + 52, W * 0.54, 14);
+          ctx.fillStyle = c.muted;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Ni / Pd Katalizör Yüzeyi', W * 0.41, cy + 80);
+
+          // Aşama etiketi
+          const stage = p < 0.35 ? '1. Aşama: Etin (C≡C, sp)' : p < 0.75 ? '2. Aşama: Eten ara ürünü (C=C, sp²)' : '3. Aşama: Etan (C–C, sp³)';
+          ctx.fillStyle = c.success;
+          ctx.font = 'bold 13px system-ui, sans-serif';
+          ctx.fillText(stage, W * 0.41, cy - 48);
+
+          // Sağda tüketilen H2 göstergesi
+          const h2Used = p < 0.35 ? 0 : p < 0.75 ? 1 : 2;
+          ctx.fillStyle = c.surface;
+          ctx.strokeStyle = c.border;
+          ctx.beginPath(); ctx.roundRect(W * 0.72, 54, W * 0.24, H - 90, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 12px system-ui, sans-serif';
+          ctx.fillText('Katılan H₂', W * 0.84, 78);
+          ctx.fillStyle = c.primary;
+          ctx.font = 'bold 26px system-ui, sans-serif';
+          ctx.fillText(`${h2Used} mol`, W * 0.84, 118);
+          ctx.fillStyle = c.muted;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.fillText(`Kalan π bağı: ${2 - h2Used}`, W * 0.84, 148);
+        }
+
+        // Alt bilgi
+        out('type').textContent = info.type;
+        out('inter').textContent = info.inter;
+        out('prod').textContent = info.prod;
+        out('obs').textContent = p < 0.5 ? info.obs0 : info.obs1;
+        out('note').textContent = info.note;
+        // fmt kullanımını koru
+        void fmt(p * 100, 0);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.52); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-hc-rxn')) customElements.define('ak-hc-rxn', AkHcRxn);
+</script>
+
+<style>
+  ak-hc-rxn { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

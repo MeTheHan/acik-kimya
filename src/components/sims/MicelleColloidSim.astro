@@ -1,0 +1,196 @@
+---
+// Sabun Miseli (CMC) ve Tyndall Işık Saçılması Simülasyonu
+---
+
+<ak-micelle class="widget">
+  <div class="widget-header">🫧 Simülasyon: Sabun Miseli (CMC) ve Kolloidlerde Tyndall Saçılması</div>
+  <div class="widget-body">
+    <canvas aria-label="Sol tarafta sabun miseli oluşumu, sağ tarafta lazer ışını ile Tyndall etkisi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Sabun Derişimi (CMC Katı) <output data-for="conc" data-unit="× CMC"></output></label>
+        <input type="range" name="conc" min="0.2" max="2.0" step="0.1" value="1.4" />
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-med="true">Gerçek Çözelti (Tuzlu Su)</button>
+        <button type="button" class="btn-secondary active" data-med="colloid">Kolloid (Sabun / Süt)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Misel Durumu: <b data-r="mic">Misel Oluştu (CMC Üstü)</b></span>
+      <span class="readout">Yağ Temizleme: <b data-r="clean">Aktif 🫧</b></span>
+      <span class="readout">Lazer (Tyndall): <b data-r="tyn">Işın Saçılıyor (Görünür) ✨</b></span>
+    </div>
+    <p class="sim-note">Sabun derişimi <b>Kritik Misel Derişimi'ni (CMC)</b> aştığında hidrofobik kuyruklar yağ damlacığını hapseder, hidrofilik başlar suya dönerek <b>misel</b> kurar. Kolloid tanecikleri (1–1000 nm) lazer ışığını saçarak <b>Tyndall konisi</b> oluşturur!</p>
+  </div>
+</ak-micelle>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  class AkMicelle extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const btns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-med]'));
+      let medium: 'true' | 'colloid' = 'colloid';
+
+      const concIn = bindRange(this, 'conc', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.50);
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          medium = b.dataset.med as 'true' | 'colloid';
+          btns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      const drawSurfactant = (ctx: CanvasRenderingContext2D, hx: number, hy: number, angle: number, len: number) => {
+        const tx = hx + Math.cos(angle) * len;
+        const ty = hy + Math.sin(angle) * len;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(hx, hy);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        ctx.fillStyle = '#3b82f6';
+        ctx.beginPath();
+        ctx.arc(hx, hy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const conc = concIn();
+        const isMicelle = conc >= 1.0;
+        const splitX = W * 0.50;
+
+        // SOL PANEL: Misel & Yağ Damlacığı
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(isMicelle ? 'CMC Üstü: Küresel Misel (Yağ Hapsedildi)' : 'CMC Altı: Serbest Sabun Molekülleri', splitX / 2, 20);
+
+        const mx = splitX * 0.5, my = H * 0.55;
+        // Yağ damlacığı
+        ctx.fillStyle = '#eab308cc';
+        ctx.beginPath();
+        ctx.arc(mx, my, isMicelle ? 22 : 28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#713f12';
+        ctx.font = 'bold 11px system-ui';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('YAĞ', mx, my);
+
+        if (isMicelle) {
+          const count = Math.min(20, Math.round(10 + conc * 5));
+          const outerR = 54;
+          for (let i = 0; i < count; i++) {
+            const a = (Math.PI * 2 * i) / count;
+            const hx = mx + Math.cos(a) * outerR;
+            const hy = my + Math.sin(a) * outerR;
+            drawSurfactant(ctx, hx, hy, a + Math.PI, 28);
+          }
+        } else {
+          const count = Math.max(3, Math.round(conc * 10));
+          for (let i = 0; i < count; i++) {
+            const a = (Math.PI * 2 * i) / count + 0.3;
+            const r = 68 + (i % 2) * 14;
+            const hx = mx + Math.cos(a) * r;
+            const hy = my + Math.sin(a) * r;
+            drawSurfactant(ctx, hx, hy, a + 1.2, 22);
+          }
+        }
+
+        // Ayırıcı
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, H - 14); ctx.stroke();
+
+        // SAĞ PANEL: Lazer ve Tyndall Etkisi
+        const rx = splitX + (W - splitX) * 0.5;
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(medium === 'colloid' ? 'Kolloid: Tyndall Işın Yolu Görünür' : 'Gerçek Çözelti: Işık Saçılmaz', rx, 20);
+
+        const bx = splitX + 46, bw = W - splitX - 70, by = 44, bh = H - 72;
+        // Beher sıvısı
+        ctx.fillStyle = medium === 'colloid' ? '#94a3b828' : '#38bdf818';
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        // Lazer kaynağı
+        const ly = by + bh * 0.5;
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(splitX + 10, ly - 10, 24, 20);
+
+        // Lazer ışını (beher öncesi)
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(splitX + 34, ly); ctx.lineTo(bx, ly); ctx.stroke();
+
+        if (medium === 'colloid') {
+          // Saçılan geniş Tyndall konisi
+          const grad = ctx.createLinearGradient(bx, ly, bx + bw, ly);
+          grad.addColorStop(0, '#ef4444aa');
+          grad.addColorStop(1, '#ef444444');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(bx, ly - 3);
+          ctx.lineTo(bx + bw, ly - 15);
+          ctx.lineTo(bx + bw, ly + 15);
+          ctx.lineTo(bx, ly + 3);
+          ctx.closePath();
+          ctx.fill();
+
+          // Kolloid tanecikleri (parıldayan noktalar)
+          for (let i = 0; i < 18; i++) {
+            const px = bx + 12 + ((i * 37) % (bw - 24));
+            const py = by + 16 + ((i * 53) % (bh - 32));
+            const inBeam = Math.abs(py - ly) < 14;
+            ctx.fillStyle = inBeam ? '#fca5a5' : c.muted;
+            ctx.beginPath(); ctx.arc(px, py, inBeam ? 3 : 2, 0, Math.PI * 2); ctx.fill();
+          }
+        } else {
+          // Gerçek çözelti: içeride görünmez (çok ince kesikli rehber)
+          ctx.save();
+          ctx.strokeStyle = '#ef444433';
+          ctx.setLineDash([3, 5]);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(bx, ly); ctx.lineTo(bx + bw, ly); ctx.stroke();
+          ctx.restore();
+        }
+        // Beher çıkışı ışın
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(bx + bw, ly); ctx.lineTo(W - 8, ly); ctx.stroke();
+
+        out('mic').textContent = isMicelle ? 'Misel Oluştu (CMC Üstü)' : 'Serbest Monomer (CMC Altı)';
+        out('clean').textContent = isMicelle ? 'Aktif 🫧' : 'Zayıf (Yetersiz Sabun)';
+        out('tyn').textContent = medium === 'colloid' ? 'Işın Saçılıyor (Görünür) ✨' : 'Saçılma Yok (Görünmez)';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.50); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-micelle')) customElements.define('ak-micelle', AkMicelle);
+</script>
+
+<style>
+  ak-micelle { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-row button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

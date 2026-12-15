@@ -1,0 +1,180 @@
+---
+// Heterojen Kataliz Simülasyonu: Platin (Pt) Yüzeyinde 2CO + O2 -> 2CO2 ve Katalizör Zehirlenmesi
+---
+
+<ak-catsurf class="widget">
+  <div class="widget-header">⚙️ Simülasyon: Pt Yüzeyinde Heterojen Kataliz (2CO + O₂ → 2CO₂) ve Zehirlenme</div>
+  <div class="widget-body">
+    <canvas aria-label="Platin katalizör yüzeyinde 4 adımlı CO oksidasyonu ve Pb/S zehirlenmesi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-step="1">1. Adsorpsiyon</button>
+        <button type="button" class="btn-secondary" data-step="2">2. O=O Zayıflaması</button>
+        <button type="button" class="btn-secondary" data-step="3">3. Yüzey Tepkimesi</button>
+        <button type="button" class="btn-secondary" data-step="4">4. Desorpsiyon</button>
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-poison="toggle">☠️ Katalizör Zehirlenmesi (Pb/S): Kapalı</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Aktif Pt Bölgesi: <b data-r="sites">100</b>%</span>
+      <span class="readout">Etkin Eₐ: <b data-r="ea">55</b> kJ/mol</span>
+      <span class="readout">Durum: <b data-r="st">Temiz Platin Yüzeyi</b></span>
+    </div>
+    <p class="sim-note">Platin yüzeyi güçlü <b>O=O</b> bağını kopararak tepkimenin aktivasyon enerjisini (<b>Eₐ</b>) 210 kJ/mol'den ~55 kJ/mol'e düşürür. Kurşun (<b>Pb</b>) veya kükürt (<b>S</b>) atomları aktif bölgelere geri dönülmez biçimde yapışarak katalizörü zehirler!</p>
+  </div>
+</ak-catsurf>
+
+<script>
+  import { fitCanvas, themeColors, arrow } from '../../scripts/canvas';
+
+  class AkCatsurf extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const stepBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-step]'));
+      const poisonBtn = this.querySelector<HTMLButtonElement>('[data-poison]')!;
+      let step = 1;
+      let poisoned = false;
+      let cv = fitCanvas(canvas, 0.50);
+
+      stepBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          step = Number(b.dataset.step);
+          stepBtns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      poisonBtn.addEventListener('click', () => {
+        poisoned = !poisoned;
+        poisonBtn.classList.toggle('active', poisoned);
+        poisonBtn.textContent = `☠️ Katalizör Zehirlenmesi (Pb/S): ${poisoned ? 'AÇIK' : 'Kapalı'}`;
+        draw();
+      });
+
+      const drawAtom = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, col: string, label: string) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#00000033'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(10, Math.round(r * 0.85))}px system-ui`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y);
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const surfY = H * 0.72;
+        const ptCount = 8;
+        const padX = 40;
+        const spacing = (W - 2 * padX) / (ptCount - 1);
+
+        // Üst başlık
+        const titles: Record<number, string> = {
+          1: '1. Adım: CO ve O₂ molekülleri Platin (Pt) aktif bölgelerine adsorbe olur',
+          2: '2. Adım: Pt yüzeyi O=O çift bağını zayıflatıp atomik O* hâline ayırır',
+          3: '3. Adım: Yüzeydeki CO* ve O* atomları birleşerek CO₂ oluşturur',
+          4: '4. Adım: Oluşan CO₂ gazı yüzeyden ayrılır (desorpsiyon) — Pt yenilenir!',
+        };
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(poisoned ? '⚠️ Pb/S atomları aktif Pt bölgelerini tıkadı — kataliz durdu!' : titles[step], W / 2, 22);
+
+        // Platin kristal yüzeyi (2 sıra)
+        for (let row = 0; row < 2; row++) {
+          const y = surfY + row * 28;
+          for (let i = 0; i < ptCount; i++) {
+            const x = padX + i * spacing + (row === 1 ? spacing * 0.5 : 0);
+            if (x > W - 20) continue;
+            drawAtom(ctx, x, y, 16, '#64748b', 'Pt');
+          }
+        }
+
+        const ptX = (i: number) => padX + i * spacing;
+
+        if (poisoned) {
+          // 6 bölge Pb/S ile tıkanır
+          [1, 2, 3, 4, 5, 6].forEach((idx, k) => {
+            const x = ptX(idx);
+            drawAtom(ctx, x, surfY - 26, 15, k % 2 === 0 ? '#7c3aed' : '#ca8a04', k % 2 === 0 ? 'Pb' : 'S');
+          });
+          // Geri seken CO ve O2
+          drawAtom(ctx, W * 0.25, H * 0.28, 12, '#334155', 'C');
+          drawAtom(ctx, W * 0.25 + 20, H * 0.28, 12, '#ef4444', 'O');
+          arrow(ctx, W * 0.25 + 10, H * 0.36, W * 0.25 + 10, H * 0.18, c.danger || '#ef4444', 'Geri seker', 2);
+
+          drawAtom(ctx, W * 0.72, H * 0.28, 12, '#ef4444', 'O');
+          drawAtom(ctx, W * 0.72 + 22, H * 0.28, 12, '#ef4444', 'O');
+          arrow(ctx, W * 0.72 + 11, H * 0.36, W * 0.72 + 11, H * 0.18, c.danger || '#ef4444', 'Bağlanamaz', 2);
+        } else if (step === 1) {
+          // CO (sol & sağ) ve O2 (orta) yüzeye iniyor
+          drawAtom(ctx, ptX(1), surfY - 40, 12, '#334155', 'C');
+          drawAtom(ctx, ptX(1), surfY - 62, 12, '#ef4444', 'O');
+          arrow(ctx, ptX(1), surfY - 82, ptX(1), surfY - 76, c.primary, '', 2);
+
+          drawAtom(ctx, ptX(3), surfY - 46, 12, '#ef4444', 'O');
+          drawAtom(ctx, ptX(4), surfY - 46, 12, '#ef4444', 'O');
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(ptX(3) + 12, surfY - 49); ctx.lineTo(ptX(4) - 12, surfY - 49);
+          ctx.moveTo(ptX(3) + 12, surfY - 43); ctx.lineTo(ptX(4) - 12, surfY - 43); ctx.stroke();
+
+          drawAtom(ctx, ptX(6), surfY - 40, 12, '#334155', 'C');
+          drawAtom(ctx, ptX(6), surfY - 62, 12, '#ef4444', 'O');
+        } else if (step === 2) {
+          // Yüzeye tutunmuş CO* ve ayrılmış O* atomları
+          [1, 6].forEach((idx) => {
+            ctx.strokeStyle = c.muted; ctx.lineWidth = 2; ctx.setLineDash([3, 3]);
+            ctx.beginPath(); ctx.moveTo(ptX(idx), surfY - 16); ctx.lineTo(ptX(idx), surfY - 28); ctx.stroke();
+            ctx.setLineDash([]);
+            drawAtom(ctx, ptX(idx), surfY - 34, 12, '#334155', 'C');
+            drawAtom(ctx, ptX(idx), surfY - 56, 12, '#ef4444', 'O');
+          });
+          // Zayıflayan/kopan O...O
+          ctx.strokeStyle = c.danger || '#ef4444'; ctx.lineWidth = 2; ctx.setLineDash([4, 5]);
+          ctx.beginPath(); ctx.moveTo(ptX(3) + 12, surfY - 32); ctx.lineTo(ptX(4) - 12, surfY - 32); ctx.stroke();
+          ctx.setLineDash([]);
+          drawAtom(ctx, ptX(3), surfY - 32, 12, '#ef4444', 'O*');
+          drawAtom(ctx, ptX(4), surfY - 32, 12, '#ef4444', 'O*');
+        } else if (step === 3) {
+          // Yüzey tepkimesi: CO* + O* -> CO2*
+          const pairs = [[1.8, 2.6], [5.2, 6.0]];
+          pairs.forEach(([a, b]) => {
+            const mx = (ptX(a) + ptX(b)) / 2;
+            drawAtom(ctx, mx - 20, surfY - 40, 11, '#ef4444', 'O');
+            drawAtom(ctx, mx, surfY - 40, 12, '#334155', 'C');
+            drawAtom(ctx, mx + 20, surfY - 40, 11, '#ef4444', 'O');
+          });
+        } else if (step === 4) {
+          // Desorpsiyon: CO2 yukarı uçuyor, Pt tertemiz
+          [ptX(2), ptX(5.5)].forEach((mx) => {
+            drawAtom(ctx, mx - 20, H * 0.28, 11, '#ef4444', 'O');
+            drawAtom(ctx, mx, H * 0.28, 12, '#334155', 'C');
+            drawAtom(ctx, mx + 20, H * 0.28, 11, '#ef4444', 'O');
+            arrow(ctx, mx, surfY - 26, mx, H * 0.38, c.success || '#16a34a', 'CO₂ ↑', 2.5);
+          });
+        }
+
+        out('sites').textContent = poisoned ? '25' : '100';
+        out('ea').textContent = poisoned ? '195 (Yüksek!)' : '55 (Katalizli)';
+        out('st').textContent = poisoned ? 'Zehirlenmiş Katalizör ☠️' : 'Temiz Platin Yüzeyi ✅';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.50); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-catsurf')) customElements.define('ak-catsurf', AkCatsurf);
+</script>
+
+<style>
+  ak-catsurf { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-row button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

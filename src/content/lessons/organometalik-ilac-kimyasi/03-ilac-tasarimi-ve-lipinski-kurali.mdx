@@ -1,0 +1,154 @@
+---
+title: "İlaç Tasarımı, Reseptörler ve Lipinski Kuralı"
+description: İlaç-reseptör etkileşimleri, farmakofor ve yapı-aktivite ilişkisi (SAR), ADME farmakokinetiği, Lipinski'nin 5 Kuralı, IC50 ve ön ilaç (prodrug) stratejisi.
+unit: organometalik-ilac-kimyasi
+order: 3
+duration: 16
+level: Temel
+objectives:
+  - İlaç–reseptör bağlanmasını anahtar–kilit ve uyumlu eldiven (induced fit) modelleriyle, farmakofor ve SAR kavramlarıyla açıklamak
+  - Ağızdan alınan bir ilacın vücuttaki ADME yolculuğunu ve Lipinski'nin 5 Kuralı'nı (Ro5) uygulayarak oral biyoyararlanımı değerlendirmek
+  - İlaç etkinliğini $\text{IC}_{50}$ değeriyle karşılaştırmak ve ön ilaç (prodrug) stratejisinin neden kullanıldığını yorumlamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import DrugLipinskiSim from '../../../components/sims/DrugLipinskiSim.astro';
+
+## Yuttuğun tek bir aspirin tableti baş ağrının yerini nasıl bulur?
+
+Başın ağrıdığında bir bardak suyla küçük beyaz bir aspirin tableti yutarsın ve yaklaşık yarım saat sonra ağrı diner. Hiç düşündün mü: Bu küçücük molekülün gözleri ya da GPS'i yok! Mideden geçer, bağırsak duvarını aşar, kan dolaşımına karışır, karaciğerden sağ çıkar ve vücudundaki trilyonlarca proteinin arasından tam olarak ağrı sinyallerini üreten **siklooksijenaz (COX)** enzimini bulup durdurur. İşte moleküllerin bu akıllı tasarımını inceleyen disiplin **tıbbi kimyadır (ilaç kimyası)** — ve Açık Kimya yolculuğumuzun büyük finali!
+
+Bir ilacın hedef proteine (genellikle bir **reseptör** veya **enzim**) tutunması, önce Emil Fischer'in **anahtar–kilit modeliyle** açıklandı: ilaç anahtardır, reseptörün üç boyutlu bağlanma cebi ise kilittir. Ancak proteinler katı metaller değil, esnek yapılardır. Bu yüzden günümüzde Daniel Koshland'ın **uyumlu eldiven (induced fit)** modelini kullanırız: elini bir eldivene soktuğunda eldiven elinin şeklini nasıl sararsa, reseptör de ilaç yaklaştığında hafifçe esneyerek onu hidrojen bağları, iyonik çekimler ve hidrofobik etkileşimlerle sıkıca kavrar.
+
+### Farmakofor, SAR ve $\text{IC}_{50}$: Etkili Molekülü Nasıl Ölçeriz?
+
+Bir ilaç molekülündeki her atom biyolojik aktivite için aynı derecede önemli değildir. Molekülün reseptöre bağlanıp etki göstermesi için **olmazsa olmaz** üç boyutlu atom ve fonksiyonel grup dizilimine **farmakofor** denir. Kimyacılar bir öncü molekülün (lead compound) çevresindeki grupları tek tek değiştirerek aktivitenin nasıl etkilendiğini haritalar; bu sistematik çalışmaya **Yapı–Aktivite İlişkisi (SAR)** adı verilir.
+
+İlacın hedef enzimi veya reseptörü ne kadar güçlü inhibe ettiğini ölçmek için **$\text{IC}_{50}$** değeri kullanılır: hedef biyolojik aktiviteyi **%50 oranında azaltmak için gereken ilaç derişimi**. Burada dikkat et: **$\text{IC}_{50}$ değeri ne kadar küçükse ilaç o kadar güçlüdür!** Örneğin $\text{IC}_{50} = 5\ \text{nM}$ olan bir aday, $\text{IC}_{50} = 500\ \text{nM}$ olan bir adaydan $100$ kat daha etkilidir.
+
+### ADME Yolculuğu ve Lipinski'nin 5 Kuralı (Ro5)
+
+Bir molekül test tüpünde mükemmel bir $\text{IC}_{50}$ değerine sahip olsa bile, vücutta hedefe ulaşamazsa ilaç olamaz! İlacın vücuttaki serüveni **ADME** kısaltmasıyla özetlenir: **A**bsorpsiyon (Emilim), **D**ağılım, **M**etabolizma ve **E**liminasyon (Atılım).
+
+1997'de Christopher Lipinski, piyasada başarılı olmuş binlerce ağızdan alınan (oral) ilacı analiz etti ve **Lipinski'nin 5 Kuralı (Rule of 5, Ro5)** olarak bilinen ünlü rehberi yayımladı. İsmi "5 Kuralı"dır çünkü dört sınır değerin hepsi **$5$'in katıdır**!
+
+| Lipinski Parametresi | Sembol | Sınır Değer (Ro5) | Aşılırsa Ne Olur? |
+| :--- | :---: | :---: | :--- |
+| **Mol Kütlesi** | $M_A$ | $\le 500\ \text{Da}$ ($\text{g/mol}$) | Molekül fazla büyür, hücre zarından pasif difüzyonla geçemez |
+| **Lipofiliklik (Yağ/Su Dağılımı)** | $\log P$ | $\le 5$ | Aşırı yağsever olur; suda (kanda ve midede) çözünemez |
+| **Hidrojen Bağı Verici** | $\text{HBD}$ ($\text{OH},\ \text{NH}$) | $\le 5$ | Su moleküllerine fazla yapışır, yağlı hücre zarını aşamaz |
+| **Hidrojen Bağı Alıcı** | $\text{HBA}$ ($\text{N},\ \text{O}$ toplamı) | $\le 10$ | Aşırı polarlık nedeniyle bağırsak emilimi keskin düşer |
+
+<Callout type="formul" title="Lipofiliklik ($\log P$) ve Lipinski Karar Kuralı">
+$$
+P = \frac{[\text{İlaç}]_{\text{oktanol (yağ fazı)}}}{[\text{İlaç}]_{\text{su fazı}}} \qquad\implies\qquad \log P = \log_{10}(P)
+$$
+**Lipinski Karar Kuralı:** Bir molekül yukarıdaki $4$ ölçütten **en fazla $1$ tanesini** ihlal ediyorsa ağızdan alındığında iyi emilme (yüksek oral biyoyararlanım) şansı yüksektir. **$2$ veya daha fazla ihlal** varsa oral emilim genellikle zayıftır!
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: Lipinski 'yasak' değildir, bir 'rehberdir'!">
+Lipinski kuralları **yalnızca pasif difüzyonla emilen oral küçük moleküller** için geçerlidir! Doğal ürün kökenli antibiyotikler (örneğin **Vankomisin**), aktif taşıyıcı proteinlerle emilen vitaminler veya damar içi (IV) verilen biyolojik antikorlar bu sınırların çok dışındadır ama yine de hayat kurtaran ilaçlardır. Ayrıca $\log P$ değerinin aşırı negatif olması (örneğin $-3$) da molekülün fazla susever olup yağlı hücre zarından geçememesi anlamına gelir!
+</Callout>
+
+## Simülasyonla keşfet: Kendi oral ilacını tasarla
+
+Aşağıdaki İlaç Tasarımcısı simülasyonunda sürgüleri ve hazır ilaç butonlarını kullanarak 3 adımlı deneyi gerçekleştir:
+
+1. **Klasik oral ilaçları incele:** Sırasıyla **💊 Aspirin**, **🩹 İbuprofen** ve **☕ Kafein** butonlarına tıkla. Üçünün de $4$ Lipinski çubuğunun tamamında yeşil onay (0 ihlal) aldığını ve reseptör cebine rahatça yerleştiğini gözlemle.
+2. **Kuralları zorla:** Aspirin seçiliyken **Mol Kütlesi ($M_A$)** sürgüsünü $600\ \text{Da}$ üzerine ve **$\log P$** sürgüsünü $5{,}5$ üzerine çek. İhlal sayısının $2 / 4$'e çıkmasıyla oral biyoyararlanım uyarısının kırmızıya döndüğünü gör.
+3. **Büyük istisnayı test et:** **⚠️ Vankomisin (İhlal!)** butonuna bas. $3$ kuralı birden ihlal eden bu dev antibiyotiğin bağırsaktan neden emilemediğini ve hastanelerde neden damar içi (IV) uygulandığını not et.
+
+<DrugLipinskiSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Başarılı bir oral ilaç bir **"Altın Oran" (Goldilocks) dengesi** ister: ne suda çözünmeyecek kadar yağsever ($\log P > 5$), ne de hücre zarından geçemeyecek kadar susever ve iri ($M_A > 500$, yüksek $\text{HBD}/\text{HBA}$). İlaç tasarımı tam olarak bu fizikokimyasal dengenin sanatıdır!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Ön İlaç (Prodrug) Stratejisi">
+Bazen aktif ilaç molekülü hedef reseptöre mükemmel bağlanır ama polar bir $-\text{COOH}$ grubu yüzünden bağırsaktan zor emilir. Tıbbi kimyacılar bu sorunu **ön ilaç (prodrug)** taktiğiyle çözer: polar asit grubu geçici olarak daha lipofilik bir **ester** grubuna dönüştürülür (örneğin tansiyon ilacı **enalapril**). Ön ilaç bağırsaktan kolayca kana geçer; ardından kandaki esteraz enzimleri esteri hidroliz ederek aktif ilacı (**enalaprilat**) serbest bırakır!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Bir ilaç adayının Lipinski analizi">
+Yeni sentezlenen bir ağrı kesici adayı için şu veriler ölçülmüştür: $M_A = 420\ \text{Da}$, $\log P = 3{,}8$, $\text{HBD} = 2$, $\text{HBA} = 7$. Bu molekül Lipinski'nin 5 Kuralı'na göre iyi bir oral ilaç adayı mıdır?
+
+<Fragment slot="cozum">
+**1. Adım — Dört ölçütü tek tek eşiklerle karşılaştır:**
+- $M_A = 420\ \text{Da} \le 500\ \text{Da}$ → **Geçti** ✓
+- $\log P = 3{,}8 \le 5$ → **Geçti** ✓
+- $\text{HBD} = 2 \le 5$ → **Geçti** ✓
+- $\text{HBA} = 7 \le 10$ → **Geçti** ✓
+
+**2. Adım — Toplam ihlal sayısını değerlendir:**
+Toplam ihlal sayısı $0$'dır ($\le 1$).
+
+**Sonuç:** Molekül dört Lipinski kuralının tamamını sağlar; ağızdan alındığında iyi emilme potansiyeline sahip güçlü bir oral ilaç adayıdır. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): $\log P$ hesabı ve $\text{IC}_{50}$ karşılaştırması">
+(a) Bir ilaç adayı oktanol–su karışımında çalkalandığında oktanol fazındaki derişimi $0{,}10\ \text{M}$, su fazındaki derişimi $0{,}0010\ \text{M}$ olarak ölçülüyor. Bu ilacın $\log P$ değerini hesaplayınız.
+(b) Aynı enzime karşı A bileşiğinin $\text{IC}_{50} = 20\ \text{nM}$, B bileşiğinin $\text{IC}_{50} = 0{,}2\ \mu\text{M}$'dir. Hangisi daha güçlü inhibitördür ve kaç kat?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** (b) şıkkında birimler farklı ($\text{nM}$ ve $\mu\text{M}$) ve öğrenciler bazen büyük $\text{IC}_{50}$'nin daha güçlü olduğunu sanır! Oysa **daha düşük $\text{IC}_{50}$** daha güçlü ilaç demektir.
+
+**1. Adım — $\log P$ değerini hesapla (a):**
+$$
+P = \frac{[\text{İlaç}]_{\text{oktanol}}}{[\text{İlaç}]_{\text{su}}} = \frac{0{,}10}{0{,}0010} = 100 = 10^2
+$$
+$$
+\log P = \log_{10}(10^2) = 2{,}0
+$$
+($\log P = 2{,}0 \le 5$ olduğu için ideal lipofiliklik penceresindedir!)
+
+**2. Adım — Birimleri eşitleyerek $\text{IC}_{50}$ karşılaştır (b):**
+$1\ \mu\text{M} = 1000\ \text{nM}$ olduğundan B bileşiği:
+$$
+\text{IC}_{50}(\text{B}) = 0{,}2\ \mu\text{M} = 200\ \text{nM}
+$$
+Oran:
+$$
+\frac{200\ \text{nM}}{20\ \text{nM}} = 10
+$$
+**Sonuç:** **A bileşiği** ($20\ \text{nM}$), B bileşiğinden ($200\ \text{nM}$) **$10$ kat daha güçlü** bir inhibitördür. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir ilaç molekülünün hedef enzimi %50 inhibe etmesi için gereken derişim ($\text{IC}_{50}$) küçüldükçe ilacın gücü (potensi) nasıl değişir?"
+  options={[
+    "Azalır, çünkü daha az molekül bağlanmıştır",
+    "Artar, çünkü çok daha düşük derişimde aynı etkiyi üretir",
+    "Değişmez, yalnızca Lipinski kurallarını etkiler",
+    "Sıfıra düşer, ilaç etkisiz hâle gelir"
+  ]}
+  answer={1}
+  explanation="$\text{IC}_{50}$ değeri ne kadar küçükse, hedef enzimin aktivitesini yarıya indirmek için o kadar az ilaç gerekir; yani ilaç o kadar güçlüdür (yüksek potens)."
+/>
+
+<NumericQuestion
+  question="Oktanol fazındaki derişimi su fazındaki derişiminin $1000$ katı olan bir ilaç adayının $\log P$ değeri kaçtır?"
+  answer={3}
+  tolerance={0.05}
+  unit=""
+  hint="$P = 1000 = 10^3 \implies \log P = \log_{10}(10^3)$."
+  explanation="$P = [\text{İlaç}]_{\text{oktanol}} / [\text{İlaç}]_{\text{su}} = 1000 \implies \log P = \log_{10}(1000) = 3$."
+/>
+
+<NumericQuestion
+  question="Bir molekülün $M_A = 560\ \text{Da}$, $\log P = 5{,}8$, $\text{HBD} = 3$, $\text{HBA} = 12$ olarak belirlenmiştir. Bu molekül Lipinski'nin 5 Kuralı'ndan kaç tanesini ihlal etmektedir?"
+  answer={3}
+  tolerance={0.05}
+  unit="ihlal"
+  hint="Eşikler: $M_A \le 500$, $\log P \le 5$, $\text{HBD} \le 5$, $\text{HBA} \le 10$."
+  explanation="$M_A$ ($560 > 500$), $\log P$ ($5{,}8 > 5$) ve $\text{HBA}$ ($12 > 10$) sınırları aşılmıştır; yalnızca $\text{HBD}$ ($3 \le 5$) uygundur. Toplam $3$ ihlal vardır."
+/>
+
+## Özet
+
+- İlaçlar hedef proteinlere **uyumlu eldiven (induced fit)** modeliyle bağlanır; bağlanmadan sorumlu temel yapı **farmakofor**, küçük değişikliklerin etkisi ise **SAR** ile incelenir.
+- **$\text{IC}_{50}$** küçüldükçe ilaç güçlenir; **ADME** süreci ise molekülün vücuttaki emilim, dağılım, metabolizma ve atılımını yönetir.
+- **Lipinski'nin 5 Kuralı** ($M_A \le 500\ \text{Da}$, $\log P \le 5$, $\text{HBD} \le 5$, $\text{HBA} \le 10$) oral ilaç adaylarını seçmek için altın rehberdir; zorlu moleküllerde **ön ilaç (prodrug)** stratejisi emilimi artırır.

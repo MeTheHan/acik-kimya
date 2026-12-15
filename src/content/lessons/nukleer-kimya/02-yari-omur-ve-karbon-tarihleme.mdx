@@ -1,0 +1,157 @@
+---
+title: "Yarı Ömür, Bozunma Kinetiği ve Karbon-14 Tarihleme"
+description: Birinci dereceden radyoaktif bozunma kinetiği, yarı ömür formülleri, Karbon-14 arkeolojik yaş tayini ve nükleer tıp izotopları.
+unit: nukleer-kimya
+order: 2
+duration: 16
+level: Orta
+objectives:
+  - Radyoaktif bozunmanın birinci dereceden bir kinetik süreç olduğunu ve yarı ömrün ($t_{1/2}$) başlangıç miktarından bağımsız olduğunu açıklamak
+  - $N(t) = N_0 (1/2)^n$ ve $\ln(N_0/N) = \lambda t$ denklemleriyle kalan madde miktarını ve geçen süreyi hesaplamak
+  - Karbon-14 ($^{14}\text{C}$) radyokarbon tarihleme yönteminin çalışma mantığını ve tıbbi radyoizotopların kullanımını kavramak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import CarbonDatingSim from '../../../components/sims/CarbonDatingSim.astro';
+
+## Arkeologlar 5300 yıllık bir mumyanın yaşını nasıl bu kadar net biliyor?
+
+1991 yılında Alpler'de buzulların erimesiyle ortaya çıkan ünlü **Ötzi Buz Adamı** bulunduğunda, üzerinde ne bir kimlik kartı ne de bir takvim vardı. Ama kimyacılar onun giysisinden ve kemiklerinden yalnızca birkaç miligram örnek alıp analiz ettiler ve şaşırtıcı bir kesinlikle ilan ettiler: *"Bu insan yaklaşık $5300$ yıl önce yaşamış!"*
+
+Peki bu doğa harikası atomik kronometre nasıl çalışıyor? Cevap **radyoaktif yarı ömür ($t_{1/2}$)** kavramında yatıyor. Radyoaktif bir örneğin içindeki hangi tek atomun ne zaman bozunacağını asla bilemeyiz; ama milyarlarca atom bir aradayken, **mevcut çekirdeklerin tam yarısının bozunması için gereken süre ($t_{1/2}$)** o izotop için saat gibi şaşmaz bir sabittir!
+
+### Birinci Dereceden Bozunma Kinetiği
+
+Tüm radyoaktif bozunmalar **birinci dereceden** kinetiğe uyar: Birim zamanda bozunan çekirdek sayısı (**aktivite**, $A = \lambda N$) o anda kalan radyoaktif çekirdek sayısıyla ($N$) doğru orantılıdır. Başlangıçta $100\ \text{g}$ da olsa $1\ \text{mg}$ da olsa, bir izotopun yarı ömrü hep aynıdır ve sıcaklıktan etkilenmez.
+
+Her bir yarı ömür ($t_{1/2}$) geçtiğinde kalan miktar bir öncekinin **yarısına** iner:
+- $0\ t_{1/2}$ sonunda: $\%100$ ($N_0$)
+- $1\ t_{1/2}$ sonunda: $\%50$ ($N_0 / 2$)
+- $2\ t_{1/2}$ sonunda: $\%25$ ($N_0 / 4$)
+- $3\ t_{1/2}$ sonunda: $\%12{,}5$ ($N_0 / 8$)
+- $4\ t_{1/2}$ sonunda: $\%6{,}25$ ($N_0 / 16$)
+
+### Karbon-14 ($^{14}\text{C}$) Kronometresi ve Nükleer Tıp İzotopları
+
+Atmosferin üst katmanlarında kozmik ışınlardan gelen nötronlar, havadaki azot-14'e çarparak sürekli küçük bir oranda radyoaktif **karbon-14 ($^{14}\text{C}$)** üretir: $^{14}_7\text{N} + ^1_0n \to ^{14}_6\text{C} + ^1_1\text{H}$. Bitkiler fotosentezle $^{14}\text{CO}_2$ alır, hayvanlar ve insanlar bitkileri yiyerek bunu vücutlarına katar. Bir canlı **yaşadığı sürece** vücudundaki $^{14}\text{C}/^{12}\text{C}$ oranı atmosferdeki sabit oranla dengede kalır.
+
+Ancak canlı **öldüğü anda** dışarıdan yeni karbon alımı durur! Kararlı $^{12}\text{C}$ hiç değişmezken, radyoaktif $^{14}\text{C}$ **$t_{1/2} = 5730\ \text{yıl}$** yarı ömürle $\beta^-$ bozunması yaparak $^{14}\text{N}$'ye dönüşmeye başlar. Kalan $^{14}\text{C}$ yüzdesini ölçerek canlının ne zaman öldüğünü hesaplarız.
+
+| Radyoizotop | Yarı Ömür ($t_{1/2}$) | Bozunma Türü | Başlıca Kullanım Alanı |
+| :--- | :---: | :---: | :--- |
+| **Karbon-14 ($^{14}\text{C}$)** | $5730\ \text{yıl}$ | $\beta^-$ | Arkeolojik organik fosil/ahşap tarihleme ($500\text{–}50\,000\ \text{yıl}$) |
+| **Uranyum-238 ($^{238}\text{U}$)** | $4{,}5 \times 10^9\ \text{yıl}$ | $\alpha$ (seri) | Kayaçların ve Dünya'nın yaş tayini (jeokronoloji) |
+| **Teknesyum-99m ($^{99m}\text{Tc}$)** | $6{,}0\ \text{saat}$ | $\gamma$ | Tıbbi görüntüleme (kalp, kemik, beyin taraması) |
+| **İyot-131 ($^{131}\text{I}$)** | $8{,}0\ \text{gün}$ | $\beta^-, \gamma$ | Tiroid kanseri ve hipertiroidi tedavisi |
+| **Flor-18 ($^{18}\text{F}$)** | $110\ \text{dakika}$ | $\beta^+$ | PET (Pozitron Emisyon Tomografisi) kanser taraması |
+
+<Callout type="formul" title="Yarı Ömür ve Birinci Derece Bozunma Denklemleri">
+Tam sayı yarı ömür katları için ($n = t / t_{1/2}$):
+$$
+N(t) = N_0 \left(\frac{1}{2}\right)^n \qquad \text{veya} \qquad m(t) = m_0 \left(\frac{1}{2}\right)^{t / t_{1/2}}
+$$
+Herhangi bir zaman $t$ için genel üstel yasa ($\lambda$: bozunma sabiti):
+$$
+N(t) = N_0\,e^{-\lambda t} \iff \ln\left(\frac{N_0}{N(t)}\right) = \lambda t \qquad\text{ve}\qquad t_{1/2} = \frac{\ln 2}{\lambda} \approx \frac{0{,}693}{\lambda}
+$$
+</Callout>
+
+<Callout type="dikkat" title="En sık yapılan sınav hatası: 'Kalan' ile 'Bozunan' miktarı karıştırmak!">
+Soru kökünü her zaman iki kez oku! Bir örnek $3$ yarı ömür geçirdiğinde geriye başlangıcın **$1/8$'i ($\%12{,}5$) KALIR**, ama **$7/8$'i ($\%87{,}5$) BOZUNMUŞTUR**. Eğer soru "örneğin $\%75$'i bozunduğunda kaç yıl geçmiştir?" diyorsa, kalan miktar $\%25 = 1/4 = (1/2)^2$ olduğundan tam **$2$ yarı ömür** geçmiştir! Ayrıca $^{14}\text{C}$ tarihleme yalnızca **bir zamanlar canlı olmuş organik maddelerde** (kemik, ahşap, papirüs) ve yaklaşık **$50\,000$ yıla kadar** kullanılabilir; dinozor kemikleri ($65$ milyon yıl) için $^{14}\text{C}$ tamamen tükendiğinden kullanılamaz!
+</Callout>
+
+## Simülasyonla keşfet: Karbon-14 kronometresini çalıştır
+
+Aşağıdaki Karbon-14 bozunma eğrisinde 3 adımlı deneyi gerçekleştir:
+
+1. **Tam yarı ömür noktalarını doğrula:** Örnek yaşı sürgüsünü sırasıyla $5730$ ($1t_{1/2}$), $11\,460$ ($2t_{1/2}$) ve $17\,190$ ($3t_{1/2}$) yıl civarına getir. Kalan $^{14}\text{C}$ yüzdesinin her adımda yarıya düştüğünü ($\%50 \to \%25 \to \%12{,}5$) ve sağ üstteki çubukta $^{14}\text{N}$ oranının arttığını gözlemle.
+2. **Tarihi eserleri incele:** **📜 Mısır Papirüsü (~4500 y)** ve **🧊 Ötzi Buz Adamı (~5300 y)** butonlarına tıkla. Ötzi'nin yaşının neredeyse $1$ yarı ömür ($n \approx 0{,}92$) olduğuna ve vücudundaki $^{14}\text{C}$'ün yaklaşık $\%52{,}7$'sinin hâlâ durduğuna dikkat et.
+3. **Sınırları zorla:** **🦣 Mamut Fosili ($4\cdot t_{1/2}$)** butonuna bas. $22\,920$ yıl sonunda $^{14}\text{C}$'ün yalnızca $\%6{,}2$'si kalmıştır; $6$ yarı ömürden ($34\,380$ yıl) sonra eğrinin sıfıra ne kadar yaklaştığını ve ölçümün neden zorlaştığını gör.
+
+<CarbonDatingSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Üstel bozunma eğrisi başlangıçta dik bir şekilde düşer ama zaman ilerledikçe yataylaşır ve teorik olarak hiçbir zaman tam sıfıra değmez. Ayrıca tıbbi görüntülemede kullanılan $^{99m}\text{Tc}$ gibi izotopların yarı ömrünün özellikle **kısa** ($6$ saat) seçildiğini fark et: görüntü alınacak kadar uzun, ama hastanın vücudundan ertesi gün hızla temizlenecek kadar kısa!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Aktivite (Becquerel) ve Radyokarbon Kalibrasyonu">
+Nükleer fizik ve kimyada bir örneğin bozunma hızına **aktivite ($A$)** denir ve SI birimi **Becquerel ($\text{Bq} = 1\ \text{bozunma/s}$)** veya geleneksel birim **Curie ($1\ \text{Ci} = 3{,}7 \times 10^{10}\ \text{Bq}$)** olarak verilir. $A(t) = \lambda N(t) = A_0 e^{-\lambda t}$ olduğundan, atom sayısını saymak yerine doğrudan aktivite oranı $A/A_0$ ölçülerek yaş tayini yapılır. Ayrıca atmosferdeki $^{14}\text{C}$ düzeyi güneş aktivitesi ve fosil yakıt kullanımıyla tarih boyunca küçük dalgalanmalar gösterdiği için, modern arkeologlar ham $^{14}\text{C}$ yaşlarını **ağaç halkaları (dendrokronoloji)** ile kalibre edilmiş eğrilerle düzeltir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Tıbbi izotopta kalan kütle hesabı">
+Tiroid tedavisinde kullanılan $^{131}\text{I}$ izotopunun yarı ömrü $8$ gündür. Başlangıçta $64\ \text{mg}$ olan bir $^{131}\text{I}$ örneğinden **$32$ gün** sonra geriye kaç miligram kalır?
+
+<Fragment slot="cozum">
+**1. Adım — Geçen yarı ömür sayısını ($n$) bul:**
+$$
+n = \frac{t}{t_{1/2}} = \frac{32\ \text{gün}}{8\ \text{gün}} = 4\ \text{yarı ömür}
+$$
+
+**2. Adım — Kalan kütleyi hesapla:**
+$$
+m(t) = m_0 \left(\frac{1}{2}\right)^n = 64 \times \left(\frac{1}{2}\right)^4 = \frac{64}{16} = 4\ \text{mg}
+$$
+
+**Kontrol:** Adım adım kontrol edelim: $64 \xrightarrow{8\text{ g}} 32 \xrightarrow{16\text{ g}} 16 \xrightarrow{24\text{ g}} 8 \xrightarrow{32\text{ g}} 4\ \text{mg}$. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Arkeolojik ahşap örneğinin yaş tayini">
+Bir kazıda bulunan eski bir ahşap mızrak sapının $^{14}\text{C}$ aktivitesi, günümüzde yaşayan taze bir ağacın aktivitesinin yalnızca **%12,5**'i kadar ölçülmüştür. Ayrıca başka bir soruda aynı ahşabın $^{14}\text{C}$'ünün **%75'inin bozunduğu** söylenseydi yaşı kaç olurdu? ($^{14}\text{C}$ için $t_{1/2} = 5730\ \text{yıl}$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** İlk durumda **kalan** yüzde ($\%12{,}5$), ikinci durumda ise **bozunan** yüzde ($\%75$) verilmiştir!
+
+**1. Adım — İlk durum ($\%12{,}5$ kalmış):**
+$$
+\frac{N}{N_0} = \frac{12{,}5}{100} = \frac{1}{8} = \left(\frac{1}{2}\right)^3 \implies n = 3\ \text{yarı ömür}
+$$
+$$
+t_1 = 3 \times 5730\ \text{yıl} = 17\,190\ \text{yıl}
+$$
+
+**2. Adım — İkinci durum ($\%75$ bozunmuş $\implies \%25$ kalmış):**
+$$
+\frac{N}{N_0} = 1 - 0{,}75 = 0{,}25 = \frac{1}{4} = \left(\frac{1}{2}\right)^2 \implies n = 2\ \text{yarı ömür}
+$$
+$$
+t_2 = 2 \times 5730\ \text{yıl} = 11\,460\ \text{yıl}
+$$
+
+**Kontrol:** İkinci durumda $\%75$ bozunma $3$ değil $2$ yarı ömürdür; kalan orana çevirerek hatayı önledik! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir radyoaktif izotopun başlangıç kütlesi $200\ \text{g}$'dan $100\ \text{g}$'a $10$ günde düşmektedir. Sıcaklık $50\ ^\circ\text{C}$ artırılır ve başlangıçta $400\ \text{g}$ örnek alınırsa yarı ömrü kaç gün olur?"
+  options={["5 gün", "10 gün", "20 gün", "40 gün"]}
+  answer={1}
+  explanation="Radyoaktif bozunma 1. dereceden bir çekirdek sürecidir: yarı ömür ($t_{1/2}$) başlangıç kütlesinden de, sıcaklıktan da tamamen bağımsızdır ve hep $10$ gün kalır."
+/>
+
+<NumericQuestion
+  question="Yarı ömrü $6$ saat olan $^{99m}\text{Tc}$ izotopundan $80\ \text{mg}$ hastaya verildikten $18$ saat sonra vücutta kaç miligram kalır?"
+  answer={10}
+  tolerance={0.1}
+  unit="mg"
+  hint="$n = 18 / 6 = 3$ yarı ömür; $80 / 2^3$ işlemini yap."
+  explanation="$3$ yarı ömür sonunda $m = 80 \times (1/2)^3 = 80 / 8 = 10\ \text{mg}$ kalır."
+/>
+
+<NumericQuestion
+  question="Bir radyoaktif maddenin bozunma sabiti $\lambda = 0{,}0693\ \text{gün}^{-1}$ ise yarı ömrü ($t_{1/2}$) kaç gündür? ($\ln 2 \approx 0{,}693$)"
+  answer={10}
+  tolerance={0.1}
+  unit="gün"
+  hint="$t_{1/2} = 0{,}693 / \lambda$ formülünü kullan."
+  explanation="$t_{1/2} = 0{,}693 / 0{,}0693 = 10\ \text{gün}$."
+/>
+
+## Özet
+
+- Radyoaktif bozunma **1. dereceden** kinetiğe uyar; yarı ömür $t_{1/2} = 0{,}693 / \lambda$ başlangıç kütlesinden ve sıcaklıktan bağımsızdır.
+- $n = t / t_{1/2}$ yarı ömür sonunda kalan miktar $N(t) = N_0 (1/2)^n$ ile bulunur; sorularda "kalan" ile "bozunan" oranı birbirinden dikkatle ayır.
+- **Karbon-14 ($t_{1/2} = 5730\ \text{yıl}$)** organik arkeolojik örneklerin yaşını tayin ederken, $^{99m}\text{Tc}$ ve $^{131}\text{I}$ gibi kısa ömürlü izotoplar modern tıpta teşhis ve tedavide kullanılır.

@@ -1,0 +1,292 @@
+---
+// Kimyasal Potansiyel μ(T) ve Faz Kararlılığı (Katı / Sıvı / Gaz)
+---
+
+<ak-chempot class="widget">
+  <div class="widget-header">🌡️ Simülasyon: Kimyasal Potansiyel μ(T) ve Faz Kararlılığı</div>
+  <div class="widget-body">
+    <canvas aria-label="Sıcaklığa bağlı katı, sıvı ve gaz kimyasal potansiyel doğruları ve faz geçiş noktaları"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Sıcaklık T <output data-for="temp" data-unit="K"></output></label>
+        <input type="range" name="temp" min="200" max="450" step="1" value="300" />
+      </div>
+      <div class="control">
+        <label>Basınç (P)</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" data-p="0.5">⛰️ 0,5 atm</button>
+          <button type="button" class="btn-secondary is-active" data-p="1">🌊 1 atm</button>
+          <button type="button" class="btn-secondary" data-p="5">🍲 5 atm</button>
+        </div>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">T = <b data-r="t">300</b> K (<b data-r="tc">27</b> °C)</span>
+      <span class="readout">Kararlı Faz: <b data-r="phase">Sıvı 💧</b></span>
+      <span class="readout">T<sub>m</sub> = <b data-r="tm">273</b> K · T<sub>b</sub> = <b data-r="tb">373</b> K</span>
+      <span class="readout">En düşük μ = <b data-r="mu">-1,89</b> kJ/mol</span>
+    </div>
+    <p class="sim-note">Her fazın μ(<i>T</i>) doğrusunun eğimi −<i>S</i><sub>m</sub>'dir. <i>S</i><sub>m,gaz</sub> ≫ <i>S</i><sub>m,sıvı</sub> &gt; <i>S</i><sub>m,katı</sub> olduğundan gaz doğrusu en dik aşağı iner. Her sıcaklıkta <b>en düşük kimyasal potansiyele</b> sahip faz termodinamik olarak kararlıdır!</p>
+  </div>
+</ak-chempot>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  // Su benzeri referans model (kJ/mol ve K cinsinden):
+  // P = 1 atm iken Tm = 273 K, Tb = 373 K
+  const R_KJ = 8.3144626e-3;
+  const S_SOLID = 0.041;  // kJ/(mol·K)
+  const S_LIQ = 0.070;    // kJ/(mol·K)
+  const S_GAS = 0.189;    // kJ/(mol·K)
+
+  function muSolid(T: number, P: number): number {
+    // Katının molar hacmi küçük olduğundan basınç etkisi ihmal edilebilir düzeyde küçük
+    return -S_SOLID * (T - 273) + 0.002 * (P - 1);
+  }
+
+  function muLiquid(T: number, P: number): number {
+    return -S_LIQ * (T - 273) + 0.0018 * (P - 1);
+  }
+
+  function muGas(T: number, P: number): number {
+    // 1 atm'de T = 373 K'de sıvı ile kesişir: muLiquid(373, 1) = -7,0 kJ/mol
+    return -7.0 - S_GAS * (T - 373) + R_KJ * T * Math.log(P);
+  }
+
+  class AkChempot extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const pBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-p]'));
+
+      let P = 1.0;
+      const tempIn = bindRange(this, 'temp', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.50);
+
+      const syncP = () => {
+        pBtns.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.p) === P));
+      };
+
+      pBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          P = Number(btn.dataset.p);
+          syncP();
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const Tcur = tempIn();
+        const tMin = 200, tMax = 450;
+        const muMin = -22, muMax = 10;
+
+        const padL = 56, padR = 20, padT = 26, padB = 38;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const xOf = (t: number) => padL + ((t - tMin) / (tMax - tMin)) * plotW;
+        const yOf = (m: number) => padT + ((muMax - m) / (muMax - muMin)) * plotH;
+
+        // Kesişim sıcaklıkları Tm ve Tb (analitik)
+        const Tm = 273 + (0.0002 * (P - 1)) / (S_LIQ - S_SOLID);
+        // -S_LIQ*(T - 273) + 0.0018*(P-1) = -7.0 - S_GAS*(T - 373) + R_KJ*T*ln(P)
+        const rhsConst = -7.0 + S_GAS * 373 - S_LIQ * 273 - 0.0018 * (P - 1);
+        const Tb = rhsConst / (S_GAS - S_LIQ - R_KJ * Math.log(P));
+
+        // Grafik arka planı
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.fillRect(padL, padT, plotW, plotH);
+        ctx.strokeRect(padL, padT, plotW, plotH);
+
+        // Kararlı faz bölgeleri için hafif arka plan şeritleri
+        const xTm = Math.max(padL, Math.min(padL + plotW, xOf(Tm)));
+        const xTb = Math.max(padL, Math.min(padL + plotW, xOf(Tb)));
+
+        ctx.fillStyle = 'rgba(34, 139, 230, 0.08)';
+        ctx.fillRect(padL, padT, xTm - padL, plotH);
+        ctx.fillStyle = 'rgba(32, 201, 151, 0.08)';
+        ctx.fillRect(xTm, padT, Math.max(0, xTb - xTm), plotH);
+        ctx.fillStyle = 'rgba(247, 103, 7, 0.08)';
+        ctx.fillRect(xTb, padT, padL + plotW - xTb, plotH);
+
+        // Kırpma bölgesi (çizgiler taşmasın)
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padL, padT, plotW, plotH);
+        ctx.clip();
+
+        // Yatay 0 çizgisi
+        ctx.strokeStyle = c.border;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padL, yOf(0));
+        ctx.lineTo(padL + plotW, yOf(0));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Üç fazın μ(T) doğruları (ince, yarı saydam)
+        const drawCurve = (fn: (t: number) => number, color: string, width: number, alpha = 1) => {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          for (let t = tMin; t <= tMax; t += 2) {
+            const px = xOf(t), py = yOf(fn(t));
+            if (t === tMin) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        const colSolid = '#228be6';
+        const colLiq = '#12b886';
+        const colGas = '#f76707';
+
+        drawCurve((t) => muSolid(t, P), colSolid, 1.8, 0.45);
+        drawCurve((t) => muLiquid(t, P), colLiq, 1.8, 0.45);
+        drawCurve((t) => muGas(t, P), colGas, 1.8, 0.45);
+
+        // En düşük μ (kararlı faz zarfı) — kalın vurgu
+        for (let t = tMin; t < tMax; t += 2) {
+          const t2 = t + 2;
+          const tm = t + 1;
+          const ms = muSolid(tm, P), ml = muLiquid(tm, P), mg = muGas(tm, P);
+          let col = colSolid, fn = (x: number) => muSolid(x, P);
+          if (ml <= ms && ml <= mg) { col = colLiq; fn = (x: number) => muLiquid(x, P); }
+          if (mg <= ms && mg <= ml) { col = colGas; fn = (x: number) => muGas(x, P); }
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(xOf(t), yOf(fn(t)));
+          ctx.lineTo(xOf(t2), yOf(fn(t2)));
+          ctx.stroke();
+        }
+
+        // Tm ve Tb kesişim noktaları ve dikey kesikli çizgiler
+        const markTransition = (Ttr: number, muVal: number, label: string) => {
+          if (Ttr < tMin || Ttr > tMax) return;
+          const tx = xOf(Ttr), ty = yOf(muVal);
+          ctx.strokeStyle = c.muted;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(tx, padT + plotH);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = c.text;
+          ctx.beginPath();
+          ctx.arc(tx, ty, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(label, tx, ty - 7);
+        };
+
+        markTransition(Tm, muSolid(Tm, P), `Tₘ (${Math.round(Tm)} K)`);
+        markTransition(Tb, muLiquid(Tb, P), `T_b (${Math.round(Tb)} K)`);
+
+        // Seçili sıcaklık imleci
+        const msCur = muSolid(Tcur, P), mlCur = muLiquid(Tcur, P), mgCur = muGas(Tcur, P);
+        const minMu = Math.min(msCur, mlCur, mgCur);
+        const curPhase = minMu === msCur ? 'Katı 🧊' : minMu === mlCur ? 'Sıvı 💧' : 'Gaz 💨';
+        const curColor = minMu === msCur ? colSolid : minMu === mlCur ? colLiq : colGas;
+
+        const cx = xOf(Tcur), cy = yOf(minMu);
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(cx, padT);
+        ctx.lineTo(cx, padT + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = curColor;
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+
+        // Faz etiketleri (üst şerit)
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = colSolid;
+        ctx.fillText('KATI', (padL + xTm) / 2, padT + 6);
+        ctx.fillStyle = colLiq;
+        if (xTb - xTm > 36) ctx.fillText('SIVI', (xTm + xTb) / 2, padT + 6);
+        ctx.fillStyle = colGas;
+        if (padL + plotW - xTb > 30) ctx.fillText('GAZ', (xTb + padL + plotW) / 2, padT + 6);
+
+        // X ekseni sıcaklık değerleri
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let t = 200; t <= 450; t += 50) {
+          ctx.fillText(`${t} K`, xOf(t), padT + plotH + 6);
+        }
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText('Sıcaklık T (K)', padL + plotW / 2, H - 14);
+
+        // Y ekseni etiketi
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.font = '10px system-ui, sans-serif';
+        for (let m = -20; m <= 10; m += 10) {
+          ctx.fillText(String(m), padL - 6, yOf(m));
+        }
+        ctx.save();
+        ctx.translate(14, padT + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText('μ (kJ/mol)', 0, 0);
+        ctx.restore();
+
+        // Canlı okumalar
+        out('t').textContent = String(Math.round(Tcur));
+        out('tc').textContent = String(Math.round(Tcur - 273));
+        out('phase').textContent = curPhase;
+        out('tm').textContent = String(Math.round(Tm));
+        out('tb').textContent = String(Math.round(Tb));
+        out('mu').textContent = fmt(minMu, 2);
+      };
+
+      syncP();
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.50); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-chempot')) customElements.define('ak-chempot', AkChempot);
+</script>
+
+<style>
+  ak-chempot { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .is-active {
+    background: var(--primary) !important;
+    color: #fff !important;
+    border-color: var(--primary) !important;
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

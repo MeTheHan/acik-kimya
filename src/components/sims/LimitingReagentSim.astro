@@ -1,0 +1,86 @@
+---
+// Sınırlayıcı Bileşen ve Artan Madde: 2 H2 + O2 -> 2 H2O
+---
+
+<ak-limit class="widget">
+  <div class="widget-header">🔬 Simülasyon: Sınırlayıcı Bileşen (2 H₂ + O₂ → 2 H₂O)</div>
+  <div class="widget-body">
+    <canvas aria-label="Başlangıç H2 ve O2 mollerine göre oluşan H2O ve artan madde grafiği"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Başlangıç H₂ <output data-for="h2" data-unit="mol"></output></label>
+        <input type="range" name="h2" min="0" max="10" step="1" value="6" />
+      </div>
+      <div class="control">
+        <label>Başlangıç O₂ <output data-for="o2" data-unit="mol"></output></label>
+        <input type="range" name="o2" min="0" max="10" step="1" value="5" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Oluşan H₂O: <b data-r="prod">6</b> mol</span>
+      <span class="readout">Sınırlayıcı: <b data-r="lim">H₂</b></span>
+      <span class="readout">Artan Madde: <b data-r="exc">2 mol O₂</b></span>
+    </div>
+    <p class="sim-note">Tepkime her 2 mol H₂ için 1 mol O₂ tüketir. Hangi madde <b>önce biterse</b> tepkime orada durur — oluşan ürün miktarını her zaman <b>sınırlayıcı bileşen</b> belirler!</p>
+  </div>
+</ak-limit>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkLimit extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const hIn = bindRange(this, 'h2', () => draw(), 0);
+      const oIn = bindRange(this, 'o2', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.45);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const h0 = hIn(), o0 = oIn();
+        const rxn = Math.min(h0 / 2, o0); // mol tepkime
+        const prod = 2 * rxn;
+        const remH = h0 - 2 * rxn;
+        const remO = o0 - rxn;
+
+        const bars = [
+          { lbl: 'Oluşan H₂O', val: prod, col: '#0ca678' },
+          { lbl: 'Artan H₂', val: remH, col: '#1971c2' },
+          { lbl: 'Artan O₂', val: remO, col: '#e8590c' },
+        ];
+
+        const padX = 34, bot = H - 34, top = 28;
+        const cw = (W - 2 * padX) / 3;
+        bars.forEach((b, i) => {
+          const x = padX + i * cw + cw * 0.2;
+          const bw = cw * 0.6;
+          const bh = (b.val / 10) * (bot - top);
+          ctx.fillStyle = b.col;
+          ctx.beginPath(); ctx.roundRect(x, bot - bh, bw, Math.max(2, bh), [6, 6, 0, 0]); ctx.fill();
+          ctx.fillStyle = c.text; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(`${fmt(b.val, 1)} mol`, x + bw / 2, bot - bh - 8);
+          ctx.fillStyle = c.muted; ctx.font = 'bold 12px system-ui';
+          ctx.fillText(b.lbl, x + bw / 2, bot + 18);
+        });
+
+        out('prod').textContent = fmt(prod, 1);
+        out('lim').textContent = remH === 0 && remO === 0 ? 'Tam Verimli (İkisi de bitti!)' : remH === 0 ? 'H₂ (Önce bitti)' : 'O₂ (Önce bitti)';
+        out('exc').textContent = remH > 0 ? `${fmt(remH, 1)} mol H₂` : remO > 0 ? `${fmt(remO, 1)} mol O₂` : 'Artan yok (0)';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.45); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-limit')) customElements.define('ak-limit', AkLimit);
+</script>
+
+<style>
+  ak-limit { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

@@ -1,0 +1,142 @@
+---
+title: "Fonksiyonel Gruplar ve İzomeri: Aynı Atomlar, Bambaşka Maddeler"
+description: Organik bileşiklere kimliğini veren fonksiyonel gruplar, IUPAC adlandırma mantığı ile yapı ve cis-trans izomerisi.
+unit: organik-kimya
+order: 2
+duration: 16
+level: Orta
+objectives:
+  - Alkol, eter, aldehit, keton, karboksilik asit ve ester gibi temel fonksiyonel grupları tanımak
+  - Yapı izomerisi (zincir, konum, fonksiyonel grup) ile geometrik ($cis$-$trans$) izomeriyi ayırt etmek
+  - Aynı kapalı formüle sahip izomerlerin neden çok farklı kaynama noktalarına sahip olduğunu açıklamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import IsomerSim from '../../../components/sims/IsomerSim.astro';
+
+## Aynı harflerle bambaşka kelimeler: "KAR" ve "ARK"
+
+Türkçede **K, A, R** harflerini yan yana dizdiğinde "KAR" yazarsın; aynı üç harfin sırasını değiştirince "ARK" ya da "RAK" olur. Harfler tamamen aynı ama anlamları bambaşkadır! Organik kimyada da tam olarak aynı mucize yaşanır: elindeki $2$ karbon, $6$ hidrojen ve $1$ oksijen atomunu ($\text{C}_2\text{H}_6\text{O}$) bir şekilde bağlarsan kolonyanın içindeki sıvı **etanol** çıkar; oksijen atomunu iki karbonun tam ortasına koyarsan oda sıcaklığında uçup giden **dimetil eter** gazı elde edersin.
+
+İşte aynı kapalı formüle sahip olup atomların farklı bağlanmasıyla oluşan bu "anagram moleküllere" **izomer** denir. Bir organik molekülün nasıl kokacağını, suda çözünüp çözünmeyeceğini ve hangi tepkimelere gireceğini belirleyen asıl aktör ise hidrokarbon iskeletine takılı olan **fonksiyonel gruptur**.
+
+## Fonksiyonel gruplar: Molekülün "kişilik kartı"
+
+Hidrokarbon zinciri (alkan iskeleti) bir telefonun sade kasası gibidir; oldukça tepkisiz ve sakindir. Bu iskelete $-\text{OH}$, $-\text{COOH}$ veya $-\text{NH}_2$ gibi bir **fonksiyonel grup** eklediğinde, telefona bambaşka uygulamalar yüklemiş gibi molekülün tüm kimyasal davranışını değiştirirsin.
+
+| Bileşik Sınıfı | Fonksiyonel Grup | Genel Gösterim | IUPAC Eki | Örnek Bileşik | Fonksiyonel Grup İzomeri |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **Alkol** | Hidroksil ($-\text{OH}$) | $\text{R}-\text{OH}$ | **-ol** | Etanol ($\text{CH}_3\text{CH}_2\text{OH}$) | Eter |
+| **Eter** | Oksi ($-\text{O}-$) | $\text{R}-\text{O}-\text{R}'$ | alkoksi alkan | Dimetil eter ($\text{CH}_3\text{OCH}_3$) | Alkol |
+| **Aldehit** | Karbonil (uçta) | $\text{R}-\text{CHO}$ | **-al** | Propanal ($\text{CH}_3\text{CH}_2\text{CHO}$) | Keton |
+| **Keton** | Karbonil (ortada) | $\text{R}-\text{CO}-\text{R}'$ | **-on** | Propanon / Aseton ($\text{CH}_3\text{COCH}_3$) | Aldehit |
+| **Karboksilik Asit** | Karboksil ($-\text{COOH}$) | $\text{R}-\text{COOH}$ | **-oik asit** | Etanoik asit (Sirke asidi) | Ester |
+| **Ester** | Ester ($-\text{COO}-$) | $\text{R}-\text{COOR}'$ | **-oat** | Metil metanoat ($\text{HCOOCH}_3$) | Karboksilik asit |
+
+Bu tablodaki son sütun sınavlarda altın değerindedir! Aynı karbon sayısına sahip **alkol–eter**, **aldehit–keton** ve **karboksilik asit–ester** çiftleri birbirinin **fonksiyonel grup izomeridir**.
+
+## İzomeri türleri: Yapı izomerisi ve Cis–Trans izomerisi
+
+İzomerleri iki büyük ana dala ayırırız:
+
+1. **Yapı (Konstitüsyonel) İzomerisi:** Atomların birbirine bağlanma sırası farklıdır. Üç alt türü vardır:
+   - *Zincir izomerisi:* Düz zincir vs. dallanmış zincir (ör. $n$-bütan ve izobütan, ikisi de $\text{C}_4\text{H}_{10}$).
+   - *Konum izomerisi:* Fonksiyonel grubun veya çoklu bağın yeri farklıdır (ör. 1-propanol ve 2-propanol).
+   - *Fonksiyonel grup izomerisi:* Bambaşka ailelere aittirler (ör. etanol ve dimetil eter).
+2. **Geometrik ($cis$–$trans$) İzomeri:** İkili bağ ($\text{C}=\text{C}$) etrafında $\pi$ bağı nedeniyle serbest dönme kilitlidir! Bu yüzden ikili bağ karbonlarına bağlı aynı gruplar düzlemin **aynı tarafındaysa $cis$**, **çapraz (karşı) taraflarındaysa $trans$** izomer oluşur.
+
+<Callout type="formul" title="Cis–Trans İzomerisi Şartı ve Eşleşen Kapalı Formüller">
+Bir alkende $cis$–$trans$ izomerisi oluşabilmesi için **ikili bağ yapan her bir karbonda iki farklı grup** bulunmalıdır:
+$$
+\text{A}\neq\text{B} \quad\text{ve}\quad \text{C}\neq\text{D} \qquad \text{için} \qquad \text{A}(\text{B})\text{C}=\text{C}(\text{C})\text{D}
+$$
+**Kritik Fonksiyonel İzomer Eşleşmeleri:**
+- Alkol $\leftrightarrow$ Eter: $\text{C}_n\text{H}_{2n+2}\text{O}$ ($n \ge 2$)
+- Aldehit $\leftrightarrow$ Keton: $\text{C}_n\text{H}_{2n}\text{O}$ ($n \ge 3$)
+- Karboksilik asit $\leftrightarrow$ Ester: $\text{C}_n\text{H}_{2n}\text{O}_2$ ($n \ge 2$)
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Her ikili bağ cis–trans yapar mı?">
+Hayır! Örneğin **1-büten** ($\text{CH}_2=\text{CH}-\text{CH}_2\text{CH}_3$) molekülünde ilk karbona **iki özdeş $-\text{H}$ atomu** bağlıdır; bu iki hidrojeni yer değiştirsen de tamamen aynı molekülü elde edersin. Dolayısıyla 1-bütende $cis$–$trans$ izomerisi **yoktur**! Ancak **2-büten** ($\text{CH}_3-\text{CH}=\text{CH}-\text{CH}_3$) molekülünde her iki ikili bağ karbonunda da bir $-\text{H}$ ve bir $-\text{CH}_3$ grubu bulunduğu için $cis$-2-büten ve $trans$-2-büten izomerleri oluşur.
+</Callout>
+
+## Simülasyonla keşfet: $\text{C}_2\text{H}_6\text{O}$'nun iki zıt yüzü
+
+1. Başlangıçtaki **Etanol ($\text{CH}_3-\text{CH}_2-\text{OH}$)** düğmesi seçiliyken fonksiyonel grubun **Alkol ($-\text{OH}$)** ve kaynama noktasının **$+78\ ^\circ\text{C}$** (oda sıcaklığında sıvı) olduğunu incele.
+2. Şimdi **Dimetil Eter ($\text{CH}_3-\text{O}-\text{CH}_3$)** düğmesine tıkla: kapalı formülün hâlâ tam olarak **$\text{C}_2\text{H}_6\text{O}$** kaldığını, ama oksijenin ortaya geçmesiyle fonksiyonel grubun **Eter ($-\text{O}-$)** olduğunu gör.
+3. İki izomerin kaynama noktası farkına ($+78\ ^\circ\text{C}$ vs. $-24\ ^\circ\text{C}$, yani tam **$102\ ^\circ\text{C}$**!) dikkat et: neden sadece bir atomun yeri değişince madde sıvıdan gaza dönüştü?
+
+<IsomerSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Etanolde hidrojen atomu doğrudan oksijene bağlı olduğu için ($-\text{O}-\text{H}$) moleküller arasında güçlü **hidrojen bağları** kurulur ve kaynama noktası $+78\ ^\circ\text{C}$'ye fırlar. Dimetil eterde ise oksijen sadece karbonlara bağlıdır; kendi molekülleri arasında hidrojen bağı **yapamadığı** (yalnızca zayıf dipol–dipol etkileşimi kurduğu) için $-24\ ^\circ\text{C}$'de kaynar!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Optik İzomeri (Kiralite ve Enantiyomerler)">
+Bir $sp^3$ karbon atomuna **dört farklı grup** bağlıysa o merkeze **kiral (asimetrik) karbon** denir. Kiral moleküllerin ayna görüntüleri üst üste çakışmaz — tıpkı sağ elinle sol elin gibi! Bu çiftlere **enantiyomer** denir; kaynama noktaları ve yoğunlukları özdeştir ama polarize ışığı zıt yönlere çevirirler ve biyolojik reseptörlerle tamamen farklı etkileşirler (örneğin $(R)$-limonen portakal, $(S)$-limonen limon kokar).
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Kapalı formülden fonksiyonel grup izomeri yazmak">
+Kapalı formülü $\text{C}_3\text{H}_6\text{O}$ olan bir aldehit ve bir keton izomerinin yarı açık formüllerini ve IUPAC adlarını yaz.
+
+<Fragment slot="cozum">
+Genel formül $\text{C}_n\text{H}_{2n}\text{O}$ ($n = 3$) olduğu için bu molekül bir **aldehit** veya **keton** olabilir:
+1. **Aldehit izomeri:** Karbonil grubu ($-\text{CHO}$) zincirin ucundadır:
+$$
+\text{CH}_3-\text{CH}_2-\text{CHO} \quad \longrightarrow \quad \textbf{Propanal}
+$$
+2. **Keton izomeri:** Karbonil grubu ($-\text{CO}-$) iki karbonun arasındadır:
+$$
+\text{CH}_3-\text{CO}-\text{CH}_3 \quad \longrightarrow \quad \textbf{Propanon (Aseton)}
+$$
+
+**Kontrol:** Her ikisinde de $3\text{ C}$, $6\text{ H}$, $1\text{ O}$ vardır ($\text{C}_3\text{H}_6\text{O}$) ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Hangi bileşiklerin izomeri YOKTUR?">
+Aşağıdaki bileşiklerden hangisinin **fonksiyonel grup izomeri** yazılamaz?
+A) Etanol ($\text{C}_2\text{H}_5\text{OH}$) · B) Propanal ($\text{C}_2\text{H}_5\text{CHO}$) · C) Metanoik asit ($\text{HCOOH}$) · D) Etanoik asit ($\text{CH}_3\text{COOH}$)
+
+<Fragment slot="cozum">
+Her seçeneğin en küçük fonksiyonel grup izomerini kurmayı deneyelim:
+- **A) Etanol ($\text{C}_2\text{H}_6\text{O}$):** $2$ karbonlu eter olan dimetil eter ($\text{CH}_3\text{OCH}_3$) yazılabilir.
+- **B) Propanal ($\text{C}_3\text{H}_6\text{O}$):** En küçük keton $3$ karbonludur (propanon, $\text{CH}_3\text{COCH}_3$), yazılabilir.
+- **D) Etanoik asit ($\text{C}_2\text{H}_4\text{O}_2$):** En küçük ester $2$ karbonludur (metil metanoat, $\text{HCOOCH}_3$), yazılabilir.
+- **C) Metanoik asit ($\text{HCOOH}$, $1$ karbonlu):** Bir ester ($\text{R}-\text{COO}-\text{R}'$) oluşturabilmek için oksijenin diğer tarafında en az $1$ karbonluk $\text{R}'$ grubu şarttır; yani esterler en az **$2$ karbonlu** başlar! Bu yüzden $1$ karbonlu metanoik asidin ester izomeri **yoktur**.
+
+**Kontrol:** Benzer biçimde metanolün ($1\text{ C}$) eter izomeri, metanal ve etanalin ($1\text{ C}$ ve $2\text{ C}$) ise keton izomeri yoktur ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki bileşiklerden hangisinde $cis$–$trans$ (geometrik) izomeri gözlenir?"
+  options={["Eten (CH₂=CH₂)", "Propen (CH₂=CH–CH₃)", "2-büten (CH₃–CH=CH–CH₃)", "2-metilpropen (CH₂=C(CH₃)₂)"]}
+  answer={2}
+  explanation="2-büten molekülünde ikili bağ yapan her iki karbonda da iki farklı grup (–H ve –CH₃) bulunur. Diğer üç seçenekte ikili bağ karbonlarından en az birinde iki özdeş –H atomu vardır."
+/>
+
+<NumericQuestion
+  question="Pentan ($\text{C}_5\text{H}_{12}$) molekülünün kaç farklı açık zincirli yapı izomeri vardır?"
+  answer={3}
+  unit="izomer"
+  hint="$n$-pentan (düz zincir), izopentan (2-metilbütan) ve neopentan (2,2-dimetilpropan) yapılarını say."
+  explanation="C₅H₁₂ için tam 3 yapı izomeri vardır: n-pentan, 2-metilbütan ve 2,2-dimetilpropan."
+/>
+
+<NumericQuestion
+  question="Etanol ($+78\ ^\circ\text{C}$) ile fonksiyonel grup izomeri olan dimetil eterin ($-24\ ^\circ\text{C}$) kaynama noktaları arasındaki fark kaç $^\circ\text{C}$'dir?"
+  answer={102}
+  unit="°C"
+  hint="$\Delta T = 78 - (-24)$"
+  explanation="$78 - (-24) = 102\ ^\circ\text{C}$ fark tamamen etanoldeki hidrojen bağlarından kaynaklanır."
+/>
+
+## Özet
+
+- **Fonksiyonel gruplar** ($-\text{OH}$, $-\text{O}-$, $-\text{CHO}$, $-\text{CO}-$, $-\text{COOH}$, $-\text{COO}-$) organik bileşiklerin fiziksel ve kimyasal kimliğini belirler.
+- Aynı kapalı formüle sahip farklı bileşiklere **izomer** denir: alkol–eter, aldehit–keton ve karboksilik asit–ester çiftleri temel fonksiyonel grup izomerleridir.
+- **$cis$–$trans$ izomerisi** yalnızca $\text{C}=\text{C}$ ikili bağındaki her iki karbonun da iki farklı grup taşıması durumunda oluşur.

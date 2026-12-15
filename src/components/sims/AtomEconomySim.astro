@@ -1,0 +1,222 @@
+---
+// Yeşil Kimya: Atom Ekonomisi (%AE) ve Sheldon E-Faktörü Laboratuvarı
+---
+
+<ak-atomecon class="widget">
+  <div class="widget-header">♻️ Simülasyon: Yeşil Kimya — Atom Ekonomisi ve E-Faktörü Laboratuvarı</div>
+  <div class="widget-body">
+    <canvas aria-label="Endüstriyel sentezlerin atom ekonomisi ve atık oranı karşılaştırması"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-rxn="eo-green">Etilen Oksit Katılma (%100)</button>
+        <button type="button" class="btn-secondary" data-rxn="ibu-bhc">İbuprofen BHC Yeşil (%77)</button>
+        <button type="button" class="btn-secondary" data-rxn="ibu-boots">İbuprofen Eski Boots (%40)</button>
+        <button type="button" class="btn-secondary" data-rxn="eo-chlor">Klorohidrin Eski Yöntem (%25)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Atom Ekonomisi: <b data-r="ae">%100,0</b></span>
+      <span class="readout">E-Faktörü (Stokiyometrik): <b data-r="ef">0,00 kg atık / kg ürün</b></span>
+      <span class="readout">Süreç: <b data-r="st">1 basamak · Mükemmel 🌿</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Katılma tepkimelerinde giren tüm atomlar istenen ürüne dönüşür; teorik Atom Ekonomisi %100, stokiyometrik E-Faktörü ise 0’dır!</p>
+  </div>
+</ak-atomecon>
+
+<script>
+  import { fitCanvas, fmt, themeColors } from '../../scripts/canvas';
+
+  type RxnKey = 'eo-green' | 'ibu-bhc' | 'ibu-boots' | 'eo-chlor';
+
+  interface RxnData {
+    title: string;
+    eq: string;
+    productMass: number;
+    totalMass: number;
+    steps: string;
+    rating: string;
+    note: string;
+  }
+
+  const RXNS: Record<RxnKey, RxnData> = {
+    'eo-green': {
+      title: 'Etilen Oksit — Katalitik Oksidasyon (Katılma)',
+      eq: 'C₂H₄ (28) + ½ O₂ (16) → C₂H₄O (44)   [Ag katalizör]',
+      productMass: 44,
+      totalMass: 44,
+      steps: '1 basamak · Mükemmel 🌿',
+      rating: '#2f9e44',
+      note: 'Katılma tepkimelerinde giren tüm atomlar istenen ürüne dönüşür; teorik Atom Ekonomisi %100, stokiyometrik E-Faktörü ise 0’dır!',
+    },
+    'ibu-bhc': {
+      title: 'İbuprofen — BHC Yeşil Sentezi (1992, Ödüllü)',
+      eq: 'İzobütilbenzen + Ac₂O + H₂ + CO → İbuprofen (206) + CH₃COOH (60)',
+      productMass: 206,
+      totalMass: 266,
+      steps: '3 basamak · Yeşil Sentez 🟢',
+      rating: '#37b24d',
+      note: 'BHC süreci 6 basamağı 3 katalitik basamağa indirerek Atom Ekonomisini %40’tan %77,4’e çıkardı; yan ürün asetik asit bile geri kazanılırsa verimlilik %99’a yaklaşır!',
+    },
+    'ibu-boots': {
+      title: 'İbuprofen — Eski Boots Yöntemi (1960’lar)',
+      eq: '6 basamaklı klasik sentez → İbuprofen (206) + 308,5 g/mol atık tuzlar',
+      productMass: 206,
+      totalMass: 514.5,
+      steps: '6 basamak · Yüksek Atık 🟡',
+      rating: '#f59f00',
+      note: 'Eski Boots sentezinde giren atomların %60’ı istenmeyen atık tuzlara dönüşüyordu; her 1 kg ilaç için yalnızca stokiyometrik olarak 1,5 kg atık üretiliyordu.',
+    },
+    'eo-chlor': {
+      title: 'Etilen Oksit — Eski Klorohidrin Yöntemi',
+      eq: 'C₂H₄ (28) + Cl₂ (71) + Ca(OH)₂ (74) → C₂H₄O (44) + CaCl₂ (111) + H₂O (18)',
+      productMass: 44,
+      totalMass: 173,
+      steps: '2 basamak · Kötü Atık Yükü 🔴',
+      rating: '#e03131',
+      note: 'Klorohidrin yönteminde kütlenin yaklaşık %75’i CaCl₂ ve su olarak çöpe gider; 1 kg ürün için neredeyse 3 kg atık oluşur ve zehirli Cl₂ gazı gerekir.',
+    },
+  };
+
+  class AkAtomEcon extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cv = fitCanvas(canvas, 0.50);
+      let current: RxnKey = 'eo-green';
+
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-rxn]');
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const r = RXNS[current];
+        const ae = (r.productMass / r.totalMass) * 100;
+        const wasteMass = r.totalMass - r.productMass;
+        const eFactor = wasteMass / r.productMass;
+
+        out('ae').textContent = `%${fmt(ae, 1)}`;
+        out('ef').textContent = `${fmt(eFactor, 2)} kg atık / kg ürün`;
+        out('st').textContent = r.steps;
+        out('note').textContent = r.note;
+
+        const pad = 20;
+        const barW = W - 2 * pad;
+
+        // Başlık ve tepkime denklemi
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(r.title, pad, 24);
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(r.eq, pad, 44);
+
+        // 1. Çubuk: Atom Ekonomisi (İstenen Ürün vs Atık Yan Ürün)
+        const bar1Y = H * 0.28;
+        const barH = 38;
+        const prodW = (ae / 100) * barW;
+        const wasteW = barW - prodW;
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText(`KÜTLE DAĞILIMI (Toplam Giren = ${fmt(r.totalMass, 1)} g/mol)`, pad, bar1Y - 8);
+
+        // İstenen ürün bloğu (yeşil)
+        ctx.fillStyle = '#2f9e44';
+        ctx.fillRect(pad, bar1Y, prodW, barH);
+
+        // Atık bloğu (kırmızı/gri)
+        if (wasteW > 0.5) {
+          ctx.fillStyle = '#e03131';
+          ctx.fillRect(pad + prodW, bar1Y, wasteW, barH);
+        }
+
+        // Çerçeve
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(pad, bar1Y, barW, barH);
+
+        // Çubuk içi etiketler
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        if (prodW > 70) {
+          ctx.fillText(`Ürün: %${fmt(ae, 1)} (${fmt(r.productMass, 0)} g)`, pad + prodW / 2, bar1Y + 23);
+        }
+        if (wasteW > 70) {
+          ctx.fillText(`Atık: %${fmt(100 - ae, 1)} (${fmt(wasteMass, 1)} g)`, pad + prodW + wasteW / 2, bar1Y + 23);
+        }
+
+        // 2. Çubuk: 1 kg Ürün Başına Atık (E-Faktörü ölçeği, max 3,5 kg)
+        const bar2Y = H * 0.68;
+        const eBarH = 26;
+        const maxE = 3.5;
+        const eFillW = Math.min(barW, (eFactor / maxE) * barW);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('SHELDON E-FAKTÖRÜ (1 kg İstenen Ürün Başına Üretilen Atık Kütlesi)', pad, bar2Y - 8);
+
+        // Arka plan
+        ctx.fillStyle = c.surface;
+        ctx.fillRect(pad, bar2Y, barW, eBarH);
+
+        // Doluluk
+        ctx.fillStyle = eFactor < 0.5 ? '#2f9e44' : eFactor < 1.8 ? '#f59f00' : '#e03131';
+        ctx.fillRect(pad, bar2Y, Math.max(4, eFillW), eBarH);
+
+        ctx.strokeStyle = c.border;
+        ctx.strokeRect(pad, bar2Y, barW, eBarH);
+
+        // Değer etiketi
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        const labelX = Math.min(pad + barW - 8, Math.max(pad + 10, pad + eFillW + 8));
+        ctx.textAlign = eFillW > barW * 0.72 ? 'right' : 'left';
+        if (eFillW > barW * 0.72) ctx.fillStyle = '#fff';
+        ctx.fillText(`E = ${fmt(eFactor, 2)} kg atık / kg ürün`, labelX, bar2Y + 17);
+
+        // Ölçek işaretleri
+        ctx.fillStyle = c.muted;
+        ctx.font = '10px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('0 (İdeal / Sıfır Atık)', pad, bar2Y + eBarH + 15);
+        ctx.textAlign = 'right';
+        ctx.fillText('3,5+ (Ağır Atık Yükü)', pad + barW, bar2Y + eBarH + 15);
+      };
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          current = b.dataset.rxn as RxnKey;
+          btns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      new ResizeObserver(() => {
+        cv = fitCanvas(canvas, 0.50);
+        draw();
+      }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-atomecon')) customElements.define('ak-atomecon', AkAtomEcon);
+</script>
+
+<style>
+  ak-atomecon { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

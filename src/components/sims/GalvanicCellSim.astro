@@ -1,0 +1,109 @@
+---
+// Galvanik Pil (Daniell Pili): Zn–Cu, Anot, Katot, Tuz Köprüsü ve E°_pil
+---
+
+<ak-cell class="widget">
+  <div class="widget-header">🔋 Simülasyon: Galvanik Pil (Anot → Katot Elektron Akışı & E°_pil)</div>
+  <div class="widget-body">
+    <canvas aria-label="İki yarı hücre, tuz köprüsü ve voltmetre içeren galvanik pil şeması"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-primary" data-pair="zncu">Zn | Cu (+1,10 V)</button>
+        <button type="button" class="btn-secondary" data-pair="mgcu">Mg | Cu (+2,71 V)</button>
+        <button type="button" class="btn-secondary" data-pair="cuag">Cu | Ag (+0,46 V)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Anot (Yükseltgenme): <b data-r="an">Zn (−0,76 V)</b></span>
+      <span class="readout">Katot (İndirgenme): <b data-r="cat">Cu (+0,34 V)</b></span>
+      <span class="readout">Pil Potansiyeli E° = <b data-r="v">+1,10 V</b></span>
+    </div>
+    <p class="sim-note"><b>KİMYA Kuralı:</b> <b>K</b>atotta <b>İ</b>ndirgenme, <b>A</b>notta <b>Y</b>ükseltgenme olur! Elektronlar dış devrede daima <b>Anottan Katoda</b> akar; tuz köprüsünde anyonlar anoda, katyonlar katoda geçerek yük dengesini korur.</p>
+  </div>
+</ak-cell>
+
+<script>
+  import { fitCanvas, fmt, themeColors } from '../../scripts/canvas';
+
+  const PAIRS: Record<string, { an: string; ea: number; cat: string; ec: number }> = {
+    zncu: { an: 'Zn', ea: -0.76, cat: 'Cu', ec: 0.34 },
+    mgcu: { an: 'Mg', ea: -2.37, cat: 'Cu', ec: 0.34 },
+    cuag: { an: 'Cu', ea: 0.34, cat: 'Ag', ec: 0.80 },
+  };
+
+  class AkCell extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cur = 'zncu';
+      let cv = fitCanvas(canvas, 0.46);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-pair]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = b.dataset.pair!;
+          this.querySelectorAll('[data-pair]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const p = PAIRS[cur];
+        const E = p.ec - p.ea;
+        const lx = W * 0.26, rx = W * 0.74, by = H * 0.45, bw = W * 0.28, bh = H * 0.44;
+
+        // İki beher
+        ctx.fillStyle = 'rgba(25, 113, 194, 0.18)';
+        ctx.fillRect(lx - bw / 2, by + 16, bw, bh - 16);
+        ctx.fillStyle = 'rgba(12, 166, 120, 0.2)';
+        ctx.fillRect(rx - bw / 2, by + 16, bw, bh - 16);
+        ctx.strokeStyle = c.text; ctx.lineWidth = 2;
+        ctx.strokeRect(lx - bw / 2, by, bw, bh);
+        ctx.strokeRect(rx - bw / 2, by, bw, bh);
+
+        // Elektrotlar
+        ctx.fillStyle = '#495057'; ctx.fillRect(lx - 10, by - 14, 20, bh * 0.78);
+        ctx.fillStyle = '#d9480f'; ctx.fillRect(rx - 10, by - 14, 20, bh * 0.78);
+
+        // Dış devre + Voltmetre
+        ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(lx, by - 14); ctx.lineTo(lx, 28); ctx.lineTo(rx, 28); ctx.lineTo(rx, by - 14); ctx.stroke();
+
+        ctx.fillStyle = c.surface; ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(W / 2, 28, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0ca678'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(`+${fmt(E, 2)}V`, W / 2, 32);
+
+        // Tuz köprüsü
+        ctx.strokeStyle = '#f08c00'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(lx + bw * 0.28, by + 36); ctx.lineTo(lx + bw * 0.28, by - 6); ctx.lineTo(rx - bw * 0.28, by - 6); ctx.lineTo(rx - bw * 0.28, by + 36); ctx.stroke();
+
+        ctx.fillStyle = c.text; ctx.font = 'bold 12px system-ui';
+        ctx.fillText(`ANOT (−): ${p.an}`, lx, by + bh + 16);
+        ctx.fillText(`KATOT (+): ${p.cat}`, rx, by + bh + 16);
+        ctx.fillStyle = '#0ca678'; ctx.font = 'bold 11px system-ui';
+        ctx.fillText('e⁻ akışı →', W * 0.36, 20);
+        ctx.fillStyle = '#f08c00';
+        ctx.fillText('Tuz Köprüsü', W / 2, by - 14);
+
+        out('an').textContent = `${p.an} (${fmt(p.ea, 2)} V)`;
+        out('cat').textContent = `${p.cat} (+${fmt(p.ec, 2)} V)`;
+        out('v').textContent = `+${fmt(E, 2)} V`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.46); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-cell')) customElements.define('ak-cell', AkCell);
+</script>
+
+<style>
+  ak-cell { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

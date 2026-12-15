@@ -1,0 +1,251 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { units } from '../data/units';
+
+const cards = [
+  { u: 'atom-ve-periyodik-sistem', f: 'Bir elementin kimliğini hangi atom altı tanecik belirler?', b: 'PROTON SAYISI (Z)! Nötron değişirse izotop, elektron değişirse iyon oluşur.' },
+  { u: 'atom-ve-periyodik-sistem', f: 'Hund Kuralı neyi söyler?', b: 'Eş enerjili orbitallere (ör. 2p) elektronlar önce aynı spinle (↑) tek tek yerleşir, sonra zıt spinle (↓) eşleşir.' },
+  { u: 'atom-ve-periyodik-sistem', f: 'Aynı periyotta 5A (Azot) iyonlaşma enerjisi neden 6A (Oksijen)’den büyüktür?', b: '5A’nın p³ yarı dolu küresel simetri kararlılığı yüzünden elektron koparmak daha zordur (Üç Aşağı Beş Yukarı!).' },
+  { u: 'kimyasal-baglar', f: 'Katı sofra tuzu (NaCl) elektriği iletir mi?', b: 'HAYIR! İyonlar örgüde kilitlidir; ancak sulu çözeltisinde veya erimiş hâlinde iyonlar serbest kalıp elektriği iletir.' },
+  { u: 'kimyasal-baglar', f: 'CO₂ polar bağlar içerdiği hâlde molekül olarak neden apolardır?', b: '180° doğrusal (AX₂) tam simetrik olduğu için iki C=O bağ dipolü birbirini sıfırlar!' },
+  { u: 'kimyasal-baglar', f: 'Hidrojen bağı hangi elementlere doğrudan bağlı H atomları arasında oluşur?', b: 'Yalnızca F, O ve N (FON!) — bu yüzden H₂O, NH₃ ve HF beklenenden çok yüksekte kaynar.' },
+  { u: 'mol-ve-stokiyometri', f: '22,4 L/mol kuralı sıvı su için geçerli midir?', b: 'HAYIR! 22,4 L/mol yalnızca NŞA (0 °C, 1 atm) altındaki İDEAL GAZLAR için geçerlidir.' },
+  { u: 'mol-ve-stokiyometri', f: 'Tepkime denkleştirilirken alt indisler değiştirilebilir mi?', b: 'ASLA! Alt indisi değiştirirsen maddenin kimliği değişir (H₂O → H₂O₂); yalnızca ön katsayılar değiştirilir.' },
+  { u: 'mol-ve-stokiyometri', f: 'Sınırlayıcı bileşen nasıl bulunur?', b: 'Her girenin molünü kendi katsayısına böl (n/katsayı); en küçük oranı veren madde önce biter ve ürünü belirler!' },
+  { u: 'gazlar-ve-haller', f: 'İdeal Gaz Yasasında (PV = nRT) sıcaklık birimi ne olmalıdır?', b: 'HER ZAMAN KELVİN! T(K) = T(°C) + 273 (Santigrat 2 katına çıkınca basınç 2 katına çıkmaz!).' },
+  { u: 'gazlar-ve-haller', f: 'Aynı sıcaklıkta hafif gaz mı hızlı yayılır, ağır gaz mı?', b: 'HAFİF GAZ! Graham yasası: v₁/v₂ = √(M₂/M₁) — mol kütlesinin kareköküyle ters orantılıdır.' },
+  { u: 'gazlar-ve-haller', f: 'Kuru buz (katı CO₂) 1 atm’de neden erimeden doğrudan gaz olur?', b: 'CO₂’nin üçlü noktası 5,1 atm’dedir; 1 atm bunun altında kaldığı için sıvı faz oluşmaz, doğrudan süblimleşir!' },
+  { u: 'cozeltiler', f: 'Seyreltme sırasında hangi büyüklük değişmez?', b: 'Çözünen maddenin MOL SAYISI (n = M·V) değişmez; bu yüzden M₁V₁ = M₂V₂!' },
+  { u: 'cozeltiler', f: 'Sıcaklık artınca gazların sudaki çözünürlüğü nasıl değişir?', b: 'AZALIR! Çünkü gazların çözünmesi ekzotermiktir (sıcak gazozun gazı bu yüzden çabuk kaçar).' },
+  { u: 'cozeltiler', f: '1 m NaCl mi yoksa 1 m CaCl₂ mi suyun donma noktasını daha çok düşürür?', b: 'CaCl₂ (i = 3)! Koligatif özellikler toplam tanecik derişimine (i·m) bağlıdır.' },
+  { u: 'termokimya', f: 'Ekzotermik tepkimede ΔH’nin işareti nedir ve kabın sıcaklığı nasıl değişir?', b: 'ΔH < 0 (negatif)! Sistem dışarıya ısı verdiği için kabın/çözeltinin sıcaklığı ARTAR.' },
+  { u: 'termokimya', f: 'Bağ enerjilerinden ΔH hesaplanırken Ürün − Giren mi, Giren − Ürün mü yapılır?', b: 'GİREN (Kırılan) − ÜRÜN (Oluşan)! Oluşum entalpisinin tam tersi olduğuna dikkat et!' },
+  { u: 'termokimya', f: 'Hangi (ΔH, ΔS) işaretinde tepkime TÜM sıcaklıklarda kendiliğinden olur?', b: 'ΔH < 0 (ekzotermik) ve ΔS > 0 (entropi artışı) ⇒ ΔG = ΔH − TΔS her zaman negatiftir!' },
+  { u: 'tepkime-hizi', f: 'Katalizör tepkimenin ΔH’sini veya ürün miktarını değiştirir mi?', b: 'HAYIR! Sadece aktifleşme enerjisini (E_a) düşürerek aynı sonuca daha hızlı ulaşmayı sağlar.' },
+  { u: 'tepkime-hizi', f: 'Hız sabiti k’yi değiştiren 3 temel faktör nedir?', b: 'Sıcaklık, Katalizör ve Temas yüzeyi (TSK)! Derişim artışı k’yi DEĞİŞTİRMEZ.' },
+  { u: 'tepkime-hizi', f: 'Sıcaklık artışı ekzotermik tepkimelerin hızını azaltır mı?', b: 'ASLA! Sıcaklık artışı E_a’yı aşan molekül oranını artırarak istisnasız TÜM tepkimeleri hızlandırır.' },
+  { u: 'kimyasal-denge', f: 'Kimyasal denge sabiti K_c’yi değiştirebilen tek etki nedir?', b: 'YALNIZCA SICAKLIK! Derişim, basınç ve katalizör K_c’nin sayısal değerini değiştirmez.' },
+  { u: 'kimyasal-denge', f: 'Basınç artışı dengeyi hangi yöne kaydırır?', b: 'Gaz mol sayısının DAHA AZ olduğu tarafa (Le Chatelier İlkesi)!' },
+  { u: 'kimyasal-denge', f: 'Ortak iyon eklenmesi az çözünen bir tuzun çözünürlüğünü ve K_çç’sini nasıl etkiler?', b: 'Çözünürlüğü AZALTIR (denge katıya kayar), ancak sabit sıcaklıkta K_çç DEĞİŞMEZ!' },
+  { u: 'asit-baz-ph', f: 'pH değeri 4’ten 2’ye düştüğünde [H⁺] derişimi kaç kat artar?', b: '100 KAT! pH logaritmiktir: her 1 birim düşüş asitliği 10 kat artırır (10² = 100).' },
+  { u: 'asit-baz-ph', f: 'Tampon çözelti nedir ve insan kanında neden hayati önem taşır?', b: 'Zayıf asit + eşlenik bazından oluşur; dışarıdan asit/baz eklendiğinde pH’ı sabit tutar (kan pH ≈ 7,4).' },
+  { u: 'asit-baz-ph', f: 'Kuvvetli asit + kuvvetli baz titrasyonunda eşdeğerlik noktası pH’ı kaçtır?', b: '25 °C’de tam pH = 7 (nötr)! Çünkü oluşan tuz hidroliz olmaz.' },
+  { u: 'elektrokimya', f: 'KİMYA kısaltması galvanik pillerde neyi hatırlatır?', b: 'Katotta İndirgenme, Anotta Yükseltgenme! Elektronlar dış devrede daima Anot → Katot akar.' },
+  { u: 'elektrokimya', f: 'Yarı tepkime 2 ile çarpıldığında standart elektrot potansiyeli E° de 2 ile çarpılır mı?', b: 'ASLA! E° yoğun (intansif) bir özelliktir; tepkime katsayısı değişse de E° sabit kalır!' },
+  { u: 'elektrokimya', f: '1 Faraday kaç Coulomb ve kaç mol elektrondur?', b: '1 F ≈ 96 500 C = 1 mol elektron! Katotta biriken kütle: m = (Q · M_A) / (z · 96 500).' },
+  { u: 'organik-kimya', f: 'Alkan, alken ve alkin karbonlarının hibritleşme türleri sırasıyla nedir?', b: 'Alkan (tekli): sp³ (109,5°), Alken (ikili): sp² (120°), Alkin (üçlü): sp (180°)!' },
+  { u: 'organik-kimya', f: 'Etanol (C₂H₆O) neden izomeri Dimetil Eter’den 102 °C daha yüksekte kaynar?', b: 'Etanoldeki –OH grubu güçlü HİDROJEN BAĞI yapar; eterde hidrojen bağı yoktur.' },
+  { u: 'organik-kimya', f: 'Katılma polimerleşmesinde (ör. polietilen) hangi bağ açılır?', b: 'Alken monomerlerindeki zayıf π bağı açılır ve uç uca güçlü σ bağlarıyla dev zincir oluşur.' },
+  { u: 'kuantum-kimyasi', f: 'Hidrojen çizgi spektrumu neden kesikli (belirli renklerde) çizgilerden oluşur?', b: 'Elektronlar yalnızca belirli kuantumlu enerji düzeylerinde bulunabilir; geçişte tam ΔE enerjili foton yayar.' },
+  { u: 'kuantum-kimyasi', f: 'Lewis yapısı açıklayamazken MO teorisi O₂’nin paramanyetik olduğunu nasıl kanıtlar?', b: 'MO diyagramında O₂’nin iki π* karşıt-bağlayıcı orbitalinde 2 eşleşmemiş elektron bulunur!' },
+  { u: 'kuantum-kimyasi', f: 'Beer–Lambert yasasına (A = εbc) göre derişim 2 katına çıkarsa absorbans nasıl değişir?', b: '2 KATINA ÇIKAR! Seyreltik çözeltilerde absorbans derişimle tam doğru orantılıdır.' },
+  { u: 'kati-hal-kristaller', f: 'SC, BCC ve FCC birim hücrelerindeki net atom sayıları (Z) sırasıyla kaçtır?', b: 'SC = 1, BCC = 2, FCC = 4! Paketlenme verimleri de sırasıyla %52, %68 ve %74’tür.' },
+  { u: 'kati-hal-kristaller', f: 'Elmas elektriği iletmezken aynı elementten oluşan grafit neden iletir?', b: 'Elmas sp³ ile tüm elektronları bağda kilitler; grafit sp² tabakaları boyunca serbest delokalize π elektronlarına sahiptir.' },
+  { u: 'kati-hal-kristaller', f: 'Sıcaklık arttığında metallerin ve yarı iletkenlerin elektrik iletkenliği nasıl değişir?', b: 'TAM TERS! Metallerin iletkenliği AZALIR (örgü titreşimi artar), yarı iletkenlerin iletkenliği ARTAR (bant aralığını aşan e⁻ artar).' },
+  { u: 'nukleer-kimya', f: 'Bir çekirdek β⁻ (beta eksi) bozunması geçirirse proton sayısı Z ve kütle numarası A nasıl değişir?', b: 'Z 1 ARTAR, A DEĞİŞMEZ! Çünkü çekirdekteki bir nötron, bir protona ve bir elektrona (β⁻) dönüşür.' },
+  { u: 'nukleer-kimya', f: 'Radyoaktif yarı ömür (t₁/₂) sıcaklıktan, basınçtan veya kimyasal bağdan etkilenir mi?', b: 'ASLA! Nükleer bozunma çekirdek içi bir süreçtir; dış fiziksel veya kimyasal şartlar t₁/₂ değerini değiştirmez.' },
+  { u: 'nukleer-kimya', f: 'Hem ağır çekirdeklerin parçalanması (fisyon) hem hafiflerin birleşmesi (füzyon) nasıl enerji açığa çıkarır?', b: 'İkisi de nükleon başına bağlanma enerjisinin zirvesi olan ⁵⁶Fe’ye doğru ilerler ve kütle kaybı E = Δmc² ile enerjiye dönüşür!' },
+  { u: 'hidrokarbonlar-stereokimya', f: 'Markovnikov kuralının gerçek fiziksel nedeni nedir?', b: 'Zengin hidrojenli karbona H⁺ katıldığında daha kararlı (daha çok sübstitüe) KARBOKATYON ara ürünü oluşur!' },
+  { u: 'hidrokarbonlar-stereokimya', f: 'Bir çift enantiyomerin kaynama noktası ve yoğunluğu farklı mıdır?', b: 'HAYIR! Enantiyomerlerin tüm fiziksel özellikleri aynıdır; yalnızca düzlem polarize ışığı ZIT yönlere çevirirler ve kiral reseptörlerle farklı etkileşirler.' },
+  { u: 'hidrokarbonlar-stereokimya', f: 'Siklohekzanda büyük gruplar neden ekvatoryal konumu tercih eder?', b: 'Aksiyel konumda halkanın aynı yüzündeki hidrojenlerle 1,3-diaksiyel sterik çarpışma yaşanır; ekvatoryalde bu gerilim yoktur.' },
+  { u: 'organik-mekanizmalar', f: 'S_N2 tepkimesi neden 3° alkil halojenürlerde neredeyse hiç gerçekleşmez?', b: 'Arkadan saldırı (backside attack) 3 büyük alkil grubunun yarattığı STERİK ENGEL yüzünden tıkanır!' },
+  { u: 'organik-mekanizmalar', f: 'Küçük baz (EtO⁻) ile hacimli baz (t-BuO⁻) E2 tepkimesinde hangi alkenleri verir?', b: 'Küçük baz en kararlı ZAİTSEV alkenini, hacimli t-BuO⁻ ise en kolay ulaşılan uçtaki HOFMANN alkenini ana ürün yapar.' },
+  { u: 'organik-mekanizmalar', f: 'Birincil (1°) bir alkolü karboksilik asit yerine aldehitte durdurmak için hangi yükseltgen kullanılır?', b: 'Susuz ortamda PCC (Piridinyum klorokromat)! Sulu K₂Cr₂O₇ veya KMnO₄ doğrudan karboksilik aside kadar yükseltger.' },
+  { u: 'karbonil-aromatik', f: 'Aldehitler neden ketonlardan daha reaktiftir ve Tollens testi verir?', b: 'Hem sterik engeli azdır hem tek alkil grubu elektron ittiği için karbonil karbonu daha δ⁺ yüklüdür; ayrıca C–H bağı yükseltgenebilir.' },
+  { u: 'karbonil-aromatik', f: 'Karboksilik asitler neden alkollerden milyonlarca kat daha asidiktir?', b: 'Proton verince oluşan karboksilat iyonu (R–COO⁻) negatif yükü iki oksijen arasında REZONANSLA eşit paylaşır!' },
+  { u: 'karbonil-aromatik', f: 'Benzen 3 çift bağ içermesine rağmen neden alkenler gibi Br₂ ile katılma tepkimesi vermez?', b: 'Katılma aromatikliği (≈150 kJ/mol rezonans kararlılığını) bozar; benzen halkayı koruyan yer değiştirme (EAS) tepkimesini seçer.' },
+  { u: 'koordinasyon-kimyasi', f: 'Cisplatin ve Transplatin aynı formüle [Pt(NH₃)₂Cl₂] sahip olmasına rağmen neden sadece Cisplatin kanser ilacıdır?', b: 'Cisplatin’de iki Cl komşu (90°) olduğu için DNA’daki iki komşu guanin bazına bağlanıp DNA’yı bükebilir; Transplatin (180°) bunu yapamaz!' },
+  { u: 'koordinasyon-kimyasi', f: 'Kuvvetli alan ligandları (CN⁻, CO) oktahedral d-orbitallerinde ne yapar?', b: 'Büyük yarılma enerjisi (Δ_o > P) yaratır; elektronlar üst e_g düzeyine çıkmak yerine alttaki t₂g’de eşleşir (DÜŞÜK SPİN)!' },
+  { u: 'koordinasyon-kimyasi', f: 'EDTA zehirlenmelerde kurşun (Pb²⁺) iyonunu vücuttan nasıl temizler?', b: '6 dişli bir şelat ligandı olarak Pb²⁺’yi 6 noktadan kafes gibi sarar, yüksek entropi (ΔS > 0) ile suda çözünür zararsız kompleks kurar.' },
+  { u: 'analitik-enstrumantal', f: 'IR spektrumunda alkol (-OH) ile karbonil (C=O) pikleri birbirinden nasıl hemen ayrılır?', b: 'Alkol -OH piki 3200–3550 cm⁻¹’de GENİŞ ve yuvarlak (H-bağı!); C=O piki 1700–1750 cm⁻¹’de KESKİN ve bıçak gibidir.' },
+  { u: 'analitik-enstrumantal', f: '¹H NMR’daki (n + 1) kuralı neyi söyler?', b: 'Bir protonun sinyali, komşu karbonlardaki eşdeğer olmayan n adet proton yüzünden (n + 1) alt pike yarılır (ör. komşuda 2 H → üçlü / triplet).' },
+  { u: 'analitik-enstrumantal', f: 'Polar silika TLC plakasında apolar bileşik mi yoksa polar bileşik mi daha yükseğe (büyük R_f) yürür?', b: 'APOLAR BİLEŞİK! Polar bileşik polar silika sabit faza sıkıca yapışır (küçük R_f), apolar bileşik hareketli fazla hızla ilerler.' },
+  { u: 'biyokimya', f: 'Bir amino asidin izoelektrik noktasında (pH = pI) net elektrik yükü nedir?', b: 'SIFIR (Zwitteriyon: ⁺H₃N–CHR–COO⁻)! Bu yüzden pH = pI iken elektroforezde ne anoda ne katoda hareket eder.' },
+  { u: 'biyokimya', f: 'Yarışmalı (kompetitif) enzim inhibitörü K_m ve V_max değerlerini nasıl değiştirir?', b: 'Aktif bölge için substratla yarışır: görünür K_m ARTAR, ancak çok fazla substrat eklenirse yenilebileceği için V_max DEĞİŞMEZ!' },
+  { u: 'biyokimya', f: '%GC oranı yüksek bir DNA’nın erime sıcaklığı (T_m) neden daha yüksektir?', b: 'G≡C çifti 3 hidrojen bağı yaparken A=T çifti 2 hidrojen bağı yapar; daha fazla H-bağını koparmak daha yüksek sıcaklık gerektirir!' },
+  { u: 'yuzey-kimyasi-kataliz', f: 'Fizisorpsiyon (fiziksel) ile Kemisorpsiyon (kimyasal adsorpsiyon) arasındaki temel fark nedir?', b: 'Fizisorpsiyon zayıf van der Waals (tersinir, düşük ΔH); kemisorpsiyon gerçek kimyasal bağ kurar (yüksek ΔH, tek tabaka, seçici).' },
+  { u: 'yuzey-kimyasi-kataliz', f: 'Sabatier ilkesine göre ideal bir heterojen katalizör yüzeyi giren moleküllere nasıl bağlanmalıdır?', b: 'NE ÇOK ZAYIF NE ÇOK KUVVETLİ! Zayıf olursa tepkime başlamaz, çok kuvvetli olursa ürün yüzeyden ayrılamaz (zehirlenir).' },
+  { u: 'yuzey-kimyasi-kataliz', f: 'Sabun molekülleri sudaki yağ lekesini nasıl çözer?', b: 'CMC üstünde hidrofobik (apolar) kuyruklar yağ damlasının içine gömülür, hidrofilik (polar) başlar suya dönerek suda dağılan MİSEL kurar!' },
+  { u: 'cevre-yesil-kimya', f: 'Stratosferdeki "iyi ozon" ile yer seviyesindeki "kötü ozon" arasındaki fark nedir?', b: 'Aynı O₃ molekülüdür! Stratosferde zararlı UV-B ışınlarını süzer (hayat kurtarır); troposferde ise akciğerleri tahriş eden zehirli smog gazıdır.' },
+  { u: 'cevre-yesil-kimya', f: 'CO₂’nin suda çözünmesi okyanus pH’ını nasıl etkiler?', b: 'CO₂ + H₂O ⇌ H₂CO₃ (karbonik asit) oluşturarak okyanusların pH’ını düşürür (okyanus asitlenmesi) ve mercan/kabuk oluşumunu zorlaştırır.' },
+  { u: 'cevre-yesil-kimya', f: 'Bir tepkimenin yüzde verimi %95 olsa bile Atom Ekonomisi neden %30 gibi düşük çıkabilir?', b: 'Yüzde verim sadece hedef ürüne bakar; Atom Ekonomisi ise denklemde kaçınılmaz olarak üretilen ağır yan ürünleri (atıkları) de hesaba katar!' },
+  { u: 'istatistiksel-termodinamik', f: 'Bölüşüm fonksiyonu q fiziksel olarak neyi sayar?', b: 'Verilen T sıcaklığında bir molekülün termal olarak erişebildiği etkin kuantum enerji düzeylerinin sayısını! (T → 0 iken q → g₀).' },
+  { u: 'istatistiksel-termodinamik', f: 'Bir gazın hacmi sabit sıcaklıkta 2 katına çıkarıldığında entropi neden artar?', b: 'Her molekülün yerleşebileceği konum sayısı 2 katına çıkar → W = 2^N olur → S = k_B ln W gereği ΔS = nR ln 2 > 0!' },
+  { u: 'istatistiksel-termodinamik', f: 'Kimyasal potansiyel μ(T) grafiğinde gaz doğrusunun eğimi neden katıdan çok daha diktir?', b: 'Eğim −S_m (molar entropinin negatifi) olduğundan ve S_m(gaz) ≫ S_m(sıvı) > S_m(katı) olduğu için gaz doğrusu en dik aşağı iner!' },
+  { u: 'polimer-nanomalzeme', f: 'Termoplastik ile termoset polimer arasındaki en pratik fark nedir?', b: 'Termoplastikler (PE, PET) ısıtılınca eriyip yeniden şekillendirilebilir; termosetler (epoksi, bakalit) çapraz bağlıdır, erimez ve yanar!' },
+  { u: 'polimer-nanomalzeme', f: 'Kuantum noktalarında parçacık çapı küçüldükçe yayılan ışık neden kırmızıdan maviye kayar?', b: 'Kuantum sınırlandırma (1/R²) bant aralığını E_g büyütür; büyük enerji farkı daha kısa dalga boylu mavi foton yayar!' },
+  { u: 'polimer-nanomalzeme', f: 'Bir küpün kenarı 10 kat küçültülürse yüzey alanı / hacim (S/V) oranı nasıl değişir?', b: '10 KAT ARTAR (S/V = 6/d)! Nanomalzemelerin olağanüstü katalitik ve yüzey aktifliği buradan gelir.' },
+  { u: 'organometalik-ilac-kimyasi', f: 'Wilkinson ve Vaska gibi katalizörler neden 18 yerine 16 elektronludur?', b: '18e⁻ kompleksler doymuş ve isteksizdir; 16e⁻ kompleksler koordinasyonca doymamış oldukları için substratı bağlayıp kataliz başlatabilir!' },
+  { u: 'organometalik-ilac-kimyasi', f: 'Oksidatif katılma adımında merkez metalin yükseltgenme basamağı ve elektron sayısı nasıl değişir?', b: 'İkisi de +2 ARTAR! (Ör. Pd(0), 14e⁻ → Pd(II), 16e⁻). İndirgeyici ayrılma bunun tam tersidir (−2).' },
+  { u: 'organometalik-ilac-kimyasi', f: 'Lipinski’nin 5 Kuralı’ndaki (Ro5) dört eşik değer nedir?', b: 'M_A ≤ 500 Da, log P ≤ 5, H-bağı vericisi (HBD) ≤ 5 ve H-bağı alıcısı (HBA) ≤ 10! (Tümü 5’in katı!).' },
+];
+---
+
+<BaseLayout title="Kimya Bilgi Kartları (Flashcards)" description="3D çevirmeli kimya kavram ve formül kartlarıyla hızlı sınav tekrarı.">
+  <div class="container fc-wrap" data-cards={JSON.stringify(cards)}>
+    <h1>🃏 3D Kimya Bilgi Kartları</h1>
+    <p class="lead">Sınav öncesi hızlı tekrar! Karta tıkla (veya <kbd>Boşluk</kbd> tuşuna bas) cevabı gör; unuttuklarını <strong>Tekrar sor</strong> ile deste sonuna gönder.</p>
+
+    <div class="filters">
+      <button class="chip active" data-u="all">Tümü ({cards.length})</button>
+      {units.map((u) => <button class="chip" data-u={u.slug}>{u.icon} {u.title}</button>)}
+    </div>
+
+    <div class="fc-status">
+      <span id="fc-pos">Kart 1 / {cards.length}</span>
+      <span id="fc-known">Öğrenilen: 0</span>
+    </div>
+
+    <div class="scene" id="fc-scene" tabindex="0" role="button" aria-label="Kartı çevirmek için tıkla">
+      <div class="fc-card" id="fc-card">
+        <div class="face front card">
+          <span class="badge" id="fc-unit-f">Ünite</span>
+          <p id="fc-front"></p>
+          <small class="hint">👆 Cevabı görmek için tıkla veya Boşluk’a bas</small>
+        </div>
+        <div class="face back card">
+          <span class="badge">Cevap</span>
+          <p id="fc-back"></p>
+          <small class="hint">Biliyorsan sağdaki düğmeye, tekrar etmek istiyorsan soldakine bas</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-actions">
+      <button class="btn btn-outline" id="btn-again">↺ Tekrar sor</button>
+      <button class="btn btn-ghost" id="btn-flip">🔄 Çevir</button>
+      <button class="btn" id="btn-know">✓ Biliyorum!</button>
+    </div>
+
+    <div id="fc-done" class="card done-box" hidden>
+      <h2>🎉 Harika! Bu destedeki tüm kartları tamamladın!</h2>
+      <button class="btn" id="btn-restart">🔄 Desteyi karıştırıp yeniden başla</button>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  type Card = { u: string; f: string; b: string };
+  const wrap = document.querySelector<HTMLElement>('.fc-wrap')!;
+  const allCards: Card[] = JSON.parse(wrap.dataset.cards || '[]');
+  const cardEl = document.getElementById('fc-card')!;
+  const sceneEl = document.getElementById('fc-scene')!;
+  const doneBox = document.getElementById('fc-done')!;
+
+  let queue: Card[] = [];
+  let known = 0;
+  let total = 0;
+  let filter = 'all';
+
+  const shuffle = <T,>(a: T[]) => {
+    const r = [...a];
+    for (let i = r.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [r[i], r[j]] = [r[j], r[i]];
+    }
+    return r;
+  };
+
+  const render = () => {
+    cardEl.classList.remove('flipped');
+    document.getElementById('fc-known')!.textContent = `Öğrenilen: ${known} / ${total}`;
+    if (!queue.length) {
+      sceneEl.hidden = true;
+      (document.querySelector('.fc-actions') as HTMLElement).hidden = true;
+      doneBox.hidden = false;
+      document.getElementById('fc-pos')!.textContent = 'Tamamlandı!';
+      return;
+    }
+    sceneEl.hidden = false;
+    (document.querySelector('.fc-actions') as HTMLElement).hidden = false;
+    doneBox.hidden = true;
+    const cur = queue[0];
+    document.getElementById('fc-pos')!.textContent = `Kalan: ${queue.length} kart`;
+    document.getElementById('fc-unit-f')!.textContent = cur.u;
+    document.getElementById('fc-front')!.textContent = cur.f;
+    document.getElementById('fc-back')!.textContent = cur.b;
+  };
+
+  const loadDeck = (u: string) => {
+    filter = u;
+    const list = u === 'all' ? allCards : allCards.filter((c) => c.u === u);
+    queue = shuffle(list);
+    known = 0;
+    total = queue.length;
+    render();
+  };
+
+  const flip = () => cardEl.classList.toggle('flipped');
+  sceneEl.addEventListener('click', flip);
+  document.getElementById('btn-flip')!.addEventListener('click', flip);
+  document.getElementById('btn-know')!.addEventListener('click', () => {
+    if (!queue.length) return;
+    queue.shift();
+    known++;
+    render();
+  });
+  document.getElementById('btn-again')!.addEventListener('click', () => {
+    if (!queue.length) return;
+    const c = queue.shift()!;
+    queue.push(c);
+    render();
+  });
+  document.getElementById('btn-restart')!.addEventListener('click', () => loadDeck(filter));
+
+  document.querySelectorAll<HTMLButtonElement>('.chip').forEach((ch) =>
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach((x) => x.classList.remove('active'));
+      ch.classList.add('active');
+      loadDeck(ch.dataset.u!);
+    }),
+  );
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
+    if (e.code === 'Space') { e.preventDefault(); flip(); }
+    if (e.key === 'ArrowRight') document.getElementById('btn-know')!.click();
+    if (e.key === 'ArrowLeft') document.getElementById('btn-again')!.click();
+  });
+
+  loadDeck('all');
+</script>
+
+<style>
+  .fc-wrap { max-width: 780px; }
+  h1 { margin-top: 1.2em; }
+  .lead { color: var(--text-muted); }
+  kbd { font-size: 0.78rem; padding: 0.12em 0.45em; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.2rem 0; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    padding: 0.4em 0.8em; border-radius: 999px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .fc-status { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.7rem; }
+
+  .scene { perspective: 1000px; cursor: pointer; outline: none; }
+  .fc-card {
+    position: relative;
+    min-height: 250px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.6rem;
+  }
+  .face p { font-size: 1.28rem; font-weight: 700; margin: 0.8em 0; max-width: 580px; }
+  .back { transform: rotateY(180deg); background: linear-gradient(135deg, var(--primary-soft), var(--surface)); border-color: var(--primary); }
+  .hint { color: var(--text-muted); font-size: 0.82rem; }
+  .fc-actions { display: flex; justify-content: center; gap: 0.7rem; margin-top: 1.2rem; flex-wrap: wrap; }
+  .done-box { text-align: center; padding: 2rem; }
+  .done-box h2 { margin-top: 0; }
+</style>

@@ -1,0 +1,164 @@
+---
+title: "Nanokimya, Yüzey/Hacim Oranı ve Kuantum Noktaları"
+description: 1–100 nm ölçeğinde malzeme özelliklerinin neden değiştiği, yüzey/hacim oranı (S/V), altın nanoparçacıklarda SPR ve 2023 Nobel ödüllü kuantum noktaları (QLED).
+unit: polimer-nanomalzeme
+order: 2
+duration: 18
+level: İleri
+objectives:
+  - Nanometre ölçeğinde ($1\text{–}100\ \text{nm}$) yüzey/hacim oranının ($S/V = 6/d$) kimyasal tepkime hızını ve erime noktasını nasıl değiştirdiğini açıklamak
+  - Altın nanoparçacıkların yakut kırmızısı rengini yüzey plazmon rezonansı (SPR) kavramıyla yorumlamak
+  - Kuantum sınırlandırma etkisiyle yarı iletken kuantum noktalarının çapına bağlı bant aralığı ($E_g$) ve floresans dalga boyunu ($\lambda$) hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import QuantumDotSim from '../../../components/sims/QuantumDotSim.astro';
+
+## Altın ne zaman sarı değil, yakut kırmızısı olur?
+
+Sana "altının rengi nedir?" diye sorsam tereddüt etmeden "parlak sarı" dersin. Peki bir altın külçesini kimyasal yollarla $20\ \text{nm}$ çapında küreciklere bölüp suda dağıttığında, elinde berrak ve göz alıcı bir **yakut kırmızısı** sıvı oluştuğunu söylesem? Bu bir sihirbazlık numarası değil; Orta Çağ katedrallerindeki o yüzlerce yıldır solmayan kırmızı vitray camların sırrı tam olarak camın içine hapsedilmiş altın nanoparçacıklardı!
+
+Peki kimyasal formülü hâlâ saf $\text{Au}$ olan bir madde, yalnızca küçüldüğü için neden rengini, erime noktasını ve tepkimeye girme isteğini değiştirir? Çünkü **$1\text{–}100\ \text{nm}$** ölçeğine (bir insan saç telinin yaklaşık binde biri) indiğinde klasik dünyanın kuralları yerini iki baskın nano-etkiye bırakır: **yüzey/hacim oranının patlaması** ve **kuantum sınırlandırma**.
+
+### 1. Etki: Yüzey/Hacim Oranının ($S/V$) Patlaması
+
+Bir küp şekeri bütün hâlde çaya atmak yerine pudra şekeri hâlinde attığında neden anında erir? Çünkü aynı kütleyi küçük parçalara böldüğünde toplam **yüzey alanı** devasa ölçüde artar. Çapı $d$ (yarıçapı $r = d/2$) olan bir küre için yüzey/hacim oranı şöyledir:
+
+$$
+\frac{S}{V} = \frac{4\pi r^2}{\frac{4}{3}\pi r^3} = \frac{3}{r} = \frac{6}{d}
+$$
+
+Çapı $1\ \text{cm}$ ($10^7\ \text{nm}$) olan bir metal bilyede atomların milyonda birinden azı yüzeydedir. Oysa çapı $3\ \text{nm}$ olan bir nanoparçacıkta **atomların neredeyse yarısı yüzeydedir!** Yüzey atomları içteki atomlar gibi dört bir yandan komşu atomlarla çevrili olmadığı (eksik koordinasyonlu olduğu) için daha yüksek enerjilidir. Sonuç: nanoparçacıklar çok daha kolay tepkimeye girer (olağanüstü **katalizörler** oluşturur) ve bağları kırmak için gereken enerji azaldığından **erime noktaları yüzlerce derece düşer** (yığın altın $1064\ ^\circ\text{C}$'ta erirken $2\ \text{nm}$'lik altın nanoparçacık yaklaşık $300\ ^\circ\text{C}$'ta erir!).
+
+### 2. Etki: SPR ve Kuantum Sınırlandırma (2023 Nobel Kimya Ödülü)
+
+Nano ölçekte optik özelliklerin değişmesi malzemenin metal mi yoksa yarı iletken mi olduğuna göre iki farklı mekanizmayla açıklanır:
+
+- **Metal Nanoparçacıklarda Yüzey Plazmon Rezonansı (SPR):** Altın veya gümüş nanoparçacığa görünür ışık çarptığında, ışığın elektrik alanı metalin yüzeyindeki serbest iletim elektronlarını toplu hâlde ileri geri titreştirir (plazmon). $20\ \text{nm}$'lik altın kürecikler bu rezonans nedeniyle spektrumun **yeşil-mavi** bölgesindeki ışığı şiddetle soğurur; gözümüze yansıyan tamamlayıcı renk ise **yakut kırmızısı** olur! Parçacık büyüdükçe veya topaklandıkça soğurma kırmızıya kayar ve çözelti mor-maviye döner (gebelik testlerindeki kırmızı çizgi de altın nanoparçacık SPR'sine dayanır).
+- **Yarı İletkenlerde Kuantum Sınırlandırma (Kuantum Noktaları):** Kadmiyum selenür ($\text{CdSe}$) gibi bir yarı iletken nanokristal $2\text{–}8\ \text{nm}$ boyutuna küçültüldüğünde, uyarılmış elektronlar küçücük bir "kuantum kutusu" içine sıkışır. Tıpkı bir gitar telini parmağınla kısalttıkça sesin daha tiz (daha yüksek frekans ve enerjili) çıkması gibi, kristal çapı $d$ küçüldükçe **bant aralığı ($E_g$) büyür**. Elektron yüksek enerji seviyesinden değerlik bandına geri dönerken $E_g$ enerjisine eşit bir foton yayar: **küçük kuantum noktaları yüksek enerjili mavi ışık**, **büyük kuantum noktaları ise düşük enerjili kırmızı ışık** saçar! Bu çığır açan keşif, 2023 Nobel Kimya Ödülü'nü Moungi Bawendi, Louis Brus ve Aleksey Ekimov'a kazandırmış ve bugünkü canlı **QLED** ekranların temelini atmıştır.
+
+Nanoparçacıkların yüksek yüzey enerjisi pratik bir mühendislik sorununu da beraberinde getirir: korumasız bırakıldıklarında birbirine yapışarak (**topaklanma / agregasyon**) nano özelliklerini yitirirler. Kimyacılar bunu önlemek için sentez sırasında nanoparçacıkların etrafını organik moleküllerden oluşan koruyucu bir kılıfla (**yüzey ligandları**) sararlar. Bu akıllı kılıf yalnızca parçacıkları çözeltide ayrı tutmakla kalmaz; tıpta belirli kanser hücrelerine kilitlenen biyolojik etiketler eklenmesine de olanak tanır.
+
+| Malzeme | Makro Ölçek Özelliği | Nano Ölçek ($1\text{–}100\ \text{nm}$) Özelliği | Başlıca Uygulama |
+| :--- | :--- | :--- | :--- |
+| **Altın ($\text{Au}$)** | Sarı, kimyasal olarak soy (inert), $T_m = 1064\ ^\circ\text{C}$ | Yakut kırmızısı (SPR), düşük $T_m$, aktif katalizör | Hızlı tanı testleri, hedefli kanser fototerapisi |
+| **$\text{CdSe}$ (Yarı İletken)** | Sabit bant aralığı ($1{,}74\ \text{eV}$), koyu gri-kırmızı | Çapa bağlı ayarlanabilir $E_g$ ve parlak floresans | QLED ekranlar, hücresel biyolojik görüntüleme |
+| **Titanyum Dioksit ($\text{TiO}_2$)** | Opak beyaz pigment | Görünür ışıkta şeffaf, UV'yi güçlü soğurucu | İz bırakmayan güneş kremleri, kendini temizleyen cam |
+| **Gümüş ($\text{Ag}$)** | Parlak metalik iletken | Güçlü antimikrobiyal $\text{Ag}^+$ salımı | Tıbbi kaplamalar, antibakteriyel tekstiller |
+
+<Callout type="formul" title="Yüzey/Hacim Oranı ve Kuantum Nokta Bant Aralığı">
+$$
+\frac{S}{V} = \frac{6}{d} \qquad\qquad E_g(d) = E_{g,\text{yığın}} + \frac{C}{d^2}
+$$
+$\text{CdSe}$ kuantum noktaları için ampirik olarak:
+$$
+E_g(d) = 1{,}74 + \frac{7{,}2}{d^2}\ \text{eV} \qquad\qquad \lambda\ (\text{nm}) = \frac{hc}{E_g} \approx \frac{1240}{E_g\ (\text{eV})}
+$$
+Burada $d$ nanometre ($\text{nm}$) cinsinden çap, $E_g$ elektronvolt ($\text{eV}$) cinsinden bant aralığı ve $\lambda$ yayılan floresans ışığının dalga boyudur.
+</Callout>
+
+<Callout type="dikkat" title="En sık yapılan iki sınav hatası: Boyut-renk yönü ve SPR farkı!">
+Birincisi, öğrenciler sık sık "küçük parçacık küçük enerji" sanıp küçük kuantum noktasına kırmızı der — **tam tersi!** Çap $d$ küçüldükçe $1/d^2$ terimi hızla büyür, $E_g$ artar ve dalga boyu $\lambda = 1240/E_g$ **kısalır**; yani en küçük $\text{CdSe}$ noktaları **mavi**, en büyükleri **kırmızı** parlar. İkincisi, altın nanoparçacıkların kırmızılığı kuantum sınırlandırmadan değil, serbest elektronların kolektif salınımı olan **Yüzey Plazmon Rezonansından (SPR)** kaynaklanır.
+</Callout>
+
+## Simülasyonla keşfet: Kuantum noktasının rengini boyutla ayarla
+
+Aşağıdaki $\text{CdSe}$ kuantum noktası simülatöründe 3 adımlı deneyi gerçekleştir:
+
+1. **Büyükten küçüğe renk geçişini izle:** Önce **🔴 6,5 nm (Kırmızı)** butonuna, ardından sırasıyla **🟡 4,5 nm**, **🟢 3,5 nm** ve **🔵 2,6 nm (Mavi)** butonlarına tıkla. Nanokristal küçüldükçe sağdaki enerji diyagramında iletim ve değerlik bandı arasındaki uçurumun ($E_g$) nasıl genişlediğini gör.
+2. **Yüzey/hacim oranını takip et:** Çapı $6{,}0\ \text{nm}$'den $2{,}0\ \text{nm}$'ye (3 kat) düşürdüğünde alt çubuktaki $S/V$ oranının $1{,}00\ \text{nm}^{-1}$'den $3{,}00\ \text{nm}^{-1}$'e tam **3 kat** çıktığını doğrula.
+3. **Yeşil ekran pikselini yakala:** Sürgüyü yavaşça kaydırarak tam $\lambda \approx 530\ \text{nm}$ saf yeşil ışık veren çapı ve bant aralığını bul.
+
+<QuantumDotSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Aynı $\text{CdSe}$ kimyasal bileşiğini kullanarak, bileşimi hiç değiştirmeden yalnızca kristal çapını $2{,}6\ \text{nm}$ ile $6{,}5\ \text{nm}$ arasında ayarlayarak tüm görünür ışık spektrumunu (maviden kırmızıya) elde ettin! İşte QLED televizyonlar bu yüzden olağanüstü saf renkler üretir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Brus denklemi ve kutu içindeki parçacık">
+Kuantum noktalarının boyuta bağlı bant aralığı kuantum mekaniğindeki 3 boyutlu küresel sonsuz potansiyel kuyusu modeliyle türetilen **Brus denklemi** ile verilir:
+$$
+E_g(R) = E_{g,\text{yığın}} + \frac{h^2}{8 R^2}\left(\frac{1}{m_e^*} + \frac{1}{m_h^*}\right) - \frac{1{,}8\,e^2}{4\pi\varepsilon_0\varepsilon R}
+$$
+İkinci terim elektron ($m_e^*$) ve boşluğun ($m_h^*$) küresel hapsedilmesinden doğan kinetik enerji artışıdır ($1/R^2$ ile büyür); üçüncü terim ise elektron-boşluk çifti arasındaki Coulomb çekimidir ($-1/R$). Çok küçük yarıçaplarda $1/R^2$ terimi baskın çıkar ve bant aralığını hızla açar.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Küre nanoparçacıklarda yüzey/hacim oranı">
+Çapı $d_1 = 40\ \text{nm}$ olan bir katalizör nanoparçacık yerine çapı $d_2 = 5\ \text{nm}$ olan nanoparçacıklar kullanıldığında, kürelerin yüzey/hacim ($S/V$) oranı kaç $\text{nm}^{-1}$ olur ve ilk duruma göre kaç katına çıkar?
+
+<Fragment slot="cozum">
+**1. Adım — Her iki çap için $S/V = 6/d$ değerini hesapla:**
+$$
+\left(\frac{S}{V}\right)_1 = \frac{6}{40\ \text{nm}} = 0{,}15\ \text{nm}^{-1}
+$$
+$$
+\left(\frac{S}{V}\right)_2 = \frac{6}{5\ \text{nm}} = 1{,}20\ \text{nm}^{-1}
+$$
+
+**2. Adım — Artış katsayısını bul:**
+$$
+\frac{(S/V)_2}{(S/V)_1} = \frac{1{,}20}{0{,}15} = 8\ \text{kat}
+$$
+
+**Kontrol:** Çap $40 / 5 = 8$ kat küçüldüğü için, $S/V \propto 1/d$ ters orantısından dolayı aynı kütledeki toplam aktif yüzey alanı tam $8$ kat artar. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): CdSe kuantum noktasının yaydığı ışığın dalga boyu">
+Çapı $d = 3{,}0\ \text{nm}$ olan bir $\text{CdSe}$ kuantum noktası UV ışıkla uyarılıyor. $E_g(d) = 1{,}74 + \frac{7{,}2}{d^2}\ \text{eV}$ modeline göre bu nanoparçacığın bant aralığını ($E_g$) ve yaydığı floresans ışığının dalga boyunu ($\lambda$) bulunuz. ($hc = 1240\ \text{eV}\cdot\text{nm}$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Öğrenciler formülde paydaya $d$ yerine $d^2$ yazmayı unutabiliyor veya $E_g$'yi bulup $\lambda$'ya geçerken $1240$'ı $E_g$ ile çarpmaya kalkışabiliyor. Birim kontrolü yap: $\text{eV}\cdot\text{nm} / \text{eV} = \text{nm}$!
+
+**1. Adım — Bant aralığını ($E_g$) hesapla:**
+$$
+E_g(3{,}0) = 1{,}74 + \frac{7{,}2}{(3{,}0)^2} = 1{,}74 + \frac{7{,}2}{9{,}0} = 1{,}74 + 0{,}80 = 2{,}54\ \text{eV}
+$$
+
+**2. Adım — Yayılan fotonun dalga boyunu ($\lambda$) bul:**
+$$
+\lambda = \frac{hc}{E_g} = \frac{1240\ \text{eV}\cdot\text{nm}}{2{,}54\ \text{eV}} \approx 488\ \text{nm}
+$$
+
+**Kontrol:** $488\ \text{nm}$ görünür spektrumda parlak **mavi-camgöbeği** bölgesine düşer. Yığın $\text{CdSe}$ ($1{,}74\ \text{eV} \to 713\ \text{nm}$, kızılötesi sınırı) ile kıyaslandığında kuantum sınırlandırmanın ışığı güçlü biçimde maviye kaydırdığı görülür. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aynı $\text{CdSe}$ malzemesinden üretilmiş iki kuantum noktasından A'nın çapı $2{,}8\ \text{nm}$, B'nin çapı $6{,}0\ \text{nm}$'dir. Bunlar hakkında aşağıdakilerden hangisi doğrudur?"
+  options={[
+    "A'nın bant aralığı daha küçüktür ve kırmızı ışık yayar.",
+    "A'nın bant aralığı daha büyüktür ve B'ye göre daha kısa dalga boylu (maviye yakın) ışık yayar.",
+    "İkisi de aynı kimyasal bileşiğe sahip olduğundan aynı dalga boyunda ışık yayar.",
+    "B'nin yüzey/hacim oranı A'dan daha büyüktür."
+  ]}
+  answer={1}
+  explanation="Kuantum sınırlandırma nedeniyle çap küçüldükçe $E_g$ büyür ($E_g \propto 1/d^2$) ve yayılan fotonun dalga boyu ($\lambda = hc/E_g$) kısalır. Dolayısıyla daha küçük olan A noktası daha büyük bant aralığına sahiptir ve maviye yakın ışık yayar."
+/>
+
+<NumericQuestion
+  question="Çapı $d = 4{,}0\ \text{nm}$ olan küresel bir nanoparçacığın yüzey/hacim oranı ($S/V$) kaç $\text{nm}^{-1}$'dir?"
+  answer={1.5}
+  tolerance={0.05}
+  unit="nm⁻¹"
+  hint="Küre için $S/V = 6/d$ formülünü uygula."
+  explanation="$S/V = 6 / 4{,}0 = 1{,}50\ \text{nm}^{-1}$."
+/>
+
+<NumericQuestion
+  question="$E_g(d) = 1{,}74 + 7{,}2/d^2\ \text{eV}$ bağıntısına göre çapı $d = 6{,}0\ \text{nm}$ olan bir $\text{CdSe}$ kuantum noktasının bant aralığı kaç $\text{eV}$'dir?"
+  answer={1.94}
+  tolerance={0.03}
+  unit="eV"
+  hint="Önce $d^2 = 36$ değerini bul, $7{,}2 / 36$ oranını $1{,}74$'e ekle."
+  explanation="$E_g = 1{,}74 + 7{,}2 / 36 = 1{,}74 + 0{,}20 = 1{,}94\ \text{eV}$ (yayılan ışık $\approx 639\ \text{nm}$, kırmızı)."
+/>
+
+## Özet
+
+- $1\text{–}100\ \text{nm}$ aralığında **yüzey/hacim oranı ($S/V = 6/d$)** hızla büyür; yüzey atomlarının payı arttığı için katalitik aktivite yükselir ve erime noktası düşer.
+- Altın nanoparçacıkların yakut kırmızısı rengi, yüzeydeki serbest elektronların ışıkla toplu salınımı olan **Yüzey Plazmon Rezonansı (SPR)** sonucudur.
+- Yarı iletken **kuantum noktalarında** kuantum sınırlandırma çap küçüldükçe bant aralığını büyütür ($E_g \propto 1/d^2$); böylece aynı malzemeden maviden kırmızıya ayarlanabilir floresans elde edilir.

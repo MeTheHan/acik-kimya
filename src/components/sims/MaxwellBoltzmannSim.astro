@@ -1,0 +1,89 @@
+---
+// Maxwell–Boltzmann Enerji Dağılımı: Sıcaklık Artınca Ea'yı Aşan Molekül Oranı
+---
+
+<ak-maxwell class="widget">
+  <div class="widget-header">🌡️ Simülasyon: Maxwell–Boltzmann Dağılımı ve Sıcaklık Etkisi</div>
+  <div class="widget-body">
+    <canvas aria-label="Sıcaklık arttıkça aktifleşme enerjisini aşan molekül oranının büyümesi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Sıcaklık T <output data-for="T" data-unit="K"></output></label>
+        <input type="range" name="T" min="250" max="700" step="25" value="350" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Sıcaklık T = <b data-r="t">350</b> K</span>
+      <span class="readout">E_a'yı Aşan Molekül Oranı ≈ <b data-r="pct">%4,2</b></span>
+    </div>
+    <p class="sim-note">Sıcaklık artınca eğri sağa yayılır ve düzleşir; <b>E_a eşik çizgisinin sağında kalan taralı alan (etkin çarpışma yapan moleküller)</b> üstel olarak büyür — bu yüzden 10 °C'lik artış bile tepkime hızını çoğu zaman 2 katına çıkarır!</p>
+  </div>
+</ak-maxwell>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkMaxwell extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const TIn = bindRange(this, 'T', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const T = TIn();
+        const kT = T / 220;
+        const Ea = 5.5;
+        const padL = 36, padR = 16, padT = 18, padB = 26;
+        const X = (e: number) => padL + (e / 12) * (W - padL - padR);
+        const pdf = (e: number) => (e / (kT * kT)) * Math.exp(-e / kT);
+        const Y = (p: number) => padT + (1 - Math.min(1, p * 2.2)) * (H - padT - padB);
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+        // Taralı alan (E >= Ea)
+        ctx.fillStyle = 'rgba(12, 166, 120, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(X(Ea), H - padB);
+        for (let e = Ea; e <= 12; e += 0.15) ctx.lineTo(X(e), Y(pdf(e)));
+        ctx.lineTo(X(12), H - padB);
+        ctx.closePath(); ctx.fill();
+
+        // Ana eğri
+        ctx.strokeStyle = '#e8590c'; ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        for (let e = 0; e <= 12; e += 0.12) {
+          const x = X(e), y = Y(pdf(e));
+          e === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Ea çizgisi
+        ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(X(Ea), padT); ctx.lineTo(X(Ea), H - padB); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#0ca678'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'left';
+        ctx.fillText('E_a (Eşik Enerjisi)', X(Ea) + 6, padT + 14);
+
+        const frac = (1 + Ea / kT) * Math.exp(-Ea / kT) * 100;
+        out('t').textContent = String(T);
+        out('pct').textContent = `%${fmt(frac, 1)}`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-maxwell')) customElements.define('ak-maxwell', AkMaxwell);
+</script>
+
+<style>
+  ak-maxwell { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

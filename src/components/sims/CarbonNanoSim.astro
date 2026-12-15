@@ -1,0 +1,372 @@
+---
+// Karbon Nanomalzemeleri (Grafen, Nanotüp, Fulleren C60) ve MOF Kafes Keşif Simülatörü
+---
+
+<ak-cnano class="widget">
+  <div class="widget-header">🔬 Simülasyon: Karbon Nano-Allotropları ve Gözenekli MOF Kafesleri</div>
+  <div class="widget-body">
+    <canvas aria-label="Grafen, karbon nanotüp, fulleren C60 ve MOF gözenekli kafes yapılarının etkileşimli gösterimi"></canvas>
+    <div class="controls">
+      <div class="control btn-row" role="group" aria-label="Nanomalzeme seçimi">
+        <button type="button" class="btn-secondary active" data-mat="graphene">Grafen (2B)</button>
+        <button type="button" class="btn-secondary" data-mat="cnt">Karbon Nanotüp (1B)</button>
+        <button type="button" class="btn-secondary" data-mat="c60">Fulleren C₆₀ (0B)</button>
+        <button type="button" class="btn-secondary" data-mat="mof">MOF Gözenekli Kafes</button>
+      </div>
+      <div class="control">
+        <label>Bakış Açısı <output data-for="rot" data-unit="°"></output></label>
+        <input type="range" name="rot" min="0" max="360" step="5" value="25" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Boyut: <b data-r="dim">2B (Tek atom kalınlığında levha)</b></span>
+      <span class="readout">Bağ / Hibritleşme: <b data-r="hyb">sp²</b></span>
+      <span class="readout">Özgül Yüzey Alanı: <b data-r="area">~2630 m²/g</b></span>
+      <span class="readout">Öne Çıkan Kullanım: <b data-r="app">Esnek ekran, sensör, süperkapasitör</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Grafen tek atom kalınlığında bal peteği örgüsüdür; çelikten ~200 kat dayanıklı olup elektriği çok yüksek hızda iletir.</p>
+  </div>
+</ak-cnano>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  type MatKey = 'graphene' | 'cnt' | 'c60' | 'mof';
+
+  interface MatSpec {
+    title: string;
+    dim: string;
+    hyb: string;
+    area: string;
+    app: string;
+    note: string;
+  }
+
+  const MATS: Record<MatKey, MatSpec> = {
+    graphene: {
+      title: 'Grafen — 2B Bal Peteği Örgüsü',
+      dim: '2B (İki Boyutlu Levha)',
+      hyb: 'sp² (C–C = 0,142 nm)',
+      area: '~2630 m²/g',
+      app: 'Esnek ekran, ultra hızlı sensör, batarya elektrodu',
+      note: 'Grafen tek katmanlı altıgen karbon ağıdır; delokalize π elektronları sayesinde olağanüstü elektriksel ve ısıl iletkenlik gösterir.',
+    },
+    cnt: {
+      title: 'Tek Duvarlı Karbon Nanotüp (SWCNT)',
+      dim: '1B (Bir Boyutlu Tüp)',
+      hyb: 'sp² (Kıvrılmış Silindir)',
+      area: '~1315 m²/g',
+      app: 'Ultra hafif kompozit, nano-elektronik, iletken tel',
+      note: 'Bir grafen levhasının silindir biçiminde sarılmasıyla oluşur; sarılma açısına (kiralite) göre metalik veya yarı iletken davranır.',
+    },
+    c60: {
+      title: 'Buckminsterfulleren (C₆₀ — Futbol Topu)',
+      dim: '0B (Sıfır Boyutlu Kafes)',
+      hyb: 'sp² (20 altıgen + 12 beşgen)',
+      area: '~400 m²/g (moleküler)',
+      app: 'Hedefli ilaç taşıma, organik güneş pili, nano-yağlayıcı',
+      note: '60 karbon atomunun 12 beşgen ve 20 altıgen oluşturacak şekilde kapanmasıyla içi boş moleküler bir kafes meydana gelir.',
+    },
+    mof: {
+      title: 'Metal-Organik Kafes (MOF — 3B Gözenekli)',
+      dim: '3B (Gözenekli Kristal Ağ)',
+      hyb: 'Metal düğüm + Organik bağlayıcı',
+      area: '3000–7000 m²/g',
+      app: 'Hidrojen / CO₂ depolama, havadan su hasadı, kataliz',
+      note: 'Metal iyon kümeleri ile organik çubukların birleştiği nano-süngerlerdir; 1 gram MOF bir futbol sahasından büyük iç yüzey alanı sunabilir!',
+    },
+  };
+
+  class AkCNano extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-mat]'));
+      let active: MatKey = 'graphene';
+      let cv = fitCanvas(canvas, 0.48);
+
+      const rotIn = bindRange(this, 'rot', () => draw(), 0);
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          active = btn.dataset.mat as MatKey;
+          buttons.forEach((b) => b.classList.toggle('active', b === btn));
+          draw();
+        });
+      });
+
+      const project = (x: number, y: number, z: number, ang: number, cx: number, cy: number, tilt = 0.35) => {
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const rx = x * ca - z * sa;
+        const rz = x * sa + z * ca;
+        const ct = Math.cos(tilt), st = Math.sin(tilt);
+        const ry = y * ct - rz * st;
+        const fz = y * st + rz * ct;
+        const scale = 320 / (320 + fz);
+        return { x: cx + rx * scale, y: cy + ry * scale, z: fz, scale };
+      };
+
+      const drawGraphene = (ctx: CanvasRenderingContext2D, W: number, H: number, ang: number, c: ReturnType<typeof themeColors>) => {
+        const cx = W / 2, cy = H * 0.54;
+        const R = 22;
+        const cols = 6, rows = 4;
+        const pts: { x: number; y: number; z: number }[] = [];
+        const edges: [number, number][] = [];
+
+        const map = new Map<string, number>();
+        const addPt = (x: number, y: number, z: number) => {
+          const key = `${Math.round(x * 10)},${Math.round(z * 10)}`;
+          if (map.has(key)) return map.get(key)!;
+          const idx = pts.length;
+          pts.push({ x, y, z });
+          map.set(key, idx);
+          return idx;
+        };
+
+        for (let r = -rows / 2; r < rows / 2; r++) {
+          for (let q = -cols / 2; q < cols / 2; q++) {
+            const hx = (q + (r % 2 === 0 ? 0 : 0.5)) * R * Math.sqrt(3);
+            const hz = r * R * 1.5;
+            const ring: number[] = [];
+            for (let k = 0; k < 6; k++) {
+              const a = (Math.PI / 3) * k + Math.PI / 6;
+              ring.push(addPt(hx + R * Math.cos(a), 0, hz + R * Math.sin(a)));
+            }
+            for (let k = 0; k < 6; k++) edges.push([ring[k], ring[(k + 1) % 6]]);
+          }
+        }
+
+        const proj = pts.map((p) => project(p.x, p.y, p.z, ang * 0.4, cx, cy, 0.72));
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 2;
+        edges.forEach(([i, j]) => {
+          ctx.beginPath();
+          ctx.moveTo(proj[i].x, proj[i].y);
+          ctx.lineTo(proj[j].x, proj[j].y);
+          ctx.stroke();
+        });
+        proj.forEach((p) => {
+          ctx.fillStyle = c.text;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.6 * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      };
+
+      const drawCNT = (ctx: CanvasRenderingContext2D, W: number, H: number, ang: number, c: ReturnType<typeof themeColors>) => {
+        const cx = W / 2, cy = H * 0.54;
+        const rad = Math.min(W, H) * 0.22;
+        const len = Math.min(W * 0.62, 260);
+        const rings = 9;
+        const segs = 12;
+
+        const grid: { x: number; y: number; z: number }[][] = [];
+        for (let i = 0; i <= rings; i++) {
+          const x = -len / 2 + (i / rings) * len;
+          const row: { x: number; y: number; z: number }[] = [];
+          for (let j = 0; j < segs; j++) {
+            const theta = (j / segs) * Math.PI * 2 + (i % 2) * (Math.PI / segs);
+            row.push({ x, y: rad * Math.cos(theta), z: rad * Math.sin(theta) });
+          }
+          grid.push(row);
+        }
+
+        const pGrid = grid.map((row) => row.map((p) => project(p.x, p.y, p.z, ang, cx, cy, 0.25)));
+
+        // Bağları derinliğe göre çiz
+        for (let i = 0; i <= rings; i++) {
+          for (let j = 0; j < segs; j++) {
+            const p1 = pGrid[i][j];
+            const pNext = pGrid[i][(j + 1) % segs];
+            const front = (p1.z + pNext.z) < 0;
+            ctx.strokeStyle = front ? c.primary : c.border;
+            ctx.lineWidth = front ? 2.1 : 1.1;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(pNext.x, pNext.y);
+            ctx.stroke();
+
+            if (i < rings) {
+              const p2 = pGrid[i + 1][j];
+              const f2 = (p1.z + p2.z) < 0;
+              ctx.strokeStyle = f2 ? c.primary : c.border;
+              ctx.lineWidth = f2 ? 2.1 : 1.1;
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Ön düğümler
+        pGrid.flat().forEach((p) => {
+          ctx.fillStyle = p.z < 0 ? c.text : c.muted;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, (p.z < 0 ? 3.2 : 2.1) * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      };
+
+      const drawC60 = (ctx: CanvasRenderingContext2D, W: number, H: number, ang: number, c: ReturnType<typeof themeColors>) => {
+        const cx = W / 2, cy = H * 0.54;
+        const R = Math.min(W, H) * 0.31;
+
+        // Küre üzerinde 60 jeodezik düğüm (Fibonacci dağılımı + en yakın 3 komşu sp2 bağı)
+        const nodes: { x: number; y: number; z: number }[] = [];
+        const N = 60;
+        const phi = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < N; i++) {
+          const y = 1 - (i / (N - 1)) * 2;
+          const r = Math.sqrt(1 - y * y);
+          const theta = phi * i;
+          nodes.push({ x: Math.cos(theta) * r * R, y: y * R, z: Math.sin(theta) * r * R });
+        }
+
+        const proj = nodes.map((p) => project(p.x, p.y, p.z, ang, cx, cy, 0.35));
+
+        // Her düğümü en yakın 3 komşusuna bağla
+        const drawn = new Set<string>();
+        for (let i = 0; i < N; i++) {
+          const dists: { j: number; d: number }[] = [];
+          for (let j = 0; j < N; j++) {
+            if (i === j) continue;
+            const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y, nodes[i].z - nodes[j].z);
+            dists.push({ j, d });
+          }
+          dists.sort((a, b) => a.d - b.d);
+          for (let k = 0; k < 3; k++) {
+            const j = dists[k].j;
+            const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+            if (drawn.has(key)) continue;
+            drawn.add(key);
+            const front = (proj[i].z + proj[j].z) < 0;
+            ctx.strokeStyle = front ? c.accent : c.border;
+            ctx.lineWidth = front ? 2.1 : 1;
+            ctx.beginPath();
+            ctx.moveTo(proj[i].x, proj[i].y);
+            ctx.lineTo(proj[j].x, proj[j].y);
+            ctx.stroke();
+          }
+        }
+
+        proj.forEach((p) => {
+          ctx.fillStyle = p.z < 0 ? c.text : c.muted;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, (p.z < 0 ? 3.5 : 2.1) * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      };
+
+      const drawMOF = (ctx: CanvasRenderingContext2D, W: number, H: number, ang: number, c: ReturnType<typeof themeColors>) => {
+        const cx = W / 2, cy = H * 0.54;
+        const S = Math.min(W, H) * 0.28;
+        const coords = [-S, S];
+        const corners: { x: number; y: number; z: number }[] = [];
+        for (const x of coords) for (const y of coords) for (const z of coords) corners.push({ x, y, z });
+
+        const proj = corners.map((p) => project(p.x, p.y, p.z, ang, cx, cy, 0.35));
+
+        // Organik bağlayıcı çubuklar (küp kenarları)
+        for (let i = 0; i < 8; i++) {
+          for (let j = i + 1; j < 8; j++) {
+            const diff =
+              (corners[i].x !== corners[j].x ? 1 : 0) +
+              (corners[i].y !== corners[j].y ? 1 : 0) +
+              (corners[i].z !== corners[j].z ? 1 : 0);
+            if (diff === 1) {
+              const front = (proj[i].z + proj[j].z) < 0;
+              ctx.strokeStyle = front ? '#f59f00' : c.border;
+              ctx.lineWidth = front ? 4 : 2.2;
+              ctx.beginPath();
+              ctx.moveTo(proj[i].x, proj[i].y);
+              ctx.lineTo(proj[j].x, proj[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // İç gözenekte tutulan H2 / CO2 konuk gaz molekülleri
+        const guests = [
+          { x: -18, y: -12, z: 8, col: '#20c997', lbl: 'H₂' },
+          { x: 20, y: 10, z: -10, col: '#20c997', lbl: 'H₂' },
+          { x: 2, y: -22, z: -14, col: '#339af0', lbl: 'CO₂' },
+          { x: -10, y: 20, z: 16, col: '#339af0', lbl: 'CO₂' },
+        ];
+        guests.forEach((g) => {
+          const gp = project(g.x, g.y, g.z, ang, cx, cy, 0.35);
+          ctx.fillStyle = g.col;
+          ctx.beginPath();
+          ctx.arc(gp.x, gp.y, 7 * gp.scale, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 8px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(g.lbl, gp.x, gp.y);
+        });
+
+        // Metal iyon düğümleri (köşeler)
+        proj.forEach((p) => {
+          ctx.fillStyle = c.primary;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 9.5 * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const spec = MATS[active];
+        const ang = (rotIn() * Math.PI) / 180;
+
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(14, 10, W - 28, H - 20, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(spec.title, 26, 30);
+
+        if (active === 'graphene') drawGraphene(ctx, W, H, ang, c);
+        else if (active === 'cnt') drawCNT(ctx, W, H, ang, c);
+        else if (active === 'c60') drawC60(ctx, W, H, ang, c);
+        else drawMOF(ctx, W, H, ang, c);
+
+        out('dim').textContent = spec.dim;
+        out('hyb').textContent = spec.hyb;
+        out('area').textContent = spec.area;
+        out('app').textContent = spec.app;
+        out('note').textContent = spec.note;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-cnano')) customElements.define('ak-cnano', AkCNano);
+</script>
+
+<style>
+  ak-cnano { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-row button.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

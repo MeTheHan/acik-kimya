@@ -1,0 +1,146 @@
+---
+title: Entropi ve Gibbs Serbest Enerjisi (ΔG)
+description: Endotermik bir tepkime nasıl kendiliğinden gerçekleşebilir? Gibbs serbest enerjisi (ΔG = ΔH − TΔS) ve istemlilik.
+unit: termokimya
+order: 3
+duration: 15
+level: İleri
+objectives:
+  - Kimyasal süreçlerde entropi değişiminin ($\Delta S$) işaretini (katı → sıvı → gaz, gaz mol artışı) tahmin etmek
+  - Gibbs serbest enerjisi ($\Delta G = \Delta H - T\Delta S$) ile bir tepkimenin kendiliğindenliğini (istemliliğini) belirlemek
+  - Dört farklı $(\Delta H, \Delta S)$ işaret kombinasyonunda sıcaklığın etkisini yorumlamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import GibbsSim from '../../../components/sims/GibbsSim.astro';
+
+## Buz oda sıcaklığında ısı aldığı hâlde neden kendiliğinden erir?
+
+Mutfak tezgâhına bir buz küpü koyduğunda hiç müdahale etmeden kendiliğinden eriyip suya dönüşür. Oysa az önce öğrendiğimiz gibi buzun erimesi **endotermiktir** ($\Delta H > 0$)! Eğer doğa yalnızca düşük enerjili (ekzotermik) durumları tercih etseydi, buz asla erimez, göllerden su buharlaşmaz, soğuk kompres poşeti hiç çalışmazdı. Demek ki doğada enerji düşüşü kadar güçlü **ikinci bir itici güç** daha var!
+
+Bu ikinci eğilimin adı **Entropi ($S$)**dir. Entropiyi kısaca **"taneciklerin ve enerjinin dağılabileceği olası düzenleme sayısı (mikroskobik özgürlük)"** olarak düşünebilirsin. Odanı toplu tutmak için sürekli çaba harcarsın ama kendi hâline bırakırsan zamanla dağılır; çünkü odanın "dağınık" olabileceği milyonlarca farklı düzen, "derli toplu" olabileceği ise çok az düzen vardır! Kimyada entropinin ne zaman arttığını ($\Delta S > 0$) tahmin etmek oldukça kolaydır:
+- **Hâl değişimi:** Katı $\to$ Sıvı $\to$ Gaz yönünde tanecikler özgürleşir ($S_{\text{katı}} < S_{\text{sıvı}} \ll S_{\text{gaz}}$) $\implies \Delta S > 0$.
+- **Gaz mol artışı:** Ürünlerdeki gaz mol sayısı girenlerden fazlaysa (örneğin $\text{CaCO}_3(k) \to \text{CaO}(k) + \text{CO}_2(g)$) $\implies \Delta S > 0$.
+- **Çözünme ve ısınma:** Katının suda çözünmesi veya sıcaklığın artması taneciklerin hareket özgürlüğünü artırır $\implies \Delta S > 0$.
+
+1873 yılında J. Willard Gibbs, doğanın bu iki büyük eğilimini — **düşük enerji isteği ($\Delta H$)** ile **yüksek entropi isteğini ($\Delta S$)** — sıcaklıkla ($T$) tartarak tek bir muhteşem denklemde birleştirdi: **Gibbs Serbest Enerjisi ($\Delta G$)!**
+
+### 4'lü Gibbs İstemlilik Tablosu: Enerji ve Entropi Ne Zaman Anlaşır, Ne Zaman Çatışır?
+
+| $\Delta H$ (Enerji) | $\Delta S$ (Entropi) | $-T\Delta S$ Terimi | $\Delta G = \Delta H - T\Delta S$ | Ne Zaman Kendiliğinden (İstemli)? | Örnek Süreç |
+| :---: | :---: | :---: | :---: | :--- | :--- |
+| **$-$** (Ekzotermik, avantajlı) | **$+$** (Artıyor, avantajlı) | **$-$** | Her zaman **$-$** | **Tüm sıcaklıklarda istemli** | Odunun yanması, $2\text{H}_2\text{O}_2(s) \to 2\text{H}_2\text{O}(s) + \text{O}_2(g)$ |
+| **$+$** (Endotermik, dezavantajlı) | **$-$** (Azalıyor, dezavantajlı) | **$+$** | Her zaman **$+$** | **Hiçbir sıcaklıkta istemli değil** | $3\text{O}_2(g) \to 2\text{O}_3(g)$ (ozon oluşumu) |
+| **$+$** (Dezavantajlı) | **$+$** (Avantajlı) | **$-$** | Yüksek $T$'de **$-$** | Yalnızca **yüksek sıcaklıkta** ($T > \Delta H/\Delta S$) | Buzun erimesi, $\text{CaCO}_3$'ün bozunması |
+| **$-$** (Avantajlı) | **$-$** (Dezavantajlı) | **$+$** | Düşük $T$'de **$-$** | Yalnızca **düşük sıcaklıkta** ($T < \Delta H/\Delta S$) | Suyun donması, su buharının yoğuşması |
+
+<Callout type="formul" title="Gibbs Serbest Enerjisi ve İstemlilik Kriteri">
+$$
+\Delta G = \Delta H - T \Delta S
+$$
+- **$\Delta G < 0$:** Tepkime **kendiliğinden (istemli / ekzergonik)** yürür!
+- **$\Delta G > 0$:** Tepkime **istemsizdir** (kendiliğinden ters yöne gider; yürütmek için dışarıdan enerji gerekir).
+- **$\Delta G = 0$:** Sistem **kimyasal veya fiziksel dengededir** $\implies T_{\text{denge}} = \dfrac{\Delta H}{\Delta S}$.
+
+**Adım adım çözüm stratejisi:**
+1. Sıcaklığı mutlaka **Kelvin**'e çevir ($T(\text{K}) = t(^\circ\text{C}) + 273$).
+2. $\Delta H$ ($\text{kJ}$) ve $\Delta S$ ($\text{J/K}$) birimlerini eşitle: $\Delta S$'yi **$1000$'e bölerek $\text{kJ/K}$** yap!
+3. $\Delta G = \Delta H - T\Delta S$ işleminde eksi işaretine dikkat et ($\Delta S < 0$ ise $-T\Delta S$ **pozitif** olur!).
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: ΔH (kJ) ile ΔS (J/K) birimlerini çevirmeden çıkarmak!">
+Tablolarda $\Delta H$ neredeyse hep **$\text{kJ/mol}$**, $\Delta S$ ise **$\text{J/(mol}\cdot\text{K)}$** verilir! $\Delta G = \Delta H - T\Delta S$ hesabında $\Delta S$'yi $1000$'e bölmeden doğrudan $T$ ile çarparsan $1000$ kat hatalı bir sonuç çıkar! Ayrıca "istemli" demek **"hızlı"** demek değildir: elmasın grafite dönüşmesi $\Delta G < 0$ ile istemlidir ama aktifleşme enerjisi çok yüksek olduğu için milyonlarca yıl sürer!
+</Callout>
+
+## Simülasyonla keşfet: Sıcaklık istemliliği nasıl çevirir?
+
+Aşağıdaki etkileşimli Gibbs grafiğinde $\Delta H$, $\Delta S$ ve sıcaklığı ($T$) değiştirerek $\Delta G$ doğrusunun yeşil (istemli) ve kırmızı (istemsiz) bölgeler arasındaki geçişini 3 adımda gözlemle:
+
+1. **Düşük sıcaklıkta istemsizliği gör:** Başlangıçta $\Delta H = +40\ \text{kJ/mol}$ ve $\Delta S = +100\ \text{J/(mol}\cdot\text{K)}$ iken sıcaklığı $T = 300\ \text{K}$ yap. $T\Delta S = 30\ \text{kJ}$ değeri $\Delta H$'yi yenemediği için $\Delta G = +10\ \text{kJ} > 0$ (**İstemsiz**) çıkar.
+2. **Sıcaklığı artırıp dengeyi aş:** Şimdi sıcaklığı **$T = 500\ \text{K}$**'ye çıkar. Bu kez $T\Delta S = 50\ \text{kJ}$ terimi $\Delta H$'yi yener ve $\Delta G = -10\ \text{kJ} < 0$ (**Kendiliğinden ✓**) olur! Denge sıcaklığının tam $400\ \text{K}$ olduğunu gör.
+3. **Her sıcaklıkta istemli durumu test et:** $\Delta H < 0$ ve $\Delta S > 0$ yap: sıcaklık ne olursa olsun doğrunun baştan sona yeşil bölgede ($\Delta G < 0$) kaldığını doğrula!
+
+<GibbsSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$\Delta H$ ve $\Delta S$'nin işaretleri **aynıysa** (ikisi de $+$ ya da ikisi de $-$), sıcaklığın rolü belirleyicidir: yüksek sıcaklık her zaman **entropiyi ($\Delta S$)** ödüllendirir, düşük sıcaklık ise **entalpiyi ($\Delta H$)** öne çıkarır!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Standart Gibbs Enerjisi ve Denge Sabiti ($K$)">
+Termodinamik ile kimyasal denge arasındaki en önemli köprü **$\Delta G^\circ = -R T \ln K$** denklemidir. $\Delta G^\circ < 0$ ise $K > 1$ (dengede ürünler baskındır), $\Delta G^\circ > 0$ ise $K < 1$ (dengede girenler baskındır), $\Delta G^\circ = 0$ ise $K = 1$ olur!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): ΔG hesabı (birim dönüşümlü)">
+Bir tepkime için $\Delta H = +60\ \text{kJ/mol}$ ve $\Delta S = +150\ \text{J/(mol}\cdot\text{K)}$'dir. $T = 500\ \text{K}$ sıcaklıkta $\Delta G$ kaç $\text{kJ/mol}$ olur ve tepkime istemli midir?
+
+<Fragment slot="cozum">
+**1. Adım — Birim dönüşümü yap:**
+$$
+\Delta S = \frac{150\ \text{J/(mol}\cdot\text{K)}}{1000} = 0{,}15\ \text{kJ/(mol}\cdot\text{K)}
+$$
+
+**2. Adım — Gibbs denkleminde yerine koy:**
+$$
+\Delta G = \Delta H - T\Delta S = 60 - (500 \times 0{,}15) = 60 - 75 = -15\ \text{kJ/mol}
+$$
+
+**3. Adım — İşareti yorumla:**
+$\Delta G < 0$ olduğu için tepkime $500\ \text{K}$'de **kendiliğinden (istemli)** gerçekleşir!
+
+**Kontrol:** Denge sıcaklığı $T_{\text{denge}} = \Delta H / \Delta S = 60 / 0{,}15 = 400\ \text{K}$; $500\ \text{K} > 400\ \text{K}$ olduğu için yüksek sıcaklıkta istemli ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Negatif ΔS ve Santigrat derece tuzağı!">
+Bir tepkime için $\Delta H = -45\ \text{kJ/mol}$ ve $\Delta S = -150\ \text{J/(mol}\cdot\text{K)}$'dir. Bu tepkime **$27^\circ\text{C}$**'de dengede mi, istemli mi, yoksa istemsiz mi olur?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Bu soruda üç klasik tuzak bir aradadır: (1) $27^\circ\text{C}$'yi Kelvin'e çevirmeyi unutmak, (2) $\Delta S$'yi $\text{kJ}$'ye bölmemek, (3) $\Delta G = \Delta H - T\Delta S$ formülündeki **çift eksi** işaretini ($-(-)=+$) karıştırmak!
+
+**1. Adım — Sıcaklığı Kelvin'e, entropiyi $\text{kJ/K}$'ye çevir:**
+- $T = 27 + 273 = 300\ \text{K}$
+- $\Delta S = -150 / 1000 = -0{,}15\ \text{kJ/(mol}\cdot\text{K)}$
+
+**2. Adım — $\Delta G$'yi hesapla (çift eksiye dikkat!):**
+$$
+\Delta G = -45 - [300 \times (-0{,}15)] = -45 - (-45) = -45 + 45 = 0\ \text{kJ/mol}
+$$
+
+**3. Adım — Yorumla:**
+$\Delta G = 0$ çıktığı için sistem $27^\circ\text{C}$ ($300\ \text{K}$)'de tam **dengededir**! ($300\ \text{K}$'nin altında istemli, üstünde istemsiz olur.)
+
+**Kontrol:** $T_{\text{denge}} = \Delta H / \Delta S = (-45) / (-0{,}15) = 300\ \text{K} = 27^\circ\text{C}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Hangi $(\Delta H, \Delta S)$ işaret birleşimine sahip bir tepkime **tüm sıcaklıklarda kendiliğinden (istemli)** gerçekleşir?"
+  options={["ΔH > 0 ve ΔS > 0", "ΔH < 0 ve ΔS > 0", "ΔH < 0 ve ΔS < 0", "ΔH > 0 ve ΔS < 0"]}
+  answer={1}
+  explanation="$\Delta H < 0$ ve $\Delta S > 0$ olduğunda $\Delta G = (-) - T(+) < 0$ her $T > 0$ için daima negatif çıkar."
+/>
+
+<NumericQuestion
+  question="$\Delta H = +80\ \text{kJ/mol}$ ve $\Delta S = +200\ \text{J/(mol}\cdot\text{K)}$ ($0{,}2\ \text{kJ/mol}\cdot\text{K}$) olan bir tepkimenin denge sıcaklığı ($\Delta G = 0$) kaç Kelvin'dir?"
+  answer={400}
+  unit="K"
+  hint="$T = \Delta H / \Delta S = 80 / 0{,}2$"
+  explanation="$0 = 80 - 0{,}2 T \implies T = 400\ \text{K}$."
+/>
+
+<NumericQuestion
+  question="$\Delta H = -50\ \text{kJ/mol}$ ve $\Delta S = -100\ \text{J/(mol}\cdot\text{K)}$ olan bir tepkimenin $T = 300\ \text{K}$'deki $\Delta G$ değeri kaç kJ/mol'dür?"
+  answer={-20}
+  unit="kJ/mol"
+  hint="$\Delta G = -50 - 300 \times (-0{,}1)$"
+  explanation="$\Delta G = -50 + 30 = -20\ \text{kJ/mol}$ (istemli)."
+/>
+
+## Özet
+
+- **Entropi ($S$)** taneciklerin dağılım özgürlüğüdür; katı $\to$ sıvı $\to$ gaz geçişinde ve gaz mol artışında $\Delta S > 0$ olur.
+- $\Delta G = \Delta H - T\Delta S$ ($\Delta S$'yi $1000$'e bölüp $\text{kJ/K}$ yapmayı ve $T$'yi Kelvin almayı unutma!).
+- $\Delta G < 0$ istemli, $\Delta G = 0$ dengede ($T_{\text{denge}} = \Delta H/\Delta S$), $\Delta G > 0$ istemsizdir.

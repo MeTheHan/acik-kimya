@@ -1,0 +1,300 @@
+---
+// Şelat Etkisi Simülatörü: [Ni(H2O)6]2+ + 6 NH3 vs 3 en vs 1 EDTA4- (Entropi ve log Kf Artışı)
+---
+
+<ak-chelate class="widget">
+  <div class="widget-header">🦀 Simülasyon: Şelat Etkisi, Serbest Kalan Su Molekülleri ve Entropi (ΔS)</div>
+  <div class="widget-body">
+    <canvas aria-label="Nikel kompleksinde su ligandlarının NH3, etilendiamin ve EDTA ile yer değiştirmesi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Gelen Ligand Seçimi</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" data-m="nh3">6 NH₃ (Tek dişli)</button>
+          <button type="button" class="btn-secondary active" data-m="en">3 en (İki dişli)</button>
+          <button type="button" class="btn-secondary" data-m="edta">1 EDTA⁴⁻ (Altı dişli)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>Tepkime İlerlemesi <output data-for="prog" data-unit="%"></output></label>
+        <input type="range" name="prog" min="0" max="100" step="2" value="80" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Net Parçacık Artışı (Δn): <b data-r="dn">+3 molekül</b></span>
+      <span class="readout">Entropi Değişimi (ΔS°): <b data-r="ds">+60 J/(mol·K)</b></span>
+      <span class="readout">Kararlılık (log K_f): <b data-r="logk">18,3</b></span>
+      <span class="readout">Şelat Halka Sayısı: <b data-r="rings">3 halka</b></span>
+    </div>
+    <p class="sim-note" data-r="note">3 adet iki dişli etilendiamin (en) 6 su molekülünü serbest bırakır: toplam tanecik sayısı 4'ten 7'ye çıkar (Δn = +3, ΔS &gt; 0)!</p>
+  </div>
+</ak-chelate>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  interface ChelateMode {
+    title: string;
+    eq: string;
+    dn: number;
+    ds: number;
+    logK: number;
+    rings: number;
+    color: string;
+    note: string;
+  }
+
+  const MODES: Record<string, ChelateMode> = {
+    nh3: {
+      title: '[Ni(NH₃)₆]²⁺',
+      eq: '[Ni(H₂O)₆]²⁺ + 6 NH₃ ⇌ [Ni(NH₃)₆]²⁺ + 6 H₂O',
+      dn: 0,
+      ds: -8,
+      logK: 8.6,
+      rings: 0,
+      color: '#228be6',
+      note: '6 tek dişli NH₃ girer, 6 H₂O çıkar: toplam tanecik sayısı değişmez (7 → 7, Δn = 0). Entropi kazancı yoktur!',
+    },
+    en: {
+      title: '[Ni(en)₃]²⁺',
+      eq: '[Ni(H₂O)₆]²⁺ + 3 en ⇌ [Ni(en)₃]²⁺ + 6 H₂O',
+      dn: 3,
+      ds: 60,
+      logK: 18.3,
+      rings: 3,
+      color: '#12b886',
+      note: '3 iki dişli etilendiamin (en) 6 su molekülünü serbest bırakır: tanecik sayısı 4 → 7 (Δn = +3). Kararlılık sabiti 10⁹ kat fırlar!',
+    },
+    edta: {
+      title: '[Ni(EDTA)]²⁻',
+      eq: '[Ni(H₂O)₆]²⁺ + EDTA⁴⁻ ⇌ [Ni(EDTA)]²⁻ + 6 H₂O',
+      dn: 5,
+      ds: 210,
+      logK: 18.6,
+      rings: 5,
+      color: '#ae3ec9',
+      note: 'Tek bir altı dişli EDTA⁴⁻ molekülü Ni²⁺ iyonunu pençe gibi sararak 6 suyu kovar: tanecik sayısı 2 → 7 (Δn = +5, dev ΔS artışı)!',
+    },
+  };
+
+  class AkChelate extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let modeKey = 'en';
+      const progIn = bindRange(this, 'prog', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.5);
+
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-m]');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          modeKey = b.dataset.m!;
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const m = MODES[modeKey];
+        const t = progIn() / 100; // 0..1
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Üstte tepkime denklemi
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(m.eq, 16, 22);
+
+        // Sol-orta: Kompleks animasyonu
+        const cx = W * 0.34;
+        const cy = H * 0.56;
+        const baseR = Math.min(W * 0.14, H * 0.25);
+
+        // 6 koordinasyon yönü
+        const angles = [0, 1, 2, 3, 4, 5].map((i) => (i * Math.PI) / 3 - Math.PI / 6);
+
+        // Su molekülleri (t arttıkça dışarı serbest kalır)
+        angles.forEach((ang, idx) => {
+          const dist = baseR + t * baseR * 0.92;
+          const drift = t * (idx % 2 === 0 ? 0.22 : -0.22);
+          const wx = cx + Math.cos(ang + drift) * dist;
+          const wy = cy + Math.sin(ang + drift) * dist;
+
+          // Bağ çizgisi (t < 0.35 iken görünür)
+          if (t < 0.45) {
+            ctx.save();
+            ctx.strokeStyle = `rgba(34, 139, 230, ${1 - t / 0.45})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(wx, wy);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.globalAlpha = 0.92;
+          ctx.beginPath();
+          ctx.arc(wx, wy, 13, 0, Math.PI * 2);
+          ctx.fillStyle = '#339af0';
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 9px system-ui';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('H₂O', wx, wy);
+          ctx.restore();
+        });
+
+        // Gelen ligandların bağlanması (t > 0.15)
+        if (t > 0.1) {
+          const alpha = Math.min(1, (t - 0.1) / 0.65);
+          const ligDist = baseR * (1.55 - 0.55 * alpha);
+          const lPts = angles.map((ang) => ({
+            x: cx + Math.cos(ang) * ligDist,
+            y: cy + Math.sin(ang) * ligDist,
+          }));
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          // Koordinasyon bağları
+          ctx.strokeStyle = m.color;
+          ctx.lineWidth = 2.8;
+          lPts.forEach((p) => {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          });
+
+          // Şelat halkaları
+          if (modeKey === 'en') {
+            ctx.strokeStyle = '#0ca678';
+            ctx.lineWidth = 4;
+            for (let k = 0; k < 6; k += 2) {
+              const p1 = lPts[k];
+              const p2 = lPts[k + 1];
+              const midAng = (angles[k] + angles[k + 1]) / 2;
+              const cpx = cx + Math.cos(midAng) * (ligDist + 24);
+              const cpy = cy + Math.sin(midAng) * (ligDist + 24);
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
+              ctx.stroke();
+            }
+          } else if (modeKey === 'edta') {
+            ctx.strokeStyle = '#9c36b5';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            for (let k = 0; k < 6; k++) {
+              const p1 = lPts[k];
+              const p2 = lPts[(k + 1) % 6];
+              if (k === 5) continue; // 5 şelat halkası zinciri
+              const midAng = (angles[k] + angles[k + 1]) / 2;
+              const cpx = cx + Math.cos(midAng) * (ligDist + 22);
+              const cpy = cy + Math.sin(midAng) * (ligDist + 22);
+              ctx.moveTo(p1.x, p1.y);
+              ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
+            }
+            ctx.stroke();
+          }
+
+          // Donör atomlar
+          lPts.forEach((p, i) => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+            ctx.fillStyle = m.color;
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 9px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const lbl = modeKey === 'nh3' ? 'NH₃' : modeKey === 'en' ? 'N' : i % 3 === 0 ? 'N' : 'O⁻';
+            ctx.fillText(lbl, p.x, p.y);
+          });
+          ctx.restore();
+        }
+
+        // Merkez Ni2+ iyonu
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+        ctx.fillStyle = '#2b8a3e';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Ni²⁺', cx, cy);
+
+        // Sağ panel: log Kf karşılaştırma çubuk grafiği
+        const gx = W * 0.66;
+        const gy = 48;
+        const gw = W * 0.3;
+        const gh = H - 76;
+
+        ctx.save();
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(gx, gy, gw, gh, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Kararlılık (log K_f)', gx + gw / 2, gy + 18);
+
+        const bars: { key: string; label: string; val: number; col: string }[] = [
+          { key: 'nh3', label: '6 NH₃', val: 8.6, col: '#228be6' },
+          { key: 'en', label: '3 en', val: 18.3, col: '#12b886' },
+          { key: 'edta', label: 'EDTA⁴⁻', val: 18.6, col: '#ae3ec9' },
+        ];
+        const maxVal = 22;
+        const bw = (gw - 36) / 3;
+        const baseY = gy + gh - 26;
+        const usableH = gh - 64;
+
+        bars.forEach((b, i) => {
+          const bx = gx + 14 + i * (bw + 4);
+          const bh = (b.val / maxVal) * usableH;
+          const isSel = b.key === modeKey;
+          ctx.fillStyle = isSel ? b.col : c.border;
+          ctx.fillRect(bx, baseY - bh, bw - 6, bh);
+          ctx.fillStyle = isSel ? c.text : c.muted;
+          ctx.font = `${isSel ? 'bold ' : ''}10px system-ui`;
+          ctx.textAlign = 'center';
+          ctx.fillText(fmt(b.val, 1), bx + (bw - 6) / 2, baseY - bh - 6);
+          ctx.fillText(b.label, bx + (bw - 6) / 2, baseY + 13);
+        });
+        ctx.restore();
+
+        out('dn').textContent = `${m.dn > 0 ? '+' : ''}${m.dn} molekül`;
+        out('ds').textContent = `${m.ds > 0 ? '+' : ''}${m.ds} J/(mol·K)`;
+        out('logk').textContent = fmt(m.logK, 1);
+        out('rings').textContent = m.rings === 0 ? 'Yok (0)' : `${m.rings} halka`;
+        out('note').textContent = m.note;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.5); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-chelate')) customElements.define('ak-chelate', AkChelate);
+</script>
+
+<style>
+  ak-chelate { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

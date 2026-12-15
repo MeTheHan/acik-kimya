@@ -1,0 +1,146 @@
+---
+title: "Bant Kuramı, Yarı İletkenler ve Katkılama (Doping)"
+description: Katılarda değerlik ve iletim bantları, yasak bant aralığı, sıcaklık etkisi, n-tipi ve p-tipi yarı iletkenler ile p-n eklemi teknolojileri.
+unit: kati-hal-kristaller
+order: 3
+duration: 16
+level: İleri
+objectives:
+  - Moleküler orbital yaklaşımının katılarda enerji bantlarını (değerlik ve iletim bandı) nasıl oluşturduğunu açıklamak
+  - İletken, yarı iletken ve yalıtkanları yasak bant aralığına ($E_g$) ve sıcaklığa verdikleri tepkiye göre karşılaştırmak
+  - n-tipi (donör) ve p-tipi (akseptör) katkılama mekanizmasını ve p–n ekleminin LED ile güneş pillerindeki rolünü kavramak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import BandTheorySim from '../../../components/sims/BandTheorySim.astro';
+
+## Cebindeki akıllı telefonun içinde neden milyonlarca kum tanesi var?
+
+Şu an bu dersi okuduğun cihazın işlemcisi, temelde plajlardaki kumun ana bileşeni olan **silisyumdan ($\text{Si}$)** üretilmiştir. Peki neden işlemcileri elektrik akımını harika ileten bakırdan ya da hiç iletmeyen camdan değil de, tam ikisinin ortasında duran silisyumdan yapıyoruz?
+
+Çünkü bir bilgisayarın düşünebilmesi için elektriği bazen **açan (1)**, bazen **kapatan (0)** milyarlarca mikroskobik anahtara (transistöre) ihtiyacı vardır. Bakır her zaman açıktır, cam her zaman kapalıdır. **Yarı iletkenler** ise sıcaklık, ışık veya milyarda bir oranında eklenen yabancı atomlarla iletkenliği milisaniyeler içinde milyonlarca kat değiştirilebilen mucizevi malzemelerdir! Bu davranışın sırrını anlamak için **Bant Kuramına** yakından bakalım.
+
+### Atomik Orbitallerden Enerji Bantlarına
+
+İki atom birleştiğinde $2$ moleküler orbital (biri bağlayıcı, biri karşıt-bağlayıcı) oluşur. Peki $1\ \text{cm}^3$ silisyum veya bakır kristalinde olduğu gibi yaklaşık **$10^{22}$ atom** bir araya gelirse ne olur? Tam $10^{22}$ tane moleküler orbital birbirine o kadar yakın enerji seviyelerinde dizilir ki, artık tek tek basamaklar değil, kesintisiz iki büyük enerji şeridi — yani **enerji bantları** — oluşur:
+
+- **Değerlik (Valans) Bandı (VB):** Elektronların atomlara bağlı olarak bulunduğu, oda sıcaklığında elektronlarla dolu olan alt enerji bandıdır.
+- **İletim Bandı (CB):** Elektronların tüm kristal boyunca serbestçe akıp elektrik akımı oluşturabildiği üst enerji bandıdır.
+- **Yasak Bant Aralığı ($E_g$):** Değerlik bandının tepesi ile iletim bandının tabanı arasındaki enerji uçurumudur. Elektronlar bu aralıkta bulunamaz; iletim bandına çıkmak için en az $E_g$ kadar enerji kazanmalıdır.
+
+| Malzeme Sınıfı | Bant Aralığı ($E_g$) | Oda Sıcaklığında İletkenlik | Sıcaklık Artınca ($T \uparrow$) İletkenlik | Tipik Örnekler |
+| :--- | :---: | :---: | :---: | :--- |
+| **Metal (İletken)** | $0\ \text{eV}$ (bantlar çakışık) | Çok yüksek | **Azalır** (örgü titreşimi elektronları saçar) | $\text{Cu}, \text{Ag}, \text{Al}, \text{Fe}$ |
+| **Yarı İletken** | $0{,}5\text{–}3{,}0\ \text{eV}$ | Düşük–Orta (kontrol edilebilir) | **Üstel artar** (daha çok $e^-$ bandı atlar) | $\text{Si}$ ($1{,}1\ \text{eV}$), $\text{Ge}$ ($0{,}67\ \text{eV}$), $\text{GaAs}$ ($1{,}42\ \text{eV}$) |
+| **Yalıtkan** | $> 4{,}0\ \text{eV}$ | Sıfıra yakın | Neredeyse değişmez (yalıtkan kalır) | Elmas ($5{,}5\ \text{eV}$), $\text{SiO}_2$ ($9\ \text{eV}$) |
+
+### Katkılama (Doping): n-Tipi ve p-Tipi Yarı İletkenler
+
+Saf silisyum ($4A$ grubu, $4$ değerlik elektronu) oda sıcaklığında zayıf bir iletkendir. Mühendisler silisyum kristalindeki her milyon atomdan yalnızca birini farklı bir elementle değiştirerek (**katkılama / doping**) iletkenliği binlerce kat artırabilir:
+
+- **n-Tipi Yarı İletken (Negatif):** $4A$ grubu $\text{Si}$ içine $5A$ grubu bir element (**fosfor $\text{P}$** veya **arsenik $\text{As}$**) eklenir. Bu atomun $5$ değerlik elektronunun $4$'ü kovalent bağa girer; fazla kalan **$5.$ elektron** iletim bandının hemen altında ($\approx 0{,}05\ \text{eV}$ aşağıda) bir **donör (verici) düzeyi** oluşturur ve oda sıcaklığında kolayca iletim bandına geçer. Çoğunluk yük taşıyıcısı **elektronlardır ($e^-$)**.
+- **p-Tipi Yarı İletken (Pozitif):** $\text{Si}$ içine $3A$ grubu bir element (**bor $\text{B}$**, **alüminyum $\text{Al}$** veya **galyum $\text{Ga}$**) eklenir. Sadece $3$ değerlik elektronu olduğundan bağlardan biri eksik kalır ve bir **elektron boşluğu — yani deşik ($h^+$)** oluşur. Değerlik bandının hemen üstünde bir **akseptör (alıcı) düzeyi** doğar; komşu elektronlar bu boşluğa atladıkça pozitif yüklü deşik kristal içinde hareket eder! Çoğunluk yük taşıyıcısı **deşiklerdir ($+$)**.
+
+<Callout type="formul" title="Bant Aralığı, Foton Enerjisi ve Sıcaklık İlişkisi">
+Bir yarı iletkende elektronun değerlik bandından iletim bandına foton soğurarak geçmesi (güneş pili) veya iletim bandından inerek ışık yayması (LED) için gereken foton enerjisi bant aralığına eşittir:
+$$
+E_g = h \nu = \frac{h c}{\lambda} \implies \lambda\ (\text{nm}) \approx \frac{1240}{E_g\ (\text{eV})}
+$$
+- $1\ \text{eV} = 1{,}602 \times 10^{-19}\ \text{J}$
+- $E_g$ büyüdükçe LED'in yaydığı ışığın dalga boyu **kısalır** (kırmızı $\to$ yeşil $\to$ mavi)!
+</Callout>
+
+<Callout type="dikkat" title="Sınavlarda en çok karıştırılan iki nokta: Yük nötrlüğü ve sıcaklık!">
+Birincisi: **n-tipi yarı iletken negatif yüklü, p-tipi yarı iletken pozitif yüklü DEĞİLDİR!** Her iki kristal de elektriksel olarak **tamamen nötrdür**; çünkü eklenen $\text{P}$ veya $\text{B}$ atomları kristale nötr atom olarak (eşit proton ve elektronla) girer. "n" ve "p" harfleri yalnızca **çoğunluk yük taşıyıcısının** işaretini belirtir. İkincisi: Sıcaklık artınca **metallerin iletkenliği azalır**, buna karşılık **yarı iletkenlerin iletkenliği artar**!
+</Callout>
+
+## Simülasyonla keşfet: Bant aralığı ve sıcaklığın etkisini gör
+
+Aşağıdaki Bant Kuramı simülasyonunda 3 adımlı deneyi gerçekleştir:
+
+1. **Metal ve Yalıtkanı kıyasla:** Önce **Metal ($E_g = 0$)** butonuna tıkla; bantların çakıştığını ve iletim bandında bolca hareketli elektron olduğunu gör. Ardından **Yalıtkan (Elmas)** seç ve sıcaklığı $1000\ \text{K}$'e kadar çıkar — yasak aralık ($5{,}5\ \text{eV}$) o kadar geniştir ki tek bir elektron bile yukarı atlayamaz!
+2. **Saf Silisyumu ısıt:** **Saf Yarı İletken Si** moduna geç. Sıcaklığı $100\ \text{K}$'den $900\ \text{K}$'e sürükle: Isıl enerji arttıkça değerlik bandından kopup iletim bandına sıçrayan elektronların (ve altta kalan boş halkaların — deşiklerin) hızla arttığını gözlemle.
+3. **Katkılamanın gücünü test et:** Sıcaklığı $300\ \text{K}$'de tutarak sırasıyla **n-Tipi Katkılı (Si+P)** ve **p-Tipi Katkılı (Si+B)** butonlarına bas. Yasak aralığın kenarında beliren kesikli donör/akseptör çizgileri sayesinde oda sıcaklığında bile aktif taşıyıcı sayısının nasıl patladığını incele.
+
+<BandTheorySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Saf silisyumda elektronun $1{,}1\ \text{eV}$'luk tüm uçurumu tek seferde atlaması gerekir. Oysa **n-tipi** katkılama iletim bandının hemen altında küçük bir basamak (donör düzeyi), **p-tipi** katkılama ise değerlik bandının hemen üstünde küçük bir basamak (akseptör düzeyi) açar. Bu sayede oda sıcaklığındaki sıradan ısıl enerji bile yüksek iletkenlik üretmeye yeter!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: p–n Eklemi, LED ve Güneş Pilleri">
+Bir p-tipi yarı iletken ile bir n-tipi yarı iletken atomik düzeyde birleştirildiğinde ortaya modern elektroniğin kalbi olan **p–n eklemi (diyot)** çıkar. Sınır bölgesinde n-tarafındaki elektronlar p-tarafındaki deşiklerle birleşerek serbest taşıyıcıdan arınmış bir **tüketim (depletion) bölgesi** ve iç elektrik alan oluşturur. Bu yapı akımı yalnızca tek yönde geçirir. **LED'lerde** doğru yönde voltaj uygulandığında elektronlar deşiklerle birleşir ve aradaki $E_g$ enerjisini belirli renkte bir foton olarak yayar. **Güneş pillerinde (fotovoltaik)** ise tam tersi olur: $h\nu \ge E_g$ enerjili güneş fotonları elektron–deşik çiftleri yaratır, eklemdeki iç elektrik alan bunları ayırarak elektrik akımı üretir!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Katkı elementinden yarı iletken türünü belirleme">
+Saf germanyum ($\text{Ge}$, $4A$ grubu) kristaline ayrı ayrı eser miktarda **(a) Arsenik ($\text{As}$, $5A$ grubu)** ve **(b) Galyum ($\text{Ga}$, $3A$ grubu)** eklendiğinde oluşan yarı iletkenlerin türünü, çoğunluk yük taşıyıcısını ve net elektriksel yükünü belirleyiniz.
+
+<Fragment slot="cozum">
+**1. Adım — $\text{Ge} + \text{As}$ sistemini incele:**
+$\text{Ge}$'nin $4$, $\text{As}$'nin $5$ değerlik elektronu vardır. Her $\text{As}$ atomu örgüye $1$ fazla serbest elektron bağışlar (donör).
+- Türü: **n-tipi yarı iletken**
+- Çoğunluk taşıyıcı: **Elektronlar ($e^-$)**
+
+**2. Adım — $\text{Ge} + \text{Ga}$ sistemini incele:**
+$\text{Ga}$'nın yalnızca $3$ değerlik elektronu vardır; bu nedenle komşu $\text{Ge}$ atomlarıyla yaptığı bağlarda $1$ elektron eksik kalır ve bir deşik oluşturur (akseptör).
+- Türü: **p-tipi yarı iletken**
+- Çoğunluk taşıyıcı: **Deşikler ($h^+$)**
+
+**3. Adım — Net elektriksel yük kontrolü:**
+Hem $\text{As}$ hem $\text{Ga}$ kristale elektriksel olarak nötr atomlar hâlinde katıldığı için her iki yarı iletkenin de toplam yükü **sıfırdır (nötr)**. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): LED rengini bant aralığından hesaplama">
+Bir kırmızı LED diyotun yapımında kullanılan yarı iletkenin bant aralığı $E_g = 1{,}90\ \text{eV}$'tur. Bu LED'in yaydığı ışığın dalga boyu kaç nanometre ($\text{nm}$)'dir? Ayrıca mavi bir LED ($\lambda \approx 450\ \text{nm}$) yapmak için bant aralığı $1{,}90\ \text{eV}$'tan büyük mü yoksa küçük mü seçilmelidir? ($\lambda \approx 1240 / E_g$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Enerji ile dalga boyu **ters orantılıdır** ($E = hc/\lambda$). Mavi ışığın dalga boyu kırmızıdan küçük olduğu için enerjisi (ve gereken $E_g$) daha **büyüktür**!
+
+**1. Adım — Kırmızı LED'in dalga boyunu hesapla:**
+$$
+\lambda = \frac{1240}{E_g} = \frac{1240}{1{,}90} \approx 652{,}6\ \text{nm}
+$$
+($620\text{–}700\ \text{nm}$ aralığı görünür spektrumda kırmızı renge karşılık gelir.)
+
+**2. Adım — Mavi LED için gereken bant aralığını kontrol et:**
+$$
+E_{g,\text{mavi}} = \frac{1240}{450} \approx 2{,}76\ \text{eV}
+$$
+$2{,}76\ \text{eV} > 1{,}90\ \text{eV}$ olduğundan mavi LED için **daha büyük** bir bant aralığı (örneğin $\text{InGaN}$) gerekir. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir bakır tel ile saf bir silisyum çubuk aynı anda $25\ ^\circ\text{C}$'tan $120\ ^\circ\text{C}$'a ısıtıldığında elektriksel iletkenlikleri nasıl değişir?"
+  options={["İkisinin de iletkenliği artar", "İkisinin de iletkenliği azalır", "Bakırın iletkenliği azalır, silisyumun iletkenliği artar", "Bakırın iletkenliği artar, silisyumun iletkenliği azalır"]}
+  answer={2}
+  explanation="Metaller (bakır) ısındıkça atomların örgü titreşimi artar ve serbest elektronlar daha sık saçıldığı için iletkenlik azalır. Yarı iletkenlerde (silisyum) ise ısıl enerji daha fazla elektronu bant aralığından iletim bandına çıkardığı için iletkenlik üstel olarak artar."
+/>
+
+<NumericQuestion
+  question="Bant aralığı $E_g = 2{,}48\ \text{eV}$ olan bir yarı iletken LED'in yaydığı yeşil ışığın dalga boyu yaklaşık kaç nanometredir? ($\lambda \approx 1240 / E_g$)"
+  answer={500}
+  tolerance={5}
+  unit="nm"
+  hint="$\lambda = 1240 / 2{,}48$ işlemini yap."
+  explanation="$\lambda = 1240 / 2{,}48 = 500\ \text{nm}$ (yeşil-camgöbeği ışık)."
+/>
+
+<NumericQuestion
+  question="Saf silisyum ($4A$ grubu) kristaline p-tipi yarı iletken elde etmek için eklenen bor ($\text{B}$) atomunun değerlik elektron sayısı kaçtır?"
+  answer={3}
+  tolerance={0.05}
+  unit="elektron"
+  hint="p-tipi katkılama için silisyumdan ($4$ değerlik $e^-$) $1$ eksik elektronlu $3A$ grubu element seçilir."
+  explanation="Bor ($3A$ grubu) $3$ değerlik elektronuna sahiptir; $4$ bağ yapan silisyum örgüsünde $1$ elektron boşluğu (deşik) bırakarak p-tipi iletkenlik sağlar."
+/>
+
+## Özet
+
+- Katılarda milyarlarca orbital birleşerek dolu **değerlik bandı** ile boş **iletim bandını** oluşturur; aradaki **yasak bant aralığı ($E_g$)** maddenin iletken, yarı iletken veya yalıtkan olmasını belirler.
+- Sıcaklık artışı metallerde iletkenliği **azaltırken**, yarı iletkenlerde iletim bandına çıkan elektron sayısını artırdığı için iletkenliği **yükseltir**.
+- $5A$ grubu katkısı **n-tipi** (çoğunluk: $e^-$), $3A$ grubu katkısı **p-tipi** (çoğunluk: deşik) yarı iletken üretir; her ikisi de elektriksel olarak nötrdür.

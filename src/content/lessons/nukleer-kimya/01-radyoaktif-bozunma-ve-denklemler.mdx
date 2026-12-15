@@ -1,0 +1,162 @@
+---
+title: "Radyoaktif Bozunma Türleri ve Nükleer Denklemler"
+description: Kimyasal ve nükleer tepkimelerin farkı, alfa, beta, pozitron, gama ve elektron yakalama bozunmaları, N/Z kararlılık kuşağı ve denklem denkleştirme.
+unit: nukleer-kimya
+order: 1
+duration: 15
+level: Temel
+objectives:
+  - Kimyasal tepkimeler ile nükleer tepkimeler arasındaki temel farkları (enerji, çekirdek değişimi, sıcaklık etkisi) açıklamak
+  - Alfa ($\alpha$), beta eksi ($\beta^-$), pozitron ($\beta^+$), elektron yakalama ve gama ($\gamma$) bozunmalarının $(Z, A)$ ve $N/Z$ oranına etkisini belirlemek
+  - Toplam kütle numarası ($A$) ve atom numarası ($Z$) korunumuyla nükleer bozunma denklemlerini hatasız denkleştirmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import RadioactiveDecaySim from '../../../components/sims/RadioactiveDecaySim.astro';
+
+## Orta Çağ simyacılarının rüyası gerçek oldu — ama yanlış yerde aramışlardı!
+
+Yüzyıllar boyunca simyacılar kurşunu altına dönüştürmek için potalarda asitler kaynattı, fırınlarda madenler eritti; ama hiçbir zaman başaramadılar. Neden? Çünkü tüm kimyasal tepkimeler yalnızca atomun dışındaki **değerlik elektronlarını** paylaşır veya aktarır; atomun kimliğini belirleyen **çekirdeğe** (proton sayısına) tek bir parmak bile süremez.
+
+Oysa **nükleer tepkimeler** doğrudan atom çekirdeğinin içinde gerçekleşir! Kararsız (radyoaktif) bir çekirdek, daha kararlı bir düzene geçmek için kendi içinden parçacık veya yüksek enerjili ışın fırlatarak **bambaşka bir elemente dönüşür**. Üstelik bu dönüşümde açığa çıkan enerji, sıradan bir yanma tepkimesinin milyonlarca katıdır ve nükleer bozunma hızı **sıcaklık, basınç, katalizör veya kimyasal bağlardan tamamen bağımsızdır**.
+
+### Çekirdek Neden Bozunur? $N/Z$ Kararlılık Kuşağı
+
+Atom çekirdeğinde pozitif yüklü protonlar birbirini müthiş bir elektrostatik kuvvetle iter. Onları bir arada tutan "yapıştırıcı", yalnızca çok kısa mesafede işleyen **güçlü nükleer kuvvettir**; nötronlar ise itme oluşturmadan bu yapıştırıcıya destek olur.
+- Hafif çekirdeklerde ($Z \le 20$) kararlılık için nötron/proton oranı **$N/Z \approx 1{,}0$** yeterlidir (örneğin $^{12}_6\text{C}$, $^{16}_8\text{O}$).
+- Proton sayısı büyüdükçe elektrostatik itmeyi dengelemek için daha fazla nötron gerekir; ağır kararlı çekirdeklerde bu oran **$N/Z \approx 1{,}5$** civarına yükselir (örneğin $^{208}_{82}\text{Pb}$).
+- **$Z > 83$** (bizmuttan ağır) tüm çekirdekler kararsızdır ve kararlılık kuşağına ulaşana dek bir dizi bozunma geçirir!
+
+### Başlıca Radyoaktif Bozunma Türleri
+
+| Bozunma Türü | Sembol | Atom No ($\Delta Z$) | Kütle No ($\Delta A$) | Çekirdekteki Değişim | $N/Z$ Oranına Etkisi | Giricilik / Durdurucu |
+| :--- | :---: | :---: | :---: | :--- | :---: | :--- |
+| **Alfa ($\alpha$)** | $^4_2\text{He}$ | $-2$ | $-4$ | $2p^+ + 2n^0$ atılır | Ağır çekirdek küçülür | Çok düşük (kâğıt) |
+| **Beta eksi ($\beta^-$)** | $^0_{-1}e$ | $+1$ | $0$ | $^1_0n \to ^1_1p + ^0_{-1}e + \bar{\nu}$ | $N/Z$ **azalır** | Orta (alüminyum levha) |
+| **Pozitron ($\beta^+$)** | $^0_{+1}e$ | $-1$ | $0$ | $^1_1p \to ^1_0n + ^0_{+1}e + \nu$ | $N/Z$ **artar** | Orta (elektronla yok olur) |
+| **Elektron Yakalama (EC)** | $^0_{-1}e$ (girenlerde) | $-1$ | $0$ | $^1_1p + ^0_{-1}e \to ^1_0n + \nu$ | $N/Z$ **artar** | X-ışını yayılır |
+| **Gama ($\gamma$)** | $^0_0\gamma$ | $0$ | $0$ | Uyarılmış çekirdek enerji atar | Değişmez | Çok yüksek (kalın kurşun) |
+
+<Callout type="formul" title="Nükleer Denklem Denkleştirme: İki Mutlak Korunum Yasası">
+Her nükleer tepkimede okun sol ve sağ tarafında şu iki toplam daima birbirine eşittir:
+$$
+\sum A_{\text{giren}} = \sum A_{\text{ürün}} \qquad\text{ve}\qquad \sum Z_{\text{giren}} = \sum Z_{\text{ürün}}
+$$
+Örnek ($\alpha$ bozunması):
+$$
+^{238}_{92}\text{U} \longrightarrow ^{234}_{90}\text{Th} + ^4_2\text{He} \qquad (238 = 234 + 4,\quad 92 = 90 + 2)
+$$
+Örnek ($\beta^-$ bozunması):
+$$
+^{14}_{6}\text{C} \longrightarrow ^{14}_{7}\text{N} + ^0_{-1}e \qquad (14 = 14 + 0,\quad 6 = 7 + (-1))
+$$
+</Callout>
+
+<Callout type="dikkat" title="Sınavlarda en çok düşülen tuzak: Beta eksi (β⁻) atom numarasını ARTIRIR!">
+"Bozunma" veya "eksi" kelimesini görünce öğrencilerin çoğu atom numarasının $1$ azalacağını sanır. Oysa $^{0}_{-1}e$ çıktığında denkliğin korunması için ürün çekirdeğin atom numarası **$1$ ARTAR** ($Z \to Z + 1$)! Çünkü çekirdeğin içindeki bir nötron, bir protona ve bir elektrona dönüşmüştür. İkinci tuzak ise **gama ($\gamma$) ışımasıdır**: Gama bir kütleli parçacık değil saf elektromanyetik fotondur; bu yüzden ne $Z$'yi ne de $A$'yı değiştirir — element aynı kalır!
+</Callout>
+
+## Simülasyonla keşfet: Çekirdek nasıl başka bir elemente dönüşüyor?
+
+Aşağıdaki Radyoaktif Bozunma simülasyonunda 3 adımlı deneyi uygula:
+
+1. **Uranyum-238 ile alfa bozunmasını izle:** Varsayılan **$^{238}_{92}\text{U}$ ($\alpha$)** seçiminde çekirdekten $2$ proton ve $2$ nötrondan oluşan helyum çekirdeğinin fırladığını ve geride **$^{234}_{90}\text{Th}$** (toryum) kaldığını gör.
+2. **Karbon-14 ($\beta^-$) ve Flor-18 ($\beta^+$) bozunmalarını karşılaştır:** Önce **$^{14}_6\text{C}$** butonuna tıkla; atom numarasının $6 \to 7$ artarken $N/Z$ oranının $1{,}33 \to 1{,}00$'e düştüğünü fark et. Ardından **$^{18}_9\text{F}$** seç: pozitron salımıyla atom numarası $9 \to 8$'e iner ve $N/Z$ oranı $1{,}00 \to 1{,}25$'e yükselir.
+3. **Kobalt-60\* ($\gamma$) ışımasını dene:** **$^{60}_{27}\text{Co}^*$** butonuna tıkla. Sarı yüksek enerjili gama dalgası yayılırken hem $Z = 27$ hem de $A = 60$'ın hiç değişmediğini doğrula.
+
+<RadioactiveDecaySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Nötronca zengin çekirdekler (kararlılık kuşağının üstündekiler) fazla nötronu protona çevirmek için **$\beta^-$ bozunması** yapar ($N/Z$ azalır). Protonca zengin çekirdekler (kuşağın altındakiler) ise protonu nötrona çevirmek için **$\beta^+$** veya **elektron yakalama** yapar ($N/Z$ artar). Çok ağır çekirdekler ($Z > 83$) ise kütleyi hızla azaltmak için **$\alpha$ bozunması** tercih eder.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Bozunma Serileri ve Nötrinoların Rolü">
+$^{238}_{92}\text{U}$ gibi çok ağır çekirdekler tek bir bozunmayla kararlı hâle gelemez; tam $8$ alfa ve $6$ beta eksi bozunmasından oluşan bir **radyoaktif bozunma serisi** izleyerek sonunda kararlı kurşun-206 ($^{206}_{82}\text{Pb}$) izotopuna ulaşır. Ayrıca $\beta^-$ bozunmasında yayılan elektronların enerjisi sabit değil sürekli bir spektrum gösterir; Wolfgang Pauli $1930$'da enerji ve açısal momentumun korunabilmesi için neredeyse kütlesiz, yüksüz **antinötrino ($\bar{\nu}_e$)** parçacığının da yayıldığını öngörmüş ve bu öngörü modern parçacık fiziğinin kapısını aralamıştır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Eksik ürün çekirdeği bulma">
+Radyum-226 izotopu bir alfa ($\alpha$) parçacığı yayarak bozunmaktadır:
+$$
+^{226}_{88}\text{Ra} \longrightarrow ^A_Z\text{X} + ^4_2\text{He}
+$$
+Oluşan $\text{X}$ çekirdeğinin kütle numarasını ($A$), atom numarasını ($Z$) ve nötron sayısını ($N$) bulunuz.
+
+<Fragment slot="cozum">
+**1. Adım — Kütle numarası ($A$) korunumunu yaz:**
+$$
+226 = A + 4 \implies A = 222
+$$
+
+**2. Adım — Atom numarası ($Z$) korunumunu yaz:**
+$$
+88 = Z + 2 \implies Z = 86
+$$
+(Periyodik tabloda $Z = 86$ radon gazıdır: $^{222}_{86}\text{Rn}$.)
+
+**3. Adım — Nötron sayısını ($N$) hesapla:**
+$$
+N = A - Z = 222 - 86 = 136\ \text{nötron}
+$$
+
+**Kontrol:** Sol taraf $226 / 88$, sağ taraf $(222 + 4) / (86 + 2) = 226 / 88$. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Çok basamaklı alfa ve beta bozunma zinciri">
+$^{232}_{90}\text{Th}$ (Toryum-232) çekirdeği bir bozunma serisi sonunda kararlı $^{208}_{82}\text{Pb}$ (Kurşun-208) çekirdeğine dönüşmektedir. Bu süreçte toplam kaç tane **alfa ($\alpha$)** ve kaç tane **beta eksi ($\beta^-$)** parçacığı yayımlanmıştır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** $\beta^-$ bozunması kütle numarasını ($A$) hiç değiştirmez! Bu yüzden önce mutlaka $A$ değişiminden alfa sayısını ($x$), sonra $Z$ dengesinden beta sayısını ($y$) bulmalısın.
+
+**1. Adım — Tepkimeyi genel hâlde yaz:**
+$$
+^{232}_{90}\text{Th} \longrightarrow ^{208}_{82}\text{Pb} + x\,^4_2\text{He} + y\,^0_{-1}e
+$$
+
+**2. Adım — Kütle numarası ($A$) korunumundan $x$ (alfa sayısı):**
+$$
+232 = 208 + 4x + 0 \implies 4x = 24 \implies x = 6\ \text{alfa}
+$$
+
+**3. Adım — Atom numarası ($Z$) korunumundan $y$ (beta eksi sayısı):**
+$$
+90 = 82 + 2x - y \implies 90 = 82 + 2(6) - y \implies 90 = 94 - y \implies y = 4\ \text{beta eksi}
+$$
+
+**Kontrol:** $6$ alfa $Z$'yi $12$ azaltır ($90 \to 78$), $4$ beta eksi ise $Z$'yi $4$ artırır ($78 \to 82$). Sonuç tam $^{208}_{82}\text{Pb}$! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Kararlılık kuşağının üzerinde (nötron/proton oranı $N/Z$ çok yüksek) yer alan radyoaktif bir çekirdeğin kararlı hâle geçmek için öncelikle hangi bozunmayı yapması beklenir?"
+  options={["Beta eksi ($\\beta^-$) bozunması", "Pozitron ($\\beta^+$) bozunması", "Elektron yakalama", "Gama ($\\gamma$) ışıması"]}
+  answer={0}
+  explanation="$\\beta^-$ bozunmasında çekirdekteki bir nötron protona dönüşür ($n \\to p + e^-$); böylece nötron sayısı azalır, proton sayısı artar ve yüksek olan $N/Z$ oranı hızla düşerek kararlılık kuşağına yaklaşır."
+/>
+
+<NumericQuestion
+  question="$^{214}_{83}\text{Bi}$ çekirdeği art arda $1$ alfa ($\alpha$) ve $1$ beta eksi ($\beta^-$) bozunması geçirirse oluşan ürün çekirdeğin atom numarası ($Z$) kaç olur?"
+  answer={82}
+  tolerance={0.05}
+  unit=""
+  hint="Alfa $Z$'yi $2$ azaltır, beta eksi $Z$'yi $1$ artırır."
+  explanation="$Z_{\text{ürün}} = 83 - 2 + 1 = 82$ (kurşun, $\text{Pb}$)."
+/>
+
+<NumericQuestion
+  question="$^{238}_{92}\text{U}$ çekirdeği $^{226}_{88}\text{Ra}$ çekirdeğine dönüşürken toplam kaç tane alfa ($\alpha$) parçacığı yayar?"
+  answer={3}
+  tolerance={0.05}
+  unit="alfa"
+  hint="Kütle numarası değişimi $\Delta A = 238 - 226 = 12$; her alfa $A$'yı $4$ azaltır."
+  explanation="$12 / 4 = 3$ alfa parçacığı (ve atom numarası dengesi için $2$ beta eksi parçacığı) yayılır."
+/>
+
+## Özet
+
+- **Nükleer tepkimeler** çekirdeği değiştirerek yeni elementler üretir; enerji değişimi çok büyüktür ve hızları sıcaklık ya da basınçtan etkilenmez.
+- $\alpha$ bozunması $(\Delta Z = -2, \Delta A = -4)$, $\beta^-$ $(\Delta Z = +1, \Delta A = 0)$, $\beta^+$ ve elektron yakalama $(\Delta Z = -1, \Delta A = 0)$, $\gamma$ ise $(\Delta Z = 0, \Delta A = 0)$ kuralına uyar.
+- Her nükleer denklemde toplam kütle numarası ($A$) ve toplam yük/atom numarası ($Z$) mutlak olarak korunur.

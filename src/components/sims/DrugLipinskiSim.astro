@@ -1,0 +1,275 @@
+---
+// İlaç Tasarımı ve Lipinski'nin 5 Kuralı (Ro5) + Reseptör Uyumu Simülasyonu
+---
+
+<ak-lipinski class="widget">
+  <div class="widget-header">💊 Simülasyon: İlaç Tasarımcısı ve Lipinski'nin 5 Kuralı (Ro5)</div>
+  <div class="widget-body">
+    <canvas aria-label="Lipinski 5 Kuralı göstergeleri, oral biyoyararlanım ve reseptör anahtar-kilit uyumu"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Mol Kütlesi (M<sub>A</sub>) <output data-for="mw" data-unit="Da"></output></label>
+        <input type="range" name="mw" min="100" max="800" step="10" value="180" />
+      </div>
+      <div class="control">
+        <label>Lipofiliklik (log P) <output data-for="logp" data-unit=""></output></label>
+        <input type="range" name="logp" min="-2" max="7" step="0.1" value="1.2" />
+      </div>
+      <div class="control">
+        <label>H-Bağı Verici (HBD) <output data-for="hbd" data-unit=""></output></label>
+        <input type="range" name="hbd" min="0" max="8" step="1" value="1" />
+      </div>
+      <div class="control">
+        <label>H-Bağı Alıcı (HBA) <output data-for="hba" data-unit=""></output></label>
+        <input type="range" name="hba" min="0" max="14" step="1" value="4" />
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-drug="aspirin">💊 Aspirin</button>
+        <button type="button" class="btn-secondary" data-drug="ibuprofen">🩹 İbuprofen</button>
+        <button type="button" class="btn-secondary" data-drug="caffeine">☕ Kafein</button>
+        <button type="button" class="btn-secondary" data-drug="vancomycin">⚠️ Vankomisin (İhlal!)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Ro5 İhlali: <b data-r="viol">0 / 4</b></span>
+      <span class="readout">Oral Biyoyararlanım: <b data-r="oral">Yüksek ✓</b></span>
+      <span class="readout">Zar Geçişi: <b data-r="mem">Dengeli</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Lipinski'nin 5 Kuralı'na göre 0 veya en fazla 1 ihlal yapan küçük moleküller genellikle ağızdan (oral) alındığında bağırsaktan iyi emilir.</p>
+  </div>
+</ak-lipinski>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  const PRESETS: Record<string, { mw: number; logp: number; hbd: number; hba: number; note: string }> = {
+    aspirin: {
+      mw: 180,
+      logp: 1.2,
+      hbd: 1,
+      hba: 4,
+      note: 'Aspirin (asetilsalisilik asit): M_A = 180 Da, log P = 1,2, HBD = 1, HBA = 4. Tüm Lipinski kurallarını kusursuz geçer — klasik oral ilaç!',
+    },
+    ibuprofen: {
+      mw: 206,
+      logp: 3.5,
+      hbd: 1,
+      hba: 2,
+      note: 'İbuprofen: M_A = 206 Da, log P = 3,5, HBD = 1, HBA = 2. Lipofilikliği biraz daha yüksek olsa da 0 ihlal ile mükemmel oral emilim gösterir.',
+    },
+    caffeine: {
+      mw: 194,
+      logp: -0.1,
+      hbd: 0,
+      hba: 6,
+      note: 'Kafein: M_A = 194 Da, log P = −0,1, HBD = 0, HBA = 6. Küçük boyutu sayesinde kan-beyin bariyerini bile kolayca geçer (0 ihlal).',
+    },
+    vancomycin: {
+      mw: 800,
+      logp: -2.0,
+      hbd: 8,
+      hba: 14,
+      note: 'Vankomisin (gerçek M_A ≈ 1449 Da, HBD = 21, HBA = 24 — ölçek üst sınırında gösteriliyor): 3 Lipinski ihlali! Bağırsaktan emilemediği için damar içi (IV) uygulanır.',
+    },
+  };
+
+  class AkLipinski extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let customNote = '';
+
+      const mwIn = bindRange(this, 'mw', () => { customNote = ''; draw(); }, 0);
+      const logpIn = bindRange(this, 'logp', () => { customNote = ''; draw(); }, 1);
+      const hbdIn = bindRange(this, 'hbd', () => { customNote = ''; draw(); }, 0);
+      const hbaIn = bindRange(this, 'hba', () => { customNote = ''; draw(); }, 0);
+
+      let cv = fitCanvas(canvas, 0.48);
+
+      const setSlider = (name: string, val: number) => {
+        const el = this.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
+        el.value = String(val);
+        const o = this.querySelector<HTMLOutputElement>(`output[data-for="${name}"]`);
+        const d = name === 'logp' ? 1 : 0;
+        if (o) o.textContent = Number(val).toFixed(d) + (o.dataset.unit ? ' ' + o.dataset.unit : '');
+      };
+
+      this.querySelectorAll<HTMLButtonElement>('[data-drug]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = PRESETS[b.dataset.drug!];
+          setSlider('mw', p.mw);
+          setSlider('logp', p.logp);
+          setSlider('hbd', p.hbd);
+          setSlider('hba', p.hba);
+          customNote = p.note;
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const mw = mwIn();
+        const logp = logpIn();
+        const hbd = hbdIn();
+        const hba = hbaIn();
+
+        const rules = [
+          { name: 'M_A ≤ 500 Da', val: mw, disp: `${fmt(mw, 0)} Da`, min: 100, max: 800, limit: 500, pass: mw <= 500 },
+          { name: 'log P ≤ 5', val: logp, disp: fmt(logp, 1), min: -2, max: 7, limit: 5, pass: logp <= 5 },
+          { name: 'HBD ≤ 5', val: hbd, disp: fmt(hbd, 0), min: 0, max: 8, limit: 5, pass: hbd <= 5 },
+          { name: 'HBA ≤ 10', val: hba, disp: fmt(hba, 0), min: 0, max: 14, limit: 10, pass: hba <= 10 },
+        ];
+
+        const violations = rules.filter((r) => !r.pass).length;
+        const oralOk = violations <= 1;
+
+        // Sol panel: 4 Lipinski çubuğu
+        const leftW = W * 0.58;
+        const padX = 16;
+        const barW = leftW - 2 * padX;
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12.5px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Lipinski 5 Kuralı (Ro5) Kontrolü', padX, 22);
+
+        const rowGap = (H - 46) / 4;
+        rules.forEach((r, i) => {
+          const y = 38 + i * rowGap;
+          const frac = Math.max(0, Math.min(1, (r.val - r.min) / (r.max - r.min)));
+          const limFrac = (r.limit - r.min) / (r.max - r.min);
+
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(r.name, padX, y + 10);
+
+          ctx.fillStyle = r.pass ? c.success : c.danger;
+          ctx.textAlign = 'right';
+          ctx.fillText(`${r.disp}  ${r.pass ? '✓ Geçti' : '✗ İhlal'}`, padX + barW, y + 10);
+
+          const by = y + 16;
+          const bh = 14;
+          ctx.fillStyle = c.surface;
+          ctx.fillRect(padX, by, barW, bh);
+          ctx.strokeStyle = c.border;
+          ctx.strokeRect(padX, by, barW, bh);
+
+          ctx.fillStyle = r.pass ? c.success : c.danger;
+          ctx.fillRect(padX, by, barW * frac, bh);
+
+          // Eşik çizgisi
+          const lx = padX + barW * limFrac;
+          ctx.strokeStyle = c.text;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(lx, by - 3);
+          ctx.lineTo(lx, by + bh + 3);
+          ctx.stroke();
+        });
+
+        // Sağ panel: Reseptör Anahtar–Kilit ve Oral Durum
+        const rx = leftW + 10;
+        const rw = W - rx - 14;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(rx, 14, rw, H - 28, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        const rcx = rx + rw / 2;
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Reseptör Bağlanma & Emilim', rcx, 34);
+
+        // Reseptör cebi (U şekilli bağlanma bölgesi)
+        const pocketY = H * 0.56;
+        const pocketW = Math.min(rw * 0.62, 118);
+        ctx.save();
+        ctx.fillStyle = c.primary + '25';
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(rcx - pocketW / 2, pocketY - 22);
+        ctx.lineTo(rcx - pocketW / 2, pocketY + 26);
+        ctx.lineTo(rcx + pocketW / 2, pocketY + 26);
+        ctx.lineTo(rcx + pocketW / 2, pocketY - 22);
+        ctx.lineTo(rcx + pocketW * 0.28, pocketY - 22);
+        ctx.lineTo(rcx + pocketW * 0.28, pocketY + 8);
+        ctx.lineTo(rcx - pocketW * 0.28, pocketY + 8);
+        ctx.lineTo(rcx - pocketW * 0.28, pocketY - 22);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = c.primary;
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.fillText('Hedef Reseptör Cebi', rcx, pocketY + 20);
+        ctx.restore();
+
+        // İlaç molekülü (M_A'ya göre boyutlanır; büyükse cebe sığmaz!)
+        const drugW = pocketW * (0.34 + ((mw - 100) / 700) * 0.44);
+        const fits = oralOk && mw <= 500;
+        const drugY = fits ? pocketY - 12 : pocketY - 38;
+        ctx.save();
+        ctx.fillStyle = fits ? c.success : c.danger;
+        ctx.beginPath();
+        ctx.roundRect(rcx - drugW / 2, drugY - 14, drugW, 24, 8);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 10.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(fits ? 'İlaç (Uyumlu ✓)' : 'Büyük / Uyumsuz', rcx, drugY + 2);
+        ctx.restore();
+
+        // Alt durum rozeti
+        const by = H - 46;
+        ctx.fillStyle = oralOk ? c.success + '22' : c.danger + '22';
+        ctx.strokeStyle = oralOk ? c.success : c.danger;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(rx + 10, by, rw - 20, 24, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = oralOk ? c.success : c.danger;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText(
+          oralOk ? `Oral Aday Uygun (${violations} ihlal)` : `Zayıf Oral Emilim (${violations} ihlal!)`,
+          rcx,
+          by + 16,
+        );
+
+        // Readouts
+        out('viol').textContent = `${violations} / 4`;
+        out('oral').textContent = violations === 0 ? 'Çok Yüksek ✓' : violations === 1 ? 'Kabul Edilebilir (1 ihlal)' : 'Düşük — IV/Enjeksiyon Gerekebilir ✗';
+        out('mem').textContent =
+          logp < 0 ? 'Çok Hidrofilik (Zardan zor geçer)' : logp > 5 ? 'Aşırı Lipofilik (Suda çözünmez)' : 'Dengeli (İdeal pencere)';
+
+        if (customNote) {
+          out('note').textContent = customNote;
+        } else if (violations <= 1) {
+          out('note').textContent = `Aday molekül Lipinski 5 Kuralı'ndan geçti (${violations} ihlal). Hücre zarından pasif difüzyonla geçip ağızdan etkili olma şansı yüksek!`;
+        } else {
+          out('note').textContent = `Dikkat! ${violations} Lipinski kuralı ihlal edildi. Molekül bağırsak duvarından verimli emilemeyebilir; ön ilaç (prodrug) veya damar içi uygulama düşünülmelidir.`;
+        }
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-lipinski')) customElements.define('ak-lipinski', AkLipinski);
+</script>
+
+<style>
+  ak-lipinski { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

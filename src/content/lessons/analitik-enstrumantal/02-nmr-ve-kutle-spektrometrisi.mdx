@@ -1,0 +1,153 @@
+---
+title: "¹H NMR Spektroskopisi ve Kütle Spektrometrisi (MS)"
+description: Proton NMR'da kimyasal kayma, eşdeğer protonlar, n+1 yarılma kuralı ve integrasyon; Kütle Spektrometrisinde moleküler iyon piki ve brom izotop deseni.
+unit: analitik-enstrumantal
+order: 2
+duration: 18
+level: İleri
+objectives:
+  - ¹H NMR spektrumunda sinyal sayısı, kimyasal kayma (δ), (n+1) yarılma kuralı ve integrasyon oranı olmak üzere dört temel bilgiyi birleştirerek molekül yapısını çözmek
+  - Elektronegatif atomların komşu protonları nasıl elektronca fakirleştirerek aşağı alana (büyük ppm) kaydırdığını açıklamak
+  - Kütle Spektrometrisinde (MS) moleküler iyon (M⁺), baz pik ve halojen izotop desenlerini (⁷⁹Br/⁸¹Br ve ³⁵Cl/³⁷Cl) yorumlamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import NmrSpectrumSim from '../../../components/sims/NmrSpectrumSim.astro';
+
+## Moleküllerin MR görüntüsünü çekmek: Atomların tek tek yerini bulmak
+
+Hastanelerde çekilen **MR (Manyetik Rezonans)** görüntülemesinin aslında kimyagerlerin laboratuvarda kullandığı **NMR (Nükleer Manyetik Rezonans)** cihazıyla birebir aynı fiziksel prensibe dayandığını biliyor muydun? IR spektroskopisi sana bir molekülde "hangi parçaların" bulunduğunu (örneğin bir $-\text{OH}$ veya $\text{C}=\text{O}$ grubu olduğunu) söyler; ama o parçaların **birbirine hangi sırayla bağlandığını** tek başına veremez. İşte **$^1\text{H}$ NMR** ve **Kütle Spektrometrisi (MS)** sahneye burada çıkar: İkisi birleştiğinde bilinmeyen bir organik molekülün karbon-hidrojen iskeletini ve molekül ağırlığını nokta atışıyla ortaya koyarlar!
+
+### $^1\text{H}$ NMR'ın Dört Altın İpucu
+
+Hidrojen-1 ($^1\text{H}$) çekirdekleri kendi eksenleri etrafında dönen minik mıknatıslar gibi davranır. Güçlü bir manyetik alana konulup radyo dalgalarıyla uyarıldıklarında, çevrelerindeki elektron bulutunun yoğunluğuna göre farklı frekanslarda sinyal verirler. Bir $^1\text{H}$ NMR spektrumunu çözerken daima şu **4 altın soruyu** sorarsın:
+
+1. **Kaç farklı sinyal var? (Kimyasal Eşdeğerlik):** Aynı kimyasal ortamda bulunan simetrik protonlar tek bir sinyal verir. Örneğin propan ($\text{CH}_3\text{–CH}_2\text{–CH}_3$) molekülünde $8$ hidrojen vardır ama iki uçtaki $\text{CH}_3$ grubu özdeş olduğundan yalnızca **$2$ sinyal** oluşur.
+2. **Sinyal nerede? (Kimyasal Kayma, $\delta$ ppm):** Referans bileşik **TMS** (tetrametilsilan) **$0\ \text{ppm}$** kabul edilir. Oksijen, halojen veya karbonil gibi elektronegatif gruplara yakın protonların etrafındaki elektron bulutu çekilir (**perdeleme kalkar / deshielding**) ve sinyal sola, yani **aşağı alana (yüksek ppm)** kayar!
+3. **Pik kaç parçaya bölünmüş? ($n + 1$ Yarılma Kuralı):** Bir proton grubu, komşu karbon(lar)da bulunan **$n$ adet eşdeğer olmayan protonun** manyetik alanını hisseder ve sinyali **$n + 1$ alt pike** yarılır (Pascal üçgeni oranlarıyla: $1:1$ doublet, $1:2:1$ triplet, $1:3:3:1$ quartet).
+4. **Pikin altındaki alan ne kadar? (İntegrasyon):** Her sinyalin altındaki alan, o sinyali veren **protonların göreli sayısıyla** doğru orantılıdır ($3\text{H} : 2\text{H} : 1\text{H}$ gibi).
+
+| Proton Ortamı | Tipik Kimyasal Kayma, $\delta$ ($\text{ppm}$) | Elektronik Etki |
+| :--- | :---: | :--- |
+| $\text{R–CH}_3$, $\text{R}_2\text{CH}_2$ (Alkan) | $0{,}9\text{–}1{,}5$ | Yüksek perdeleme (yukarı alan) |
+| $\text{CH}_3\text{–C}=\text{O}$ (Karbonil komşusu) | $2{,}0\text{–}2{,}5$ | Orta düzey elektron çekimi |
+| $\text{R–CH}_2\text{–O–}$ / $\text{R–CH}_2\text{–Cl}$ | $3{,}3\text{–}4{,}5$ | Güçlü indüktif çekim (aşağı alan) |
+| $\text{Ar–H}$ (Benzen halkası) | $6{,}5\text{–}8{,}0$ | Aromatik halka akımı etkisi |
+| $\text{R–CHO}$ (Aldehit) / $\text{R–COOH}$ (Asit) | $9{,}5\text{–}10{,}0$ / $10{,}5\text{–}12{,}0$ | Çok güçlü perdeleme kalkması |
+
+<Callout type="formul" title="NMR Yarılma Kuralı ve Kütle Spektrometrisi">
+$$
+\text{Pik Sayısı (Çokluk)} = n + 1 \qquad (n = \text{komşu karbonlardaki proton sayısı})
+$$
+$$
+\text{MS Eksenleri:} \quad \frac{m}{z} = \frac{\text{İyon Kütlesi}}{\text{İyon Yükü}} \qquad (\text{genellikle } z = +1 \implies m/z = M)
+$$
+- **Moleküler İyon Piki ($M^+$):** Molekülün tek bir elektron kaybetmiş halidir; doğrudan **mol kütlesini** verir.
+- **Baz Pik:** Spektrumdaki en yüksek ($\%100$ bağıl şiddetli) piktir; en kararlı parçalanma ürününü (fragmanı) gösterir.
+</Callout>
+
+### Kütle Spektrometrisi (MS) ve Halojen İzotop İmzaları
+
+Kütle spektrometrisi aslında bir ışık spektroskopisi değil, molekülün **elektron bombardımanıyla tartılıp parçalanmasıdır**. Molekül bir elektron kaybettiğinde radikal katyon ($M^{+\bullet}$) oluşur ve en sağdaki bu pik bize bileşiğin tam molekül kütlesini verir. Dahası, molekülde **brom** veya **klor** varsa doğadaki izotop bollukları spektruma muhteşem bir imza bırakır:
+- **Brom ($\text{Br}$):** Doğada $^{79}\text{Br}$ ($\%50{,}7$) ve $^{81}\text{Br}$ ($\%49{,}3$) neredeyse eşit orandadır. Bu yüzden tek $\text{Br}$ içeren her molekül, $M^+$ ve $(M+2)^+$ konumlarında **$1:1$ yükseklikte ikiz pik** verir!
+- **Klor ($\text{Cl}$):** Doğada $^{35}\text{Cl}$ ($\%75{,}8$) ve $^{37}\text{Cl}$ ($\%24{,}2$) oranındadır; bu nedenle $M^+$ ve $(M+2)^+$ pikleri **$3:1$ oranında** görünür.
+
+<Callout type="dikkat" title="En büyük NMR tuzağı: Kendi grubunun protonları kendini YARMAZ!">
+Öğrenciler bazen $-\text{CH}_3$ grubunda $3$ hidrojen var diye onun $3+1=4$ (quartet) vereceğini sanır — **HAYIR!** Kimyasal olarak eşdeğer protonlar birbirini yarmaz; **$n$ her zaman komşu karbon üzerindeki proton sayısıdır!** Örneğin etan ($\text{CH}_3\text{–CH}_3$) tamamen simetrik olduğu için $6$ hidrojenin tamamı tek bir **singlet** verir. Ayrıca $-\text{OH}$ protonları hızlı hidrojen alışverişi yaptığından genellikle komşularıyla yarılmaz ve **singlet** görünür!
+</Callout>
+
+## Simülasyonla keşfet: Etil grubu ve izopropil grubunun NMR imzası
+
+Aşağıdaki $^1\text{H}$ NMR Spektrometresinde 3 adımlı deneyi uygula:
+
+1. **Etanolde oksijenin çekim gücünü gör:** **Etanol ($\text{CH}_3\text{CH}_2\text{OH}$)** seçiliyken prob sürgüsünü $1{,}2\ \text{ppm}$'den $3{,}7\ \text{ppm}$'e kaydır. $-\text{CH}_3$ ($3\text{H}$) komşusunda $2$ proton olduğu için **triplet** ($2+1=3$), $-\text{CH}_2-$ ($2\text{H}$) ise komşusunda $3$ proton olduğu için **quartet** ($3+1=4$) verir ve oksijene bağlı olduğundan $3{,}68\ \text{ppm}$'e kaymıştır!
+2. **Etil Asetatta komşusuz protonu yakala:** **Etil Asetat** butonuna tıkla. $1{,}26\ \text{ppm}$ (triplet, $3\text{H}$) ve $4{,}12\ \text{ppm}$ (quartet, $2\text{H}$) klasik etil grubu imzasıdır; $2{,}05\ \text{ppm}$'deki **singlet** ($3\text{H}$) ise karbonile bağlı komşusuz $\text{CH}_3$ grubuna aittir.
+3. **İzopropil imzasını (Septet + Doublet) keşfet:** **İzopropanol** butonuna geç. İki özdeş $\text{CH}_3$ grubu ($6\text{H}$) ortadaki tek $\text{CH}$ protonu yüzünden **doublet** ($1+1=2$), ortadaki $\text{CH}$ protonu ($1\text{H}$) ise $6$ komşusu yüzünden **septet** ($6+1=7$) oluşturur!
+
+<NmrSpectrumSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Organik kimyada iki kalıp adeta birer "şifre çözücü" gibidir: **Triplet ($3\text{H}$) + Quartet ($2\text{H}$)** gördüğünde molekülde kesinlikle bir **etil ($-\text{CH}_2\text{CH}_3$)** grubu, **Doublet ($6\text{H}$) + Septet ($1\text{H}$)** gördüğünde ise kesinlikle bir **izopropil ($-\text{CH(CH}_3)_2$)** grubu vardır!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Azot Kuralı ve Yüksek Çözünürlüklü MS (HRMS)">
+Kütle spektrometrisinde **Azot Kuralı** harika bir kısayoldur: Yalnızca $\text{C, H, O, S}$ ve halojen içeren nötr bir molekülün nominal moleküler iyon kütlesi ($M^+$) daima **çift sayıdır**; eğer $M^+$ **tek sayı** çıkıyorsa molekülde tek sayıda ($1, 3, 5\dots$) azot atomu vardır! Ayrıca Yüksek Çözünürlüklü Kütle Spektrometrisi (HRMS) kütleyi on binde bir hassasiyetle ölçerek, nominal kütlesi aynı ($28$) olan $\text{CO}$ ($27{,}9949$) ile $\text{C}_2\text{H}_4$ ($28{,}0313$) moleküllerini bile şaşmaz biçimde ayırt eder.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): ¹H NMR sinyal sayısı ve yarılma tahmini">
+Dietil eter ($\text{CH}_3\text{–CH}_2\text{–O–CH}_2\text{–CH}_3$) molekülünün $^1\text{H}$ NMR spektrumunda kaç sinyal gözlenir? Her sinyalin yarılma şeklini ve integrasyon oranını belirleyiniz.
+
+<Fragment slot="cozum">
+**1. Adım — Molekülün simetrisini incele:**
+Oksijen atomunun sağındaki ve solundaki $-\text{CH}_2\text{CH}_3$ kolları tamamen özdeştir. Dolayısıyla toplam $10$ hidrojen yalnızca **$2$ farklı kimyasal ortamda** bulunur:
+- Ortam a: İki uçtaki $\text{CH}_3$ grupları (toplam $6\text{H}$)
+- Ortam b: Oksijene komşu iki $\text{CH}_2$ grubu (toplam $4\text{H}$)
+
+**2. Adım — $(n+1)$ yarılma kuralını uygula:**
+- **Ortam a ($-\text{CH}_3$):** Komşu karbonda $n = 2$ proton var $\implies 2 + 1 = 3$ (**Triplet**, $\sim 1{,}2\ \text{ppm}$).
+- **Ortam b ($-\text{O–CH}_2-$):** Komşu karbonda $n = 3$ proton var $\implies 3 + 1 = 4$ (**Quartet**, oksijen nedeniyle aşağı alanda $\sim 3{,}5\ \text{ppm}$).
+
+**3. Adım — İntegrasyon oranı:**
+$6\text{H} : 4\text{H} = 3 : 2$ oranında yalnızca $2$ sinyal gözlenir!
+
+**Kontrol:** $3+2=5$ (veya $6+4=10$) toplam hidrojenle uyumlu. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): MS + NMR birleştirerek yapı çözümü">
+Bilinmeyen bir halojenürün kütle spektrumunda $m/z = 122$ ve $m/z = 124$ değerlerinde **$1:1$ eşit yükseklikte** iki moleküler iyon piki görülüyor. Bileşiğin $^1\text{H}$ NMR spektrumunda ise $1{,}7\ \text{ppm}$'de **doublet ($6\text{H}$)** ve $4{,}3\ \text{ppm}$'de **septet ($1\text{H}$)** olmak üzere yalnızca $2$ sinyal vardır. Bu bileşiğin yapısı nedir?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Kütle spektrumundaki $122$ ve $124$ değerleri iki farklı bileşik değildir; tek bir brom atomunun $^{79}\text{Br}$ ve $^{81}\text{Br}$ izotoplarıdır!
+
+**1. Adım — MS'ten bromu ve kalan organik kütleyi bul:**
+$M^+$ ($122$) ve $(M+2)^+$ ($124$) piklerinin $1:1$ olması molekülde **$1$ adet $\text{Br}$** olduğunu kesinleştirir.
+$^{79}\text{Br}$ kütlesini $122$'den çıkaralım:
+$$
+122 - 79 = 43\ \text{akb}
+$$
+$43\ \text{akb}$ kütleli hidrokarbon parçası $\text{C}_3\text{H}_7$ ($3 \times 12 + 7 = 43$)'dir! Yani kapalı formül **$\text{C}_3\text{H}_7\text{Br}$** olur.
+
+**2. Adım — NMR ile izomerler arasında karar ver:**
+$\text{C}_3\text{H}_7\text{Br}$'nin iki izomeri vardır:
+- 1-bromopropan ($\text{CH}_3\text{CH}_2\text{CH}_2\text{Br}$): **$3$ sinyal** verir.
+- 2-bromopropan ($(\text{CH}_3)_2\text{CHBr}$): **$2$ sinyal** — doublet ($6\text{H}$) + septet ($1\text{H}$) verir!
+
+**3. Adım — Sonuç:**
+Bileşik **2-bromopropan** (izopropil bromür)'dür. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir bileşiğin kütle spektrumunda $M^+$ ve $(M+2)^+$ pikleri yaklaşık $3:1$ şiddet oranında gözleniyorsa, bu molekülde hangi halojen atomunun bulunduğu kesinlikle söylenebilir?"
+  options={["1 adet Flor (F)", "1 adet Klor (Cl)", "1 adet Brom (Br)", "1 adet İyot (I)"]}
+  answer={1}
+  explanation="Doğadaki $^{35}\text{Cl}$ ($\%75{,}8$) ve $^{37}\text{Cl}$ ($\%24{,}2$) bollukları yaklaşık $3:1$ oranındadır; bu da MS'te $M^+$ ve $(M+2)^+$ piklerini $3:1$ oranında oluşturur."
+/>
+
+<NumericQuestion
+  question="1-klorobütan ($\text{CH}_3\text{–CH}_2\text{–CH}_2\text{–CH}_2\text{Cl}$) molekülünün $^1\text{H}$ NMR spektrumunda kaç farklı kimyasal ortam (sinyal) gözlenir?"
+  answer={4}
+  tolerance={0.05}
+  unit="sinyal"
+  hint="Molekülde simetri düzlemi yoktur; klora uzaklığı farklı 4 ayrı karbon üzerindeki protonların tamamı farklı ortamda yer alır."
+  explanation="Simetri olmadığından 4 karbonun her biri farklı kimyasal ortamdadır $\implies 4$ farklı sinyal."
+/>
+
+<NumericQuestion
+  question="Bromoetan ($\text{CH}_3\text{CH}_2\text{Br}$, $M = 108/110$) molekülünde $-\text{CH}_2\text{Br}$ protonlarının sinyali $(n+1)$ kuralına göre kaç alt pike yarılır?"
+  answer={4}
+  tolerance={0.05}
+  unit="pik"
+  hint="Komşu CH₃ karbonunda n = 3 hidrojen var; n + 1 formülünü uygula."
+  explanation="Komşu karbonda $n = 3$ proton olduğundan $3 + 1 = 4$ (quartet)."
+/>
+
+## Özet
+
+- **$^1\text{H}$ NMR spektroskopisi**, sinyal sayısı (eşdeğerlik), **kimyasal kayma ($\delta$)**, **$(n+1)$ yarılma kuralı** ve **integrasyon** ile molekülün atom-atom bağlantısını çözer.
+- Elektronegatif atomlar komşu protonların elektron bulutunu çekerek onları **aşağı alana (büyük ppm)** kaydırır; kimyasal olarak özdeş protonlar birbirini yarmaz.
+- **Kütle Spektrometrisi (MS)** moleküler iyon ($M^+$) ile mol kütlesini, $M^+ : (M+2)^+$ oranıyla da **$\text{Br}$ ($1:1$)** ve **$\text{Cl}$ ($3:1$)** varlığını anında saptar.

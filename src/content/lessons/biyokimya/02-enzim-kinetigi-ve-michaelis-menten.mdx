@@ -1,0 +1,151 @@
+---
+title: "Enzim Kinetiği ve Michaelis–Menten Modeli"
+description: Biyokatalizör olarak enzimlerin aktivasyon enerjisini düşürmesi, Michaelis–Menten denklemi, Km ve Vmax parametreleri ile yarışmalı ve yarışmasız inhibisyon.
+unit: biyokimya
+order: 2
+duration: 18
+level: İleri
+objectives:
+  - Enzimlerin tepkime aktivasyon enerjisini düşürerek hızı nasıl milyonlarca kat artırdığını açıklamak
+  - Michaelis–Menten denklemindeki $V_{\max}$ ve $K_m$ sabitlerinin fiziksel anlamını yorumlamak
+  - Yarışmalı ve yarışmasız inhibisyonun $V_{\max}$ ve $K_m$ üzerindeki etkilerini ayırt etmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import MichaelisMentenSim from '../../../components/sims/MichaelisMentenSim.astro';
+
+## Hücremizde $37\ ^\circ\text{C}$'ta gerçekleşen mucizevi hız
+
+Masandaki bir küp şekeri (sükroz) bir bardak suya atıp beklersen, oksijenle tepkimeye girip karbondioksit ve suya dönüşmesi için neredeyse **yüzlerce yıl** beklemen gerekir; oysa tepkime termodinamik olarak son derece istemlidir ($\Delta G^\circ < 0$). Buna karşılık aynı şekeri yediğinde hücrelerin onu yalnızca birkaç saniye içinde, üstelik $37\ ^\circ\text{C}$ gibi ılıman bir sıcaklıkta ve nötr pH'ta yakarak enerjiye dönüştürür. Bu devasa hız farkının mimarları **enzimler**dir.
+
+Enzimler, canlı sistemlerde kimyasal tepkimeleri $10^6$ ile $10^{17}$ kat arasında hızlandıran (çoğunlukla protein yapılı) **biyokatalizörler**dir. Bunu tepkimenin termodinamiğini ($\Delta G$ veya denge sabiti $K$) değiştirmeden, tepkimenin **geçiş hâlini** kararlı kılarak ve **aktivasyon enerjisini ($E_a$)** düşürerek başarırlar. Enzimin üzerinde substratın (tepkimeye giren molekülün) tam olarak oturduğu üç boyutlu cebe **aktif bölge** denir. Eskiden bu uyum katı bir "anahtar–kilit" modeliyle anlatılırdı; bugün ise enzimin substratı kucaklarken hafifçe şekil değiştirdiği **uyarılmış uyum (induced fit)** modelinin gerçeğe çok daha yakın olduğunu biliyoruz.
+
+### Michaelis–Menten Kinetiği: Bir Kasiyerin Hız Sınırı
+
+Enzim kinetiğini anlamak için bir süpermarket kasası hayal et: Kasiyer **enzim ($E$)**, müşteriler ise **substrat ($S$)** olsun. Markette çok az müşteri varken ($[S]$ düşük) yeni gelen her müşteri hemen kasaya geçer ve işlem hızı müşteri sayısıyla doğru orantılı artar (birinci dereceden kinetik). Ama kasa önünde uzun bir kuyruk oluştuğunda ($[S]$ çok yüksek) kasiyer tam kapasite çalışmaya başlar; kuyruğa bin müşteri daha eklesen bile kasiyerin dakikada geçirebileceği ürün sayısı artık artmaz — **doygunluğa ($V_{\max}$)** ulaşılmıştır (sıfırıncı dereceden kinetik).
+
+1913'te Leonor Michaelis ve Maud Menten bu doygunluk davranışını basit iki basamaklı bir mekanizmayla modellediler:
+
+$$
+E + S \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} ES \xrightarrow{k_{\text{cat}}} E + P
+$$
+
+Burada $ES$, enzim–substrat kompleksidir. Kararlı hâl (steady-state) yaklaşımı uygulandığında ünlü **Michaelis–Menten denklemi** ortaya çıkar:
+
+<Callout type="formul" title="Michaelis–Menten Denklemi, Vmax ve Km">
+$$
+v = \frac{V_{\max} \cdot [S]}{K_m + [S]} \qquad \text{ve} \qquad K_m = \frac{k_{-1} + k_{\text{cat}}}{k_1}
+$$
+- **$V_{\max} = k_{\text{cat}}[E]_T$:** Tüm enzim aktif bölgelerinin substratla doyduğu teorik maksimum tepkime hızı.
+- **$K_m$ (Michaelis sabiti):** Tepkime hızının maksimum hızın tam **yarısına** ($v = V_{\max}/2$) ulaştığı substrat derişimi!
+- **Düşük $K_m$** $\implies$ Enzimin substrata olan ilgisi (afinitesi) **yüksektir** (az substratla bile hızla $V_{\max}/2$'ye ulaşır).
+- **Yüksek $K_m$** $\implies$ Enzimin substrata ilgisi **düşüktür**.
+</Callout>
+
+### Enzim İnhibisyonu: İlaçların Çalışma Prensibi
+
+Modern ilaçların (aspirin, statinler, HIV proteaz inhibitörleri) çok büyük bir bölümü aslında belirli enzimleri yavaşlatan **tersinir inhibitörler**dir. İki temel tersinir inhibisyon mekanizmasını $V_{\max}$ ve $K_m$ üzerindeki imzalarından kolayca ayırt edebilirsin:
+
+| İnhibisyon Türü | Bağlanma Yeri | Görünür $V_{\max}$ | Görünür $K_m$ | Substrat $[S]$ Artırılırsa? |
+| :--- | :--- | :---: | :---: | :--- |
+| **Yarışmalı (Kompetitif)** | Doğrudan **aktif bölgeye** (substratla yarışır) | **Değişmez** | **Artar** ($\alpha K_m$) | Yüksek $[S]$ inhibitörü kovar; etki tamamen aşılabilir |
+| **Yarışmasız (Non-kompetitif)** | Aktif bölge dışındaki **allosterik bölgeye** | **Azalır** ($V_{\max}/\alpha'$) | **Değişmez** | $[S]$ ne kadar artırılsa da $V_{\max}$ eski hâline dönmez |
+
+<Callout type="dikkat" title="Sınav tuzağı: Düşük Km mi yoksa yüksek Km mi daha yüksek ilgi demektir?">
+Öğrencilerin en sık ters çevirdiği kavram $K_m$'dir! $K_m$ bir derişimdir: hızı yarıya çıkarmak için **ne kadar az substrata** ihtiyaç duyuyorsan enzim substratını o kadar sıkı tutuyor demektir. Yani **$K_m$ küçüldükçe substrat ilgisi (afinite) ARTAR!** Ayrıca yarışmalı inhibisyonda görünür $K_m$'nin artması, enzimin substrata ulaşmasının zorlaştığını gösterir; ama $V_{\max}$ asla düşmez.
+</Callout>
+
+## Simülasyonla keşfet: Doygunluk eğrisi ve inhibisyon imzaları
+
+Aşağıdaki Michaelis–Menten simülasyonunda 3 adımlı deneyi uygula:
+
+1. **$K_m$ noktasını doğrula:** **İnhibitörsüz** modda, gerçek $K_m = 15\ \text{mM}$ ve $[S] = 15\ \text{mM}$ iken hızın tam olarak $v = 50{,}0\ \mu\text{M/s}$ ($V_{\max}/2$) olduğunu gör. Şimdi $[S]$ sürgüsünü $100\ \text{mM}$'ye çekerek eğrinin $V_{\max} = 100$ asimptotuna yaklaştığını ama hiç dokunmadığını gözlemle.
+2. **Yarışmalı inhibitörü etkinleştir:** **Yarışmalı İnhibitör** butonuna tıkla. Eğrinin sağa kaydığını, görünür $K_m$'nin $2{,}5$ kat artarak $37{,}5\ \text{mM}$'ye çıktığını, ancak üstteki kesikli $V_{\max}$ çizgisinin **aynı ($100$) kaldığını** fark et.
+3. **Yarışmasız inhibitörle kıyasla:** **Yarışmasız İnhibitör** butonuna geç. Bu kez görünür $K_m$ eski değeri olan $15{,}0\ \text{mM}$'ye geri dönerken, tavan hızın ($V_{\max}$) yarıya ($50{,}0\ \mu\text{M/s}$) çöktüğünü gör.
+
+<MichaelisMentenSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Hiperbolik Michaelis–Menten eğrisinde yarışmalı inhibitör eğriyi **sağa uzatır** ($K_m \uparrow$, $V_{\max}$ sabit), yarışmasız inhibitör ise eğriyi **aşağı bastırır** ($V_{\max} \downarrow$, $K_m$ sabit). İki mekanizma grafikten bir bakışta ayırt edilebilir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Lineweaver–Burk çift ters grafiği">
+Hiperbolik bir eğriden $V_{\max}$ asimptotunu gözle okumak deneysel olarak zordur. Bu yüzden Michaelis–Menten denkleminin her iki tarafının tersi alınarak doğrusal **Lineweaver–Burk denklemi** elde edilir:
+$$
+\frac{1}{v} = \left(\frac{K_m}{V_{\max}}\right)\frac{1}{[S]} + \frac{1}{V_{\max}}
+$$
+$1/v$'nin $1/[S]$'ye karşı çizildiği bu doğruda: $y$-ekseni kesişimi **$1/V_{\max}$**, $x$-ekseni kesişimi **$-1/K_m$**, eğim ise **$K_m / V_{\max}$** değerini verir. Yarışmalı inhibitör doğruları aynı $y$-kesişiminde ($1/V_{\max}$ sabit) kesişirken, saf yarışmasız inhibitör doğruları aynı $x$-kesişiminde ($-1/K_m$ sabit) buluşur!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Substrat derişimine göre tepkime hızı">
+Bir enzimin maksimum hızı $V_{\max} = 120\ \mu\text{M/s}$ ve Michaelis sabiti $K_m = 4{,}0\ \text{mM}$'dir. Substrat derişimi $[S] = 12{,}0\ \text{mM}$ olduğunda tepkime hızı $v$ kaç $\mu\text{M/s}$ olur?
+
+<Fragment slot="cozum">
+**1. Adım — Michaelis–Menten denklemini yaz:**
+$$
+v = \frac{V_{\max} \cdot [S]}{K_m + [S]}
+$$
+
+**2. Adım — Verilen değerleri yerine koy:**
+$$
+v = \frac{120 \times 12{,}0}{4{,}0 + 12{,}0} = \frac{1440}{16{,}0} = 90\ \mu\text{M/s}
+$$
+
+**3. Adım — Sonucu yorumla:**
+$[S] = 3 K_m$ olduğu için hız $V_{\max}$'ın $\frac{3}{4}$'üne (%75'ine) ulaşmıştır: $0{,}75 \times 120 = 90\ \mu\text{M/s}$. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Hız oranından Km ve inhibisyon tespiti">
+Bir enzim çözeltisinde $[S] = 2{,}0\ \text{mM}$ iken hız $v = 20\ \mu\text{M/s}$, $[S]$ çok yüksek değerlere çıkarıldığında ise hız $V_{\max} = 100\ \mu\text{M/s}$ olarak ölçülüyor. Ortama bir X maddesi eklendiğinde $V_{\max}$ yine $100\ \mu\text{M/s}$ kalıyor, ancak $[S] = 2{,}0\ \text{mM}$'deki hız $10\ \mu\text{M/s}$'ye düşüyor. Enzimin başlangıç $K_m$ değeri ve X maddesinin inhibisyon türü nedir?
+
+<Fragment slot="cozum">
+**1. Adım — Başlangıç $K_m$ değerini bul:**
+$$
+20 = \frac{100 \times 2{,}0}{K_m + 2{,}0} \implies K_m + 2{,}0 = \frac{200}{20} = 10{,}0 \implies K_m = 8{,}0\ \text{mM}
+$$
+
+**2. Adım — X maddesi varken görünür $K_m^{\text{app}}$ değerini bul:**
+$V_{\max}$ değişmediği ($100\ \mu\text{M/s}$) için:
+$$
+10 = \frac{100 \times 2{,}0}{K_m^{\text{app}} + 2{,}0} \implies K_m^{\text{app}} + 2{,}0 = 20{,}0 \implies K_m^{\text{app}} = 18{,}0\ \text{mM}
+$$
+
+**3. Adım — İnhibisyon türünü belirle:**
+$V_{\max}$ sabit kalıp görünür $K_m$ değeri $8{,}0\ \text{mM}$'den $18{,}0\ \text{mM}$'ye yükseldiği için X maddesi kesinlikle **yarışmalı (kompetitif) inhibitör**dür. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir enzime yarışmasız (non-kompetitif) bir inhibitör eklendiğinde $V_{\max}$ ve $K_m$ parametreleri nasıl değişir?"
+  options={["Vmax değişmez, Km artar", "Vmax azalır, Km değişmez", "Vmax artar, Km azalır", "Hem Vmax hem Km artar"]}
+  answer={1}
+  explanation="Yarışmasız inhibitör aktif bölge dışındaki bir bölgeye bağlanarak aktif enzim miktarını etkin biçimde azaltır: bu nedenle Vmax düşer, ancak kalan aktif bölgelerin substrata ilgisi (Km) değişmez."
+/>
+
+<NumericQuestion
+  question="$V_{\max} = 80\ \mu\text{M/s}$ ve $K_m = 5{,}0\ \text{mM}$ olan bir enzimin $[S] = 5{,}0\ \text{mM}$ substrat derişimindeki tepkime hızı kaç $\mu\text{M/s}$'dir?"
+  answer={40}
+  tolerance={0.5}
+  unit="µM/s"
+  hint="$[S] = K_m$ olduğunda tepkime hızı her zaman $V_{\max}/2$ değerine eşittir."
+  explanation="$v = (80 \times 5{,}0) / (5{,}0 + 5{,}0) = 400 / 10 = 40\ \mu\text{M/s}$."
+/>
+
+<NumericQuestion
+  question="$V_{\max} = 100\ \mu\text{M/s}$ ve $K_m = 6{,}0\ \text{mM}$ olan bir enzimin hızının $v = 80\ \mu\text{M/s}$ olması için substrat derişimi $[S]$ kaç $\text{mM}$ olmalıdır?"
+  answer={24}
+  tolerance={0.5}
+  unit="mM"
+  hint="$80 = 100 \cdot [S] / (6 + [S])$ denkleminde içler dışlar çarpımı yap."
+  explanation="$80(6 + [S]) = 100[S] \implies 480 + 80[S] = 100[S] \implies 20[S] = 480 \implies [S] = 24\ \text{mM}$."
+/>
+
+## Özet
+
+- Enzimler tepkimenin $\Delta G$'sini değiştirmeden **aktivasyon enerjisini ($E_a$)** düşürerek hızı milyonlarca kat artıran biyokatalizörlerdir.
+- **Michaelis–Menten denkleminde** $v = V_{\max}[S]/(K_m + [S])$, $K_m$ hızı yarıya ($V_{\max}/2$) çıkaran substrat derişimidir; düşük $K_m$ yüksek substrat ilgisi demektir.
+- **Yarışmalı inhibisyon** görünür $K_m$'yi artırır ($V_{\max}$ sabit); **yarışmasız inhibisyon** $V_{\max}$'ı düşürür ($K_m$ sabit).

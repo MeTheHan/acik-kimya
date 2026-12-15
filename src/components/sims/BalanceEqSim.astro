@@ -1,0 +1,87 @@
+---
+// İnteraktif Tepkime Denkleştirme Terazisi: a H2 + b O2 -> c H2O
+---
+
+<ak-balance class="widget">
+  <div class="widget-header">⚗️ Simülasyon: Kütlenin Korunumu ve Denklem Denkleştirme</div>
+  <div class="widget-body">
+    <canvas aria-label="H2 + O2 -> H2O tepkimesinde giren ve çıkan atom sayılarının terazisi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>a (H₂ katsayısı) <output data-for="a" data-unit=""></output></label>
+        <input type="range" name="a" min="1" max="6" step="1" value="1" />
+      </div>
+      <div class="control">
+        <label>b (O₂ katsayısı) <output data-for="b" data-unit=""></output></label>
+        <input type="range" name="b" min="1" max="6" step="1" value="1" />
+      </div>
+      <div class="control">
+        <label>c (H₂O katsayısı) <output data-for="c" data-unit=""></output></label>
+        <input type="range" name="c" min="1" max="6" step="1" value="1" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Denklem: <b data-r="eq">1 H₂ + 1 O₂ → 1 H₂O</b></span>
+      <span class="readout">Durum: <b data-r="st">Dengede Değil!</b></span>
+    </div>
+    <p class="sim-note">Kimyasal tepkimelerde atomlar yoktan var olmaz, sadece yeniden düzenlenir (<b>Lavoisier Kütlenin Korunumu Yasası</b>). Sol ve sağ taraftaki H ve O atom sayılarını eşitleyerek denklemi dengeye getir!</p>
+  </div>
+</ak-balance>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  class AkBalance extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const aIn = bindRange(this, 'a', () => draw(), 0);
+      const bIn = bindRange(this, 'b', () => draw(), 0);
+      const cIn = bindRange(this, 'c', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const col = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const a = Math.round(aIn()), b = Math.round(bIn()), c = Math.round(cIn());
+        const lH = 2 * a, rH = 2 * c;
+        const lO = 2 * b, rO = c;
+        const balanced = lH === rH && lO === rO;
+
+        const drawBar = (y: number, label: string, left: number, right: number, clr: string) => {
+          const mid = W / 2;
+          const ok = left === right;
+          ctx.fillStyle = col.text; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(`${label} Atomu: Sol ${left}  ${ok ? '=' : '≠'}  Sağ ${right}`, mid, y - 10);
+
+          const scale = Math.min(18, (W * 0.36) / 12);
+          ctx.fillStyle = clr;
+          ctx.fillRect(mid - 20 - left * scale, y, left * scale, 22);
+          ctx.fillRect(mid + 20, y, right * scale, 22);
+
+          ctx.fillStyle = ok ? '#0ca678' : '#e03131';
+          ctx.font = 'bold 16px system-ui';
+          ctx.fillText(ok ? '✓' : '✗', mid, y + 17);
+        };
+
+        drawBar(H * 0.28, 'Hidrojen (H)', lH, rH, '#1971c2');
+        drawBar(H * 0.66, 'Oksijen (O)', lO, rO, '#e03131');
+
+        out('eq').textContent = `${a} H₂ + ${b} O₂ → ${c} H₂O`;
+        out('st').textContent = balanced ? '✅ Denklem Dengede!' : '❌ Dengede Değil';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-balance')) customElements.define('ak-balance', AkBalance);
+</script>
+
+<style>
+  ak-balance { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

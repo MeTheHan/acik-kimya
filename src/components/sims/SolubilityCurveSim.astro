@@ -1,0 +1,98 @@
+---
+// Çözünürlük Eğrisi: Doymamış, Doymuş ve Dipte Katı (Çökelti) Analizi
+---
+
+<ak-solub class="widget">
+  <div class="widget-header">📈 Simülasyon: Çözünürlük–Sıcaklık Eğrisi (KNO₃ / 100 g Su)</div>
+  <div class="widget-body">
+    <canvas aria-label="Sıcaklığa göre KNO3 çözünürlük eğrisi, doymuş ve doymamış bölgeler"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Sıcaklık T <output data-for="T" data-unit="°C"></output></label>
+        <input type="range" name="T" min="0" max="80" step="5" value="40" />
+      </div>
+      <div class="control">
+        <label>100 g suya eklenen tuz <output data-for="g" data-unit="g"></output></label>
+        <input type="range" name="g" min="10" max="150" step="5" value="65" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Maks. Çözünürlük: <b data-r="max">64</b> g / 100 g su</span>
+      <span class="readout">Durum: <b data-r="st">Doymuş (1 g çökelti)</b></span>
+    </div>
+    <p class="sim-note">Katıların çoğu (KNO₃ gibi) ısındıkça <b>daha çok çözünür</b> (endotermik). Sıcak çözeltiyi soğuttuğunda nokta eğrinin üstünde kalır ve aradaki fark dibe <b>kristal (çökelti)</b> olarak çöker!</p>
+  </div>
+</ak-solub>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  const solAt = (T: number) => 14 + 0.65 * T + 0.0145 * T * T; // KNO3 yaklaştırması
+
+  class AkSolub extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const TIn = bindRange(this, 'T', () => draw(), 0);
+      const gIn = bindRange(this, 'g', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.46);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const padL = 44, padR = 16, padT = 20, padB = 28;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const X = (t: number) => padL + (t / 80) * pw;
+        const Y = (g: number) => padT + (1 - g / 170) * ph;
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+        // Eğri
+        ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let t = 0; t <= 80; t += 2) {
+          const x = X(t), y = Y(solAt(t));
+          t === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        const T = TIn(), g = gIn();
+        const maxG = solAt(T);
+        const ux = X(T), uy = Y(g);
+
+        ctx.strokeStyle = c.border; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(ux, H - padB); ctx.lineTo(ux, uy); ctx.lineTo(padL, uy); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = g > maxG ? '#e03131' : '#1971c2';
+        ctx.beginPath(); ctx.arc(ux, uy, 7, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('Doymamış Bölge', X(58), Y(35));
+        ctx.fillText('Doymuş + Çökelti', X(24), Y(130));
+
+        const diff = g - maxG;
+        out('max').textContent = fmt(maxG, 1);
+        out('st').textContent =
+          Math.abs(diff) < 1.5
+            ? 'Tam Doymuş Çözelti'
+            : diff > 0
+              ? `Doymuş (${fmt(diff, 1)} g çökelti!)`
+              : `Doymamış (${fmt(-diff, 1)} g daha çözebilir)`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.46); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-solub')) customElements.define('ak-solub', AkSolub);
+</script>
+
+<style>
+  ak-solub { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

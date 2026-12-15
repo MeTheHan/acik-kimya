@@ -1,0 +1,78 @@
+---
+// Redoks ve Elektron Transferi: Zn + Cu2+ -> Zn2+ + Cu
+---
+
+<ak-redox class="widget">
+  <div class="widget-header">⚡ Simülasyon: Redoks Elektron Transferi (Zn + Cu²⁺ → Zn²⁺ + Cu)</div>
+  <div class="widget-body">
+    <canvas aria-label="Çinko atomundan Bakır iyonuna 2 elektron aktarımını gösteren redoks diyagramı"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Tepkime İlerlemesi <output data-for="prog" data-unit="%"></output></label>
+        <input type="range" name="prog" min="0" max="100" step="5" value="50" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Yükseltgenen (e⁻ veren): <b data-r="ox">Zn → Zn²⁺ + 2e⁻</b></span>
+      <span class="readout">İndirgenen (e⁻ alan): <b data-r="red">Cu²⁺ + 2e⁻ → Cu</b></span>
+    </div>
+    <p class="sim-note">Sürgüyü 0%'dan 100%'e kaydır ve <b>2 elektronun</b> Çinko'dan Bakır'a geçişini izle! Elektron veren <b>yükseltgenir (indirgen madde)</b>, elektron alan <b>indirgenir (yükseltgen madde)</b>.</p>
+  </div>
+</ak-redox>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  class AkRedox extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const pIn = bindRange(this, 'prog', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.42);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const u = pIn() / 100;
+        const ax = W * 0.26, bx = W * 0.74, cy = H * 0.54;
+
+        // Çinko atomu / iyonu
+        ctx.fillStyle = '#495057';
+        ctx.beginPath(); ctx.arc(ax, cy, 32 - u * 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(u > 0.6 ? 'Zn²⁺' : 'Zn⁰', ax, cy + 6);
+
+        // Bakır iyonu / atomu
+        ctx.fillStyle = '#d9480f';
+        ctx.beginPath(); ctx.arc(bx, cy, 26 + u * 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.fillText(u > 0.6 ? 'Cu⁰' : 'Cu²⁺', bx, cy + 6);
+
+        // Hareket eden 2 elektron
+        const ex = ax + 34 + u * (bx - ax - 68);
+        const ey = cy - Math.sin(u * Math.PI) * 44;
+        for (const dy of [-9, 9]) {
+          ctx.fillStyle = '#0ca678';
+          ctx.beginPath(); ctx.arc(ex, ey + dy, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 10px system-ui';
+          ctx.fillText('e⁻', ex, ey + dy + 3.5);
+        }
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('Yükseltgenme (0 → +2)', ax, H - 14);
+        ctx.fillText('İndirgenme (+2 → 0)', bx, H - 14);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.42); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-redox')) customElements.define('ak-redox', AkRedox);
+</script>
+
+<style>
+  ak-redox { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

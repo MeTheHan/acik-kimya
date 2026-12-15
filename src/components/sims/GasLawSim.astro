@@ -1,0 +1,106 @@
+---
+// İdeal Gaz Yasası Pistonu: PV = nRT Canlı Molekül Çarpışma Simülasyonu
+---
+
+<ak-gas class="widget">
+  <div class="widget-header">🎈 Simülasyon: İdeal Gaz Yasası Pistonu (PV = nRT)</div>
+  <div class="widget-body">
+    <canvas aria-label="Sıcaklık, hacim ve mol sayısına göre hızlanan gaz molekülleri ve canlı basınç ölçümü"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Mol n <output data-for="n" data-unit="mol"></output></label>
+        <input type="range" name="n" min="0.5" max="3.0" step="0.5" value="1.0" />
+      </div>
+      <div class="control">
+        <label>Sıcaklık T <output data-for="T" data-unit="K"></output></label>
+        <input type="range" name="T" min="150" max="600" step="25" value="300" />
+      </div>
+      <div class="control">
+        <label>Hacim V <output data-for="V" data-unit="L"></output></label>
+        <input type="range" name="V" min="5" max="30" step="1" value="12" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Basınç P = nRT/V = <b data-r="p">2,05</b> atm</span>
+      <span class="readout">Sıcaklık = <b data-r="tc">27 °C</b></span>
+    </div>
+    <p class="sim-note">Sıcaklığı (T) artır veya pistonu sıkıştırarak hacmi (V) küçült: moleküller duvarlara daha sık ve hızlı çarptıkça basınç <b>P = nRT / V</b> anında yükselir!</p>
+  </div>
+</ak-gas>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkGas extends HTMLElement {
+    private raf = 0;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const nIn = bindRange(this, 'n', () => {}, 1);
+      const TIn = bindRange(this, 'T', () => {}, 0);
+      const VIn = bindRange(this, 'V', () => {}, 0);
+      let cv = fitCanvas(canvas, 0.46);
+
+      const pts = Array.from({ length: 60 }, () => {
+        const a = Math.random() * Math.PI * 2;
+        return { x: Math.random(), y: Math.random(), vx: Math.cos(a), vy: Math.sin(a) };
+      });
+
+      const step = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const n = nIn(), T = TIn(), V = VIn();
+        const P = (n * 0.082 * T) / V;
+        const count = Math.round(n * 18);
+        const speed = Math.sqrt(T / 300) * 0.012;
+
+        const pad = 20, maxBoxW = W - 2 * pad - 24;
+        const boxW = Math.max(80, (V / 30) * maxBoxW);
+        const top = 26, bot = H - 20;
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = c.bg;
+        ctx.fillRect(pad, top, boxW, bot - top);
+        ctx.strokeStyle = c.text; ctx.lineWidth = 2.4;
+        ctx.strokeRect(pad, top, maxBoxW, bot - top);
+
+        // Hareketli piston
+        ctx.fillStyle = '#0ca678';
+        ctx.fillRect(pad + boxW, top, 12, bot - top);
+
+        for (let i = 0; i < count; i++) {
+          const p = pts[i];
+          p.x += p.vx * speed;
+          p.y += p.vy * speed;
+          if (p.x < 0.03) { p.x = 0.03; p.vx = Math.abs(p.vx); }
+          if (p.x > 0.97) { p.x = 0.97; p.vx = -Math.abs(p.vx); }
+          if (p.y < 0.04) { p.y = 0.04; p.vy = Math.abs(p.vy); }
+          if (p.y > 0.96) { p.y = 0.96; p.vy = -Math.abs(p.vy); }
+          const px = pad + p.x * boxW;
+          const py = top + p.y * (bot - top);
+          ctx.fillStyle = T > 420 ? '#e03131' : T < 220 ? '#1971c2' : '#0ca678';
+          ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'left';
+        ctx.fillText(`Hacim V = ${V} L  ·  ${count} örnek molekül`, pad, 16);
+
+        out('p').textContent = fmt(P, 2);
+        out('tc').textContent = `${Math.round(T - 273)} °C`;
+        this.raf = requestAnimationFrame(step);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.46); }).observe(canvas);
+      this.raf = requestAnimationFrame(step);
+    }
+
+    disconnectedCallback() { cancelAnimationFrame(this.raf); }
+  }
+  if (!customElements.get('ak-gas')) customElements.define('ak-gas', AkGas);
+</script>
+
+<style>
+  ak-gas { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

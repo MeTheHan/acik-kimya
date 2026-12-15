@@ -1,0 +1,85 @@
+---
+// Graham Difüzyon Yasası: Cam Boruda İki Gazın Karşılaşma Noktası (v1/v2 = sqrt(M2/M1))
+---
+
+<ak-graham class="widget">
+  <div class="widget-header">💨 Simülasyon: Graham Difüzyon Yarışı (v₁/v₂ = √(M₂/M₁))</div>
+  <div class="widget-body">
+    <canvas aria-label="100 cm cam boruda soldan ve sağdan salınan iki gazın karşılaşma noktası"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Sol Gaz M₁ <output data-for="m1" data-unit="g/mol"></output></label>
+        <input type="range" name="m1" min="2" max="64" step="2" value="4" />
+      </div>
+      <div class="control">
+        <label>Sağ Gaz M₂ <output data-for="m2" data-unit="g/mol"></output></label>
+        <input type="range" name="m2" min="2" max="64" step="2" value="64" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Hız oranı v₁/v₂ = <b data-r="rat">4,00</b></span>
+      <span class="readout">Karşılaşma Noktası (soldan): <b data-r="pos">80,0</b> cm</span>
+    </div>
+    <p class="sim-note">Aynı sıcaklıkta gaz moleküllerinin ortalama kinetik enerjileri eşittir; bu yüzden <b>hafif gaz her zaman daha hızlı yayılır</b>! He (M = 4) ile SO₂ (M = 64) 100 cm boruda bırakıldığında He 4 kat hızlı gider ve 80. cm'de karşılaşırlar.</p>
+  </div>
+</ak-graham>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkGraham extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const m1In = bindRange(this, 'm1', () => draw(), 0);
+      const m2In = bindRange(this, 'm2', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.4);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const m1 = m1In(), m2 = m2In();
+        const ratio = Math.sqrt(m2 / m1);
+        const frac = ratio / (1 + ratio); // 0..1 soldan karşılaşma oranı
+        const posCm = frac * 100;
+
+        const pad = 28, ty = H * 0.42, th = 36, tw = W - 2 * pad;
+        const meetX = pad + frac * tw;
+
+        // Cam boru
+        ctx.fillStyle = 'rgba(12, 166, 120, 0.16)';
+        ctx.fillRect(pad, ty, meetX - pad, th);
+        ctx.fillStyle = 'rgba(232, 89, 12, 0.16)';
+        ctx.fillRect(meetX, ty, pad + tw - meetX, th);
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 2.2;
+        ctx.strokeRect(pad, ty, tw, th);
+
+        // Beyaz halka (karşılaşma)
+        ctx.fillStyle = '#f08c00';
+        ctx.fillRect(meetX - 4, ty - 4, 8, th + 8);
+
+        ctx.fillStyle = c.text; ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'left'; ctx.fillText(`Sol Gaz (M₁=${m1})`, pad, ty - 10);
+        ctx.textAlign = 'right'; ctx.fillText(`Sağ Gaz (M₂=${m2})`, W - pad, ty - 10);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#f08c00';
+        ctx.fillText(`Karşılaşma: ${fmt(posCm, 1)} cm`, meetX, ty + th + 22);
+
+        out('rat').textContent = fmt(ratio, 2);
+        out('pos').textContent = fmt(posCm, 1);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.4); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-graham')) customElements.define('ak-graham', AkGraham);
+</script>
+
+<style>
+  ak-graham { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

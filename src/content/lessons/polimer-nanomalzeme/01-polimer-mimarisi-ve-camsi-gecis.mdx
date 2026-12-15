@@ -1,0 +1,158 @@
+---
+title: "Polimer Mimarisi, Sentez ve Camsı Geçiş"
+description: Katılma ve kondenzasyon polimerleşmesi, zincir mimarisinin malzeme özelliklerine etkisi, camsı geçiş sıcaklığı (Tg), erime (Tm) ve mol kütlesi dağılımı.
+unit: polimer-nanomalzeme
+order: 1
+duration: 18
+level: Orta
+objectives:
+  - Katılma ve kondenzasyon polimerleşmesi arasındaki mekanizma ve yan ürün farkını ayırt etmek
+  - Termoplastik, termoset ve elastomerlerin zincir mimarisini camsı geçiş ($T_g$) ve erime ($T_m$) davranışıyla ilişkilendirmek
+  - Polimerizasyon derecesi ($DP$), sayı/ağırlık ortalama mol kütlesi ($M_n$, $M_w$) ve polidispersite indeksini ($\text{PDI}$) hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import PolymerChainSim from '../../../components/sims/PolymerChainSim.astro';
+
+## Aynı molekülden hem yumuşak poşet hem sert bidon nasıl yapılır?
+
+Elinde iki günlük plastik eşya tuttuğunu düşün: biri kolayca esneyip buruşan ince bir market poşeti, diğeri ise elinle sıktığında kaya gibi direnen kalın bir deterjan bidonu. İkisinin de kimyasal formülüne baksan şaşırırsın; çünkü ikisi de tamamen aynı monomerden, yani **etilenden** ($\text{CH}_2=\text{CH}_2$) yapılmış polietilendir! Peki aynı karbon ve hidrojen atomları nasıl oluyor da bambaşka mekanik özellikler sergiliyor?
+
+Cevap, polimer kimyasının en güçlü fikrinde saklıdır: **zincir mimarisi**. Pişmiş bir tabak spagetti düşün. Eğer makarnalar dümdüz ve yan yana hizalanmışsa (doğrusal zincirler), birbirlerine sıkıca yaslanır ve güçlü bir yapı oluştururlar — işte yüksek yoğunluklu polietilen (**HDPE**) böyledir. Eğer her makarnadan sağa sola dallar fışkırıyorsa (dallı zincirler), yan yana sıkıca dizilemezler ve aralarında boşluk kalır — esnek **LDPE** poşeti tam olarak budur. Peki makarnaları yer yer birbirine sıkı düğümlerle bağlarsan ne olur? Artık tek bir makarnayı çekip çıkaramazsın; malzeme esner ama ısıtıldığında bile eriyip akmaz. Araba lastiklerindeki **vulkanize kauçuk** işte bu çapraz bağlı ağın eseridir!
+
+### İki Büyük Sentez Yolu: Katılma ve Kondenzasyon
+
+Binlerce küçük **monomer** molekülünün kovalent bağlarla uç uca eklenip dev **polimer** zincirleri kurması iki ana mekanizmayla gerçekleşir:
+
+1. **Katılma (Zincir Büyüme) Polimerleşmesi:** Genellikle karbon-karbon çift bağı ($\text{C}=\text{C}$) içeren monomerler (etilen, stiren, vinil klorür) bir başlatıcı yardımıyla $\pi$ bağlarını açarak birbirine eklenir. Bu süreçte **hiçbir yan ürün ayrılmaz**; polimerin ampirik formülü monomerinkiyle tamamen aynıdır. Polietilen (PE), polipropilen (PP), PVC ve polistiren (PS) bu sınıftadır.
+2. **Kondenzasyon (Basamak Büyüme) Polimerleşmesi:** İki farklı fonksiyonel grup taşıyan monomerler (örneğin bir dikarboksilik asit ile bir diamin veya diol) tepkimeye girerken her bağ oluşumunda $\text{H}_2\text{O}$, $\text{HCl}$ veya $\text{CH}_3\text{OH}$ gibi **küçük bir yan ürün molekülü** ayrılır. İpek benzeri sağlamlığıyla bilinen **Nylon-6,6** (hegzametilendiamin + adipik asit, amid bağı) ve su şişelerinin malzemesi **PET** (tereftalik asit + etilen glikol, ester bağı) klasik kondenzasyon polimerleridir.
+
+### Termoplastik, Termoset ve Elastomer Karşılaştırması
+
+Zincirlerin birbirine yalnızca zayıf ikincil etkileşimlerle mi (van der Waals, hidrojen bağı) yoksa güçlü kovalent çapraz bağlarla mı tutunduğu, polimerin ısıya ve kuvvete vereceği tepkiyi belirler:
+
+| Polimer Sınıfı | Zincir Mimarisi | Isıtılınca Davranış | Geri Dönüşüm | Tipik Örnekler |
+| :--- | :--- | :--- | :---: | :--- |
+| **Termoplastik** | Doğrusal veya dallı (çapraz bağ yok) | $T_g$ üstünde yumuşar, $T_m$ üstünde eriyip akar | Kolay (eritilebilir) | HDPE, LDPE, PET, PVC, PS |
+| **Termoset** | Yoğun 3B kovalent çapraz bağlı ağ | Erimez; aşırı ısıtılınca kimyasal olarak bozunur | Zor (erimez) | Bakalit, epoksi reçine, melamin |
+| **Elastomer** | Seyrek kovalent çapraz bağlı esnek ağ | $T_g$ üstünde yüksek elastiklik; erimez | Zor (öğütülür) | Vulkanize doğal kauçuk, silikon |
+
+### Camsı Geçiş ($T_g$), Erime ($T_m$) ve Mol Kütlesi Dağılımı
+
+Bir polimeri mikroskop altında incelediğinde tamamen kristal olmadığını görürsün. Doğrusal zincirler bazı bölgelerde düzenli katlanarak **kristal bölgeler** oluştururken, arada düzensiz yumaklar hâlinde **amorf bölgeler** kalır. Polistiren gibi iri yan gruplu polimerler ise neredeyse tamamen amorftur (%0 kristallik).
+
+- **Camsı Geçiş Sıcaklığı ($T_g$):** Amorf bölgelere özgü bir sıcaklıktır. $T < T_g$ iken zincir segmentlerinin hareketi donmuştur; polimer sert ve kırılgandır (tıpkı cam gibi). $T > T_g$ olduğunda zincirler titreşip kıvrılmaya başlar ve malzeme esnek, **kauçukumsu** hâle geçer.
+- **Erime Sıcaklığı ($T_m$):** Yalnızca **kristal bölgelere** özgüdür ve her zaman $T_m > T_g$ koşulunu sağlar. $T_m$ aşıldığında düzenli kristal paketler dağılır ve termoplastik akışkan bir sıvıya dönüşür.
+
+Polimer sentezinde tüm zincirler aynı uzunlukta çıkmaz; elimizde farklı uzunlukta zincirlerden oluşan bir dağılım vardır. Bu yüzden tek bir mol kütlesi yerine **sayı ortalama ($M_n$)** ve **ağırlık ortalama ($M_w$)** mol kütlesi tanımlanır.
+
+<Callout type="formul" title="Polimerizasyon Derecesi (DP) ve Ortalama Mol Kütleleri">
+$$
+DP = \frac{M_n}{M_0}
+$$
+$$
+M_n = \frac{\sum N_i M_i}{\sum N_i} \qquad\qquad M_w = \frac{\sum N_i M_i^2}{\sum N_i} \qquad\qquad \text{PDI} = \frac{M_w}{M_n} \ge 1
+$$
+Burada $M_0$ tekrarlanan birimin (mer) mol kütlesi, $N_i$ ise $M_i$ mol kütlesine sahip zincirlerin sayısı (veya mol sayısı)dır. Tüm zincirler tam olarak aynı uzunluktaysa (monodispers) $\text{PDI} = 1$ olur; dağılım genişledikçe $\text{PDI}$ büyür.
+</Callout>
+
+<Callout type="dikkat" title="Üç klasik sınav tuzağı: Tg, çapraz bağlar ve PDI">
+Birincisi, **$T_g$ bir erime noktası değildir!** $T_g$'nin hemen üzerinde polimer sıvılaşmaz, yalnızca sert camsı hâlden esnek kauçukumsu hâle geçer. İkincisi, vulkanize kauçuk ve bakalit gibi **çapraz bağlı** polimerlerde zincirler kovalent köprülerle kilitli olduğundan gerçek bir erime sıcaklığı ($T_m$) yoktur; ısıtıldıkça akmazlar, bozunurlar. Üçüncüsü, matematiksel olarak ağırlık ortalama mol kütlesi her zaman sayı ortalamasından büyük veya ona eşittir ($M_w \ge M_n$), yani **$\text{PDI}$ asla $1$'den küçük olamaz!**
+</Callout>
+
+## Simülasyonla keşfet: Zincir mimarisi ve sıcaklık etkisi
+
+Aşağıdaki etkileşimli polimer simülatöründe 3 adımlı deneyi yaparak mimarinin sıcaklığa nasıl tepki verdiğini gözlemle:
+
+1. **HDPE ile LDPE'yi oda sıcaklığında ($25\ ^\circ\text{C}$) kıyasla:** Önce **HDPE (Doğrusal)**, ardından **LDPE (Dallı)** seç. İkisinin de $T_g = -110\ ^\circ\text{C}$ olmasına rağmen HDPE'nin çok daha düzenli paketlendiğini (kristallik %75'e karşı %45) ve daha yüksek $T_m$'ye ($135\ ^\circ\text{C}$) sahip olduğunu gör.
+2. **Polistirenin camsı geçişini yakala:** **Polistiren (PS)** butonuna tıkla. $25\ ^\circ\text{C}$'ta zincirlerin iri fenil halkaları yüzünden donuk ve **Camsı** fazda kaldığını fark et; sıcaklık sürgüsünü $100\ ^\circ\text{C}$'nin üzerine çektiğinde zincirlerin nasıl hareketlendiğini izle.
+3. **Vulkanize kauçuğu aşırı ısıt:** **Vulkanize Kauçuk** seç ve sıcaklığı $200\ ^\circ\text{C}$'ye kadar yükselt. Sarı kükürt ($-\text{S}-\text{S}-$) köprülerinin zincirleri nasıl bir arada tuttuğunu ve HDPE'nin aksine eriyip akmadığını gözlemle.
+
+<PolymerChainSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Oda sıcaklığında ($25\ ^\circ\text{C}$) bir polimerin esnek mi yoksa sert mi olacağını $T_g$'nin $25\ ^\circ\text{C}$'ye göre konumu belirler! Polietilen ve kauçukta $T_g < 25\ ^\circ\text{C}$ olduğu için zincirler hareketlidir; polistirende ise $T_g = 100\ ^\circ\text{C} > 25\ ^\circ\text{C}$ olduğundan oda sıcaklığında sert ve kırılgan bir cam gibi davranır. Çapraz bağlar ise yüksek sıcaklıkta zincir akışını tamamen engeller.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: GPC/SEC ölçümü ve Flory-Fox ilişkisi">
+Laboratuvarda bir polimerin $M_n$, $M_w$ ve $\text{PDI}$ değerleri **Jel Geçirgenlik Kromatografisi (GPC / SEC)** ile ölçülür: Gözenekli kolondan iri zincirler gözeneklere giremediği için ilk önce, küçük zincirler ise gözeneklere girip oyalandığı için en son çıkar. Ayrıca zincir sonları daha fazla serbest hacim yarattığı için $T_g$ mol kütlesine bağlıdır ve **Flory-Fox denklemiyle** ifade edilir: $T_g = T_{g,\infty} - K/M_n$. Mol kütlesi arttıkça zincir ucu oranı azalır ve $T_g$ bir üst sınıra ($T_{g,\infty}$) yaklaşır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Polietilen için polimerizasyon derecesi (DP)">
+Sayı ortalama mol kütlesi $M_n = 56\,000\ \text{g/mol}$ olan bir polietilen ($\text{-CH}_2\text{-CH}_2\text{-}$) örneğinin ortalama polimerizasyon derecesi ($DP$) kaçtır? ($\text{C} = 12\ \text{g/mol}$, $\text{H} = 1\ \text{g/mol}$)
+
+<Fragment slot="cozum">
+**1. Adım — Tekrarlanan birimin (mer) mol kütlesini ($M_0$) hesapla:**
+Polietilenin tekrarlanan birimi $-\text{CH}_2-\text{CH}_2-$ (formülü $\text{C}_2\text{H}_4$) şeklindedir:
+$$
+M_0 = 2(12) + 4(1) = 28\ \text{g/mol}
+$$
+
+**2. Adım — Polimerizasyon derecesini bul:**
+$$
+DP = \frac{M_n}{M_0} = \frac{56\,000\ \text{g/mol}}{28\ \text{g/mol}} = 2000
+$$
+
+**Kontrol:** Ortalama bir polietilen zinciri $2000$ adet etilen biriminin kovalent olarak uç uca bağlanmasıyla oluşmuştur; yani tek bir zincirde ortalama $4000$ karbon atomu bulunur. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Polimer karışımında Mn, Mw ve PDI">
+Bir polimer örneği yalnızca iki farklı zincir grubundan oluşmaktadır: $10\,000\ \text{g/mol}$ mol kütleli $3\ \text{mol}$ zincir ve $30\,000\ \text{g/mol}$ mol kütleli $1\ \text{mol}$ zincir. Bu örneğin $M_n$, $M_w$ ve $\text{PDI}$ değerlerini hesaplayınız.
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Öğrenciler sıklıkla $M_w$ hesaplarken paydaki $M_i$'nin karesini almayı unutur ya da paydaya toplam mol sayısını ($\sum N_i$) yazar. Dikkat: $M_w$ formülünün paydasında $\sum N_i M_i$ vardır!
+
+**1. Adım — Sayı ortalama mol kütlesi ($M_n$):**
+$$
+M_n = \frac{\sum N_i M_i}{\sum N_i} = \frac{3(10\,000) + 1(30\,000)}{3 + 1} = \frac{60\,000}{4} = 15\,000\ \text{g/mol}
+$$
+
+**2. Adım — Ağırlık ortalama mol kütlesi ($M_w$):**
+$$
+M_w = \frac{\sum N_i M_i^2}{\sum N_i M_i} = \frac{3(10\,000)^2 + 1(30\,000)^2}{60\,000} = \frac{3 \times 10^8 + 9 \times 10^8}{6 \times 10^4} = \frac{1{,}2 \times 10^9}{6 \times 10^4} = 20\,000\ \text{g/mol}
+$$
+
+**3. Adım — Polidispersite indeksi ($\text{PDI}$):**
+$$
+\text{PDI} = \frac{M_w}{M_n} = \frac{20\,000}{15\,000} \approx 1{,}33
+$$
+
+**Kontrol:** $M_w = 20\,000 > M_n = 15\,000$ ve $\text{PDI} = 1{,}33 > 1$ çıktı; çünkü ağır zincirler toplam kütlede sayılarından daha büyük paya sahiptir. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki polimer eşleştirmelerinden hangisinde, ısıtıldığında eriyip yeniden şekillendirilemeyen (çapraz bağlı) bir malzeme doğru verilmiştir?"
+  options={["Yüksek yoğunluklu polietilen (HDPE)", "Polistiren (PS)", "Vulkanize kauçuk", "Polietilen tereftalat (PET)"]}
+  answer={2}
+  explanation="HDPE, PS ve PET doğrusal/dallı termoplastiklerdir; ısıtılınca eriyip yeniden şekillendirilebilirler. Vulkanize kauçuk ise kükürt (-S-S-) çapraz bağlarıyla kilitlendiği için ısıtıldığında erimez, aşırı sıcaklıkta bozunur."
+/>
+
+<NumericQuestion
+  question="Tekrarlanan biriminin mol kütlesi $M_0 = 62{,}5\ \text{g/mol}$ olan PVC polimerinin ortalama polimerizasyon derecesi $DP = 800$ ise, sayı ortalama mol kütlesi $M_n$ kaç $\text{g/mol}$'dür?"
+  answer={50000}
+  tolerance={100}
+  unit="g/mol"
+  hint="$M_n = DP \times M_0$ bağıntısını kullan."
+  explanation="$M_n = 800 \times 62{,}5 = 50\,000\ \text{g/mol}$."
+/>
+
+<NumericQuestion
+  question="Bir polimer örneği için $M_n = 40\,000\ \text{g/mol}$ ve $M_w = 72\,000\ \text{g/mol}$ ölçülmüştür. Bu polimerin polidispersite indeksi ($\text{PDI}$) kaçtır?"
+  answer={1.8}
+  tolerance={0.05}
+  unit=""
+  hint="$\text{PDI} = M_w / M_n$ oranını hesapla."
+  explanation="$\text{PDI} = 72\,000 / 40\,000 = 1{,}80$."
+/>
+
+## Özet
+
+- **Katılma polimerleşmesinde** $\text{C}=\text{C}$ çift bağları yan ürün çıkmadan birleşir; **kondenzasyon polimerleşmesinde** (Nylon-6,6, PET) her bağda $\text{H}_2\text{O}$ gibi küçük bir molekül ayrılır.
+- **Termoplastikler** (doğrusal/dallı) eritilip geri dönüştürülebilirken, kovalent çapraz bağlı **termosetler** ve **elastomerler** ısıtılınca erimez.
+- **$T_g$** amorf bölgelerin camsı fazdan kauçukumsu faza geçiş sıcaklığıdır; **$T_m$** ise kristal bölgelerin erime sıcaklığıdır ($T_m > T_g$).
+- Polimer zincir uzunluk dağılımı $M_n$, $M_w$ ve $\text{PDI} = M_w/M_n \ge 1$ ile karakterize edilir.

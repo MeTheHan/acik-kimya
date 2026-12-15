@@ -1,0 +1,81 @@
+---
+// Katılma Polimerleşmesi: n Eten (CH2=CH2) -> Polietilen (–CH2–CH2–)_n
+---
+
+<ak-poly class="widget">
+  <div class="widget-header">🔗 Simülasyon: Katılma Polimerleşmesi (Eten → Polietilen)</div>
+  <div class="widget-body">
+    <canvas aria-label="Eten monomerlerinin pi bağları açılarak uzun polietilen zincirine dönüşmesi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Monomer Sayısı n <output data-for="n" data-unit="birim"></output></label>
+        <input type="range" name="n" min="1" max="6" step="1" value="4" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Monomer: <b>Eten (C₂H₄, 28 g/mol)</b></span>
+      <span class="readout">Zincir Kütlesi: <b data-r="ma">112</b> g/mol</span>
+      <span class="readout">Açılan π Bağı: <b data-r="pi">4</b> adet</span>
+    </div>
+    <p class="sim-note">Katılma polimerleşmesinde küçük <b>monomer</b> moleküllerindeki zayıf <b>π bağları açılır</b> ve uç uca tekli σ bağlarıyla eklenerek binlerce birimlik dev <b>polimer</b> zincirlerini (PE, PVC, Teflon) oluşturur!</p>
+  </div>
+</ak-poly>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  class AkPoly extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const nIn = bindRange(this, 'n', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.36);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const n = Math.round(nIn());
+        const pad = 28, step = (W - 2 * pad) / Math.max(2, n * 2);
+        const cy = H * 0.5;
+
+        // Zincir çizgisi
+        ctx.strokeStyle = c.text; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let i = 0; i < n * 2; i++) {
+          const x = pad + (i + 0.5) * step;
+          const y = cy + (i % 2 === 0 ? -12 : 12);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // CH2 birimleri
+        for (let i = 0; i < n * 2; i++) {
+          const x = pad + (i + 0.5) * step;
+          const y = cy + (i % 2 === 0 ? -12 : 12);
+          ctx.fillStyle = Math.floor(i / 2) % 2 === 0 ? '#0ca678' : '#1971c2';
+          ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('CH₂', x, y + 3.5);
+        }
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(`Polietilen Zinciri: −(CH₂−CH₂)ₙ−   (n = ${n} tekrar birimi)`, W / 2, H - 12);
+
+        out('ma').textContent = String(n * 28);
+        out('pi').textContent = String(n);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.36); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-poly')) customElements.define('ak-poly', AkPoly);
+</script>
+
+<style>
+  ak-poly { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

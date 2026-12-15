@@ -1,0 +1,117 @@
+---
+// VSEPR Molekül Geometrisi: Ortaklanmamış Elektron Çiftlerinin Bağ Açısını Sıkıştırması
+---
+
+<ak-vsepr class="widget">
+  <div class="widget-header">📐 Simülasyon: VSEPR Molekül Geometrisi ve Bağ Açıları</div>
+  <div class="widget-body">
+    <canvas aria-label="CO2, BF3, CH4, NH3 ve H2O moleküllerinin VSEPR geometrisi ve bağ açıları"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-mol="CO2">CO₂ (Doğrusal)</button>
+        <button type="button" class="btn-secondary" data-mol="BF3">BF₃ (Üçgen)</button>
+        <button type="button" class="btn-secondary" data-mol="CH4">CH₄ (Dörtyüzlü)</button>
+        <button type="button" class="btn-secondary" data-mol="NH3">NH₃ (Piramit)</button>
+        <button type="button" class="btn-primary" data-mol="H2O">H₂O (Kırık Doğru)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">VSEPR: <b data-r="ax">AX₂E₂</b></span>
+      <span class="readout">Bağ Açısı: <b data-r="ang">104,5°</b></span>
+      <span class="readout">Polarlık: <b data-r="pol">Polar Molekül</b></span>
+    </div>
+    <p class="sim-note">Merkez atom üzerindeki <b>ortaklanmamış elektron çiftleri (E)</b>, bağ elektronlarından daha güçlü iter! Bu yüzden su molekülü (H₂O) doğrusal değil, <b>104,5° kırık doğru</b> şeklindedir — hayatı mümkün kılan polarlık buradan doğar!</p>
+  </div>
+</ak-vsepr>
+
+<script>
+  import { fitCanvas, themeColors } from '../../scripts/canvas';
+
+  type Mol = { ax: string; ang: string; pol: string; center: string; lig: string; bonds: number[]; lones: number[]; double?: boolean };
+  const MOLS: Record<string, Mol> = {
+    CO2: { ax: 'AX₂', ang: '180°', pol: 'Apolar (Dipoller sıfırlanır)', center: 'C', lig: 'O', bonds: [0, 180], lones: [], double: true },
+    BF3: { ax: 'AX₃', ang: '120°', pol: 'Apolar (Simetrik)', center: 'B', lig: 'F', bonds: [-90, 30, 150], lones: [] },
+    CH4: { ax: 'AX₄', ang: '109,5°', pol: 'Apolar (Simetrik)', center: 'C', lig: 'H', bonds: [-90, 20, 160, 115], lones: [] },
+    NH3: { ax: 'AX₃E', ang: '107°', pol: 'Polar Molekül', center: 'N', lig: 'H', bonds: [32, 90, 148], lones: [-90] },
+    H2O: { ax: 'AX₂E₂', ang: '104,5°', pol: 'Polar Molekül', center: 'O', lig: 'H', bonds: [38, 142], lones: [-55, -125] },
+  };
+
+  class AkVsepr extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cur = 'H2O';
+      let cv = fitCanvas(canvas, 0.48);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-mol]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = b.dataset.mol!;
+          this.querySelectorAll('[data-mol]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const m = MOLS[cur];
+        const cx = W / 2, cy = H * 0.54;
+        const R = Math.min(W, H) * 0.31;
+
+        // Ortaklanmamış elektron çiftleri (sarı loblar)
+        for (const deg of m.lones) {
+          const rad = (deg * Math.PI) / 180;
+          const lx = cx + Math.cos(rad) * (R * 0.58);
+          const ly = cy + Math.sin(rad) * (R * 0.58);
+          ctx.fillStyle = 'rgba(240, 140, 0, 0.22)';
+          ctx.strokeStyle = '#f08c00'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.ellipse(lx, ly, 20, 13, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f08c00';
+          ctx.beginPath(); ctx.arc(lx - 4, ly, 3, 0, Math.PI * 2); ctx.arc(lx + 4, ly, 3, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Bağlar & ligand atomları
+        for (const deg of m.bonds) {
+          const rad = (deg * Math.PI) / 180;
+          const x = cx + Math.cos(rad) * R, y = cy + Math.sin(rad) * R;
+          ctx.strokeStyle = c.text; ctx.lineWidth = 3.2;
+          if (m.double) {
+            ctx.beginPath(); ctx.moveTo(cx, cy - 4); ctx.lineTo(x, y - 4); ctx.moveTo(cx, cy + 4); ctx.lineTo(x, y + 4); ctx.stroke();
+          } else {
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+          }
+          ctx.fillStyle = '#1971c2';
+          ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(m.lig, x, y + 5);
+        }
+
+        // Merkez atom
+        ctx.fillStyle = '#0ca678';
+        ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(m.center, cx, cy + 6);
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(`Bağ Açısı: ${m.ang}`, cx, H - 14);
+
+        out('ax').textContent = m.ax;
+        out('ang').textContent = m.ang;
+        out('pol').textContent = m.pol;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-vsepr')) customElements.define('ak-vsepr', AkVsepr);
+</script>
+
+<style>
+  ak-vsepr { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

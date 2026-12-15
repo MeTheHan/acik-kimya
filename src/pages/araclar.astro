@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Kimya Araçları & Çözücü" description="Kimya problemlerinde en sık kullanılan birim dönüşümleri ve adım adım kimya problem çözücü.">
+  <div class="container">
+    <h1>🧮 Kimya Birim Dönüştürücü</h1>
+    <p class="lead">Sınav ve laboratuvarda en çok puan kaybettiren birim dönüşümlerini anında yap. Herhangi bir kutuya sayı yazman yeterli!</p>
+
+    <div class="conv-grid">
+      <div class="card conv" data-conv="temp">
+        <h3>🌡️ Sıcaklık (°C ↔ Kelvin)</h3>
+        <div class="pair">
+          <label>°C <input type="number" step="any" data-side="a" value="27" /></label>
+          <span class="eq">=</span>
+          <label>Kelvin (K) <input type="number" step="any" data-side="b" value="300.15" /></label>
+        </div>
+        <small>T(K) = T(°C) + 273,15 (Gazlarda hep Kelvin!)</small>
+      </div>
+
+      <div class="card conv" data-conv="press">
+        <h3>🎈 Basınç (atm ↔ mmHg)</h3>
+        <div class="pair">
+          <label>atm <input type="number" step="any" data-side="a" value="1" /></label>
+          <span class="eq">=</span>
+          <label>mmHg (Torr) <input type="number" step="any" data-side="b" value="760" /></label>
+        </div>
+        <small>1 atm = 760 mmHg = 76 cmHg = 101,325 kPa</small>
+      </div>
+
+      <div class="card conv" data-conv="vol">
+        <h3>🧪 Hacim (L ↔ mL)</h3>
+        <div class="pair">
+          <label>Litre (L) <input type="number" step="any" data-side="a" value="0.5" /></label>
+          <span class="eq">=</span>
+          <label>mL (cm³) <input type="number" step="any" data-side="b" value="500" /></label>
+        </div>
+        <small>1 L = 1 dm³ = 1000 mL = 1000 cm³</small>
+      </div>
+
+      <div class="card conv" data-conv="nsha">
+        <h3>💨 NŞA Gaz Hacmi (mol ↔ L)</h3>
+        <div class="pair">
+          <label>mol <input type="number" step="any" data-side="a" value="1" /></label>
+          <span class="eq">=</span>
+          <label>Litre (NŞA) <input type="number" step="any" data-side="b" value="22.4" /></label>
+        </div>
+        <small>0 °C, 1 atm (NŞA) altında 1 mol ideal gaz = 22,4 L</small>
+      </div>
+
+      <div class="card conv" data-conv="avog">
+        <h3>⚛️ Tanecik Sayısı (mol ↔ ×10²³)</h3>
+        <div class="pair">
+          <label>mol <input type="number" step="any" data-side="a" value="1" /></label>
+          <span class="eq">=</span>
+          <label>×10²³ tanecik <input type="number" step="any" data-side="b" value="6.022" /></label>
+        </div>
+        <small>1 mol = N_A = 6,022 × 10²³ tanecik</small>
+      </div>
+
+      <div class="card conv" data-conv="ph">
+        <h3>🧫 Asit–Baz (pH ↔ pOH, 25 °C)</h3>
+        <div class="pair">
+          <label>pH <input type="number" step="any" data-side="a" value="3" /></label>
+          <span class="eq">+</span>
+          <label>pOH <input type="number" step="any" data-side="b" value="11" /></label>
+        </div>
+        <small>25 °C sulu çözeltide daima pH + pOH = 14</small>
+      </div>
+    </div>
+
+    <section class="solver-sec">
+      <h2>🧠 Adım Adım Kimya Problem Çözücü</h2>
+      <p class="lead">Kendi ödevindeki sayıları gir; yalnızca cevabı değil, <strong>formülü ve adım adım çözümünü</strong> gör!</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="mol">⚖️ Mol & Kütle</button>
+        <button type="button" class="tab" data-tab="gas">🎈 İdeal Gaz (PV=nRT)</button>
+        <button type="button" class="tab" data-tab="dil">🧪 Seyreltme (M₁V₁=M₂V₂)</button>
+        <button type="button" class="tab" data-tab="ph">🧫 Kuvvetli Asit pH</button>
+      </div>
+
+      <div class="card solver-box">
+        <div id="solver-inputs" class="s-inputs"></div>
+        <div id="solver-out" class="s-out"></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const fns: Record<string, { ab: (x: number) => number; ba: (x: number) => number }> = {
+    temp: { ab: (x) => x + 273.15, ba: (x) => x - 273.15 },
+    press: { ab: (x) => x * 760, ba: (x) => x / 760 },
+    vol: { ab: (x) => x * 1000, ba: (x) => x / 1000 },
+    nsha: { ab: (x) => x * 22.4, ba: (x) => x / 22.4 },
+    avog: { ab: (x) => x * 6.022, ba: (x) => x / 6.022 },
+    ph: { ab: (x) => 14 - x, ba: (x) => 14 - x },
+  };
+  const round = (n: number) => String(Number(n.toFixed(4)));
+  document.querySelectorAll<HTMLElement>('.conv').forEach((card) => {
+    const fn = fns[card.dataset.conv!];
+    const a = card.querySelector<HTMLInputElement>('[data-side="a"]')!;
+    const b = card.querySelector<HTMLInputElement>('[data-side="b"]')!;
+    a.addEventListener('input', () => {
+      const v = Number(a.value);
+      if (!Number.isNaN(v)) b.value = round(fn.ab(v));
+    });
+    b.addEventListener('input', () => {
+      const v = Number(b.value);
+      if (!Number.isNaN(v)) a.value = round(fn.ba(v));
+    });
+  });
+
+  const inpWrap = document.getElementById('solver-inputs')!;
+  const outWrap = document.getElementById('solver-out')!;
+  const f = (n: number, d = 3) => Number(n.toFixed(d)).toString().replace('.', ',');
+
+  type SolverCfg = {
+    fields: { id: string; label: string; val: number; step?: string }[];
+    solve: (v: Record<string, number>) => string[];
+  };
+  const solvers: Record<string, SolverCfg> = {
+    mol: {
+      fields: [
+        { id: 'm', label: 'Kütle m (gram)', val: 36 },
+        { id: 'ma', label: 'Mol kütlesi M_A (g/mol)', val: 18 },
+      ],
+      solve: ({ m, ma }) => {
+        if (ma <= 0) return ['Mol kütlesi 0’dan büyük olmalıdır.'];
+        const n = m / ma;
+        return [
+          `1. Mol sayısı: n = m / M_A = ${f(m)} / ${f(ma)} = <b>${f(n)} mol</b>`,
+          `2. Tanecik sayısı: N = n · N_A = ${f(n)} × 6,02×10²³ = <b>${f(n * 6.022, 2)} × 10²³ tanecik</b>`,
+          `3. Gaz ise NŞA hacmi: V = n · 22,4 = <b>${f(n * 22.4, 2)} L</b>`,
+        ];
+      },
+    },
+    gas: {
+      fields: [
+        { id: 'n', label: 'Mol sayısı n (mol)', val: 2, step: '0.1' },
+        { id: 'tc', label: 'Sıcaklık T (°C)', val: 27 },
+        { id: 'V', label: 'Hacim V (L)', val: 8.2, step: '0.1' },
+      ],
+      solve: ({ n, tc, V }) => {
+        if (V <= 0) return ['Hacim 0’dan büyük olmalıdır.'];
+        const TK = tc + 273;
+        const P = (n * 0.082 * TK) / V;
+        return [
+          `1. Kelvin dönüşümü: T = ${f(tc, 1)} + 273 = <b>${f(TK, 1)} K</b>`,
+          `2. İdeal Gaz Yasası: P = nRT / V = (${f(n)} · 0,082 · ${f(TK, 1)}) / ${f(V)} = <b>${f(P, 2)} atm</b>`,
+          `3. mmHg cinsinden: P = ${f(P * 760, 0)} mmHg`,
+        ];
+      },
+    },
+    dil: {
+      fields: [
+        { id: 'm1', label: 'İlk derişim M₁ (M)', val: 2, step: '0.1' },
+        { id: 'v1', label: 'İlk hacim V₁ (mL)', val: 100 },
+        { id: 'v2', label: 'Son hacim V₂ (mL)', val: 400 },
+      ],
+      solve: ({ m1, v1, v2 }) => {
+        if (v2 <= 0) return ['Son hacim 0’dan büyük olmalıdır.'];
+        const m2 = (m1 * v1) / v2;
+        return [
+          `1. Çözünen molü sabit kalır: M₁ · V₁ = M₂ · V₂`,
+          `2. Yeni molarite: M₂ = (${f(m1)} · ${f(v1)}) / ${f(v2)} = <b>${f(m2, 3)} M</b>`,
+          `3. Eklenen saf su miktarı: ΔV = ${f(v2 - v1, 1)} mL`,
+        ];
+      },
+    },
+    ph: {
+      fields: [
+        { id: 'c', label: '[H⁺] derişimi (mol/L)', val: 0.001, step: '0.0001' },
+      ],
+      solve: ({ c }) => {
+        if (c <= 0) return ['Derişim pozitif olmalıdır.'];
+        const ph = -Math.log10(c);
+        const poh = 14 - ph;
+        return [
+          `1. pH = −log₁₀([H⁺]) = −log₁₀(${c}) = <b>${f(ph, 2)}</b>`,
+          `2. pOH = 14 − pH = <b>${f(poh, 2)}</b>`,
+          `3. Ortam: <b>${ph < 6.95 ? 'Asidik 🔴' : ph > 7.05 ? 'Bazik 🔵' : 'Nötr 🟢'}</b>`,
+        ];
+      },
+    },
+  };
+
+  let curTab = 'mol';
+  const renderSolver = () => {
+    const cfg = solvers[curTab];
+    inpWrap.innerHTML = cfg.fields
+      .map((fl) => `<label>${fl.label}<input type="number" step="${fl.step || 'any'}" data-f="${fl.id}" value="${fl.val}" /></label>`)
+      .join('');
+    const compute = () => {
+      const vals: Record<string, number> = {};
+      inpWrap.querySelectorAll<HTMLInputElement>('input').forEach((i) => (vals[i.dataset.f!] = Number(i.value) || 0));
+      outWrap.innerHTML = cfg.solve(vals).map((l) => `<p>${l}</p>`).join('');
+    };
+    inpWrap.querySelectorAll('input').forEach((i) => i.addEventListener('input', compute));
+    compute();
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.tab').forEach((t) =>
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+      t.classList.add('active');
+      curTab = t.dataset.tab!;
+      renderSolver();
+    }),
+  );
+  renderSolver();
+</script>
+
+<style>
+  h1 { margin-top: 1.2em; }
+  .lead { color: var(--text-muted); max-width: 680px; }
+  .conv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+  .conv h3 { margin: 0 0 0.7em; font-size: 1.05rem; }
+  .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.6rem; align-items: end; }
+  .pair label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+  .pair input {
+    width: 100%;
+    padding: 0.55em 0.7em;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+  }
+  .pair input:focus { outline: none; border-color: var(--primary); }
+  .eq { font-weight: 800; padding-bottom: 0.55em; color: var(--primary); }
+  small { display: block; margin-top: 0.75em; color: var(--text-muted); font-size: 0.82rem; }
+  .solver-sec { margin-top: 2.5rem; max-width: 820px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0; }
+  .tab {
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text-muted);
+    padding: 0.5em 0.9em; border-radius: 10px; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .s-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+  .s-inputs :global(label) { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+  .s-inputs :global(input) {
+    padding: 0.55em 0.7em; border: 1.5px solid var(--border); border-radius: 9px;
+    background: var(--bg); color: var(--text); font: inherit; font-weight: 700;
+  }
+  .s-out { background: var(--surface-2); padding: 0.9rem 1.1rem; border-radius: 10px; }
+  .s-out :global(p) { margin: 0.45em 0; font-size: 0.96rem; }
+</style>

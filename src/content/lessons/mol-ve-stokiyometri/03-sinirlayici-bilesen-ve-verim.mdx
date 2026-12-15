@@ -1,0 +1,153 @@
+---
+title: Sınırlayıcı Bileşen, Artan Madde ve Yüzde Verim
+description: 10 dilim ekmek ve 3 dilim peynirle en fazla kaç tost yapılır? Kimyasal tepkimelerde sınırlayıcı bileşen ve verim.
+unit: mol-ve-stokiyometri
+order: 3
+duration: 15
+level: Orta
+objectives:
+  - Denkleştirilmiş tepkimede mol oranlarıyla ürün miktarını hesaplamak
+  - Sınırlayıcı bileşeni ve artan madde miktarını belirlemek
+  - Teorik verim ve gerçek verimden yüzde verim hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import LimitingReagentSim from '../../../components/sims/LimitingReagentSim.astro';
+
+## 10 dilim ekmek ve 3 dilim peynirle kaç tost yapabilirsin?
+
+Sabah kahvaltısı için mutfağa girdin. Senin tost tarifin net: **2 dilim ekmek + 1 dilim peynir → 1 tost**. Tezgâhta $10$ dilim ekmek ve $3$ dilim peynir var. Kaç tost yapabilirsin?
+
+Ekmeklere bakarsan $10 / 2 = 5$ tostluk ekmek var; peynirlere bakarsan $3 / 1 = 3$ tostluk peynir var. Üçüncü tostu yaptığın anda peynir **tamamen biter** ve tezgâhta $4$ dilim ekmek tek başına kalır. İstersen tezgâha $100$ dilim daha ekmek koy, dördüncü tostu yine yapamazsın!
+
+İşte kimyadaki iki temel kavram tam olarak budur:
+- **Sınırlayıcı bileşen (peynir):** Tepkimede ilk tükenen ve oluşan ürün miktarını belirleyen madde.
+- **Artan madde (ekmek):** Tepkime durduğunda kapta harcanmadan kalan madde.
+
+Kimyasal tepkimeler de tıpkı mutfak tarifleri gibi denkleştirilmiş **mol katsayılarına** göre yürür. Örneğin $2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$ denklemi bize şu tarifi verir: "Her $2\ \text{mol}\ \text{H}_2$ için $1\ \text{mol}\ \text{O}_2$ harcanır ve $2\ \text{mol}\ \text{H}_2\text{O}$ oluşur."
+
+### Teorik Verim vs Gerçek Verim: Mutfakta neden hep biraz fire veririz?
+
+Tarife göre $3$ tost yapman gerekiyordu (**teorik verim**), ama bir tostu tavada yaktın ve sofraya sadece $2$ tost koyabildin (**gerçek verim**). Kimya laboratuvarında da durum farklı değildir: bazı tepkimeler tersinirdir (tamamlanmaz), istenmeyen yan ürünler oluşabilir ya da ürünün bir kısmı süzgeç kâğıdına/behere yapışıp kalır. Bu yüzden **gerçek verim** her zaman **teorik verimden küçük veya ona eşittir** ($\%\text{Verim} \le 100$).
+
+### Başlangıç–Değişim–Sonuç (BDS) Tablosu ile Sınırlayıcı Bileşen
+
+Stokiyometri sorularında hiç hata yapmamanın en temiz yolu **BDS tablosu** kurmaktır. $2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$ tepkimesinde $6\ \text{mol}\ \text{H}_2$ ve $5\ \text{mol}\ \text{O}_2$ ile başladığımızda tablonun nasıl dolduğuna bakalım:
+
+| Aşama | $2\text{H}_2$ | $+$ | $1\text{O}_2$ | $\to$ | $2\text{H}_2\text{O}$ | Açıklama |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Başlangıç (B)** | $6\ \text{mol}$ | | $5\ \text{mol}$ | | $0\ \text{mol}$ | Kaba konulan ilk miktarlar |
+| **Kat Testi ($n/\text{katsayı}$)** | $6/2 = \mathbf{3}$ | | $5/1 = 5$ | | — | Küçük olan ($3$) → **$\text{H}_2$ sınırlayıcı!** |
+| **Değişim (D)** | $-6\ \text{mol}$ | | $-3\ \text{mol}$ | | $+6\ \text{mol}$ | Her katsayı $\times\ 3$ kat kadar değişir |
+| **Sonuç (S)** | **$0\ \text{mol}$** | | **$2\ \text{mol}$** | | **$6\ \text{mol}$** | $\text{H}_2$ bitti, $2\ \text{mol}\ \text{O}_2$ arttı, $6\ \text{mol}\ \text{H}_2\text{O}$ oluştu |
+
+Gördüğün gibi tek bir küçük tabloyla aynı anda üç soruyu birden çözdün: kim bitti, kimden ne kadar arttı, ne kadar ürün oluştu!
+
+<Callout type="formul" title="Sınırlayıcı Bileşen ve Yüzde Verim">
+Bir $aA + bB \to cC$ tepkimesinde her girenin molünü kendi katsayısına böl:
+$$
+\text{En küçük } \left(\frac{n_A}{a}, \ \frac{n_B}{b}\right) \implies \textbf{Sınırlayıcı Bileşen!}
+$$
+Gerçek laboratuvarda yan tepkimeler veya kayıplar yüzünden teorik miktarın tamamı elde edilmeyebilir:
+$$
+\%\text{Verim} = \frac{\text{Gerçek Verim}}{\text{Teorik Verim}} \times 100
+$$
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Gramı veya molü az olan her zaman sınırlayıcı mıdır?">
+**Hayır!** Yukarıdaki $2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$ örneğinde $\text{O}_2$'nin molü ($5\ \text{mol}$), $\text{H}_2$'nin molünden ($6\ \text{mol}$) daha az görünür. Ama katsayıya bölünce $6/2 = 3 < 5/1 = 5$ çıkar! Yani önce **$\text{H}_2$ biter** ve $2\ \text{mol}\ \text{O}_2$ artar. Ayrıca soruda kütle (gram) verildiyse **asla gramları doğrudan karşılaştırma**; önce mutlaka mole çevir!
+</Callout>
+
+### Sınırlayıcı Bileşen ve Verim Çözüm Stratejisi
+
+1. **Denklemi kontrol et:** Tepkime denk değilse önce denkleştir.
+2. **Her şeyi mole çevir:** Gram veya NŞA hacmi verildiyse $n = m/M_A$ veya $n = V/22{,}4$ ile molleri bul.
+3. **Kat testi yap:** Her girenin molünü kendi katsayısına böl; en küçük sayı (**$k$**) sınırlayıcıyı ve tepkimenin kaç kat yürüyeceğini verir.
+4. **BDS tablosunu doldur:** Girenlerden $k \times \text{katsayı}$ çıkar, ürünlere $k \times \text{katsayı}$ ekle.
+5. **Verim varsa uygula:** Bulduğun teorik ürünü yüzde verimle çarp (ya da gerçek verim verilmişse teorik verime bölüp $100$ ile çarp).
+
+## Simülasyonla keşfet: Hangi gaz önce biter?
+
+1. Başlangıçta **$6\ \text{mol}\ \text{H}_2$** ve **$5\ \text{mol}\ \text{O}_2$** varken $\text{H}_2$'nin sınırlayıcı olduğunu, $6\ \text{mol}\ \text{H}_2\text{O}$ oluştuğunu ve $2\ \text{mol}\ \text{O}_2$ arttığını gör.
+2. Şimdi $\text{O}_2$'yi **$2\ \text{mol}$**'e düşür: sınırlayıcı bileşenin **$\text{O}_2$**'ye döndüğünü, $4\ \text{mol}\ \text{H}_2\text{O}$ oluştuğunu ve $2\ \text{mol}\ \text{H}_2$ arttığını incele!
+3. **$8\ \text{mol}\ \text{H}_2$ ve $4\ \text{mol}\ \text{O}_2$** ayarla: tam $2:1$ stokiyometrik oranında artan maddenin **sıfır** olduğunu doğrula!
+
+<LimitingReagentSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Oluşan ürün miktarı her zaman **sınırlayıcı bileşene** göre hesaplanır; artan maddenin ne kadar fazla olduğu ürün miktarını 1 damla bile artırmaz!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Endüstride Aşırı Giren Stratejisi">
+Kimya mühendisliğinde pahalı bir hammaddeyi (ör. değerli katalizör öncülü veya saflaştırılmış organik bileşik) $\%100$'e yakın tüketmek için ucuz ve bol olan diğer giren (ör. hava oksijeni veya su) kasıtlı olarak **aşırı (excess)** beslenir. Böylece pahalı bileşen sınırlayıcı olur ve israf önlenir.
+</Callout>
+
+<Example title="Temel Örnek: Sınırlayıcı bileşen ve %80 verim">
+$\text{N}_2 + 3\text{H}_2 \to 2\text{NH}_3$ tepkimesine $2\ \text{mol}\ \text{N}_2$ ve $3\ \text{mol}\ \text{H}_2$ ile başlanıyor. Tepkime $\%80$ verimle gerçekleşirse kaç mol $\text{NH}_3$ elde edilir?
+
+<Fragment slot="cozum">
+1. **Kat testi (sınırlayıcıyı bul):**
+   - $\text{N}_2 \to 2/1 = 2$
+   - $\text{H}_2 \to 3/3 = 1$ (en küçük → **$\text{H}_2$ sınırlayıcı!**)
+2. **Teorik ürün:** $3\ \text{mol}\ \text{H}_2$'den katsayı oranı ($3:2$) gereği teorik olarak $2\ \text{mol}\ \text{NH}_3$ oluşur.
+3. **$\%80$ verimle gerçek ürün:**
+$$
+n_{\text{gerçek}} = 2 \times \frac{80}{100} = 1{,}6\ \text{mol}\ \text{NH}_3
+$$
+**Kontrol:** $1{,}6 / 2 = 0{,}80 = \%80$ ✓
+</Fragment>
+</Example>
+
+<Example title="Sınav / Tuzaklı Örnek: Eşit kütlede girenlerle sınırlayıcı ve artan kütle">
+$2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$ tepkimesine **$16\ \text{g}\ \text{H}_2$** ve **$16\ \text{g}\ \text{O}_2$** ile tam verimle başlanıyor ($\text{H}=1,\ \text{O}=16$). Kaç gram $\text{H}_2\text{O}$ oluşur ve hangi maddeden kaç gram artar?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Kütleler eşit ($16\ \text{g}$'a $16\ \text{g}$) ama mol kütleleri bambaşka! Önce mutlaka mole çeviriyoruz:
+
+1. **Başlangıç mollerini bul:**
+   - $n(\text{H}_2) = \dfrac{16}{2} = 8\ \text{mol}$
+   - $n(\text{O}_2) = \dfrac{16}{32} = 0{,}5\ \text{mol}$
+2. **Kat testi:**
+   - $\text{H}_2 \to 8 / 2 = 4$
+   - $\text{O}_2 \to 0{,}5 / 1 = 0{,}5$ (çok daha küçük → **$\text{O}_2$ sınırlayıcı!**)
+3. **Değişim ve sonuç ($k = 0{,}5$):**
+   - Harcanan $\text{O}_2 = 0{,}5\ \text{mol}$ (bitti)
+   - Harcanan $\text{H}_2 = 2 \times 0{,}5 = 1\ \text{mol} = 2\ \text{g}$
+   - Artan $\text{H}_2 = 8 - 1 = 7\ \text{mol} = 7 \times 2 = \mathbf{14\ \text{g}}$
+   - Oluşan $\text{H}_2\text{O} = 2 \times 0{,}5 = 1\ \text{mol} = 1 \times 18 = \mathbf{18\ \text{g}}$
+
+**Kontrol (Kütlenin Korunumu):** Başlangıç $16 + 16 = 32\ \text{g}$; Sonuç $18\ \text{g}\ \text{H}_2\text{O} + 14\ \text{g}$ artan $\text{H}_2 = 32\ \text{g}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="$2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$ tepkimesinde $4\ \text{mol}\ \text{H}_2$ ve $4\ \text{mol}\ \text{O}_2$ tepkimeye girerse hangisi sınırlayıcı bileşendir ve kaç mol $\text{H}_2\text{O}$ oluşur?"
+  options={["O₂ sınırlayıcı, 8 mol H₂O", "H₂ sınırlayıcı, 4 mol H₂O", "İkisi de biter, 4 mol H₂O", "H₂ sınırlayıcı, 2 mol H₂O"]}
+  answer={1}
+  explanation="$4/2 = 2 < 4/1 = 4$ olduğundan $\text{H}_2$ sınırlayıcıdır; $4\ \text{mol}\ \text{H}_2$ ile $2\ \text{mol}\ \text{O}_2$ tepkimeye girip $4\ \text{mol}\ \text{H}_2\text{O}$ oluşturur ($2\ \text{mol}\ \text{O}_2$ artar)."
+/>
+
+<NumericQuestion
+  question="$2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$ tepkimesinde $10\ \text{mol}\ \text{H}_2$ ve $3\ \text{mol}\ \text{O}_2$ tam verimle tepkimeye girdiğinde kaç mol $\text{H}_2\text{O}$ oluşur?"
+  answer={6}
+  unit="mol"
+  hint="Önce $10/2 = 5$ ve $3/1 = 3$ karşılaştır: $\text{O}_2$ sınırlayıcı! $1\ \text{mol}\ \text{O}_2 \to 2\ \text{mol}\ \text{H}_2\text{O}$."
+  explanation="$\text{O}_2$ sınırlayıcıdır ($3\ \text{mol}$): $3 \times 2 = 6\ \text{mol}\ \text{H}_2\text{O}$ oluşur ($4\ \text{mol}\ \text{H}_2$ artar)."
+/>
+
+<NumericQuestion
+  question="Teorik olarak $50\ \text{g}$ ürün beklenen bir sentezde laboratuvarda $40\ \text{g}$ ürün elde ediliyor. Tepkimenin yüzde verimi kaçtır?"
+  answer={80}
+  unit="%"
+  hint="$(40 / 50) \times 100$"
+  explanation="$\%\text{Verim} = (40 / 50) \times 100 = \%80$."
+/>
+
+## Özet
+
+- Sınırlayıcı bileşeni bulmak için kütleleri önce **mole** çevir, sonra her girenin molünü katsayısına böl; en küçük oran sınırlayıcıdır.
+- Oluşan ürün ve harcanan miktarlar her zaman sınırlayıcı bileşene göre BDS tablosuyla hesaplanır.
+- Yüzde verim: $\%\text{Verim} = (\text{Gerçek Verim} / \text{Teorik Verim}) \times 100$.

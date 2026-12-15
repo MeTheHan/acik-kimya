@@ -1,0 +1,135 @@
+---
+title: "IR ve UV-Vis Spektroskopi: Molekülleri Işıkla Okumak"
+description: Moleküllerin yapısını ve derişimini dokunmadan nasıl ölçeriz? Kızılötesi (IR) titreşim bantları, UV-Vis elektronik geçişleri ve Beer–Lambert yasası.
+unit: kuantum-kimyasi
+order: 3
+duration: 18
+level: İleri
+objectives:
+  - Kızılötesi (IR) ve Morötesi–Görünür (UV-Vis) spektroskopinin molekülde hangi kuantum geçişlerini uyardığını ayırt etmek
+  - Temel IR soğurma bantlarını ($-\text{OH}$, $\text{C}=\text{O}$, $\text{C}-\text{H}$) kullanarak fonksiyonel grupları tanımak
+  - Beer–Lambert yasası ($A = \varepsilon b c$) ve geçirgenlik ($T = 10^{-A}$) bağıntılarıyla bilinmeyen çözelti derişimini hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import BeerLambertSim from '../../../components/sims/BeerLambertSim.astro';
+
+## Bir şişedeki renksiz sıvının ne olduğunu tadına bakmadan nasıl anlarsın?
+
+Laboratuvarda etiketi düşmüş bir şişe buldun: içinde berrak bir sıvı var. Etanol mü, aseton mu, yoksa zehirli bir çözücü mü? Elbette kimyada hiçbir maddeyi koklayarak ya da tadarak tanımaya çalışmayız! Bunun yerine şişeden bir damla alıp içinden **ışık** geçiririz. Çünkü moleküller, tıpkı bir gitar teli gibi, yalnızca kendi yapılarına özgü belirli frekanslardaki ışığı soğururlar. Işıkla madde arasındaki bu "röportaja" **spektroskopi** denir.
+
+Farklı enerjideki ışıklar molekülde farklı hareketleri tetikler:
+- **Kızılötesi (IR) ışık** daha düşük enerjilidir; elektronları koparamaz ama moleküldeki kimyasal bağları bir yay gibi **titreştirir** (germe ve eğilme). Böylece moleküldeki **fonksiyonel grupları** ele verir!
+- **Morötesi–Görünür (UV-Vis) ışık** daha yüksek enerjilidir; elektronları daha yüksek moleküler orbitallere ($\pi \to \pi^*$ veya $n \to \pi^*$) **uyarır**. Çözeltideki renkli veya konjuge maddelerin **derişimini** şaşmaz bir hassasiyetle ölçmemizi sağlar!
+
+## IR Spektroskopisi: Kimyasal bağların titreşim parmak izi
+
+Bir kimyasal bağı iki topu (atomları) birbirine bağlayan bir **yay** gibi düşün. Yay ne kadar sertse (üçlü/ikili bağ) ve uçtaki atomlar ne kadar hafifse (ör. $\text{H}$), titreşim frekansı o kadar yüksek olur! IR spektrumlarında yatay eksen genellikle **dalga sayısı ($\tilde{\nu} = 1/\lambda$, birimi $\text{cm}^{-1}$)** cinsinden verilir.
+
+| Fonksiyonel Grup / Bağ | Karakteristik IR Bandı ($\text{cm}^{-1}$) | Bant Görünümü | Ne Anlama Gelir? |
+| :--- | :---: | :--- | :--- |
+| **$\text{O}-\text{H}$ (Alkol)** | $3200 - 3600$ | Çok **geniş** ve şiddetli | Hidrojen bağları yüzünden yayvan çukur |
+| **$\text{N}-\text{H}$ (Amin / Amid)** | $3300 - 3500$ | Orta şiddette, daha sivri | $1^\circ$ aminde çift uçlu, $2^\circ$'de tek uçlu |
+| **$\text{C}-\text{H}$ ($sp^3$ alkan)** | $2850 - 3000$ | Orta–şiddetli | Neredeyse her organik molekülde var |
+| **$\text{C}\equiv\text{N}$ / $\text{C}\equiv\text{C}$** | $2100 - 2260$ | Keskin, belirgin | Üçlü bağların "sessiz bölgedeki" imzası |
+| **$\text{C}=\text{O}$ (Karbonil)** | **$1680 - 1750$** | Çok **şiddetli** ve **keskin** | Aldehit, keton, asit, esterin kesin kanıtı! |
+
+IR spektrumunun $1500\ \text{cm}^{-1}$ altındaki kısmı karmaşık bağ titreşimleriyle doludur; buna **parmak izi bölgesi** denir ve iki molekülün birebir aynı olup olmadığını doğrulamak için kullanılır.
+
+## UV-Vis Spektroskopisi ve Beer–Lambert Yasası
+
+Bir bardak çayı ne kadar demli yaparsan (derişim $c$ artarsa) ya da bardağa ne kadar kalın bir açıdan bakarsan (ışık yolu $b$ artarsa), arkadan geçen ışık o kadar azalır. İşte **Beer–Lambert Yasası** bu gündelik sezgiyi kesin bir formüle döker: bir çözeltinin belirli bir dalga boyundaki **absorbans ($A$)** değeri, çözeltinin molar derişimi ($c$) ve küvetin ışık yolu uzunluğu ($b$) ile **doğru orantılıdır**!
+
+<Callout type="formul" title="Beer–Lambert Yasası ve Geçirgenlik">
+$$
+A = \varepsilon \cdot b \cdot c \qquad\qquad T = \frac{I}{I_0} = 10^{-A} \qquad\qquad A = -\log_{10}(T)
+$$
+- **$A$ (Absorbans):** Birimsizdir. $A = 0$ ise ışık hiç soğurulmaz ($\%100$ geçer); $A = 1$ ise ışığın $\%90$'ı soğurulur, yalnızca $\%10$'u geçer!
+- **$\varepsilon$ (Molar soğurma katsayısı):** Maddeye ve dalga boyuna özgü sabit (birimi $\text{L}\cdot\text{mol}^{-1}\cdot\text{cm}^{-1}$ veya $\text{M}^{-1}\cdot\text{cm}^{-1}$).
+- **$b$ (Küvet yolu):** Işığın çözeltide katettiği mesafe (genellikle $1{,}0\ \text{cm}$).
+- **$c$ (Derişim):** Çözünenin molar derişimi ($\text{mol/L}$).
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Absorbans 2 katına çıkınca geçirgenlik yarıya mı iner?">
+**Hayır!** Bu en sık düşülen logaritma tuzağıdır. Absorbans ($A$) derişimle **doğrusal** artar ama geçirgenlik ($T = 10^{-A}$) **üstel** olarak düşer!
+- $A = 1{,}0$ iken $T = 10^{-1} = 0{,}10$ (**$\%10$** ışık geçer).
+- $A = 2{,}0$ iken $T = 10^{-2} = 0{,}01$ (**$\%1$** ışık geçer — yarıya değil, **onda birine** düşer!).
+Ayrıca çok yüksek derişimlerde ($c > 0{,}01\ \text{M}$) moleküller arası etkileşimler nedeniyle Beer–Lambert doğrusu sapmaya başlar.
+</Callout>
+
+## Simülasyonla keşfet: Spektrofotometrede Beer–Lambert yasası
+
+1. Başlangıçta **$c = 4{,}0\ \text{mmol/L}$** ve **$b = 1{,}0\ \text{cm}$** ayarında absorbansın **$A = 0{,}40$** ve dedektöre ulaşan geçirgenliğin **$\%T = \%39{,}8$** olduğunu oku ($\varepsilon = 0{,}1\ \text{L}\cdot\text{mmol}^{-1}\cdot\text{cm}^{-1}$).
+2. Küvet yolunu $b = 1{,}0\ \text{cm}$ sabit tutup derişimi tam iki katına, **$c = 8{,}0\ \text{mmol/L}$**'ye çıkar: absorbansın tam iki katına (**$A = 0{,}80$**) çıktığını, ama geçirgenliğin yarıya değil **$\%15{,}8$**'e ($0{,}398^2$) düştüğünü gözlemle!
+3. Şimdi **$c = 5{,}0\ \text{mmol/L}$** ve **$b = 2{,}0\ \text{cm}$** yap: **$A = 1{,}00$** olduğunda geçirgenliğin tam **$\%10{,}0$** olduğunu doğrula; ardından $c = 10{,}0\ \text{mmol/L}$, $b = 2{,}0\ \text{cm}$ ($A = 2{,}00$) yaparak geçirgenliğin **$\%1{,}0$**'e indiğini gör!
+
+<BeerLambertSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$A = \varepsilon b c$ ilişkisi sayesinde bilinen derişimlerle bir **kalibrasyon doğrusu** çizdiğinde, derişimi bilinmeyen herhangi bir numunenin yalnızca absorbansını ölçerek içindeki madde miktarını saniyeler içinde bulabilirsin!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: IR Seçim Kuralı ve Konjugasyonun UV-Vis'e Etkisi">
+Her titreşim IR-aktif değildir! Bir bağın kızılötesi ışığı soğurabilmesi için titreşim sırasında molekülün **dipol momentinin değişmesi** gerekir ($\partial \mu / \partial q \neq 0$). Bu yüzden simetrik $\text{N}_2$ ve $\text{O}_2$ IR ışığını hiç soğurmazken, $\text{CO}_2$ ve $\text{H}_2\text{O}$ güçlü biçimde soğurur (sera etkisinin kuantum temeli budur!). UV-Vis'te ise konjuge çift bağ sayısı arttıkça $\text{HOMO}$–$\text{LUMO}$ enerji aralığı daralır ve soğurma daha uzun dalga boyuna (**batokromik / kırmızıya kayma**) kayar — havuca turuncu rengini veren $\beta$-karotenin $11$ konjuge çift bağı tam bu yüzden görünür mavi ışığı soğurur!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Beer–Lambert ile bilinmeyen derişim hesabı">
+Molar soğurma katsayısı $\varepsilon = 2500\ \text{L}\cdot\text{mol}^{-1}\cdot\text{cm}^{-1}$ olan bir boya çözeltisi $b = 1{,}0\ \text{cm}$ genişliğindeki küvete konuluyor. Spektrofotometrede absorbans $A = 0{,}50$ ölçüldüğüne göre çözeltinin molar derişimi ($c$) kaç $\text{mol/L}$'dir?
+
+<Fragment slot="cozum">
+Beer–Lambert yasasından $c$'yi yalnız bırakalım:
+$$
+A = \varepsilon \cdot b \cdot c \implies c = \frac{A}{\varepsilon \cdot b}
+$$
+Verilenleri yerine koyalım:
+$$
+c = \frac{0{,}50}{2500\ \text{L}\cdot\text{mol}^{-1}\cdot\text{cm}^{-1} \times 1{,}0\ \text{cm}} = 2{,}0 \times 10^{-4}\ \text{mol/L} = 0{,}20\ \text{mmol/L}
+$$
+
+**Kontrol:** $A = 2500 \times 1{,}0 \times (2{,}0 \times 10^{-4}) = 0{,}50$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): IR spektrumuyla bilinmeyen izomeri tanıma">
+Kapalı formülü $\text{C}_3\text{H}_6\text{O}$ olan bir sıvının IR spektrumunda **$1715\ \text{cm}^{-1}$'de çok şiddetli ve keskin bir bant** görülüyor, ancak **$3200 - 3600\ \text{cm}^{-1}$ bölgesinde hiçbir geniş bant yok**. Bu molekül 2-propen-1-ol ($\text{CH}_2=\text{CH}-\text{CH}_2\text{OH}$) mu yoksa aseton ($\text{CH}_3-\text{CO}-\text{CH}_3$) mudur?
+
+<Fragment slot="cozum">
+1. **$1715\ \text{cm}^{-1}$ keskin ve şiddetli bant:** Bu, **$\text{C}=\text{O}$ (karbonil)** grubunun tartışmasız imzasıdır!
+2. **$3200 - 3600\ \text{cm}^{-1}$ bölgesinin boş olması:** Molekülde alkol **$-\text{OH}$ grubu bulunmadığını** kanıtlar.
+3. Dolayısıyla alkol olan 2-propen-1-ol kesinlikle elenir; karbonil içeren **aseton (propanon)** doğru cevaptır! (Aldehit olsaydı ek olarak $2720$ ve $2820\ \text{cm}^{-1}$'de iki küçük $\text{C}-\text{H}$ aldehit bandı da görülürdü.)
+
+**Kontrol:** Asetonun kapalı formülü $\text{C}_3\text{H}_6\text{O}$, $-\text{OH}$ yok, $\text{C}=\text{O}$ var ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir organik bileşiğin IR spektrumunda $3350\ \text{cm}^{-1}$ civarında çok geniş bir bant ve $1710\ \text{cm}^{-1}$ civarında çok şiddetli keskin bir bant **birlikte** gözleniyorsa bu bileşik büyük olasılıkla hangi sınıfa aittir?"
+  options={["Alkan", "Eter", "Karboksilik asit", "Alkin"]}
+  answer={2}
+  explanation="3350 cm⁻¹ civarındaki çok geniş bant –OH grubunu, 1710 cm⁻¹ civarındaki şiddetli keskin bant ise C=O karbonil grubunu gösterir. İkisini birden taşıyan (–COOH) sınıf karboksilik asittir!"
+/>
+
+<NumericQuestion
+  question="Bir çözeltinin UV-Vis spektrofotometrede ölçülen absorbansı $A = 1{,}0$ ise çözeltiden geçen ışığın yüzde geçirgenliği ($\%T$) kaçtır?"
+  answer={10}
+  unit="%"
+  hint="$T = 10^{-A}$ ve $\%T = 100 \times T$."
+  explanation="$T = 10^{-1} = 0{,}10 \implies \%T = \%10$."
+/>
+
+<NumericQuestion
+  question="$\varepsilon = 200\ \text{L}\cdot\text{mol}^{-1}\cdot\text{cm}^{-1}$ olan bir maddenin $c = 0{,}002\ \text{mol/L}$ derişimli çözeltisi $b = 1{,}5\ \text{cm}$ küvette ölçüldüğünde absorbansı ($A$) kaç olur?"
+  answer={0.6}
+  unit="absorbans"
+  hint="$A = \varepsilon \cdot b \cdot c$"
+  explanation="$A = 200 \times 1{,}5 \times 0{,}002 = 0{,}6$."
+/>
+
+## Özet
+
+- **IR spektroskopisi** bağ titreşimlerini uyarır ve fonksiyonel grupları (ör. $3200 - 3600\ \text{cm}^{-1}$ geniş $-\text{OH}$, $1680 - 1750\ \text{cm}^{-1}$ keskin $\text{C}=\text{O}$) belirler.
+- **UV-Vis spektroskopisi** elektronik geçişleri uyarır ve **Beer–Lambert yasası ($A = \varepsilon b c$)** ile derişim ölçümünde kullanılır.
+- Absorbans derişim ve küvet yoluyla doğrusal artarken, geçirgenlik **$T = 10^{-A}$** şeklinde üstel azalır ($A = 1 \to \%10$, $A = 2 \to \%1$).

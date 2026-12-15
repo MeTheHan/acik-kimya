@@ -1,0 +1,156 @@
+---
+title: Koligatif Özellikler (Donma Alçalması & Kaynama Yükselmesi)
+description: Kışın buzlu yollara neden tuz dökülür, araba radyatörüne neden antifriz konur? Koligatif özellikler ve van 't Hoff faktörü (i).
+unit: cozeltiler
+order: 3
+duration: 15
+level: Orta
+objectives:
+  - Koligatif özelliklerin çözünenin türüne değil toplam tanecik derişimine bağlı olduğunu açıklamak
+  - Kaynama noktası yükselmesi ($\Delta T_k = K_k \cdot m \cdot i$) ve donma noktası alçalması ($\Delta T_d = K_d \cdot m \cdot i$) hesaplamak
+  - Elektrolit ($\text{NaCl}, \text{CaCl}_2$) ile moleküler ($\text{C}_6\text{H}_{12}\text{O}_6$) maddelerin $i$ katsayılarını karşılaştırmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ColligativeSim from '../../../components/sims/ColligativeSim.astro';
+
+## Kışın buzlu yollara neden tuz serpilir?
+
+Karlı bir kış sabahında belediye kamyonlarının yollara kaya tuzu serptiğini mutlaka görmüşsündür. Ya da sürücülerin kış gelmeden önce araba radyatörüne **antifriz** (etilen glikol) eklediğini duymuşsundur. Saf su $0^\circ\text{C}$'de donar ve $100^\circ\text{C}$'de kaynar; ama içine uçucu olmayan bir madde çözdüğünde suyun davranışları şaşırtıcı biçimde değişir!
+
+Bunu gözünde şöyle canlandırabilirsin:
+- **Donma neden zorlaşır?** Su donarken moleküllerinin el ele tutuşup çok düzenli altıgen buz kristalleri kurması gerekir. Araya tuz iyonları veya şeker molekülleri girdiğinde, su moleküllerinin arasına "davetsiz misafirler" gibi girip düzen kurmalarını engellerler. Suyu donmaya zorlamak için sıcaklığı $0^\circ\text{C}$'nin daha da altına düşürmen gerekir — yani **donma noktası alçalır** (yoldaki buz erir!).
+- **Kaynama neden zorlaşır?** Su kaynarken yüzeydeki su molekülleri sıvıdan kopup buhar fazına kaçar. Ama yüzeyin bir kısmını çözünen tanecikler işgal ederse ve su moleküllerini çekip tutarsa, buhar basıncı düşer. Suyun kaynamak için atmosfer basıncına ulaşabilmesi adına daha fazla ısıtılması gerekir — yani **kaynama noktası yükselir** (yazın araba motoru kolay kolay hararet yapmaz!).
+
+İşin en güzel tarafı şudur: Bu etkiler çözünen taneciğin **kim olduğuna** (şeker mi, tuz mu, üre mi?) değil, yalnızca **çözeltide toplam kaç tane tanecik bulunduğuna** bağlıdır. İşte bu "sayıya bakan" özelliklere **koligatif özellikler** (Latince *colligatus*: bir araya toplanmış) denir!
+
+### van 't Hoff Faktörü ($i$): Tek Molekül Kaç Parçaya Ayrılır?
+
+Suya $1\ \text{mol}$ şeker attığında moleküller dağılmadan bütün hâlde kalır; suda $1\ \text{mol}$ tanecik oluşur ($i = 1$). Ama suya $1\ \text{mol}$ sofra tuzu ($\text{NaCl}$) attığında her birim bir $\text{Na}^+$ ve bir $\text{Cl}^-$ iyonuna ayrılır; yani $1\ \text{mol}$ tuzdan tam **$2\ \text{mol}$ tanecik** elde edersin ($i = 2$)! Aşağıdaki tablo sınavlarda en sık çıkan maddelerin ideal $i$ değerlerini ve $1\ \text{m}$ sulu çözeltide yarattıkları donma alçalmasını gösterir:
+
+| Madde | Türü | Suda Ayrışma Denklemi | van 't Hoff ($i$) | $1\ \text{m}$ Çözeltide Toplam Tanecik | Donma Noktası ($T_d$, su için) |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| $\text{C}_6\text{H}_{12}\text{O}_6$ (Şeker) | Moleküler (elektrolit değil) | Ayrışmaz (tek parça) | $1$ | $1\ \text{m}$ | $-1{,}86^\circ\text{C}$ |
+| $\text{NaCl}$ | İyonik (elektrolit) | $\text{Na}^+ + \text{Cl}^-$ | $2$ | $2\ \text{m}$ | $-3{,}72^\circ\text{C}$ |
+| $\text{CaCl}_2$ | İyonik (elektrolit) | $\text{Ca}^{2+} + 2\text{Cl}^-$ | $3$ | $3\ \text{m}$ | $-5{,}58^\circ\text{C}$ |
+| $\text{AlCl}_3$ | İyonik (elektrolit) | $\text{Al}^{3+} + 3\text{Cl}^-$ | $4$ | $4\ \text{m}$ | $-7{,}44^\circ\text{C}$ |
+| $\text{Al}_2(\text{SO}_4)_3$ | İyonik (elektrolit) | $2\text{Al}^{3+} + 3\text{SO}_4^{2-}$ | $5$ | $5\ \text{m}$ | $-9{,}30^\circ\text{C}$ |
+
+<Callout type="formul" title="Kaynama Yükselmesi ve Donma Alçalması">
+$$
+\Delta T_k = K_k \cdot m \cdot i \qquad\qquad \Delta T_d = K_d \cdot m \cdot i
+$$
+- **$m$:** Molalite ($m = n_{\text{çözünen}} / m_{\text{çözücü (kg)}}$) — paydada **çözücü kütlesi ($\text{kg}$)** olduğuna dikkat et!
+- **$i$ (van 't Hoff faktörü):** $1\ \text{mol}$ maddenin suda verdiği toplam tanecik molü.
+- Su için standart sabitler ($1\ \text{atm}$): $K_k = 0{,}52\ ^\circ\text{C/m}$, $K_d = 1{,}86\ ^\circ\text{C/m}$.
+- Yeni kaynama noktası: $T_k = 100 + \Delta T_k$; yeni donma noktası: $T_d = 0 - \Delta T_d$.
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: 1 m şeker ile 1 m tuz aynı miktarda mı donma noktasını düşürür?">
+**Hayır!** İkisi de $1\ \text{m}$ olsa da şeker moleküler çözünür ($i = 1 \to 1\ \text{m}$ tanecik), $\text{NaCl}$ ise $2$ iyona ayrışır ($i = 2 \to 2\ \text{m}$ tanecik). Dolayısıyla $1\ \text{m}$ $\text{NaCl}$ donma noktasını şekerden **2 kat fazla** düşürür! Ayrıca $\text{SO}_4^{2-}$ veya $\text{NO}_3^-$ gibi çok atomlu iyonları tek bir parça olarak saymayı unutma ($\text{KNO}_3 \to \text{K}^+ + \text{NO}_3^-$ için $i = 2$'dir, $5$ değil!).
+</Callout>
+
+## Simülasyonla keşfet: Şeker vs. $\text{NaCl}$ vs. $\text{CaCl}_2$
+
+Aşağıdaki simülasyonda aynı molalitede farklı çözünenlerin suyun donma ve kaynama noktalarını nasıl değiştirdiğini 3 adımda gözlemle:
+
+1. **Molaliteyi sabitle ve türleri kıyasla:** Molaliteyi $m = 2\ \text{mol/kg}$ değerinde tutarak sırayla **Şeker ($i=1$)** → **$\text{NaCl}$ ($i=2$)** → **$\text{CaCl}_2$ ($i=3$)** düğmelerine bas.
+2. **Donma alçalmasının katlanışını izle:** Aynı molalitede donma noktasının **$-3{,}72^\circ\text{C} \to -7{,}44^\circ\text{C} \to -11{,}16^\circ\text{C}$** şeklinde tam $1 : 2 : 3$ oranında derinleştiğini doğrula.
+3. **Sıvı aralığını karşılaştır:** Kaynama noktasının da aynı oranda $100^\circ\text{C}$'nin üstüne çıktığını, fakat $K_d = 1{,}86$ değeri $K_k = 0{,}52$'den büyük olduğu için donma noktasındaki değişimin kaynamadakinden yaklaşık $3{,}6$ kat daha dramatik olduğunu fark et!
+
+<ColligativeSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Tuz veya antifriz eklemek suyun **sıvı kaldığı sıcaklık penceresini** hem alttan hem üstten genişletir! Belediyelerin çok sert kış soğuklarında sofra tuzu ($\text{NaCl}$, $i=2$) yerine kalsiyum klorür ($\text{CaCl}_2$, $i=3$) kullanmasının bilimsel sırrı, mol başına daha fazla iyon vererek donma noktasını daha derine çekmesidir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Ozmotik Basınç ($\Pi = i M R T$) ve Gerçek $i$">
+Dördüncü koligatif özellik olan **ozmotik basınç**, yarı geçirgen zardan çözücü geçişini durdurmak için gereken basınçtır: $\Pi = i M R T$. Kırmızı kan hücrelerinin büzülmemesi veya patlamaması için damar içi serumlar tam olarak kanla eş ozmotik basınçta (**izotonik**, $\%0{,}9$ $\text{NaCl}$) hazırlanır. Gerçek (derişik) elektrolit çözeltilerinde zıt yüklü iyonlar geçici **iyon çiftleri** oluşturduğundan ölçülen $i$ değeri ideal tam sayıdan biraz küçük çıkar (örneğin $0{,}1\ \text{m}$ $\text{NaCl}$ için $i \approx 1{,}87$).
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): 1 m CaCl₂ çözeltisinin donma noktası">
+$1\ \text{kg}$ saf suda $1\ \text{mol}$ $\text{CaCl}_2$ çözülüyor. Çözeltinin donma noktası kaç $^\circ\text{C}$ olur? ($K_d = 1{,}86\ ^\circ\text{C/m}$)
+
+<Fragment slot="cozum">
+**1. Adım — Molaliteyi ($m$) bul:**
+$$
+m = \frac{n_{\text{çözünen}}}{m_{\text{su (kg)}}} = \frac{1\ \text{mol}}{1\ \text{kg}} = 1\ \text{mol/kg}
+$$
+
+**2. Adım — van 't Hoff faktörünü ($i$) belirle:**
+$\text{CaCl}_2 \to \text{Ca}^{2+} + 2\text{Cl}^-$ toplam $1 + 2 = 3$ iyon verir $\implies i = 3$.
+
+**3. Adım — Donma alçalmasını ve yeni donma noktasını hesapla:**
+$$
+\Delta T_d = K_d \cdot m \cdot i = 1{,}86 \times 1 \times 3 = 5{,}58^\circ\text{C}
+$$
+$$
+T_d = 0 - 5{,}58 = -5{,}58^\circ\text{C}
+$$
+
+**Kontrol:** $3 \times 1{,}86 = 5{,}58$ ve tuzlu su $0^\circ\text{C}$'nin altında donduğu için işaret negatif ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Gramdan molaliteye geçip iki çözeltiyi kıyaslamak">
+$500\ \text{g}$ saf suda $29{,}25\ \text{g}$ $\text{NaCl}$ ($M_A = 58{,}5\ \text{g/mol}$) çözülerek hazırlanan çözeltinin $1\ \text{atm}$'de **kaynama noktası** kaç $^\circ\text{C}$ olur? ($K_k = 0{,}52\ ^\circ\text{C/m}$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** İki yaygın hata vardır: (1) $500\ \text{g}$ suyu $\text{kg}$'a çevirmeyi unutmak, (2) $\Delta T_k$ değerini bulup $100^\circ\text{C}$'ye eklemeden bırakmak!
+
+**1. Adım — $\text{NaCl}$ mol sayısını bul:**
+$$
+n = \frac{m}{M_A} = \frac{29{,}25}{58{,}5} = 0{,}5\ \text{mol}
+$$
+
+**2. Adım — Molaliteyi hesapla ($500\ \text{g} = 0{,}5\ \text{kg}$ su):**
+$$
+m = \frac{0{,}5\ \text{mol}}{0{,}5\ \text{kg}} = 1{,}0\ \text{mol/kg}
+$$
+
+**3. Adım — Kaynama yükselmesini ve kaynama noktasını bul:**
+$\text{NaCl} \to \text{Na}^+ + \text{Cl}^-$ olduğundan $i = 2$'dir:
+$$
+\Delta T_k = K_k \cdot m \cdot i = 0{,}52 \times 1{,}0 \times 2 = 1{,}04^\circ\text{C}
+$$
+$$
+T_k = 100 + 1{,}04 = 101{,}04^\circ\text{C}
+$$
+
+**Kontrol:** Toplam iyon molalitesi $i \cdot m = 2 \times 1{,}0 = 2\ \text{m}$; $2 \times 0{,}52 = 1{,}04^\circ\text{C}$ artış $\implies 101{,}04^\circ\text{C}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aynı $1\ \text{m}$ molalitede hazırlanan aşağıdaki sulu çözeltilerden hangisinin **kaynama noktası en yüksektir**?"
+  options={["C₆H₁₂O₆ (Şeker, i = 1)", "NaCl (i = 2)", "MgCl₂ (i = 3)", "AlCl₃ (i = 4)"]}
+  answer={3}
+  explanation="$\text{AlCl}_3 \to \text{Al}^{3+} + 3\text{Cl}^-$ toplam $i = 4$ iyon verdiği için en yüksek tanecik derişimine ($4\ \text{m}$) ve en yüksek kaynama noktasına sahiptir."
+/>
+
+<NumericQuestion
+  question="$2\ \text{m}$ sulu $\text{NaCl}$ ($i = 2$) çözeltisinin kaynama noktası yükselmesi $\Delta T_k$ kaç $^\circ\text{C}$'dir? ($K_k = 0{,}52\ ^\circ\text{C/m}$)"
+  answer={2.08}
+  tolerance={0.02}
+  unit="°C"
+  hint="$\Delta T_k = 0{,}52 \times 2 \times 2$"
+  explanation="$\Delta T_k = 0{,}52 \times 2 \times 2 = 2{,}08^\circ\text{C}$ (kaynama noktası $102{,}08^\circ\text{C}$)."
+/>
+
+<NumericQuestion
+  question="$1\ \text{m}$ sulu şeker ($i = 1$) çözeltisinin donma noktası kaç $^\circ\text{C}$'dir? ($K_d = 1{,}86\ ^\circ\text{C/m}$, işaretine dikkat!)"
+  answer={-1.86}
+  tolerance={0.02}
+  unit="°C"
+  hint="$T_d = 0 - (1{,}86 \times 1 \times 1)$"
+  explanation="$T_d = -1{,}86^\circ\text{C}$."
+/>
+
+## Özet
+
+- Koligatif özellikler çözünenin türüne değil, yalnızca toplam tanecik molalitesine ($i \cdot m$) bağlıdır.
+- Kaynama noktası yükselir ($T_k = 100 + K_k m i$), donma noktası alçalır ($T_d = 0 - K_d m i$).
+- İyonik maddelerde van 't Hoff faktörü ($i$) suda oluşan toplam iyon sayısına eşittir; moleküler maddelerde $i = 1$'dir.

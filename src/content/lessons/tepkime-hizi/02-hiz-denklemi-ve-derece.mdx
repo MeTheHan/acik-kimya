@@ -1,0 +1,159 @@
+---
+title: Hız Denklemi, Tepkime Derecesi ve Yarı Ömür
+description: Derişimi 2 katına çıkarınca tepkime hızı neden bazen 2, bazen 4, bazen 1 kat artar? Hız yasası (r = k[A]ᵐ[B]ⁿ) ve yarı ömür.
+unit: tepkime-hizi
+order: 2
+duration: 15
+level: Orta
+objectives:
+  - Deneysel hız verilerinden tepkime hız denklemini ($r = k[A]^m[B]^n$) ve derecesini belirlemek
+  - Katı ve saf sıvıların hız denklemine neden yazılmadığını açıklamak
+  - 0., 1. ve 2. derece tepkimelerin derişim–zaman ve yarı ömür davranışlarını karşılaştırmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import RateOrderSim from '../../../components/sims/RateOrderSim.astro';
+
+## Tepkime hızı derişime nasıl bağlıdır?
+
+Kalabalık bir otoyolda 4 şerit birden tek gişeli dar bir köprüye bağlanıyorsa, trafiğin saatte kaç araç geçireceğini 4 şeritli geniş yol mu belirler, yoksa o tek gişeli köprü mü? Elbette **en dar boğaz**! Çok basamaklı bir kimyasal tepkime de tıpkı bir fabrika montaj hattı gibidir: Tepkimenin toplam hızını her zaman zincirin **en yavaş basamağı** belirler.
+
+İşte bu yüzden kimyada çok kritik bir kural vardır: Bir tepkimenin hız denklemini **net tepkime denklemine bakıp katsayılardan ezbere yazamayız** (ancak tek basamaklı olduğu özellikle belirtilirse yazabiliriz). Hız denklemi daima **deneysel verilerle** veya mekanizmanın **yavaş basamağının girenlerine** göre yazılır!
+
+Peki bir tepkimede derişimi artırmak hızı neden her zaman aynı oranda artırmaz? Çünkü çarpışma olasılığı, yavaş basamakta o maddeden kaç taneciğin aynı anda buluşması gerektiğine bağlıdır:
+- Yavaş basamakta $A$'dan **1 tanecik** yer alıyorsa $[A]$'yı $2$ katına çıkarmak hızı $2^1 = 2$ katına çıkarır (**1. derece**).
+- Yavaş basamakta iki $A$ taneciği çarpışıyorsa $[A]$'yı $2$ katına çıkarmak hızı $2^2 = 4$ katına çıkarır (**2. derece**).
+- $A$ maddesi yavaş basamakta hiç yer almıyorsa (örneğin yalnızca hızlı basamakta harcanıyorsa) $[A]$'yı $10$ katına çıkarsan bile hız değişmez ($2^0 = 1$, **0. derece**).
+
+Peki saf katı ve saf sıvılar neden hız denklemine yazılmaz? Bir küp şekeri suya attığında, şekerin kendi içindeki yoğunluğu (birim hacimdeki mol sayısı) parça büyüse de küçülse de sabittir. Katının miktarını artırmak derişimini değiştirmez; yalnızca toz hâline getirip **temas yüzeyini** büyütürsen hız sabiti $k$ artar.
+
+<Callout type="formul" title="Hız Yasası ve Tepkime Derecesi">
+$$
+r = k \,[A]^m [B]^n
+$$
+- **Tepkime derecesi (mertebesi):** Hız denklemindeki üslerin toplamı, yani $m + n$.
+- **Saf katı $(k)$ ve saf sıvılar $(s)$** derişimleri sabit olduğu için hız denklemine **YAZILMAZ** — yalnızca gazlar $(g)$ ve sulu çözeltiler $(\text{suda})$ yazılır!
+- **Hız sabiti $k$'nin birimi:** Toplam derece $d = m + n$ olmak üzere $\text{M}^{1-d}\cdot\text{s}^{-1}$ (veya $\text{L}^{d-1}\cdot\text{mol}^{1-d}\cdot\text{s}^{-1}$).
+- **1. Derece Yarı Ömür:** $t_{1/2} = \dfrac{\ln 2}{k} \approx \dfrac{0{,}693}{k}$ (başlangıç derişiminden tamamen bağımsız!).
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Derişim artınca hız sabiti k artar mı?">
+**Hayır!** Derişimi 2 katına çıkarınca birim hacimdeki çarpışma sayısı arttığı için tepkime hızı ($r$) artar, ancak hız sabiti **$k$ değişmez**! Hız sabiti $k$'yi yalnızca **T**emas yüzeyi, **S**ıcaklık ve **K**atalizör (**TSK!**) ile tepkimeye giren maddelerin cinsi değiştirir.
+</Callout>
+
+## 0., 1. ve 2. derece tepkimeler nasıl ayrılır?
+
+Tepkime derecesi yalnızca anlık hızı değil, maddenin zamanla nasıl tükendiğini ve **yarı ömrünü** ($t_{1/2}$: başlangıç derişiminin tam yarısına düşmesi için geçen süre) de belirler. Radyoaktif bozunmalar her zaman **1. derecedir** — elinde ister $1\ \text{kg}$ ister $1\ \text{mg}$ karbon-14 olsun, yarısının bozunması hep aynı sürede ($5730\ \text{yıl}$) gerçekleşir!
+
+| Özellik | 0. Derece | 1. Derece | 2. Derece |
+| --- | --- | --- | --- |
+| Hız yasası | $r = k$ | $r = k[A]$ | $r = k[A]^2$ |
+| $k$'nin birimi | $\text{M}\cdot\text{s}^{-1}$ | $\text{s}^{-1}$ | $\text{M}^{-1}\cdot\text{s}^{-1}$ |
+| $[A]$–zaman eğrisi | Azalan düz çizgi | Üstel azalan eğri | Daha keskin bükülen eğri |
+| Yarı ömür ($t_{1/2}$) | $\dfrac{[A]_0}{2k}$ | $\dfrac{0{,}693}{k}$ | $\dfrac{1}{k[A]_0}$ |
+| $t_{1/2}$ başlangıç $[A]_0$'a bağlı mı? | **Evet** (doğru orantılı) | **Hayır (sabit!)** | **Evet** (ters orantılı) |
+
+## Simülasyonla keşfet: 0., 1. ve 2. derece eğrileri
+
+Aşağıdaki simülasyonda aynı başlangıç derişimiyle başlayan üç farklı tepkime derecesinin zaman içindeki davranışını kıyasla:
+
+1. **0. Derece** düğmesine bas: Derişimin zamanla **dümdüz bir doğru** hâlinde sabit hızla tükendiğini ve hızın derişim azaldıkça hiç yavaşlamadığını gör.
+2. **1. Derece**'ye geç: Üstel azalma eğrisini ve kırmızı noktanın ($t_{1/2} = 0{,}693/k$) tam yarı derişimde durduğunu izle; başlangıç derişimi değişse bile bu sürenin neden sabit kaldığını düşün.
+3. **Hız sabiti $k$'yi $0{,}2$'den $0{,}6$'ya çıkar:** $k$'yi $3$ kat büyüttüğünde eğrinin çok daha dik indiğini ve yarı ömrün tam **$3$ kat kısaldığını** doğrula! Ardından **2. Derece**'ye geçip kuyruğun ne kadar uzun sürdüğünü karşılaştır.
+
+<RateOrderSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Tepkimenin derecesini deney tablosundan bulmak çocuk oyuncağıdır: Diğer maddeler sabitken $[A]$ **$a$ katına** çıktığında hız **$b$ katına** çıkıyorsa $a^m = b$ eşitliğinden üssü bulursun! $[A]$ $2$ katına çıktığında hız $2$ kat artıyorsa $1.$ derece, $4$ kat artıyorsa $2.$ derece, hiç değişmiyorsa $0.$ derecedir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: İntegre Hız Yasaları">
+Diferansiyel hız denklemlerini ($-d[A]/dt = k[A]^n$) integre edince hangi grafiğin düz çizgi vereceğini gösteren doğrusal testler elde edilir:
+- 0. derece: $[A]_t = [A]_0 - kt$ ($[A]$ vs $t$ doğrusal, eğim $= -k$)
+- 1. derece: $\ln[A]_t = \ln[A]_0 - kt$ ($\ln[A]$ vs $t$ doğrusal, eğim $= -k$)
+- 2. derece: $\dfrac{1}{[A]_t} = \dfrac{1}{[A]_0} + kt$ ($1/[A]$ vs $t$ doğrusal, eğim $= +k$)
+</Callout>
+
+## Problem çözme stratejisi
+
+Deney tablosu ve hacim değişimi sorularında şu 3 adımı takip et:
+
+1. **Tek değişken seç:** Tablodan bir maddenin derişiminin **sabit** kaldığı, diğerinin değiştiği iki deneyi yakala.
+2. **Oranla ve üssü bul:** $\dfrac{r_2}{r_1} = \left(\dfrac{[A]_2}{[A]_1}\right)^m$ bağıntısından $m$'yi belirle; ardından diğer madde için aynı adımı tekrarla.
+3. **$k$ ve birim için herhangi bir deneyi yerine koy:** Bulduğun hız denkleminde 1. deneyin sayılarını yazıp $k$'yi ve birimini hesapla.
+
+<Example title="Çözümlü Örnek 1 (Temel): Hız yasasında hacim değişimi">
+Hız denklemi $r = k[X]^2[Y]$ olan gaz fazındaki tepkimede, kabın hacmi sabit sıcaklıkta **yarıya indirilirse** tepkime hızı kaç katına çıkar?
+
+<Fragment slot="cozum">
+1. Molarite $M = n / V$ olduğundan, sabit sıcaklıkta hacim yarıya inince ($V \to V/2$) tüm gazların derişimi **$2$ katına** çıkar:
+   $$[X]_{\text{yeni}} = 2[X], \qquad [Y]_{\text{yeni}} = 2[Y]$$
+2. Sıcaklık sabit olduğu için hız sabiti $k$ değişmez. Yeni değerleri hız denklemine yazalım:
+$$
+r_{\text{yeni}} = k(2[X])^2 (2[Y]) = 4 \cdot 2 \cdot k[X]^2[Y] = 8r
+$$
+Tepkime hızı tam **$8$ katına** çıkar!
+
+**Kontrol:** Toplam derece $d = 2 + 1 = 3$; tüm gaz derişimleri $2$ katına çıkınca hız $2^3 = 8$ kat artar ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Deney tablosundan hız yasası ve 0. derece tuzağı">
+Sabit sıcaklıkta $2X(g) + Y(g) \to Z(g)$ tepkimesi için aşağıdaki deney sonuçları elde ediliyor:
+
+| Deney | $[X]\ (\text{M})$ | $[Y]\ (\text{M})$ | Başlangıç Hızı ($\text{M/s}$) |
+| --- | --- | --- | --- |
+| 1 | $0{,}1$ | $0{,}1$ | $2 \times 10^{-3}$ |
+| 2 | $0{,}2$ | $0{,}1$ | $8 \times 10^{-3}$ |
+| 3 | $0{,}2$ | $0{,}3$ | $8 \times 10^{-3}$ |
+
+Buna göre tepkimenin **hız denklemini** ve hız sabiti **$k$'nin sayısal değerini** (birimiyle) bulunuz.
+
+<Fragment slot="cozum">
+1. **1. ve 2. deneyleri karşılaştıralım ($[Y]$ sabit):** $[X]$ tam $2$ katına çıktığında ($0{,}1 \to 0{,}2$), hız $4$ katına çıkmış ($2 \times 10^{-3} \to 8 \times 10^{-3}$).
+   $$2^m = 4 \implies m = 2$$
+2. **2. ve 3. deneyleri karşılaştıralım ($[X]$ sabit):** $[Y]$ tam $3$ katına çıktığı hâlde ($0{,}1 \to 0{,}3$), hız **hiç değişmemiş** ($8 \times 10^{-3}$)!
+   $$3^n = 1 \implies n = 0$$
+   **Tuzak!** $Y$ net tepkimede yer almasına rağmen hız denklemine yazılmaz; çünkü $Y$ yavaş basamakta yoktur!
+3. **Hız denklemi:** $r = k[X]^2$ (toplam derece $= 2$).
+4. **1. deneyden $k$'yi bulalım:**
+$$
+2 \times 10^{-3} = k \cdot (0{,}1)^2 = k \cdot 10^{-2} \implies k = \frac{2 \times 10^{-3}}{10^{-2}} = 0{,}2\ \text{M}^{-1}\cdot\text{s}^{-1}
+$$
+
+**Kontrol:** 2. deneyde test edelim: $r = 0{,}2 \times (0{,}2)^2 = 0{,}2 \times 0{,}04 = 0{,}008 = 8 \times 10^{-3}\ \text{M/s}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir tepkimenin hız sabiti $k$'nin sayısal değeri aşağıdakilerden hangisiyle **DEĞİŞMEZ**?"
+  options={["Sıcaklık artışı", "Katalizör eklenmesi", "Girenlerin derişiminin artırılması", "Katı girenin toz hâline getirilmesi (temas yüzeyi)"]}
+  answer={2}
+  explanation="Girenlerin derişimini artırmak tepkime hızını ($r$) artırır, ancak hız sabiti $k$'yi değiştirmez. $k$ yalnızca sıcaklık, katalizör ve temas yüzeyiyle değişir."
+/>
+
+<NumericQuestion
+  question="Hız denklemi $r = k[A]^2[B]^1$ olan tepkimenin toplam **derecesi (mertebesi)** kaçtır?"
+  answer={3}
+  unit=""
+  hint="Üsleri topla: $2 + 1$."
+  explanation="Toplam derece $= 2 + 1 = 3$."
+/>
+
+<NumericQuestion
+  question="Hız sabiti $k = 0{,}0693\ \text{s}^{-1}$ olan 1. derece bir tepkimenin yarı ömrü $t_{1/2}$ kaç saniyedir? ($\ln 2 \approx 0{,}693$)"
+  answer={10}
+  tolerance={0.02}
+  unit="s"
+  hint="$t_{1/2} = 0{,}693 / 0{,}0693$"
+  explanation="$t_{1/2} = 0{,}693 / 0{,}0693 = 10\ \text{s}$."
+/>
+
+## Özet
+
+- Hız yasası $r = k[A]^m[B]^n$ yalnızca deneysel verilerle (veya yavaş basamağa göre) yazılır; saf katı ve sıvılar denkleme girmez.
+- Hız sabiti $k$'yi sıcaklık, katalizör ve temas yüzeyi değiştirir; derişim değişikliği $r$'yi değiştirir ama $k$'yi değiştirmez.
+- 1. derece tepkimelerde yarı ömür $t_{1/2} = 0{,}693/k$ başlangıç derişiminden bağımsızdır.

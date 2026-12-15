@@ -1,0 +1,170 @@
+---
+title: "Geçiş Metalleri ve Koordinasyon Kompleksleri"
+description: Geçiş metallerinin boş d-orbitalleriyle ligandlarla kurduğu koordinasyon bağları, koordinasyon sayısı, merkez metal yükseltgenme basamağı ve cisplatin izomerisi.
+unit: koordinasyon-kimyasi
+order: 1
+duration: 16
+level: Temel
+objectives:
+  - Geçiş metallerinin neden çok sayıda yükseltgenme basamağına sahip olduğunu ve Lewis asidi olarak ligandlarla nasıl koordinasyon bağı kurduğunu açıklamak
+  - Tek dişli ve çok dişli ligandları tanıyarak bir kompleksin koordinasyon sayısını (KS) ve merkez metal yükseltgenme basamağını hatasız hesaplamak
+  - Kare düzlem ve oktahedral geometrilerde cis-trans izomerisinin biyolojik ve kimyasal sonuçlarını (Cisplatin örneğiyle) yorumlamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ComplexGeometrySim from '../../../components/sims/ComplexGeometrySim.astro';
+
+## Aynı atomlar, tek bir açı farkı: Hayat kurtaran ilaç mı, etkisiz kristal mi?
+
+Onkoloji kliniklerinde yıllardır milyonlarca hastanın tedavisinde kullanılan **Cisplatin** ($\text{cis-}[\text{Pt(NH}_3)_2\text{Cl}_2]$) adlı küçücük bir molekül düşün. Merkezinde bir platin iyonu ($\text{Pt}^{2+}$), çevresinde ise iki amonyak ($\text{NH}_3$) ve iki klorür ($\text{Cl}^-$) grubu var. Şimdi sadece bir klorür ile bir amonyağın yerini değiştirip **Transplatin** ($\text{trans-}[\text{Pt(NH}_3)_2\text{Cl}_2]$) elde ettiğini hayal et. Formül birebir aynı, molekül kütlesi birebir aynı, hatta bağlanan atomlar bile aynı! Ama sonuç şaşırtıcıdır: Cisplatin kanser hücrelerinin DNA zincirine kanca gibi kilitlenip bölünmeyi durdururken, Transplatin neredeyse tamamen etkisizdir.
+
+Bu çarpıcı farkın arkasındaki dünyaya **koordinasyon kimyası** diyoruz. Periyodik tablonun ortasındaki **$d$-bloku geçiş metalleri** ($\text{Fe}, \text{Co}, \text{Ni}, \text{Cu}, \text{Pt}, \text{Ag}$ gibi), sıradan ana grup metallerinden çok farklı davranır. Yarı dolu veya boş $d$-orbitalleri sayesinde elektron çiftlerini kabul edebilirler; yani mükemmel birer **Lewis asidi** gibi çalışırlar. Çevrelerinde elektron çifti sunmaya hazır molekül veya iyonlar — yani **ligandlar** (Lewis bazları) — bulunduğunda, metal iyonu bu ligandları belirli bir üç boyutlu geometriyle etrafına dizer. Ortaya çıkan bu düzenli yapıya **koordinasyon kompleksi** (veya kompleks iyon) denir.
+
+### Ligandlar ve Koordinasyon Sayısı (KS)
+
+Bir kompleksi kalabalık bir orkestraya benzetebilirsin: Merkezdeki geçiş metali orkestra şefidir, ligandlar ise şefe doğru elektron çiftlerini uzatan müzisyenlerdir. Metal ile ligand arasında kurulan bağda, her iki elektron da liganddan gelir; bu yüzden bu bağa **koordinasyon (koordine kovalent) bağı** denir.
+
+Ligandlar, merkez metale kaç farklı donör atom üzerinden bağlandıklarına göre sınıflandırılır:
+- **Tek dişli (monodentat) ligandlar:** Metale tek bir elektron çifti sunarlar ($\text{H}_2\text{O}$, $\text{NH}_3$, $\text{Cl}^-$, $\text{CN}^-$, $\text{CO}$).
+- **İki dişli (bidentat) ligandlar:** Aynı molekül içinde iki ayrı donör atomla metale tutunurlar; örneğin **etilendiamin** ($\text{en} = \text{H}_2\text{N–CH}_2\text{–CH}_2\text{–NH}_2$) iki azot atomuyla, **okzalat** ($\text{C}_2\text{O}_4^{2-}$) iki oksijen atomuyla bağlanır.
+- **Çok dişli (polidentat) ligandlar:** $\text{EDTA}^{4-}$ gibi dev ligandlar tek başlarına $6$ noktadan birden bağlanabilirler.
+
+Merkez metale doğrudan bağlı olan **donör atom sayısına** (yani kurulan koordinasyon bağı sayısına) **koordinasyon sayısı (KS)** denir. Kompleksin üç boyutlu geometrisini temel olarak bu sayı belirler:
+
+| Koordinasyon Sayısı (KS) | Yaygın Geometri | Bağ Açısı | Tipik Örnek | Merkez Metal Yükü |
+| :---: | :--- | :---: | :--- | :---: |
+| **$2$** | Doğrusal (Lineer) | $180^\circ$ | $[\text{Ag(NH}_3)_2]^+$ | $\text{Ag}^+$ ($+1$) |
+| **$4$** | Tetrahedral (Dörtyüzlü) | $109{,}5^\circ$ | $[\text{Zn(NH}_3)_4]^{2+}$, $[\text{CoCl}_4]^{2-}$ | $\text{Zn}^{2+}$ ($+2$) |
+| **$4$** | Kare Düzlem ($d^8$ metalleri) | $90^\circ$ | $\text{cis-}[\text{Pt(NH}_3)_2\text{Cl}_2]$ | $\text{Pt}^{2+}$ ($+2$) |
+| **$6$** | Oktahedral (Sekizyüzlü) | $90^\circ$ | $[\text{Fe(CN)}_6]^{3-}$, $[\text{Co(en)}_3]^{3+}$ | $\text{Fe}^{3+}$, $\text{Co}^{3+}$ ($+3$) |
+
+### Merkez Metalin Yükseltgenme Basamağı ve Geometrik İzomeri
+
+Bir koordinasyon bileşiğinde köşeli parantez $[\dots]$ **koordinasyon küresini** gösterir; parantezin dışındaki iyonlar ise yükü dengeleyen **karşıt iyonlardır**. Örneğin $\text{K}_3[\text{Fe(CN)}_6]$ tuzunda $3$ adet $\text{K}^+$ karşıt iyonu vardır; dolayısıyla köşeli parantezin net yükü $3-$ olur. Merkez metalin yükseltgenme basamağını bulmak için temel yük denkliğini kurarız.
+
+<Callout type="formul" title="Yükseltgenme Basamağı ve Koordinasyon Sayısı">
+$$
+\text{Kompleks Yükü} = q_{\text{metal}} + \sum \left(n_i \cdot q_{\text{ligand}, i}\right)
+$$
+$$
+\text{KS} = \sum \left(n_i \cdot \text{dişlilik}_i\right)
+$$
+**Hızlı kontrol adımları:**
+1. Karşıt iyonları ayırıp köşeli parantezin net yükünü belirle ($\text{K}_3[\dots] \implies [\dots]^{3-}$).
+2. Nötr ligandların ($\text{H}_2\text{O}, \text{NH}_3, \text{CO}, \text{en}$) yükünün **$0$**, anyonik ligandların ($\text{Cl}^-, \text{CN}^-, \text{OH}^-$) yükünün **$-1$**, $\text{C}_2\text{O}_4^{2-}$'nin **$-2$** olduğunu yerleştir.
+3. KS hesaplarken iki dişli ligandları ($2$ ile), altı dişli $\text{EDTA}^{4-}$'ü ($6$ ile) çarpmayı unutma!
+</Callout>
+
+Kare düzlem ($\text{MA}_2\text{B}_2$) ve oktahedral ($\text{MA}_4\text{B}_2$) komplekslerde aynı tip iki ligandın birbirine göre konumu iki farklı **geometrik izomer** doğurur: Aynı ligandlar $90^\circ$ açıyla yan yanaysa **cis**, $180^\circ$ açıyla tam karşılıklıysa **trans** izomeridir. Cisplatin'de iki $\text{Cl}^-$ ligandının yan yana olması, suyla yer değiştirdikten sonra platinin DNA'daki komşu iki guanin bazına aynı anda kilitlenmesini sağlar.
+
+<Callout type="dikkat" title="Sınavlarda en sık düşülen iki tuzak!">
+1. **Ligand sayısı $\neq$ Koordinasyon sayısı:** $[\text{Co(en)}_3]^{3+}$ kompleksinde yalnızca $3$ ligand vardır; ama her $\text{en}$ molekülü **iki dişli** olduğu için koordinasyon sayısı $3$ değil, $3 \times 2 = 6$'dır!
+2. **Tetrahedral komplekste cis-trans izomeri OLMAZ:** Düzgün dörtyüzlüde bütün köşeler birbirine özdeştir (her açı $109{,}5^\circ$). Bu yüzden $\text{MA}_2\text{B}_2$ formüllü bir kompleksin cis-trans izomerisi gösterebilmesi için **kare düzlem** olması şarttır.
+</Callout>
+
+## Simülasyonla keşfet: Geometriler, bağ açıları ve Cisplatin farkı
+
+Aşağıdaki koordinasyon kompleksi görüntüleyicisinde 3 adımlı deneyi uygula:
+
+1. **Doğrusal ve oktahedral yapıları kıyasla:** İlk olarak **$[\text{Ag(NH}_3)_2]^+$** ile başla ve $180^\circ$ doğrusal açıyı incele. Ardından **$[\text{Fe(CN)}_6]^{3-}$** butonuna geçerek $6$ tek dişli ligandın nasıl sekizyüzlü oluşturduğunu gör.
+2. **Cisplatin ile Transplatin'i yan yana incele:** Önce **cis-$[\text{Pt(NH}_3)_2\text{Cl}_2]$**, sonra **trans-$[\text{Pt(NH}_3)_2\text{Cl}_2]$** butonuna tıkla. Her ikisinde de $\text{KS} = 4$ ve kare düzlem geometri korunurken iki $\text{Cl}^-$ arasındaki açının $90^\circ$'den $180^\circ$'ye nasıl sıçradığına dikkat et.
+3. **Çok dişli ligand farkını gör:** **$[\text{Co(en)}_3]^{3+}$** seçeneğine tıkla. Yalnızca $3$ ligand olmasına rağmen merkezdeki $\text{Co}^{3+}$ iyonuna tam $6$ azot atomunun bağlandığını ve $\text{KS} = 6$ olduğunu doğrula.
+
+<ComplexGeometrySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Koordinasyon geometrisi merkez metalin etrafındaki elektron çiftlerinin birbirinden olabildiğince uzaklaşmasıyla şekillenir. Ayrıca $[\text{Co(en)}_3]^{3+}$ örneğinde gördüğün gibi, çok dişli ligandlar merkez metale birden fazla noktadan bağlanarak **halka yapıları (şelat)** kurar ve koordinasyon sayısını doğrudan artırır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Optik (Enantiyomer) İzomeri ve Werner Kuramı">
+Alfred Werner 1893'te koordinasyon bileşiklerinin birincil (yükseltgenme basamağı) ve ikincil (koordinasyon sayısı) değerliklere sahip olduğunu öne sürerek Nobel Ödülü kazandı. Simülasyonda gördüğün $[\text{Co(en)}_3]^{3+}$ kompleksi yalnızca şelat değil, aynı zamanda **kiral** bir yapıdır: Tıpkı sağ ve sol elin gibi, ayna görüntüsü kendisiyle çakışmayan iki optik izomeri ($\Delta$ ve $\Lambda$ enantiyomerleri) bulunur ve polarize ışığın düzlemini zıt yönlere çevirirler.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Merkez metalin yükseltgenme basamağı ve KS">
+$\text{K}_4[\text{Fe(CN)}_6]$ koordinasyon bileşiğindeki merkez demir atomunun yükseltgenme basamağını ve koordinasyon sayısını bulunuz.
+
+<Fragment slot="cozum">
+**1. Adım — Kompleks iyonun net yükünü belirle:**
+Potasyum ($\text{K}^+$) her zaman $+1$ yüklüdür. $4$ adet $\text{K}^+$ karşıt iyonu toplam $+4$ yük getirdiğinden, köşeli parantezin net yükü $-4$ olmalıdır:
+$$
+[\text{Fe(CN)}_6]^{4-}
+$$
+
+**2. Adım — Yük denkliğinden demirin yükseltgenme basamağını bul:**
+Siyanür ($\text{CN}^-$) ligandı $-1$ yüklüdür. Demirin yüküne $x$ diyelim:
+$$
+x + 6(-1) = -4 \implies x - 6 = -4 \implies x = +2
+$$
+Yani merkez metal $\text{Fe}^{2+}$'dir.
+
+**3. Adım — Koordinasyon sayısını hesapla:**
+$\text{CN}^-$ tek dişli bir liganddır ve merkez metale $6$ adet bağlıdır:
+$$
+\text{KS} = 6 \times 1 = 6 \quad (\text{oktahedral geometri})
+$$
+
+**Kontrol:** $+2 + 6(-1) = -4$; $4\ \text{K}^+$ ile toplam yük sıfır. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Çok dişli ligandlı komplekste KS ve yük">
+$[\text{Cr(en)}_2\text{Cl}_2]\text{Cl}$ bileşiğinde kromun ($\text{Cr}$) yükseltgenme basamağı ve koordinasyon sayısı kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Bileşikte iki farklı yerde klor var: parantez içindeki $2$ $\text{Cl}^-$ **ligand**, parantez dışındaki $1$ $\text{Cl}^-$ ise **karşıt iyondur**. Ayrıca $\text{en}$ nötr ama **iki dişli** bir liganddır!
+
+**1. Adım — Kompleks iyonun yükünü bul:**
+Dışarıdaki tek $\text{Cl}^-$ iyonu $-1$ yüklü olduğundan, kompleks katyon $+1$ yüklüdür:
+$$
+[\text{Cr(en)}_2\text{Cl}_2]^+
+$$
+
+**2. Adım — Kromun yükseltgenme basamağını hesapla:**
+$\text{en}$ nötr ($0$), içerdeki her $\text{Cl}^-$ ise $-1$ yüklüdür:
+$$
+x + 2(0) + 2(-1) = +1 \implies x = +3 \quad (\text{Cr}^{3+})
+$$
+
+**3. Adım — Koordinasyon sayısını (KS) bul:**
+$2$ adet iki dişli $\text{en}$ ($2 \times 2 = 4$ bağ) ve $2$ adet tek dişli $\text{Cl}^-$ ($2 \times 1 = 2$ bağ) vardır:
+$$
+\text{KS} = 4 + 2 = 6
+$$
+
+**Kontrol:** Parantez dışındaki $\text{Cl}^-$ metale doğrudan bağlı değildir; KS'ye eklenmez. $\text{KS} = 6$ ve $\text{Cr}^{3+}$! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki komplekslerden hangisinde hem merkez metalin koordinasyon sayısı 6'dır hem de geometrik (cis-trans) izomeri gözlenir?"
+  options={["[Ag(NH₃)₂]⁺", "[Zn(NH₃)₂Cl₂] (tetrahedral)", "[Co(NH₃)₄Cl₂]⁺ (oktahedral)", "[Fe(CN)₆]³⁻ (oktahedral)"]}
+  answer={2}
+  explanation="$[\text{Co(NH}_3)_4\text{Cl}_2]^+$ oktahedraldir ($\text{KS} = 6$) ve $\text{MA}_4\text{B}_2$ tipinde olduğu için iki $\text{Cl}^-$ yan yana (cis) veya karşılıklı (trans) konumlanabilir. $[\text{Fe(CN)}_6]^{3-}$'te tüm ligandlar özdeş olduğundan izomeri yoktur."
+/>
+
+<NumericQuestion
+  question="$[\text{Co(en)}_2(\text{H}_2\text{O})\text{Cl}]\text{Br}_2$ bileşiğinde merkez kobalt ($\text{Co}$) atomunun yükseltgenme basamağı kaçtır?"
+  answer={3}
+  tolerance={0.05}
+  unit="+"
+  hint="Dışarıda 2 Br⁻ olduğu için kompleks yükü +2'dir. İçeride 1 adet Cl⁻ (-1), 2 en (0) ve 1 H₂O (0) vardır."
+  explanation="$x + 2(0) + 0 + (-1) = +2 \implies x = +3$."
+/>
+
+<NumericQuestion
+  question="$[\text{Fe(C}_2\text{O}_4)_3]^{3-}$ kompleksinde okzalat ($\text{C}_2\text{O}_4^{2-}$) iki dişli bir ligand olduğuna göre demirin koordinasyon sayısı (KS) kaçtır?"
+  answer={6}
+  tolerance={0.05}
+  unit="KS"
+  hint="Her okzalat ligandı merkeze 2 oksijen atomuyla bağlanır; toplam 3 okzalat var."
+  explanation="$\text{KS} = 3 \times 2 = 6$ (oktahedral şelat kompleksi)."
+/>
+
+## Özet
+
+- **Koordinasyon kompleksleri**, Lewis asidi olan bir geçiş metali merkezinin Lewis bazı olan **ligandlarla** koordine kovalent bağ kurmasıyla oluşur.
+- **Koordinasyon sayısı (KS)** ligand sayısına değil, merkeze bağlanan **donör atom sayısına** eşittir; çok dişli ligandlar ($\text{en}, \text{C}_2\text{O}_4^{2-}, \text{EDTA}^{4-}$) tek başlarına birden fazla bağ yapar.
+- **Geometrik (cis-trans) izomeri**, kare düzlem $\text{MA}_2\text{B}_2$ (Cisplatin/Transplatin) ve oktahedral $\text{MA}_4\text{B}_2$ yapılarda görülür; molekülün biyolojik etkisini kökten değiştirebilir.

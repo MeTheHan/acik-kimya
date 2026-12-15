@@ -1,0 +1,151 @@
+---
+title: Hess Yasası ve Bağ Enerjileri
+description: Laboratuvarda doğrudan ölçülemeyen tepkimelerin entalpisi nasıl bulunur? Hess Yasası ve bağ kırılma–oluşma hesabı.
+unit: termokimya
+order: 2
+duration: 15
+level: Orta
+objectives:
+  - Hess Yasası kurallarını (ters çevirme, katsayıyla çarpma, toplama) uygulamak
+  - Bağ enerjileriyle $\Delta H = \sum E_{\text{kırılan (giren)}} - \sum E_{\text{oluşan (ürün)}}$ hesaplamak
+  - Oluşum entalpisi (Ürün − Giren) ile bağ enerjisi (Giren − Ürün) işaret farkını karıştırmamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import HessCycleSim from '../../../components/sims/HessCycleSim.astro';
+
+## Zirveye hangi patikadan çıkarsan çık, yükseklik farkı değişir mi?
+
+Bir dağın eteğinden ($500\ \text{m}$) zirvesine ($2000\ \text{m}$) çıkmak istediğini düşün. İster sarp kayalıklardan dümdüz tırman, ister manzaralı uzun bir patikadan dolana dolana yürü — yolculuğun sonunda net yükseklik değişimin her zaman tam $+1500\ \text{m}$'dir! İzlediğin rota yorgunluğunu ve süreyi değiştirir, ama başlangıç ile bitiş arasındaki yükseklik farkını asla değiştirmez.
+
+İşte kimyada **Entalpi ($H$)** de tıpkı dağdaki yükseklik gibi bir **hâl fonksiyonudur** — yani sadece ilk ve son duruma bakar, ara duraklara bakmaz! 1840 yılında Germain Hess bu sezgisel gerçeği termokimyanın en güçlü aracına dönüştürdü: Bir tepkime ister tek adımda ister beş ara basamakta gerçekleşsin, **net tepkimenin $\Delta H$'si ara basamakların $\Delta H$'lerinin cebirsel toplamına eşittir.**
+
+Bu neden çok işimize yarar? Çünkü bazı tepkimeleri laboratuvarda doğrudan ölçmek neredeyse imkânsızdır (örneğin karbonu sadece $\text{CO}$ oluşacak şekilde yakmaya çalışsan mutlaka bir kısmı $\text{CO}_2$'ye dönüşür, ya da grafiti elmasa çevirmek aşırı basınç ister). Hess Yasası sayesinde güvenli ve kolay ölçülen tepkimeleri tıpkı yapboz parçaları gibi birleştirerek, ölçemediğimiz tepkimenin $\Delta H$'sini masa başında tam doğrulukla bulabiliriz!
+
+### İkinci Yol: Bağları Kırıp Yeniden Kurmak (Bağ Enerjisi)
+
+Tepkimelerin ısısını tahmin etmenin bir başka sezgisel yolu da moleküllerin içindeki bağları saymaktır. İki mıknatısı birbirinden ayırmak için kuvvet harcarsın (**bağ kırmak her zaman enerji gerektirir, endotermiktir: $+$**). Mıknatısları yaklaştırdığında ise "tık!" diye birleşip dışarı enerji bırakırlar (**bağ oluşumu her zaman enerji açığa çıkarır, ekzotermiktir: $-$**). Bu yüzden bir gaz tepkimesinin net $\Delta H$'si, girenlerde kırılan bağlar için harcadığımız toplam enerji ile ürünlerde oluşan bağlardan geri kazandığımız toplam enerjinin farkıdır!
+
+### Hess Kuralları ve $\Delta H$ Hesap Yöntemleri Referans Tablosu
+
+| İşlem / Yöntem | Kural / Formül | $\Delta H$ Üzerindeki Etkisi | En Sık Yapılan Hata |
+| :--- | :--- | :--- | :--- |
+| **Tepkimeyi ters çevirme** | $\text{A} \to \text{B}$ yerine $\text{B} \to \text{A}$ | İşaret değişir: $\Delta H \to -\Delta H$ | İşareti değiştirmeyi unutmak |
+| **Katsayıyla çarpma / bölme** | Tüm denklemi $k$ ile çarp | $\Delta H$ de $k$ ile çarpılır: $k\,\Delta H$ | $\Delta H$'yi çarpmayıp aynı bırakmak |
+| **Tepkimeleri toplama** | Basamak $1$ + Basamak $2$ | $\Delta H_{\text{net}} = \Delta H_1 + \Delta H_2$ | Zıt taraftaki aynı maddeleri sadeleştirmemek |
+| **Oluşum entalpisiyle** | $\sum \Delta H^\circ_f(\text{ürün}) - \sum \Delta H^\circ_f(\text{giren})$ | **Ürün $-$ Giren** | Elementleri ($0$) veya katsayıları atlamak |
+| **Bağ enerjisiyle** | $\sum E_{\text{kırılan (giren)}} - \sum E_{\text{oluşan (ürün)}}$ | **Giren $-$ Ürün** | Oluşum entalpisi gibi Ürün $-$ Giren yapmak! |
+
+<Callout type="formul" title="Hess Yasası Kuralları ve Bağ Enerjisi">
+**Hess Yasası 3 Altın Kuralı:**
+1. Tepkime **ters çevrilirse** $\Delta H$'nin **işareti değişir** ($\Delta H \to -\Delta H$).
+2. Tepkime $k$ ile **çarpılırsa** (veya bölünürse) $\Delta H$ de $k$ ile çarpılır ($k\Delta H$).
+3. Tepkimeler taraf tarafa **toplanırsa** $\Delta H$'ler toplanır: $\Delta H_{\text{net}} = \Delta H_1 + \Delta H_2 + \dots$
+
+**Bağ Enerjilerinden $\Delta H$ (Dikkat: Giren − Ürün!):**
+$$
+\Delta H = \sum E_{\text{bağ (kırılan / giren)}} - \sum E_{\text{bağ (oluşan / ürün)}}
+$$
+**Hess sorularında adım adım strateji:** Hedef tepkimeye bak; yalnızca **tek bir** ara denklemde geçen maddeleri seç, onları doğru tarafa ve doğru katsayıya getir (ters çevir/çarp), sonunda tüm denklemleri toplayıp fazlalıkların sadeleştiğini kontrol et!
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Bağ enerjisinde Ürün − Giren yapmak!">
+Oluşum entalpisinde ($\Delta H_f$) **Ürün − Giren** yapılır; ama **Bağ Enerjisinde** bağ kırmak enerji **gerektirir ($+$)**, yeni bağ oluşturmak enerji **açar ($-$)**! Bu yüzden bağ enerjisinde daima **$\Delta H = \text{Kırılan (Giren)} - \text{Oluşan (Ürün)}$** yazılır! Ayrıca $\text{CH}_4$'te $4$ adet $\text{C}-\text{H}$ bağı, $\text{H}_2\text{O}$'da $2$ adet $\text{O}-\text{H}$ bağı olduğunu unutma — molekülün açık yapısını çizip bağları tek tek say!
+</Callout>
+
+## Simülasyonla keşfet: Hess enerji merdiveni
+
+Aşağıdaki etkileşimli Hess enerji merdiveninde ara basamakların entalpilerini değiştirerek net entalpinin yoldan nasıl bağımsız kaldığını 3 adımda keşfet:
+
+1. **İki basamaklı yanmayı incele:** Başlangıçta $\Delta H_1 = -110\ \text{kJ}$ ($\text{C} + \frac{1}{2}\text{O}_2 \to \text{CO}$) ve $\Delta H_2 = -280\ \text{kJ}$ ($\text{CO} + \frac{1}{2}\text{O}_2 \to \text{CO}_2$) iken doğrudan $\text{C} \to \text{CO}_2$ net entalpisinin **$-390\ \text{kJ}$** olduğunu gör.
+2. **Endotermik bir ara durak oluştur:** $\Delta H_1$'i pozitif (**$+100\ \text{kJ}$**) yapıp $\Delta H_2$'yi **$-250\ \text{kJ}$**'ye getir. Ara basamak yukarı tırmansa bile net değişimin hâlâ tam $\Delta H_1 + \Delta H_2 = -150\ \text{kJ}$ olduğunu doğrula.
+3. **Toplamın sıfırlandığı anı bul:** $\Delta H_1$ ve $\Delta H_2$'yi eşit büyüklükte ve zıt işaretli (örneğin $+150$ ve $-150\ \text{kJ}$) ayarla: başlangıç ve bitiş aynı seviyeye gelince $\Delta H_{\text{net}} = 0$ olduğunu gözlemle!
+
+<HessCycleSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Ara basamakların kaç tane olduğu ya da önce yukarı çıkıp sonra aşağı inmesi hiç önemli değil; Hess Yasası sayesinde laboratuvarda patlayıcı, çok yavaş veya yan ürün veren tepkimelerin $\Delta H$'sini güvenli ara tepkimeleri toplayıp çıkararak kusursuz hesaplayabiliriz!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Born–Haber Döngüsü">
+İyonik bir kristalin ($\text{NaCl}$) örgü enerjisi laboratuvarda doğrudan ölçülemez; bunun yerine Hess Yasasının özel bir uygulaması olan **Born–Haber Döngüsü** kurulur: metalin süblimleşmesi + iyonlaşma enerjisi + ametal bağ ayrışması + elektron ilgisi + örgü enerjisi = standart oluşum entalpisi ($\Delta H^\circ_f$).
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Hess Yasası ile ΔH bulma">
+Verilen ara tepkimeler:
+- (1) $\text{A} \to \text{B}, \quad \Delta H_1 = +40\ \text{kJ}$
+- (2) $\text{C} \to \text{B}, \quad \Delta H_2 = +100\ \text{kJ}$
+
+Buna göre $\text{A} \to \text{C}$ tepkimesinin $\Delta H$'si kaç $\text{kJ}$'dir?
+
+<Fragment slot="cozum">
+**1. Adım — Hedef tepkimeyle ara tepkimeleri karşılaştır:**
+Hedefte $\text{A}$ girenlerde, $\text{C}$ ise ürünlerde olmalı; $\text{B}$ ise hiç görünmemeli (sadeleşmeli).
+
+**2. Adım — Kuralları uygula:**
+- (1). tepkimede $\text{A}$ zaten girenlerde $\implies$ **aynen al:** $\text{A} \to \text{B},\quad \Delta H_1 = +40\ \text{kJ}$.
+- (2). tepkimede $\text{C}$ girenlerde ama biz ürünlerde istiyoruz $\implies$ **ters çevir (işaret değişir):** $\text{B} \to \text{C},\quad \Delta H_2' = -100\ \text{kJ}$.
+
+**3. Adım — Taraf tarafa topla ($\text{B}$'ler sadeleşir):**
+$$
+\Delta H_{\text{net}} = (+40) + (-100) = -60\ \text{kJ}
+$$
+
+**Kontrol:** $\text{A} \xrightarrow{+40} \text{B} \xrightarrow{-100} \text{C} \implies +40 - 100 = -60\ \text{kJ}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Bağ enerjileriyle H₂ + Cl₂ → 2 HCl hesabı">
+$\text{H}_2(g) + \text{Cl}_2(g) \to 2\text{HCl}(g)$ tepkimesinin $\Delta H$ değerini bağ enerjilerinden hesapla.
+(Ortalama bağ enerjileri: $\text{H}-\text{H} = 436\ \text{kJ/mol}$, $\text{Cl}-\text{Cl} = 243\ \text{kJ/mol}$, $\text{H}-\text{Cl} = 431\ \text{kJ/mol}$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** İki klasik tuzak vardır: (1) $2\text{HCl}$'deki **$2$ katsayısını** unutup tek $\text{H}-\text{Cl}$ bağı almak, (2) Ürün $-$ Giren yazıp işareti ters bulmak!
+
+**1. Adım — Girenlerde kırılan bağları topla:**
+- $1\ \text{mol}$ $\text{H}-\text{H}$ bağı: $436\ \text{kJ}$
+- $1\ \text{mol}$ $\text{Cl}-\text{Cl}$ bağı: $243\ \text{kJ}$
+- Toplam kırılan: $\sum E_{\text{kırılan}} = 436 + 243 = 679\ \text{kJ}$
+
+**2. Adım — Ürünlerde oluşan bağları topla:**
+- $2\ \text{mol}$ $\text{H}-\text{Cl}$ bağı: $\sum E_{\text{oluşan}} = 2 \times 431 = 862\ \text{kJ}$
+
+**3. Adım — Kırılan (Giren) − Oluşan (Ürün) farkını al:**
+$$
+\Delta H = 679 - 862 = -183\ \text{kJ}
+$$
+
+**Kontrol:** Oluşan bağlar ($862\ \text{kJ}$) kırılan bağlardan ($679\ \text{kJ}$) daha sağlam olduğu için tepkime dışarı ısı verir ($\Delta H < 0$, ekzotermik)! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir tepkimenin denklemi **ters çevrilip $2$ ile çarpılırsa** tepkime entalpisi $\Delta H$ nasıl değişir?"
+  options={["Aynı kalır", "2ΔH olur", "−2ΔH olur", "−ΔH/2 olur"]}
+  answer={2}
+  explanation="Ters çevirmek işareti değiştirir ($-\Delta H$), $2$ ile çarpmak büyüklüğü iki katına çıkarır → **$-2\Delta H$**."
+/>
+
+<NumericQuestion
+  question="İki basamaklı bir mekanizmada $\Delta H_1 = -120\ \text{kJ}$ ve $\Delta H_2 = +50\ \text{kJ}$ ise net tepkimenin $\Delta H$ değeri kaç kJ'dir?"
+  answer={-70}
+  unit="kJ"
+  hint="$\Delta H_{\text{net}} = -120 + 50$"
+  explanation="$\Delta H_{\text{net}} = -120 + 50 = -70\ \text{kJ}$."
+/>
+
+<NumericQuestion
+  question="Bir gaz tepkimesinde kırılan bağların toplam enerjisi $600\ \text{kJ}$, oluşan bağların toplam enerjisi $750\ \text{kJ}$ ise tepkimenin $\Delta H$'si kaç kJ'dir?"
+  answer={-150}
+  unit="kJ"
+  hint="$\Delta H = E_{\text{kırılan}} - E_{\text{oluşan}} = 600 - 750$"
+  explanation="$\Delta H = 600 - 750 = -150\ \text{kJ}$ (ekzotermik)."
+/>
+
+## Özet
+
+- **Hess Yasası:** Entalpi bir hâl fonksiyonudur; tepkimeler toplanırken $\Delta H$'ler toplanır, ters çevrilince işaret değişir, $k$ ile çarpılınca $\Delta H$ de $k$ ile çarpılır.
+- **Bağ enerjilerinde** $\Delta H = \sum E_{\text{kırılan (giren)}} - \sum E_{\text{oluşan (ürün)}}$ kullanılır — oluşum entalpisiyle (Ürün $-$ Giren) ters sıradadır!

@@ -1,0 +1,144 @@
+---
+title: Kısmi Basınç ve Graham Difüzyon Yasası
+description: Parfüm kokusu odanın diğer ucuna neden çabuk ulaşır? Dalton kısmi basınç yasası ve Graham difüzyon hızı.
+unit: gazlar-ve-haller
+order: 2
+duration: 14
+level: Orta
+objectives:
+  - Dalton'un Kısmi Basınçlar Yasası ve mol kesri ($X_i$) ile kısmi basınç hesaplamak
+  - Graham Difüzyon Yasasıyla ($v_1/v_2 = \sqrt{M_2/M_1}$) gazların yayılma hızlarını karşılaştırmak
+  - Cam boru karşılaşma noktası problemlerini çözmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import GrahamDiffusionSim from '../../../components/sims/GrahamDiffusionSim.astro';
+
+## Aynı odadaki hafif gaz mı hızlı gider, ağır gaz mı?
+
+İki ayrı sahne hayal et. Birinci sahnede şu an soluduğun hava var: yaklaşık $\%78$ azot ($\text{N}_2$), $\%21$ oksijen ($\text{O}_2$) ve $\%1$ diğer gazlar. Bu gazlar aynı odada, aynı sıcaklıkta bir arada bulunuyor; ama gaz molekülleri arasındaki mesafe o kadar geniştir ki bir $\text{O}_2$ molekülü duvarlara çarparken odada $\text{N}_2$ olup olmadığını neredeyse hiç "umursamaz". İşte John Dalton'un keşfettiği **Kısmi Basınç Yasası** tam olarak budur: Bir karışımdaki her gaz, sanki kapta tek başınaymış gibi kendi **mol payı (mol kesri)** oranında basınç uygular ve toplam basınç bu kısmi basınçların toplamıdır!
+
+Şimdi ikinci sahneye geçelim: Odanın bir köşesinde bir şişe parfüm açıldığında koku saniyeler içinde karşı duvara ulaşır. Buna **difüzyon** (gazın başka bir gaz içinde yayılması) denir; gazın küçük bir delikten boşluğa kaçmasına ise **efüzyon** adı verilir. Peki hangi gaz daha hızlı yayılır?
+
+Kinetik teoriye göre **aynı sıcaklıktaki tüm gaz moleküllerinin ortalama kinetik enerjisi eşittir**:
+$$
+\frac{1}{2} m_1 v_1^2 = \frac{1}{2} m_2 v_2^2
+$$
+Bir tenis topuna ve bir bowling topuna **aynı kinetik enerjiyi** verdiğini düşün! Hangisi daha hızlı fırlar? Elbette hafif olan tenis topu! Üstelik hızın karesi ($v^2$) formülde olduğu için kütle $4$ kat küçüldüğünde hız $4$ kat değil, $\sqrt{4} = \mathbf{2}$ kat artar. İşte **Graham Difüzyon Yasası** bu basit enerji eşitliğinden doğar.
+
+### Kısmi Basınç ve Yaygın Gazların Difüzyon Hızları Tablosu
+
+Aşağıdaki tabloda yaygın gazların mol kütlelerine göre $\text{SO}_2$ ($M_A = 64\ \text{g/mol}$) gazına kıyasla ne kadar hızlı yayıldıklarını ve $100\ \text{cm}$'lik bir cam boruda karşılaştıkları noktayı görebilirsin:
+
+| Gaz | Mol Kütlesi ($M_A$) | $\text{SO}_2$'ye ($M=64$) Göre Hız Oranı ($v_{\text{gaz}}/v_{\text{SO}_2}$) | $100\ \text{cm}$ Boruda $\text{SO}_2$ ile Karşılaşma Noktası (Gaz Tarafından) | Yorum |
+| :--- | :---: | :---: | :---: | :--- |
+| **$\text{H}_2$** | $2\ \text{g/mol}$ | $\sqrt{64/2} = \sqrt{32} \approx 5{,}66$ | $85{,}0\ \text{cm}$ | En hafif ve en hızlı gaz; borunun neredeyse tamamını aşar. |
+| **$\text{He}$** | $4\ \text{g/mol}$ | $\sqrt{64/4} = \sqrt{16} = \mathbf{4{,}00}$ | $80{,}0\ \text{cm}$ | $4$ birim $\text{He}$, $1$ birim $\text{SO}_2$ yürür ($4:1$ paylaşım). |
+| **$\text{CH}_4$** | $16\ \text{g/mol}$ | $\sqrt{64/16} = \sqrt{4} = \mathbf{2{,}00}$ | $66{,}7\ \text{cm}$ | $2$ birim $\text{CH}_4$, $1$ birim $\text{SO}_2$ yürür ($2:1$ paylaşım). |
+| **$\text{O}_2$** | $32\ \text{g/mol}$ | $\sqrt{64/32} = \sqrt{2} \approx 1{,}41$ | $58{,}6\ \text{cm}$ | Hafif fark; ortanın biraz sağında buluşurlar. |
+| **$\text{SO}_2$** | $64\ \text{g/mol}$ | $\sqrt{64/64} = \mathbf{1{,}00}$ | $50{,}0\ \text{cm}$ | Eşit kütleli iki gaz tam ortada karşılaşır. |
+
+<Callout type="formul" title="Dalton ve Graham Yasaları">
+**Dalton Kısmi Basınç Yasası:**
+$$
+P_{\text{top}} = P_1 + P_2 + \dots, \qquad P_i = X_i \cdot P_{\text{top}} = \frac{n_i}{n_{\text{top}}} \cdot P_{\text{top}}
+$$
+(Mol kesirlerinin toplamı her zaman $1$'dir: $X_1 + X_2 + \dots = 1$.)
+
+**Graham Difüzyon Yasası (aynı sıcaklıkta):**
+$$
+\frac{v_1}{v_2} = \sqrt{\frac{M_2}{M_1}} = \frac{t_2}{t_1}
+$$
+(Farklı sıcaklıklarda: $\dfrac{v_1}{v_2} = \sqrt{\dfrac{M_2 T_1}{M_1 T_2}}$; sıcaklıklar **Kelvin** olmalıdır! Ayrıca hızlı gaz aynı mesafeyi daha **kısa sürede** alır: $v_1/v_2 = t_2/t_1$.)
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Karekökü ve hız–süre tersliğini unutmak!">
+$\text{SO}_2$ ($M = 64$), $\text{He}$'den ($M = 4$) **16 kat** ağırdır — ama Helyum 16 kat değil, $\sqrt{16} =$ **4 kat** daha hızlı yayılır! İkinci büyük tuzak ise süredir: Helyum $4$ kat hızlı olduğuna göre aynı boruyu $4$ kat **daha kısa sürede** geçer ($\text{He}$ $5\ \text{s}$'de geçiyorsa $\text{SO}_2$ $20\ \text{s}$'de geçer).
+</Callout>
+
+### Cam Boru Karşılaşma Problemlerinde 3 Adımlı Strateji
+
+1. **Hız oranını bul:** $v_1 / v_2 = \sqrt{M_2 / M_1}$ (sıcaklıklar farklıysa $T_1$ ve $T_2$'yi Kelvin olarak ekle).
+2. **Yolu oranla paylaştır:** Hız oranı $k : 1$ ise, borunun toplam uzunluğunu $(k + 1)$ eşit parçaya böl.
+3. **Kimin ne kadar yürüdüğünü yaz:** Hızlı (hafif) gaz $k$ parça, yavaş (ağır) gaz $1$ parça yürür — karşılaşma noktası **her zaman ağır gaza daha yakındır**!
+
+## Simülasyonla keşfet: 100 cm cam boruda difüzyon yarışı!
+
+1. Sol gazı **$M_1 = 4$ ($\text{He}$)** ve sağ gazı **$M_2 = 64$ ($\text{SO}_2$)** bırak: hız oranının **$4{,}00$** ve karşılaşma noktasının soldan tam **$80{,}0\ \text{cm}$** (ağır gaza çok yakın!) olduğunu gör.
+2. Şimdi $M_1 = 16$ ($\text{CH}_4$) ve $M_2 = 64$ ($\text{SO}_2$) yap: hız oranı $2{,}00$'ye, karşılaşma noktası $66{,}7\ \text{cm}$'ye kayar.
+3. İki kütleyi eşitle ($M_1 = M_2 = 32$): gazlar borunun tam ortasında (**$50{,}0\ \text{cm}$**) buluşur!
+
+<GrahamDiffusionSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+İki gaz bir borunun iki ucundan aynı anda bırakıldığında **her zaman ağır olan gaza daha yakın** bir noktada karşılaşırlar! Yol paylaşımı doğrudan hız oranıyla aynıdır: $x_1 / x_2 = v_1 / v_2$.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Uranyum Zenginleştirme ve RMS Hızı">
+Kinetik gaz teorisinde moleküllerin kare-ortalama-kök hızı $v_{\text{rms}} = \sqrt{\dfrac{3RT}{M}}$'dir. Nükleer yakıt üretiminde $^{235}\text{UF}_6$ ($M = 349$) ile $^{238}\text{UF}_6$ ($M = 352$) arasındaki sadece $\%0{,}43$'lük Graham difüzyon hız farkı binlerce gözenekli zardan art arda geçirilerek izotop ayrımında kullanılmıştır.
+</Callout>
+
+<Example title="Temel Örnek: Kısmi basınç hesabı">
+Bir kapta $3\ \text{mol}\ \text{N}_2$ ve $1\ \text{mol}\ \text{O}_2$ gazı toplam $P_{\text{top}} = 8\ \text{atm}$ basınç yapıyor. $\text{N}_2$ gazının kısmi basıncı kaç atm'dir?
+
+<Fragment slot="cozum">
+1. **Toplam molü bul:** $n_{\text{top}} = 3 + 1 = 4\ \text{mol}$.
+2. **$\text{N}_2$'nin mol kesrini bul:** $X_{\text{N}_2} = \dfrac{3}{4} = 0{,}75$.
+3. **Kısmi basıncı hesapla:**
+$$
+P_{\text{N}_2} = X_{\text{N}_2} \cdot P_{\text{top}} = 0{,}75 \times 8 = 6\ \text{atm}
+$$
+**Kontrol:** $P_{\text{O}_2} = \dfrac{1}{4} \times 8 = 2\ \text{atm} \implies 6 + 2 = 8\ \text{atm}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Sınav / Tuzaklı Örnek: Farklı sıcaklıklarda cam boruda karşılaşma">
+$120\ \text{cm}$ uzunluğundaki cam borunun sol ucundan $27^\circ\text{C}$'de $\text{CH}_4$ ($M_A = 16$), sağ ucundan ise **$927^\circ\text{C}$**'de $\text{SO}_2$ ($M_A = 64$) gazı aynı anda bırakılıyor. Gazlar borunun sol ucundan kaç cm uzakta karşılaşırlar?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Çoğu öğrenci sadece mol kütlelerine bakıp "$v_{\text{CH}_4}/v_{\text{SO}_2} = \sqrt{64/16} = 2$" der — ama gazların **sıcaklıkları farklı!** Ağır olan $\text{SO}_2$ çok daha sıcak!
+
+1. **Sıcaklıkları Kelvin'e çevir:**
+   - $T_{\text{CH}_4} = 27 + 273 = 300\ \text{K}$
+   - $T_{\text{SO}_2} = 927 + 273 = 1200\ \text{K}$
+2. **Sıcaklıklı Graham formülünü uygula:**
+$$
+\frac{v_{\text{CH}_4}}{v_{\text{SO}_2}} = \sqrt{\frac{M_{\text{SO}_2} \cdot T_{\text{CH}_4}}{M_{\text{CH}_4} \cdot T_{\text{SO}_2}}} = \sqrt{\frac{64 \times 300}{16 \times 1200}} = \sqrt{\frac{4}{4}} = \sqrt{1} = 1
+$$
+3. **Karşılaşma noktasını bul:** Hızları tam eşit ($1:1$) çıktığına göre gazlar borunun tam ortasında, sol uçtan $120 / 2 = \mathbf{60\ \text{cm}}$ uzakta karşılaşırlar!
+
+**Kontrol:** $\text{SO}_2$ $4$ kat ağır ama Kelvin sıcaklığı $4$ kat yüksek olduğu için kütle dezavantajını sıcaklıkla tam telafi etti: $60\ \text{cm} = 60\ \text{cm}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aynı sıcaklıkta $\text{H}_2$ ($M_A = 2$) ve $\text{O}_2$ ($M_A = 32$) gazları eşit deliklerden efüzyona bırakılıyor. $\text{H}_2$'nin yayılma hızı $\text{O}_2$'nin kaç katıdır?"
+  options={["2 katı", "4 katı", "8 katı", "16 katı"]}
+  answer={1}
+  explanation="$\dfrac{v_{\text{H}_2}}{v_{\text{O}_2}} = \sqrt{\dfrac{32}{2}} = \sqrt{16} = 4$ katı."
+/>
+
+<NumericQuestion
+  question="Aynı sıcaklıkta $\text{CH}_4$ ($M_A = 16$) gazının difüzyon hızı, $\text{SO}_2$ ($M_A = 64$) gazının hızının kaç katıdır?"
+  answer={2}
+  unit="kat"
+  hint="$\sqrt{64 / 16}$"
+  explanation="$\sqrt{64 / 16} = \sqrt{4} = 2$ katıdır."
+/>
+
+<NumericQuestion
+  question="Bir kapta $2\ \text{mol}\ \text{He}$ ve $3\ \text{mol}\ \text{Ne}$ gazı toplam $10\ \text{atm}$ basınç yapıyor. $\text{He}$ gazının kısmi basıncı kaç atm'dir?"
+  answer={4}
+  unit="atm"
+  hint="$P_{\text{He}} = (2 / 5) \times 10$"
+  explanation="$n_{\text{top}} = 5\ \text{mol} \implies P_{\text{He}} = \frac{2}{5} \times 10 = 4\ \text{atm}$."
+/>
+
+## Özet
+
+- Dalton Yasası: $P_i = (n_i / n_{\text{top}}) \cdot P_{\text{top}}$; her gaz kendi mol kesri oranında basınç yapar.
+- Graham Difüzyon Yasası: $v_1 / v_2 = \sqrt{M_2 / M_1}$ (farklı sıcaklıklarda $\sqrt{M_2 T_1 / (M_1 T_2)}$); hafif veya sıcak gaz daha hızlı yayılır.
+- İki gaz bir boruda karşılaşırken her zaman **daha yavaş** olan gaza yakın noktada buluşur.

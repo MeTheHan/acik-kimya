@@ -1,0 +1,92 @@
+---
+// Gibbs Serbest Enerjisi: ΔG = ΔH − T·ΔS Kendiliğindenlik Analizi
+---
+
+<ak-gibbs class="widget">
+  <div class="widget-header">⚡ Simülasyon: Gibbs Serbest Enerjisi (ΔG = ΔH − TΔS)</div>
+  <div class="widget-body">
+    <canvas aria-label="Sıcaklığa göre ΔG = ΔH − TΔS doğrusunun kendiliğindenlik geçişi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>ΔH <output data-for="dh" data-unit="kJ/mol"></output></label>
+        <input type="range" name="dh" min="-100" max="100" step="10" value="40" />
+      </div>
+      <div class="control">
+        <label>ΔS <output data-for="ds" data-unit="J/(mol·K)"></output></label>
+        <input type="range" name="ds" min="-200" max="200" step="20" value="100" />
+      </div>
+      <div class="control">
+        <label>Sıcaklık T <output data-for="T" data-unit="K"></output></label>
+        <input type="range" name="T" min="100" max="800" step="25" value="500" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">ΔG = <b data-r="dg">−10,0</b> kJ/mol</span>
+      <span class="readout">Sonuç: <b data-r="st">Kendiliğinden (İstemli ✓)</b></span>
+    </div>
+    <p class="sim-note"><b>ΔG &lt; 0</b> ise tepkime o sıcaklıkta <b>kendiliğinden (istemli)</b> yürür! Endotermik (ΔH &gt; 0) ama entropisi artan (ΔS &gt; 0) bir tepkime (ör. buzun erimesi) yalnızca yeterince yüksek sıcaklıkta kendiliğinden olur!</p>
+  </div>
+</ak-gibbs>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkGibbs extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const dhIn = bindRange(this, 'dh', () => draw(), 0);
+      const dsIn = bindRange(this, 'ds', () => draw(), 0);
+      const TIn = bindRange(this, 'T', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const dH = dhIn(), dS = dsIn() / 1000, T = TIn(); // kJ
+        const dG = dH - T * dS;
+
+        const padL = 48, padR = 18, padT = 18, padB = 26;
+        const X = (t: number) => padL + ((t - 100) / 700) * (W - padL - padR);
+        const Y = (g: number) => padT + ((150 - g) / 300) * (H - padT - padB);
+
+        // ΔG = 0 çizgisi
+        ctx.fillStyle = 'rgba(12, 166, 120, 0.1)';
+        ctx.fillRect(padL, Y(0), W - padL - padR, H - padB - Y(0));
+        ctx.strokeStyle = c.text; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(W - padR, Y(0)); ctx.stroke();
+
+        // ΔG(T) doğrusu
+        ctx.strokeStyle = '#7048e8'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(X(100), Y(dH - 100 * dS));
+        ctx.lineTo(X(800), Y(dH - 800 * dS));
+        ctx.stroke();
+
+        // Seçili T noktası
+        ctx.fillStyle = dG < 0 ? '#0ca678' : '#e03131';
+        ctx.beginPath(); ctx.arc(X(T), Y(Math.max(-145, Math.min(145, dG))), 7, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'left';
+        ctx.fillText('ΔG > 0 (İstemsiz)', padL + 6, padT + 14);
+        ctx.fillStyle = '#0ca678';
+        ctx.fillText('ΔG < 0 (Kendiliğinden ✓)', padL + 6, H - padB - 8);
+
+        out('dg').textContent = `${dG > 0 ? '+' : ''}${fmt(dG, 1)}`;
+        out('st').textContent = dG < -0.1 ? 'Kendiliğinden (İstemli ✓)' : dG > 0.1 ? 'İstemsiz (Dış Enerji Gerekir)' : 'Dengede (ΔG = 0)';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-gibbs')) customElements.define('ak-gibbs', AkGibbs);
+</script>
+
+<style>
+  ak-gibbs { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

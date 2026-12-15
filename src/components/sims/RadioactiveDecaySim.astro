@@ -1,0 +1,260 @@
+---
+// Radyoaktif Bozunma Simülasyonu: Alfa, Beta-, Beta+ ve Gama Işımaları
+---
+
+<ak-decay class="widget">
+  <div class="widget-header">☢️ Simülasyon: Radyoaktif Bozunma Türleri ve (Z, A, N/Z) Değişimi</div>
+  <div class="widget-body">
+    <canvas aria-label="Ana çekirdekten alfa, beta veya gama ışıması yayılımı ve ürün çekirdeğe dönüşüm animasyonu"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-parent="u238">²³⁸₉₂U (α)</button>
+        <button type="button" class="btn-secondary" data-parent="c14">¹⁴₆C (β⁻)</button>
+        <button type="button" class="btn-secondary" data-parent="f18">¹⁸₉F (β⁺)</button>
+        <button type="button" class="btn-secondary" data-parent="co60">⁶⁰₂₇Co* (γ)</button>
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-mode="alpha">α (⁴₂He)</button>
+        <button type="button" class="btn-secondary" data-mode="betam">β⁻ (⁰₋₁e)</button>
+        <button type="button" class="btn-secondary" data-mode="betap">β⁺ (⁰₊₁e)</button>
+        <button type="button" class="btn-secondary" data-mode="gamma">γ (Foton)</button>
+        <button type="button" class="btn-secondary" data-replay="1">↻ Tekrarla</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Ana Çekirdek: <b data-r="par">²³⁸₉₂U</b></span>
+      <span class="readout">Ürün Çekirdek: <b data-r="dau">²³⁴₉₀Th</b></span>
+      <span class="readout">N/Z Değişimi: <b data-r="nz">1,59 → 1,60</b></span>
+      <span class="readout">Kural: <b data-r="rule">ΔZ = −2, ΔA = −4</b></span>
+    </div>
+    <p class="sim-note">Her nükleer tepkimede <b>toplam kütle numarası (A)</b> ve <b>toplam atom numarası / yük (Z)</b> kesinlikle korunur. Farklı çekirdek ve bozunma türlerini deneyerek N/Z oranının nasıl değiştiğini izle!</p>
+  </div>
+</ak-decay>
+
+<script>
+  import { fitCanvas, fmt, themeColors } from '../../scripts/canvas';
+
+  type ParentKey = 'u238' | 'c14' | 'f18' | 'co60';
+  type ModeKey = 'alpha' | 'betam' | 'betap' | 'gamma';
+
+  const ELEMENTS: Record<number, string> = {
+    4: 'Be', 5: 'B', 6: 'C', 7: 'N', 8: 'O', 9: 'F', 10: 'Ne',
+    25: 'Mn', 26: 'Fe', 27: 'Co', 28: 'Ni', 90: 'Th', 91: 'Pa', 92: 'U', 93: 'Np',
+  };
+
+  const PARENTS: Record<ParentKey, { sym: string; Z: number; A: number; defaultMode: ModeKey; star?: boolean }> = {
+    u238: { sym: 'U', Z: 92, A: 238, defaultMode: 'alpha' },
+    c14: { sym: 'C', Z: 6, A: 14, defaultMode: 'betam' },
+    f18: { sym: 'F', Z: 9, A: 18, defaultMode: 'betap' },
+    co60: { sym: 'Co', Z: 27, A: 60, defaultMode: 'gamma', star: true },
+  };
+
+  const MODES: Record<ModeKey, { dZ: number; dA: number; label: string; particle: string; rule: string }> = {
+    alpha: { dZ: -2, dA: -4, label: 'Alfa (α) Bozunması', particle: '⁴₂He (α)', rule: 'ΔZ = −2, ΔA = −4' },
+    betam: { dZ: +1, dA: 0, label: 'Beta Eksi (β⁻) Bozunması', particle: '⁰₋₁e (β⁻) + ν̄', rule: 'ΔZ = +1, ΔA = 0 (n → p)' },
+    betap: { dZ: -1, dA: 0, label: 'Pozitron (β⁺) Bozunması', particle: '⁰₊₁e (β⁺) + ν', rule: 'ΔZ = −1, ΔA = 0 (p → n)' },
+    gamma: { dZ: 0, dA: 0, label: 'Gama (γ) Işıması', particle: '⁰₀γ (Foton)', rule: 'ΔZ = 0, ΔA = 0 (Enerji↓)' },
+  };
+
+  class AkDecay extends HTMLElement {
+    private rafId = 0;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const pBtns = this.querySelectorAll<HTMLButtonElement>('[data-parent]');
+      const mBtns = this.querySelectorAll<HTMLButtonElement>('[data-mode]');
+      const replayBtn = this.querySelector<HTMLButtonElement>('[data-replay]')!;
+
+      let parentKey: ParentKey = 'u238';
+      let modeKey: ModeKey = 'alpha';
+      let cv = fitCanvas(canvas, 0.44);
+      let prog = 0;
+
+      const setActiveButtons = () => {
+        pBtns.forEach((b) => b.classList.toggle('active', b.dataset.parent === parentKey));
+        mBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === modeKey));
+      };
+
+      const updateReadouts = () => {
+        const p = PARENTS[parentKey];
+        const m = MODES[modeKey];
+        const dZ = p.Z + m.dZ;
+        const dA = p.A + m.dA;
+        const dSym = ELEMENTS[dZ] || `X(${dZ})`;
+        const nz1 = (p.A - p.Z) / p.Z;
+        const nz2 = (dA - dZ) / dZ;
+
+        out('par').textContent = `${p.A}/${p.Z} ${p.sym}${p.star ? '*' : ''}`;
+        out('dau').textContent = `${dA}/${dZ} ${dSym}`;
+        out('nz').textContent = `${fmt(nz1, 2)} → ${fmt(nz2, 2)}`;
+        out('rule').textContent = m.rule;
+      };
+
+      pBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          parentKey = b.dataset.parent as ParentKey;
+          modeKey = PARENTS[parentKey].defaultMode;
+          prog = 0;
+          setActiveButtons();
+          updateReadouts();
+        });
+      });
+
+      mBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          modeKey = b.dataset.mode as ModeKey;
+          prog = 0;
+          setActiveButtons();
+          updateReadouts();
+        });
+      });
+
+      replayBtn.addEventListener('click', () => {
+        prog = 0;
+      });
+
+      const drawNucleus = (ctx: CanvasRenderingContext2D, cx: number, cy: number, radius: number, pCol: string, nCol: string, count: number) => {
+        for (let i = 0; i < count; i++) {
+          const ang = i * 2.39996;
+          const r = radius * Math.sqrt((i + 0.5) / count) * 0.85;
+          const x = cx + Math.cos(ang) * r;
+          const y = cy + Math.sin(ang) * r;
+          ctx.beginPath();
+          ctx.arc(x, y, 5.2, 0, Math.PI * 2);
+          ctx.fillStyle = i % 2 === 0 ? pCol : nCol;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      };
+
+      const drawFrame = () => {
+        prog = Math.min(1, prog + 0.012);
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const p = PARENTS[parentKey];
+        const m = MODES[modeKey];
+        const dZ = p.Z + m.dZ;
+        const dA = p.A + m.dA;
+        const dSym = ELEMENTS[dZ] || `X`;
+
+        // Üst başlık: nükleer denklem
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          `${p.A}/${p.Z} ${p.sym}${p.star ? '*' : ''}  →  ${dA}/${dZ} ${dSym}  +  ${m.particle}`,
+          W / 2,
+          26,
+        );
+
+        // Sol: Çekirdek (hafif geri tepme ile)
+        const nucX = W * 0.30 - prog * 14;
+        const nucY = H * 0.56;
+        const nucR = p.A > 100 ? 36 : p.A > 30 ? 29 : 22;
+        const nDots = p.A > 100 ? 28 : p.A > 30 ? 18 : 12;
+
+        // Enerji parlaması
+        if (prog < 0.25) {
+          ctx.beginPath();
+          ctx.arc(nucX, nucY, nucR + 12 + prog * 40, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.22)';
+          ctx.fill();
+        }
+
+        drawNucleus(ctx, nucX, nucY, nucR, c.danger, c.muted, nDots);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 13px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(prog > 0.15 ? `${dA}/${dZ} ${dSym}` : `${p.A}/${p.Z} ${p.sym}`, nucX, nucY + nucR + 22);
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui';
+        ctx.fillText(`p⁺: ${prog > 0.15 ? dZ : p.Z}  |  n⁰: ${prog > 0.15 ? dA - dZ : p.A - p.Z}`, nucX, nucY + nucR + 38);
+
+        // Sağ: Yayılan parçacık veya gama dalgası
+        const emitX = W * 0.36 + prog * (W * 0.48);
+        const emitY = nucY;
+
+        // Hareket izi
+        ctx.save();
+        ctx.strokeStyle = c.border;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(W * 0.36, emitY);
+        ctx.lineTo(emitX, emitY);
+        ctx.stroke();
+        ctx.restore();
+
+        if (modeKey === 'alpha') {
+          drawNucleus(ctx, emitX, emitY, 13, c.danger, c.muted, 4);
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 12px system-ui';
+          ctx.fillText('α (2p⁺ + 2n⁰)', emitX, emitY + 28);
+        } else if (modeKey === 'betam') {
+          ctx.beginPath();
+          ctx.arc(emitX, emitY, 8, 0, Math.PI * 2);
+          ctx.fillStyle = c.primary;
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 10px system-ui';
+          ctx.fillText('e⁻', emitX, emitY + 3.5);
+          ctx.fillStyle = c.primary;
+          ctx.font = 'bold 12px system-ui';
+          ctx.fillText('β⁻ (Elektron)', emitX, emitY + 26);
+        } else if (modeKey === 'betap') {
+          ctx.beginPath();
+          ctx.arc(emitX, emitY, 8, 0, Math.PI * 2);
+          ctx.fillStyle = c.accent;
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 10px system-ui';
+          ctx.fillText('e⁺', emitX, emitY + 3.5);
+          ctx.fillStyle = c.accent;
+          ctx.font = 'bold 12px system-ui';
+          ctx.fillText('β⁺ (Pozitron)', emitX, emitY + 26);
+        } else {
+          // Gama dalgası
+          ctx.strokeStyle = '#eab308';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          const waveLen = Math.max(20, prog * W * 0.45);
+          for (let x = 0; x <= waveLen; x += 2) {
+            const wx = W * 0.36 + x;
+            const wy = emitY + Math.sin(x * 0.25) * 11;
+            if (x === 0) ctx.moveTo(wx, wy);
+            else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+          ctx.fillStyle = '#ca8a04';
+          ctx.font = 'bold 12px system-ui';
+          ctx.fillText('γ Fotonu (Yüksek Enerji)', W * 0.36 + waveLen * 0.5, emitY + 28);
+        }
+
+        this.rafId = requestAnimationFrame(drawFrame);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); }).observe(canvas);
+      window.addEventListener('af-theme-change', updateReadouts);
+      setActiveButtons();
+      updateReadouts();
+      this.rafId = requestAnimationFrame(drawFrame);
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.rafId);
+    }
+  }
+  if (!customElements.get('ak-decay')) customElements.define('ak-decay', AkDecay);
+</script>
+
+<style>
+  ak-decay { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

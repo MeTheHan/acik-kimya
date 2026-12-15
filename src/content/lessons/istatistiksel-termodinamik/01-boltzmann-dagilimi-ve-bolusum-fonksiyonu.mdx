@@ -1,0 +1,168 @@
+---
+title: "Boltzmann Dağılımı ve Bölüşüm Fonksiyonu"
+description: Moleküllerin kuantize enerji düzeylerine termal dağılımı, Boltzmann faktörü, bölüşüm fonksiyonu q, öteleme-dönme-titreşim modları ve düşük/yüksek sıcaklık limitleri.
+unit: istatistiksel-termodinamik
+order: 1
+duration: 18
+level: İleri
+objectives:
+  - Boltzmann faktörü ($e^{-\Delta E / k_B T}$) ile iki enerji düzeyi arasındaki molekül nüfus oranını hesaplamak
+  - Bölüşüm fonksiyonunu ($q = \sum e^{-\varepsilon_i / k_B T}$) termal olarak erişilebilir enerji düzeyi sayısı şeklinde yorumlamak
+  - Öteleme, dönme, titreşim ve elektronik modların enerji aralıklarını ve sıcaklık limitlerini karşılaştırmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import BoltzmannDistSim from '../../../components/sims/BoltzmannDistSim.astro';
+
+## Katlı bir otoparkta arabalar neden alt katlara yığılır?
+
+Çok katlı bir otoparka girdiğini hayal et. Zemin kata park etmek bedava ama her üst kata çıkmak için fazladan yakıt harcaman gerekiyor. Yakıt bütçesi çok kısıtlıysa (düşük sıcaklık!), neredeyse tüm arabalar zemin katta toplanır; üst katlar boş kalır. Herkese bolca yakıt dağıtılırsa (yüksek sıcaklık!), arabalar üst katlara da tırmanır ve tüm katlara yayılır.
+
+Bir gaz örneğindeki $10^{23}$ molekül de tam olarak böyle davranır! Kuantum mekaniğine göre moleküller enerjiyi sürekli değil, yalnızca belirli **kuantize basamaklarda** ($\varepsilon_0, \varepsilon_1, \varepsilon_2, \dots$) depolayabilir. İstatistiksel termodinamik ise belirli bir $T$ sıcaklığında her basamakta kaç molekül bulunacağını **Boltzmann dağılımı** ile hesaplar.
+
+### Boltzmann Faktörü ve Bölüşüm Fonksiyonu ($q$)
+
+Isıl dengede enerjisi $\varepsilon_i$ olan bir düzeydeki molekül sayısının ($N_i$), temel düzeydekine ($N_0$, $\varepsilon_0 = 0$) oranı üstel olarak azalır:
+
+$$
+\frac{N_i}{N_0} = e^{-\varepsilon_i / k_B T} = e^{-E_i / RT}
+$$
+
+Burada $k_B = 1{,}381 \times 10^{-23}\ \text{J/K}$ **Boltzmann sabiti**, $R = N_A k_B = 8{,}314\ \text{J/(mol}\cdot\text{K)}$ ise **gaz sabitidir**. Paydadaki $k_B T$ (molar ölçekte $RT$), moleküllerin **termal enerji bütçesini** temsil eder ($298\ \text{K}$'de $RT \approx 2{,}48\ \text{kJ/mol}$).
+
+Bir molekülün $i$. düzeyde bulunma olasılığı ($p_i = N_i / N$), tüm düzeylerin Boltzmann ağırlıklarının toplamı olan **bölüşüm fonksiyonu ($q$)** ile bulunur:
+
+$$
+q = \sum_i g_i\, e^{-\varepsilon_i / k_B T} \qquad \text{ve} \qquad p_i = \frac{g_i\, e^{-\varepsilon_i / k_B T}}{q}
+$$
+
+Burada $g_i$ aynı enerjideki durum sayısını veren **dejenerelik katsayısıdır**. **$q$, o sıcaklıkta termal olarak erişilebilir etkili enerji düzeyi sayısını ölçer!** $T \to 0\ \text{K}$ limitinde sistem temel düzeyde donar ($q \to g_0$); $T \to \infty$ limitinde ise $q$ toplam düzey sayısına yaklaşır.
+
+### Moleküler Hareket Modları ve Enerji Ölçekleri
+
+Bir molekül enerjisini dört farklı modda saklar; bu modların enerji aralıkları ($\Delta E$) mertebelerce farklı olduğu için oda sıcaklığında ($RT \approx 2{,}5\ \text{kJ/mol}$) $q$ değerleri bambaşka çıkar:
+
+| Hareket Modu | Tipik $\Delta E$ | $300\ \text{K}$'de Tipik $q$ | Davranış Özeti |
+| :--- | :---: | :---: | :--- |
+| **Öteleme** | $\sim 10^{-18}\ \text{kJ/mol}$ | $\sim 10^{30}$ | Basamaklar çok sık; klasik (sürekli) davranır. |
+| **Dönme** | $0{,}01 - 0{,}5\ \text{kJ/mol}$ | $10 - 10^3$ | Onlarca dönme düzeyi aktif olarak dolar. |
+| **Titreşim** | $5 - 40\ \text{kJ/mol}$ | $1{,}00 - 1{,}1$ | Çoğu bağ temel düzeyde ($v=0$) donuktur! |
+| **Elektronik** | $200 - 1000\ \text{kJ/mol}$ | $1{,}00$ | Aşırı sıcaklık veya foton olmadan temel düzeydedir. |
+
+<Callout type="formul" title="Boltzmann Dağılımı, Bölüşüm Fonksiyonu ve Ortalama Enerji">
+$$
+\frac{N_i}{N_0} = \frac{g_i}{g_0}\, e^{-\Delta E / RT} \qquad\qquad q = \sum_{i} g_i\, e^{-E_i / RT}
+$$
+$$
+p_i = \frac{g_i\, e^{-E_i / RT}}{q} \qquad\qquad \langle E \rangle = \sum_{i} p_i E_i
+$$
+**Birim kontrolü:** $\Delta E$ tek molekül için $\text{J}$ ise $k_B T$, molar ($\text{J/mol}$ veya $\text{kJ/mol}$) ise $RT$ kullan. Üstteki oran her zaman birimsiz olmalıdır!
+</Callout>
+
+<Callout type="dikkat" title="Sınavlarda en sık yapılan 2 hata: Birim karmaşası ve dejenerelik!">
+Birincisi, $\Delta E$'yi $\text{kJ/mol}$ bırakıp $R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$ ile bölmek üssü $1000$ kat hatalı çıkarır; birimleri mutlaka eşitle! İkincisi, üst düzeyin dejenereliği $g_1 > g_0$ ise yüksek sıcaklıkta $N_1/N_0$ oranı $1$'i aşabilir ve $g_1/g_0$'a yaklaşır.
+</Callout>
+
+## Simülasyonla keşfet: Sıcaklık ve basamak aralığı $q$'yu nasıl değiştirir?
+
+Aşağıdaki 5 düzeyli kuantum sisteminde 3 adımlı deneyi uygula:
+
+1. **Düşük sıcaklık limitini gör:** **❄️ Soğuk (100 K)** butonuna tıkla ($\Delta E = 2{,}0\ \text{kJ/mol}$). Moleküllerin neredeyse tamamının $n = 0$ düzeyinde toplandığını ($p_0 > \%90$) ve $q$'nun $1$'e yaklaştığını gör.
+2. **Sıcaklığı yükselt:** **🌡️ Oda (300 K)** ve **🔥 Sıcak (1500 K)** butonlarına bas. $RT$ büyüdükçe üst basamakların dolduğunu, $\langle E \rangle$ çizgisinin yükseldiğini ve $q$'nun $3$'ü geçtiğini incele.
+3. **Basamak aralığını daralt:** $300\ \text{K}$'de $\Delta E$'yi $5{,}0$'dan $0{,}5\ \text{kJ/mol}$'e indir; sıcaklık sabitken $\Delta E / RT$ küçüldüğü için dağılımın nasıl yayıldığını fark et.
+
+<BoltzmannDistSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Dağılımı tek başına $T$ veya $\Delta E$ değil, boyutsuz **$\Delta E / RT$ oranı** belirler! $\Delta E \gg RT$ iken sistem donar ($q \approx 1$, titreşim gibi); $\Delta E \ll RT$ iken tüm düzeyler dolar (öteleme ve dönme gibi).
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Bölüşüm fonksiyonundan termodinamiğe geçiş">
+Bağımsız $N$ moleküllü ideal gazda toplam bölüşüm fonksiyonu $Q = q^N / N!$'dir. Buradan Helmholtz enerjisi $A = -k_B T \ln Q$, iç enerji $U = k_B T^2 (\partial \ln Q / \partial T)_V$ ve ısı sığası $C_V = (\partial U / \partial T)_V$ türetilir. Oda sıcaklığında $\text{N}_2$'nin $C_{V,m}$ değerinin $7R/2$ yerine $5R/2$ çıkması, titreşim modunun ($q_{\text{vib}} \approx 1$) donuk kalmasındandır!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): İki enerji düzeyi arasındaki nüfus oranı">
+Dejenere olmayan ($g_0 = g_1 = 1$) iki enerji düzeyi arasındaki fark $\Delta E = 2{,}48\ \text{kJ/mol}$'dür. $298\ \text{K}$ sıcaklığında üst düzeydeki molekül sayısının temel düzeydekine oranı ($N_1 / N_0$) kaçtır? ($R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$, $e^{-1} \approx 0{,}368$)
+
+<Fragment slot="cozum">
+**1. Adım — Birimleri eşitle:**
+$$
+\Delta E = 2{,}48\ \text{kJ/mol} = 2480\ \text{J/mol}
+$$
+Termal enerji bütçesini hesaplayalım:
+$$
+RT = 8{,}314 \times 298 \approx 2478\ \text{J/mol}
+$$
+
+**2. Adım — Boyutsuz üssü bul:**
+$$
+\frac{\Delta E}{RT} = \frac{2480}{2478} \approx 1{,}00
+$$
+
+**3. Adım — Boltzmann oranını hesapla:**
+$$
+\frac{N_1}{N_0} = e^{-\Delta E / RT} = e^{-1{,}00} \approx 0{,}368
+$$
+
+**Yorum:** Enerji aralığı tam olarak $RT$'ye eşit olduğunda, üst düzeyde temel düzeyin yaklaşık $\%36{,}8$'i kadar molekül bulunur. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Dejenere üst düzeyde bölüşüm fonksiyonu ve kesir">
+Bir molekülün temel düzeyi tekil ($E_0 = 0$, $g_0 = 1$), birinci uyarılmış düzeyi ise **üçlü dejenere** ($E_1 = 4{,}96\ \text{kJ/mol}$, $g_1 = 3$) olsun. $T = 298\ \text{K}$ ($RT \approx 2{,}48\ \text{kJ/mol}$) sıcaklığında bu iki düzeyli sistemin bölüşüm fonksiyonu $q$ ve uyarılmış düzeydeki moleküllerin yüzdesi ($p_1$) nedir? ($e^{-2} \approx 0{,}135$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Birçok öğrenci $g_1 = 3$ dejenerelik çarpanını unutarak $q = 1 + e^{-2}$ yazar. Oysa aynı enerjide $3$ ayrı kuantum durumu olduğu için üst düzeyin ağırlığı $3$ kat fazladır!
+
+**1. Adım — Üssü ve Boltzmann faktörünü hesapla:**
+$$
+\frac{E_1}{RT} = \frac{4{,}96}{2{,}48} = 2{,}00 \implies e^{-E_1 / RT} = e^{-2} \approx 0{,}135
+$$
+
+**2. Adım — Bölüşüm fonksiyonunu ($q$) bul:**
+$$
+q = g_0 e^{0} + g_1 e^{-2} = 1 + 3 \times 0{,}135 = 1 + 0{,}405 = 1{,}405
+$$
+
+**3. Adım — Uyarılmış düzeydeki payı ($p_1$) hesapla:**
+$$
+p_1 = \frac{g_1 e^{-2}}{q} = \frac{0{,}405}{1{,}405} \approx 0{,}288 \quad (\%28{,}8)
+$$
+
+**Kontrol:** $p_0 = 1 / 1{,}405 \approx 0{,}712$ ve $p_0 + p_1 = 0{,}712 + 0{,}288 = 1{,}000$. Dejenerelik olmasaydı $p_1$ yalnızca $\%11{,}9$ çıkacaktı! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Oda sıcaklığında (300 K) bir iki atomlu gazın (ör. $\text{N}_2$) moleküler bölüşüm fonksiyonları karşılaştırıldığında, hangi hareket modunun bölüşüm fonksiyonu $1$'e en yakındır (yani neredeyse tamamen temel düzeyde donuktur)?"
+  options={["Öteleme (translasyon)", "Dönme (rotasyon)", "Titreşim (vibrasyon)", "Hepsinin bölüşüm fonksiyonu aynıdır"]}
+  answer={2}
+  explanation="Titreşim düzeyleri arasındaki enerji farkı $\Delta E_{\text{vib}}$ ($5-40\ \text{kJ/mol}$) oda sıcaklığındaki termal enerjiden ($RT \approx 2{,}5\ \text{kJ/mol}$) çok büyüktür; bu yüzden $e^{-\Delta E/RT} \approx 0$ ve $q_{\text{vib}} \approx 1$ olur."
+/>
+
+<NumericQuestion
+  question="Dejenere olmayan iki düzeyli bir sistemde $E_0 = 0$ ve $E_1 = RT \ln 4$ olduğuna göre, bu sıcaklıktaki bölüşüm fonksiyonu $q$ kaçtır?"
+  answer={1.25}
+  tolerance={0.02}
+  unit=""
+  hint="$e^{-\ln 4} = 1/4 = 0{,}25$ eşitliğini kullan ve $q = 1 + e^{-E_1/RT}$ toplamını hesapla."
+  explanation="$q = 1 + e^{-\ln 4} = 1 + 0{,}25 = 1{,}25$."
+/>
+
+<NumericQuestion
+  question="Temel düzeyi tekil ($g_0 = 1$) ve uyarılmış düzeyi tekil ($g_1 = 1$) olan bir sistemde $E_1 - E_0 = 5{,}00\ \text{kJ/mol}$'dür. $T = 601\ \text{K}$ ($RT \approx 5{,}00\ \text{kJ/mol}$) sıcaklığında $N_1 / N_0$ oranı kaçtır?"
+  answer={0.37}
+  tolerance={0.02}
+  unit=""
+  hint="$\Delta E / RT = 5{,}00 / 5{,}00 = 1$ olduğundan $N_1/N_0 = e^{-1}$."
+  explanation="$N_1 / N_0 = e^{-5{,}00 / 5{,}00} = e^{-1} \approx 0{,}368 \approx 0{,}37$."
+/>
+
+## Özet
+
+- **Boltzmann dağılımı**, ısıl dengedeki moleküllerin kuantize enerji düzeylerine $e^{-E_i / RT}$ ağırlığıyla yayıldığını ve belirleyici niceliğin $\Delta E / RT$ oranı olduğunu gösterir.
+- **Bölüşüm fonksiyonu ($q = \sum g_i e^{-E_i / RT}$)**, o sıcaklıkta moleküller için termal olarak erişilebilir etkili durum sayısını ölçer; $T \to 0$ iken $q \to g_0$ olur.
+- Oda sıcaklığında **öteleme** ve **dönme** modları çok sayıda düzeyi doldururken, **titreşim** ve **elektronik** modlar büyük $\Delta E$ nedeniyle çoğunlukla temel düzeyde donuktur.

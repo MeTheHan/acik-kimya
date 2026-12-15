@@ -1,0 +1,156 @@
+---
+title: "Asit-Baz Titrasyonları ve Titrasyon Eğrileri"
+description: Bilinmeyen derişimi titrasyonla bulmak, eşdeğerlik noktası, S-biçimli titrasyon eğrisinin bölgeleri ve doğru indikatör seçimi.
+unit: asit-baz-ph
+order: 3
+duration: 16
+level: Orta
+objectives:
+  - Asit-baz titrasyonlarında $M_a V_a z_a = M_b V_b z_b$ bağıntısıyla eşdeğerlik noktasını hesaplamak
+  - Titrasyon eğrisinin başlangıç, eşdeğerlik öncesi, dikey sıçrama ve baz fazlası bölgelerini yorumlamak
+  - Kuvvetli ve zayıf sistemlerde eşdeğerlik noktası pH'ını belirleyip uygun indikatör seçmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import TitrationSim from '../../../components/sims/TitrationSim.astro';
+
+## Etiketi silinmiş bir asit şişesinin derişimini nasıl bulursun?
+
+Laboratuvarda üzerinde sadece "$\text{HCl}$" yazan ama molaritesi silinmiş bir şişe bulduğunu düşün. İçindeki asit moleküllerini tek tek sayamayız; peki derişimini nasıl öğreneceğiz? Tıpkı kütlesi bilinmeyen bir çuvalı eski bir terazinin kefesine koyup diğer kefeye bilinen $1\ \text{kg}$'lık ağırlıkları teker teker ekleyerek tam denge anını yakalamak gibi, kimyada da **titrasyon** yöntemini kullanırız.
+
+Titrasyonda derişimi bilinmeyen asit çözeltisini (**analit**) bir erlene koyar, üzerine derişimi kesin olarak bilinen bir baz çözeltisini (**titrant**) dereceli bir büretten damla damla ekleriz. Eklenen $\text{OH}^-$ iyonlarının mol sayısı, başlangıçtaki $\text{H}^+$ iyonlarının mol sayısına tam olarak eşitlendiği o kritik ana **eşdeğerlik noktası** denir. Bu anı gözle görebilmek için kaba birkaç damla **indikatör** (örneğin fenolftalein) damlatılır; çözeltinin kalıcı renk değiştirdiği ana ise **dönüm noktası** adı verilir.
+
+### Üç Temel Titrasyon Türü ve İndikatör Seçimi
+
+Her titrasyonun eşdeğerlik noktası $\text{pH} = 7$ değildir! Eşdeğerlik anında kapta yalnızca **tuz ve su** kalır; bu tuzun iyonları suyla tepkimeye girerse (hidroliz), eşdeğerlik pH'ı $7$'den kayar:
+
+| Titrasyon Türü | Eşdeğerlik Noktasındaki Tuz | Eşdeğerlik pH'ı ($25\ ^\circ\text{C}$) | Eğri Özelliği | Uygun İndikatör |
+| :--- | :--- | :---: | :--- | :--- |
+| **Kuvvetli Asit + Kuvvetli Baz** ($\text{HCl} + \text{NaOH}$) | Nötr tuz ($\text{NaCl}$) | **$\text{pH} = 7{,}0$** | Çok dik, geniş sıçrama ($\text{pH}\ 3 \to 11$) | Fenolftalein veya Bromtimol mavisi |
+| **Zayıf Asit + Kuvvetli Baz** ($\text{CH}_3\text{COOH} + \text{NaOH}$) | Bazik tuz ($\text{CH}_3\text{COONa}$) | **$\text{pH} > 7$** (ör. $8{,}7$) | Yarı-eşdeğerlikte tampon bölgesi ($\text{pH} = \text{p}K_a$) | Fenolftalein ($8{,}2$–$10{,}0$) |
+| **Kuvvetli Asit + Zayıf Baz** ($\text{HCl} + \text{NH}_3$) | Asidik tuz ($\text{NH}_4\text{Cl}$) | **$\text{pH} < 7$** (ör. $5{,}3$) | Kısa sıçrama, asidik bölgede | Metil kırmızısı ($4{,}4$–$6{,}2$) |
+
+<Callout type="formul" title="Titrasyon ve Eşdeğerlik Noktası Bağıntıları">
+**Eşdeğerlik noktasında ($n_{\text{H}^+} = n_{\text{OH}^-}$):**
+$$
+M_a \cdot V_a \cdot z_a = M_b \cdot V_b \cdot z_b
+$$
+**Eşdeğerlikten önce veya sonra (artan iyon derişimi):**
+- Asit artarsa: $[\text{H}^+] = \dfrac{n_{\text{H}^+} - n_{\text{OH}^-}}{V_{\text{toplam}}}$
+- Baz artarsa: $[\text{OH}^-] = \dfrac{n_{\text{OH}^-} - n_{\text{H}^+}}{V_{\text{toplam}}}$
+
+*(Hacmi $\text{mL}$ alırsan $M \cdot V$ çarpımı doğrudan **mmol** verir; $\text{mmol}/\text{mL} = \text{M}$ olduğu için birim çevirmeye gerek kalmaz!)*
+</Callout>
+
+<Callout type="dikkat" title="Eşdeğerlik noktası her zaman pH = 7 değildir!">
+En büyük kavram yanılgısı, "nötralleşme tamamlandıysa $\text{pH}$ kesinlikle $7$'dir" düşüncesidir. Bu yalnızca **kuvvetli asit + kuvvetli baz** titrasyonunda doğrudur. Zayıf bir asit ($\text{CH}_3\text{COOH}$) kuvvetli bir bazla ($\text{NaOH}$) tamamen nötralleştiğinde kapta $\text{CH}_3\text{COO}^-$ iyonları kalır; bu iyonlar sudan proton çekerek $\text{OH}^-$ üretir ve eşdeğerlik noktasını bazik ($\text{pH} > 7$) yapar!
+</Callout>
+
+## Simülasyonla keşfet: S-biçimli titrasyon eğrisi
+
+Aşağıdaki simülasyon $50\ \text{mL}$ $0{,}1\ \text{M}\ \text{HCl}$ çözeltisinin üzerine $0{,}1\ \text{M}\ \text{NaOH}$ damlatılmasını canlı olarak çiziyor. Sürgüyü 3 adımda incele:
+
+1. **Asit fazlası bölgesini gözlemle:** Başlangıç konumunda ($25\ \text{mL}$ baz) $\text{pH} = 1{,}48$'dir. Sürgüyü $0\ \text{mL}$'den $45\ \text{mL}$'ye kadar yavaşça sürükle; $45\ \text{mL}$ baz eklemene rağmen pH'ın hâlâ $2{,}3$ civarında çok yavaş yükseldiğini gör.
+2. **Dikey sıçramayı yakala:** Şimdi sürgüyü $49 \to 50 \to 51\ \text{mL}$ adımlarıyla tek tek ilerlet! $49\ \text{mL}$'de hâlâ asidik olan çözeltinin tam **$50\ \text{mL}$'de $\text{pH} = 7{,}00$** eşdeğerlik noktasına çıktığını ve yalnızca $1\ \text{mL}$ daha eklendiğinde ($51\ \text{mL}$) aniden bazik bölgeye sıçradığını izle.
+3. **Baz fazlası bölgesini gör:** Sürgüyü $100\ \text{mL}$'ye çek; aşırı baz eklendikçe eğrinin tekrar yataylaştığını ve pH'ın $12{,}5$ civarına yakınsadığını fark et.
+
+<TitrationSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Titrasyon eğrisi düz bir çizgi değil, keskin bir **"S" harfi** çizer! Eşdeğerlik noktasına yaklaşırken kalan $\text{H}^+$ iyonları o kadar azalır ki tek bir damla $\text{NaOH}$ derişimi milyonlarca kat değiştirebilir. Bu dikey sıçrama aralığına düşen herhangi bir indikatör, tam eşdeğerlik anında keskin bir renk değişimi verir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Yarı-eşdeğerlik noktası ve poliprotik eğriler">
+Zayıf bir asidin kuvvetli bazla titrasyonunda, eşdeğerlik hacminin **tam yarısına** ($V_b = V_{\text{eşd}}/2$) ulaşıldığında asidin yarısı eşlenik bazına dönüşmüştür ($[\text{A}^-] = [\text{HA}]$). Henderson–Hasselbalch eşitliğine göre bu özel noktada doğrudan **$\text{pH} = \text{p}K_a$** okunur — laboratuvarda bilinmeyen zayıf asitlerin $\text{p}K_a$'sı bu grafik yöntemiyle ölçülür! $\text{H}_3\text{PO}_4$ gibi poliprotik asitlerde ise her proton için ayrı bir S-basamağı oluşur.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Bilinmeyen asit derişimini bulmak">
+$25\ \text{mL}$ derişimi bilinmeyen $\text{HCl}$ çözeltisi, $0{,}2\ \text{M}\ \text{NaOH}$ çözeltisi ile titre ediliyor. Eşdeğerlik noktasına $40\ \text{mL}$ baz harcandığında ulaşıldığına göre $\text{HCl}$ çözeltisinin başlangıç molaritesi kaç $\text{M}$'dir?
+
+<Fragment slot="cozum">
+**1. Adım — Tesir değerliklerini ve verilenleri yaz:**
+$\text{HCl}$ için $z_a = 1$, $V_a = 25\ \text{mL}$.
+$\text{NaOH}$ için $z_b = 1$, $M_b = 0{,}2\ \text{M}$, $V_b = 40\ \text{mL}$.
+
+**2. Adım — Eşdeğerlik bağıntısını kur:**
+$$
+M_a \cdot V_a \cdot z_a = M_b \cdot V_b \cdot z_b
+$$
+$$
+M_a \cdot 25 \cdot 1 = 0{,}2 \cdot 40 \cdot 1 \implies 25\,M_a = 8
+$$
+
+**3. Adım — $M_a$'yı hesapla:**
+$$
+M_a = \frac{8}{25} = 0{,}32\ \text{M}
+$$
+
+**Kontrol:** $25\ \text{mL}$ asidi nötralleştirmek için daha büyük hacimde ($40\ \text{mL}$) $0{,}2\ \text{M}$ baz gerekti; demek ki asit bazdan daha derişik olmalı ($0{,}32 > 0{,}20$). ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İki değerli asit ve kısmi nötralleşme">
+$40\ \text{mL}$ $0{,}1\ \text{M}\ \text{H}_2\text{SO}_4$ çözeltisine $60\ \text{mL}$ $0{,}1\ \text{M}\ \text{NaOH}$ çözeltisi ekleniyor. Oluşan karışımın $25\ ^\circ\text{C}$'taki $\text{pH}$ değeri kaçtır? ($\text{H}_2\text{SO}_4$ tam iyonlaşır; $\log 2 \approx 0{,}30$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Hacimce baz daha fazla ($60\ \text{mL} > 40\ \text{mL}$) göründüğü için ortamın bazik olacağını sanabilirsin! Oysa $\text{H}_2\text{SO}_4$'ün tesir değerliği **$z_a = 2$**'dir; ayrıca kalan iyonu **toplam hacme ($100\ \text{mL}$)** bölmeyi unutmamalısın.
+
+**1. Adım — $\text{H}^+$ ve $\text{OH}^-$ milimol sayılarını bul:**
+- $n_{\text{H}^+} = M_a \cdot V_a \cdot z_a = 0{,}1 \times 40 \times 2 = 8\ \text{mmol}$
+- $n_{\text{OH}^-} = M_b \cdot V_b \cdot z_b = 0{,}1 \times 60 \times 1 = 6\ \text{mmol}$
+
+**2. Adım — Artan iyonu ve yeni derişimini hesapla:**
+$n_{\text{H}^+} > n_{\text{OH}^-}$ olduğundan ortam **asidiktir**:
+- Artan $\text{H}^+$: $8 - 6 = 2\ \text{mmol}$
+- Toplam hacim: $V_{\text{toplam}} = 40 + 60 = 100\ \text{mL}$
+$$
+[\text{H}^+] = \frac{2\ \text{mmol}}{100\ \text{mL}} = 0{,}02\ \text{M} = 2 \times 10^{-2}\ \text{M}
+$$
+
+**3. Adım — pH değerini bul:**
+$$
+\text{pH} = -\log(2 \times 10^{-2}) = 2 - \log 2 = 2 - 0{,}30 = 1{,}70
+$$
+
+**Kontrol:** Başlangıçta $[\text{H}^+] = 0{,}2\ \text{M}$ ($\text{pH} = 0{,}70$) idi; kısmi nötralleşme ve seyrelme ile $[\text{H}^+]$ onda birine ($0{,}02\ \text{M}$) indi ve pH tam $1$ birim artarak $1{,}70$ oldu! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Zayıf bir asit olan $\text{CH}_3\text{COOH}$ çözeltisi kuvvetli bir baz olan $\text{NaOH}$ ile titre edildiğinde eşdeğerlik noktasındaki çözelti hakkında hangisi doğrudur?"
+  options={[
+    "pH = 7 olur, çünkü asit ve baz tamamen tükenmiştir.",
+    "pH > 7 olur, çünkü oluşan asetat (CH₃COO⁻) iyonları suyla hidroliz olarak OH⁻ üretir.",
+    "pH < 7 olur, çünkü zayıf asitler her zaman asidik tuz oluşturur.",
+    "İndikatör olarak yalnızca metil oranj (pH 3,1–4,4) kullanılabilir."
+  ]}
+  answer={1}
+  explanation="Eşdeğerlik noktasında kapta $\text{CH}_3\text{COONa}$ tuzu vardır. Zayıf asidin eşlenik bazı olan $\text{CH}_3\text{COO}^-$ hidroliz olur ($\text{CH}_3\text{COO}^- + \text{H}_2\text{O} \rightleftharpoons \text{CH}_3\text{COOH} + \text{OH}^-$), dolayısıyla ortam bazik ($\text{pH} > 7$) olur."
+/>
+
+<NumericQuestion
+  question="$50\ \text{mL}$ $0{,}1\ \text{M}\ \text{H}_2\text{SO}_4$ çözeltisini tam nötralleştirmek için $0{,}2\ \text{M}\ \text{NaOH}$ çözeltisinden kaç mL gerekir?"
+  answer={50}
+  tolerance={0.5}
+  unit="mL"
+  hint="$M_a V_a z_a = M_b V_b z_b \implies 0{,}1 \times 50 \times 2 = 0{,}2 \times V_b \times 1$."
+  explanation="$n_{\text{H}^+} = 0{,}1 \times 50 \times 2 = 10\ \text{mmol}$. Bunun için $V_b = 10 / 0{,}2 = 50\ \text{mL}$ gerekir."
+/>
+
+<NumericQuestion
+  question="$50\ \text{mL}$ $0{,}1\ \text{M}\ \text{HCl}$ çözeltisine $50\ \text{mL}$ $0{,}12\ \text{M}\ \text{NaOH}$ eklendiğinde son çözeltinin $25\ ^\circ\text{C}$'taki pH değeri kaç olur?"
+  answer={12}
+  tolerance={0.05}
+  unit="pH"
+  hint="Artan $\text{OH}^- = 6 - 5 = 1\ \text{mmol}$, $V_{\text{toplam}} = 100\ \text{mL} \implies [\text{OH}^-] = 10^{-2}\ \text{M}$."
+  explanation="$n_{\text{H}^+} = 5\ \text{mmol}$, $n_{\text{OH}^-} = 6\ \text{mmol}$. Artan $1\ \text{mmol}\ \text{OH}^-$, $100\ \text{mL}$ toplam hacimde $0{,}01\ \text{M}$ yapar: $\text{pOH} = 2 \implies \text{pH} = 12$."
+/>
+
+## Özet
+
+- **Titrasyon**, derişimi bilinen bir çözelti yardımıyla bilinmeyen bir asit veya bazın derişimini belirleme yöntemidir; eşdeğerlik noktasında $M_a V_a z_a = M_b V_b z_b$ sağlanır.
+- **Titrasyon eğrisi** eşdeğerlik noktası etrafında dikey bir sıçrama (S-eğrisi) yapar; seçilen indikatörün renk değişim aralığı bu dik bölgeye düşmelidir.
+- **Eşdeğerlik pH'ı**, oluşan tuzun cinsine bağlıdır: kuvvetli + kuvvetli sistemde $7$, zayıf asit + kuvvetli bazda $>7$, kuvvetli asit + zayıf bazda $<7$ olur.

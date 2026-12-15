@@ -1,0 +1,73 @@
+---
+// Tampon Çözelti (Henderson–Hasselbalch): Asit/Baz Eklenince pH'ın Direnmesi
+---
+
+<ak-buffer class="widget">
+  <div class="widget-header">🛡️ Simülasyon: Tampon Çözelti vs. Saf Su (Henderson–Hasselbalch)</div>
+  <div class="widget-body">
+    <canvas aria-label="Asit veya baz eklendiğinde saf su ile tampon çözeltinin pH değişimi karşılaştırması"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Eklenen Kuvvetli Asit (−) / Baz (+) <output data-for="add" data-unit="mmol"></output></label>
+        <input type="range" name="add" min="-40" max="40" step="5" value="0" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Tampon pH (pK_a = 4,76): <b data-r="bph">4,76</b></span>
+      <span class="readout">Saf Su pH (başlangıç 7,0): <b data-r="wph">7,00</b></span>
+    </div>
+    <p class="sim-note">Sürgüyü sola veya sağa kaydır: <b>saf suyun pH'ı anında 2'ye veya 12'ye fırlar</b>, oysa eşlenik asit–baz çifti içeren <b>tampon çözelti</b> eklenen H⁺/OH⁻ iyonlarını yakalayıp pH'ı neredeyse sabit tutar! (İnsan kanı bu sayede 7,4'te kalır!)</p>
+  </div>
+</ak-buffer>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkBuffer extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const addIn = bindRange(this, 'add', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.42);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const delta = addIn(); // -40..+40 mmol in 1 L with 100 mmol HA + 100 mmol A-
+        const ha = 100 - delta;
+        const aMinus = 100 + delta;
+        const bufPh = 4.76 + Math.log10(aMinus / ha);
+        const watPh = delta === 0 ? 7.0 : delta < 0 ? Math.max(1.2, -Math.log10(-delta / 1000)) : Math.min(12.8, 14 + Math.log10(delta / 1000));
+
+        const drawCol = (x: number, lbl: string, val: number, col: string) => {
+          const bw = 96, bot = H - 34, top = 26;
+          const bh = (val / 14) * (bot - top);
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.roundRect(x - bw / 2, bot - bh, bw, bh, [8, 8, 0, 0]); ctx.fill();
+          ctx.fillStyle = c.text; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(`pH ${fmt(val, 2)}`, x, bot - bh - 8);
+          ctx.fillStyle = c.muted; ctx.font = 'bold 12px system-ui';
+          ctx.fillText(lbl, x, bot + 18);
+        };
+
+        drawCol(W * 0.32, '🛡️ Tampon Çözelti', bufPh, '#0ca678');
+        drawCol(W * 0.68, '💧 Saf Su (Tamponsuz)', watPh, watPh < 5 ? '#e03131' : watPh > 9 ? '#3b5bdb' : '#1971c2');
+
+        out('bph').textContent = fmt(bufPh, 2);
+        out('wph').textContent = fmt(watPh, 2);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.42); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-buffer')) customElements.define('ak-buffer', AkBuffer);
+</script>
+
+<style>
+  ak-buffer { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

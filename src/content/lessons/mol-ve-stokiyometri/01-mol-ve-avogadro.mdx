@@ -1,0 +1,157 @@
+---
+title: Mol Kavramı, Avogadro Sayısı ve Mol Kütlesi
+description: Bir bardak suda kaç tane molekül vardır? Kimyanın en temel sayma birimi mol, Avogadro sayısı ve NŞA hacmi.
+unit: mol-ve-stokiyometri
+order: 1
+duration: 15
+level: Temel
+objectives:
+  - Mol kavramını ve Avogadro sayısını ($N_A = 6{,}02 \times 10^{23}$) günlük sayma birimleriyle ilişkilendirmek
+  - Kütle ($m$), mol ($n$), tanecik sayısı ($N$) ve NŞA gaz hacmi ($V$) arasında dönüşüm yapmak
+  - Bileşiklerin mol kütlesini ($M_A$) atom kütlelerinden hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import MoleScaleSim from '../../../components/sims/MoleScaleSim.astro';
+
+## Neden yumurtayı düzineyle, atomu mol ile sayarız?
+
+Bir fırına gidip "bana 120 tane yumurta ver" demek yerine "10 düzine yumurta" demek hayatı ne kadar kolaylaştırır, değil mi? Kırtasiyede 500 yaprak kâğıda "1 top", çift çoraba "1 çift" deriz. Çünkü nesneler küçüldükçe veya çoğaldıkça onları tek tek saymak imkânsızlaşır; **paket hâlinde saymak** gerekir.
+
+Şimdi bu fikri atom dünyasına taşıyalım. Bir çay kaşığı suyun içinde yaklaşık $1{,}7 \times 10^{23}$ tane su molekülü vardır. Bu sayıyı her seferinde tek tek telaffuz etmek, bırak hesap yapmayı, okumaya bile ömür yetmeyecek kadar hantaldır. İşte kimyacılar tam bu yüzden kendi **"süper düzinesini"** tanımladı:
+
+$$
+1\ \text{mol} = 6{,}02 \times 10^{23}\ \text{tanecik}
+$$
+
+Bu devasa sayıya İtalyan bilim insanı Amedeo Avogadro'nun onuruna **Avogadro sayısı ($N_A$)** denir. Sayının büyüklüğünü zihninde canlandırmak için şu benzetmeyi düşün: $1\ \text{mol}$ pirinç tanesi tüm Türkiye'yi değil, **bütün Dünya yüzeyini yüzlerce metre kalınlığında** kaplayacak kadar fazladır! Ama atomlar o kadar küçüktür ki $1\ \text{mol}$ su sadece küçük bir yudum (yaklaşık $18\ \text{mL}$) kadardır.
+
+### Düzinede kütle nasıl değişirse molde de öyle değişir!
+
+1 düzine bilye ile 1 düzine karpuzun **sayısı aynıdır** (ikisi de 12 tanedir), ama **kütleleri bambaşkadır**. Kimyada da durum birebir aynıdır: $1\ \text{mol}$ hidrojen gazı ($\text{H}_2$) ile $1\ \text{mol}$ karbondioksit ($\text{CO}_2$) tam olarak aynı sayıda molekül ($6{,}02 \times 10^{23}$) içerir; fakat bir $\text{CO}_2$ molekülü bir $\text{H}_2$ molekülünden $22$ kat daha ağır olduğu için $1\ \text{mol}$'ünün kütlesi de $22$ kat fazladır.
+
+Bir maddenin $1\ \text{mol}$'ünün gram cinsinden kütlesine **mol kütlesi ($M_A$)** denir. Periyodik tablodaki atom kütlelerini toplayarak herhangi bir bileşiğin mol kütlesini anında bulabilirsin. Örneğin su ($\text{H}_2\text{O}$) için:
+$$
+M_A(\text{H}_2\text{O}) = 2 \times 1 + 1 \times 16 = 18\ \text{g/mol}
+$$
+Yani terazide $18\ \text{g}$ su tarttığın an, hiç saymadan elinde tam $1\ \text{mol}$ ($6{,}02 \times 10^{23}$ adet) $\text{H}_2\text{O}$ molekülü olduğunu bilirsin!
+
+### Mol, Kütle, Tanecik ve Hacim Karşılaştırma Tablosu
+
+Aşağıdaki tabloda farklı maddelerin $1\ \text{mol}$'lük paketlerinin nasıl ortak ve farklı özellikler taşıdığını incele:
+
+| Madde | Formül | Mol Kütlesi ($M_A$) | $1\ \text{mol}$ Kütlesi | $1\ \text{mol}$ Molekül Sayısı | $1\ \text{mol}$'deki Toplam Atom | NŞA ($0^\circ\text{C}, 1\ \text{atm}$) Hacmi |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Hidrojen gazı | $\text{H}_2(g)$ | $2\ \text{g/mol}$ | $2\ \text{g}$ | $N_A$ | $2\,N_A$ | $22{,}4\ \text{L}$ |
+| Metan gazı | $\text{CH}_4(g)$ | $16\ \text{g/mol}$ | $16\ \text{g}$ | $N_A$ | $5\,N_A$ | $22{,}4\ \text{L}$ |
+| Oksijen gazı | $\text{O}_2(g)$ | $32\ \text{g/mol}$ | $32\ \text{g}$ | $N_A$ | $2\,N_A$ | $22{,}4\ \text{L}$ |
+| Karbondioksit | $\text{CO}_2(g)$ | $44\ \text{g/mol}$ | $44\ \text{g}$ | $N_A$ | $3\,N_A$ | $22{,}4\ \text{L}$ |
+| Sıvı su | $\text{H}_2\text{O}(s)$ | $18\ \text{g/mol}$ | $18\ \text{g}$ | $N_A$ | $3\,N_A$ | $\mathbf{0{,}018\ \text{L}}$ ($18\ \text{mL}$!) |
+
+Tablonun son satırına dikkat ettin mi? Tüm **gazların** $1\ \text{mol}$'ü normal şartlar altında (**NŞA:** $0^\circ\text{C}$ ve $1\ \text{atm}$) molekülünün boyutundan bağımsız olarak $22{,}4\ \text{L}$ kaplar; çünkü gaz moleküllerinin arasındaki boşluk kendi boyutlarından binlerce kat büyüktür. Sıvı ve katılarda ise tanecikler birbirine bitişiktir, bu yüzden $22{,}4\ \text{L}$ kuralı onlarda çalışmaz!
+
+<Callout type="formul" title="Mol Köprüsü (3 Altın Formül)">
+$$
+n = \frac{m}{M_A} = \frac{N}{N_A} = \frac{V_{\text{NŞA}}}{22{,}4}
+$$
+- $m$: Kütle ($\text{g}$), $M_A$: Mol kütlesi ($\text{g/mol}$)
+- $N$: Tanecik sayısı, $N_A = 6{,}02 \times 10^{23}\ \text{mol}^{-1}$
+- **NŞA ($0^\circ\text{C}, 1\ \text{atm}$):** Herhangi bir ideal **gazın** $1\ \text{mol}$'ü tam **$22{,}4\ \text{L}$** hacim kaplar!
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: 22,4 L/mol kuralı sıvı ve katılarda GEÇERLİ DEĞİLDİR!">
+$1\ \text{mol}$ sıvı su ($18\ \text{g}$) $22{,}4\ \text{L}$ değil, sadece **$18\ \text{mL}$** (bir yemek kaşığı!) yer kaplar! **$22{,}4\ \text{L/mol}$ kuralı yalnızca NŞA'daki GAZLAR için geçerlidir.** Ayrıca sorularda "molekül sayısı" mı yoksa "toplam **atom** sayısı" mı istendiğini mutlaka kontrol et: $1\ \text{mol}\ \text{CH}_4$ içinde $1\ \text{mol}$ molekül, ama $1 + 4 = 5\ \text{mol}$ atom vardır!
+</Callout>
+
+### Mol Problemlerinde 3 Adımlı Çözüm Stratejisi
+
+Hangi birimden hangisine geçersen geç (örneğin gramdan litreye veya tanecik sayısından grama), yol haritan her zaman aynıdır:
+1. **Verileni mole çevir:** Kütle verildiyse $M_A$'ya böl, NŞA gaz hacmi verildiyse $22{,}4$'e böl, tanecik sayısı verildiyse $N_A$'ya böl.
+2. **İstenen taneciği kontrol et:** Soru molekül yerine tek bir elementin atom sayısını soruyorsa molekül molünü formüldeki alt indisle çarp.
+3. **Molden hedef birime geç:** Kütleye geçmek için $M_A$ ile, NŞA hacmine geçmek için $22{,}4$ ile, tanecik sayısına geçmek için $N_A$ ile çarp.
+
+## Simülasyonla keşfet: Mol Terazisi
+
+1. **$\text{H}_2\text{O}$ (18)** seçiliyken kütleyi **$36\ \text{g}$** yap: tam **$2{,}00\ \text{mol}$** ve $12{,}04 \times 10^{23}$ molekül elde ettiğini gör.
+2. Şimdi **$\text{CO}_2$ (44)** düğmesine bas ve kütleyi **$88\ \text{g}$** yap: kütlenin iki katından fazlasına çıkmasına rağmen yine tam **$2{,}00\ \text{mol}$** ve NŞA gaz hacminin **$44{,}8\ \text{L}$** olduğunu doğrula!
+3. Son olarak kütleyi **$32\ \text{g}$**'da sabitleyip önce **$\text{O}_2$ (32)**, sonra **$\text{CH}_4$ (16)** düğmesine bas: aynı $32\ \text{g}$ kütlenin daha hafif olan metanda tam **2 kat fazla mol ($2{,}00\ \text{mol}$ vs $1{,}00\ \text{mol}$)** verdiğini gözlemle!
+
+<MoleScaleSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Mol, kimyanın **merkezi köprüsüdür**! Eşit kütledeki iki maddeden mol kütlesi **küçük** olanın mol sayısı (dolayısıyla tanecik sayısı) daha **büyüktür**. Kütle, tanecik veya hacim arasında doğrudan atlama yapmak yerine önce **molü ($n$)** bul, sonra hedef birime geç!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: 2019 SI Yeniden Tanımlaması">
+2019 yılında Uluslararası Birimler Sistemi (SI) molü artık Karbon-12 kütlesine göre değil, doğrudan **kesin (hatasız) Avogadro sabiti** ile tanımladı: $N_A = 6{,}02214076 \times 10^{23}\ \text{mol}^{-1}$. Böylece mol tamamen evrensel ve kütle standardından bağımsız bir sayıya bağlanmış oldu.
+</Callout>
+
+<Example title="Temel Örnek: 11 g CO₂ kaç moldür ve NŞA'da kaç litre kaplar?">
+$m = 11\ \text{g}$ karbondioksit ($\text{CO}_2$, $\text{C}=12,\ \text{O}=16$) gazının mol sayısını ve NŞA hacmini bul.
+
+<Fragment slot="cozum">
+1. **Mol kütlesini bul:** $M_A(\text{CO}_2) = 12 + 2(16) = 44\ \text{g/mol}$
+2. **Kütleden mole geç:**
+$$
+n = \frac{m}{M_A} = \frac{11}{44} = 0{,}25\ \text{mol}
+$$
+3. **Molden NŞA gaz hacmine geç ($\text{CO}_2$ gaz olduğu için kural geçerli):**
+$$
+V = n \times 22{,}4 = 0{,}25 \times 22{,}4 = 5{,}6\ \text{L}
+$$
+**Kontrol:** $0{,}25 \times 44 = 11\ \text{g}$ ve $5{,}6 / 22{,}4 = 0{,}25\ \text{mol}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Sınav / Tuzaklı Örnek: Atom sayısından kütleye geçiş">
+Toplam **$1{,}5\ \text{mol}$ atom** içeren $\text{CH}_4$ ($\text{C}=12,\ \text{H}=1$) gazı kaç gramdır ve NŞA'da kaç litre hacim kaplar?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Soruda "$1{,}5\ \text{mol}\ \text{CH}_4$" değil, "**$1{,}5\ \text{mol}$ atom** içeren $\text{CH}_4$" deniyor!
+
+1. **Molekül başına atom sayısını bul:** $1\ \text{mol}\ \text{CH}_4$ molekülünde $1\ \text{mol}\ \text{C} + 4\ \text{mol}\ \text{H} = 5\ \text{mol}$ atom vardır.
+2. **$\text{CH}_4$ molekülünün mol sayısını bul:**
+$$
+n(\text{CH}_4) = \frac{1{,}5\ \text{mol atom}}{5\ \text{atom/molekül}} = 0{,}3\ \text{mol}\ \text{CH}_4
+$$
+3. **Kütle ve NŞA hacmini hesapla:**
+   - $M_A(\text{CH}_4) = 12 + 4(1) = 16\ \text{g/mol}$
+   - $m = 0{,}3 \times 16 = 4{,}8\ \text{g}$
+   - $V_{\text{NŞA}} = 0{,}3 \times 22{,}4 = 6{,}72\ \text{L}$
+
+**Kontrol:** $0{,}3\ \text{mol}\ \text{CH}_4 \times 5 = 1{,}5\ \text{mol}$ atom ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Normal şartlar altında (NŞA: $0^\circ\text{C}, 1\ \text{atm}$) **$1\ \text{mol}$ $\text{H}_2$ gazı** ile **$1\ \text{mol}$ $\text{CO}_2$ gazı** karşılaştırıldığında hangisi **FARKLIDIR**?"
+  options={["Molekül sayıları", "Kapladıkları hacimler (22,4 L)", "Kütleleri (gram cinsinden)", "Mol sayıları"]}
+  answer={2}
+  explanation="İkisinin de molü ($1\ \text{mol}$), molekül sayısı ($N_A$) ve NŞA hacmi ($22{,}4\ \text{L}$) aynıdır; ancak kütleleri farklıdır ($\text{H}_2 = 2\ \text{g}$, $\text{CO}_2 = 44\ \text{g}$)."
+/>
+
+<NumericQuestion
+  question="Kütlesi $m = 48\ \text{g}$ olan Metan ($\text{CH}_4$, $M_A = 16\ \text{g/mol}$) gazı kaç moldür?"
+  answer={3}
+  unit="mol"
+  hint="$n = m / M_A = 48 / 16$"
+  explanation="$n = 48 / 16 = 3\ \text{mol}$."
+/>
+
+<NumericQuestion
+  question="NŞA altında $n = 0{,}5\ \text{mol}$ $\text{O}_2$ gazı kaç litre hacim kaplar?"
+  answer={11.2}
+  tolerance={0.02}
+  unit="L"
+  hint="$V = n \cdot 22{,}4$"
+  explanation="$V = 0{,}5 \times 22{,}4 = 11{,}2\ \text{L}$."
+/>
+
+## Özet
+
+- $1\ \text{mol} = 6{,}02 \times 10^{23}$ taneciktir ve tüm dönüşümlerin merkezinde $n = m/M_A = N/N_A = V_{\text{NŞA}}/22{,}4$ köprüsü yer alır.
+- $22{,}4\ \text{L/mol}$ yalnızca NŞA'daki ideal **gazlar** için geçerlidir; katı ve sıvılarda kullanılmaz.
+- Sorularda **molekül sayısı** ile **toplam atom sayısı** ayrımına her zaman dikkat et.

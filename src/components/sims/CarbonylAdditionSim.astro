@@ -1,0 +1,421 @@
+---
+// Aldehit vs Keton Reaktiflik, Nükleofilik Katılma ve Tollens Gümüş Aynası Simülatörü
+---
+
+<ak-carbonyl class="widget">
+  <div class="widget-header">🧪 Simülasyon: Karbonil Polaritesi, Sterik Engel ve Tollens / NaBH₄ Tepkimeleri</div>
+  <div class="widget-body">
+    <canvas aria-label="Aldehit ve keton karbonil polaritesi, sterik engel ve Tollens ya da NaBH4 tepkime sonucu"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Karbonil Bileşiği Seç</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary active" data-sub="hcho">Formaldehit (HCHO)</button>
+          <button type="button" class="btn-secondary" data-sub="ch3cho">Asetaldehit (CH₃CHO)</button>
+          <button type="button" class="btn-secondary" data-sub="acetone">Aseton (CH₃COCH₃)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>Reaktif Seç</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary active" data-reag="tollens">🪞 Tollens [Ag(NH₃)₂]⁺</button>
+          <button type="button" class="btn-secondary" data-reag="nabh4">⬇️ NaBH₄ (İndirgeme)</button>
+        </div>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Bağıl Reaktiflik: <b data-r="rate">1000×</b></span>
+      <span class="readout">Sterik Engel: <b data-r="steric">Çok Düşük</b></span>
+      <span class="readout">Sonuç: <b data-r="prod">Gümüş Aynası + HCOO⁻</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Formaldehitin iki tarafında da küçük H atomları vardır: hem sterik engel en azdır hem de karbonil karbonunun δ⁺ yükü en yüksektir.</p>
+  </div>
+</ak-carbonyl>
+
+<script>
+  import { fitCanvas, arrow, themeColors } from '../../scripts/canvas';
+
+  type SubKey = 'hcho' | 'ch3cho' | 'acetone';
+  type ReagKey = 'tollens' | 'nabh4';
+
+  interface SubInfo {
+    name: string;
+    left: string;
+    right: string;
+    leftBulky: boolean;
+    rightBulky: boolean;
+    deltaScale: number;
+    rate: string;
+    steric: string;
+    tollensPos: boolean;
+    tollensProd: string;
+    nabh4Prod: string;
+    nabh4Class: string;
+    noteTollens: string;
+    noteNabh4: string;
+  }
+
+  const SUBS: Record<SubKey, SubInfo> = {
+    hcho: {
+      name: 'Formaldehit',
+      left: 'H',
+      right: 'H',
+      leftBulky: false,
+      rightBulky: false,
+      deltaScale: 1.0,
+      rate: '1000× (En Hızlı)',
+      steric: 'Çok Düşük',
+      tollensPos: true,
+      tollensProd: 'Gümüş Aynası (Ag) + HCOO⁻',
+      nabh4Prod: 'CH₃OH (Metanol)',
+      nabh4Class: 'Metanol (1°)',
+      noteTollens: 'Formaldehit bir aldehittir; karbonil karbonuna bağlı H atomu sayesinde Tollens ayıracıyla kolayca yükseltgenir ve tüp çeperinde parlak gümüş aynası oluşturur!',
+      noteNabh4: 'NaBH₄ hidrür (H⁻) iyonu, engelsiz ve yüksek δ⁺ yüklü karbonil karbonuna hızla saldırarak formaldehiti metanole indirger.',
+    },
+    ch3cho: {
+      name: 'Asetaldehit',
+      left: 'CH₃',
+      right: 'H',
+      leftBulky: true,
+      rightBulky: false,
+      deltaScale: 0.72,
+      rate: '100× (Hızlı)',
+      steric: 'Düşük',
+      tollensPos: true,
+      tollensProd: 'Gümüş Aynası (Ag) + CH₃COO⁻',
+      nabh4Prod: 'CH₃CH₂OH (Etanol)',
+      nabh4Class: '1° (Birincil) Alkol',
+      noteTollens: 'Asetaldehit tek bir –CH₃ grubuna sahip olsa da hâlâ bir aldehit hidrojenine sahiptir; Tollens testi POZİTİF sonuç verir ve asetat iyonu oluşur.',
+      noteNabh4: 'Aldehitlerin NaBH₄ ile indirgenmesi daima birincil (1°) alkol verir: asetaldehitten etanol elde edilir.',
+    },
+    acetone: {
+      name: 'Aseton (Keton)',
+      left: 'CH₃',
+      right: 'CH₃',
+      leftBulky: true,
+      rightBulky: true,
+      deltaScale: 0.42,
+      rate: '1× (En Yavaş)',
+      steric: 'Yüksek',
+      tollensPos: false,
+      tollensProd: 'Tepkime YOK ✗ (Gümüş aynası oluşmaz)',
+      nabh4Prod: 'CH₃CH(OH)CH₃ (2-Propanol)',
+      nabh4Class: '2° (İkincil) Alkol',
+      noteTollens: 'Aseton bir ketondur: karbonil karbonuna bağlı H atomu olmadığı için Tollens gibi zayıf yükseltgenlerle tepkime VERMEZ! Bu test aldehit-keton ayrımının anahtarıdır.',
+      noteNabh4: 'İki –CH₃ grubu hem sterik engel yaratır hem de elektron vererek δ⁺ yükünü azaltır; ancak NaBH₄ yine de asetonu ikincil (2°) alkol olan 2-propanole indirger.',
+    },
+  };
+
+  class AkCarbonyl extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let sub: SubKey = 'hcho';
+      let reag: ReagKey = 'tollens';
+      let cv = fitCanvas(canvas, 0.46);
+
+      const subBtns = this.querySelectorAll<HTMLButtonElement>('[data-sub]');
+      const reagBtns = this.querySelectorAll<HTMLButtonElement>('[data-reag]');
+
+      subBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          sub = b.dataset.sub as SubKey;
+          subBtns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      reagBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          reag = b.dataset.reag as ReagKey;
+          reagBtns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const s = SUBS[sub];
+        ctx.clearRect(0, 0, W, H);
+
+        // Sol bölüm: Karbonil molekülü ve dipol / sterik engel
+        const cx = W * 0.25;
+        const cy = H * 0.56;
+        const oy = cy - Math.min(72, H * 0.27);
+
+        // Başlık
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(s.name, cx, 20);
+
+        // δ⁺ elektron açığı halesi (karbon üzerinde)
+        const haloR = 18 + s.deltaScale * 18;
+        const gradC = ctx.createRadialGradient(cx, cy, 4, cx, cy, haloR);
+        gradC.addColorStop(0, `rgba(37, 99, 235, ${0.15 + s.deltaScale * 0.3})`);
+        gradC.addColorStop(1, 'rgba(37, 99, 235, 0)');
+        ctx.fillStyle = gradC;
+        ctx.beginPath();
+        ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // δ⁻ elektron zenginliği halesi (oksijen üzerinde)
+        const gradO = ctx.createRadialGradient(cx, oy, 4, cx, oy, 28);
+        gradO.addColorStop(0, 'rgba(220, 38, 38, 0.32)');
+        gradO.addColorStop(1, 'rgba(220, 38, 38, 0)');
+        ctx.fillStyle = gradO;
+        ctx.beginPath();
+        ctx.arc(cx, oy, 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        // C=O çift bağı
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - 4, cy - 12);
+        ctx.lineTo(cx - 4, oy + 12);
+        ctx.moveTo(cx + 4, cy - 12);
+        ctx.lineTo(cx + 4, oy + 12);
+        ctx.stroke();
+
+        // Dipol oku (yanında)
+        arrow(ctx, cx + 22, cy - 10, cx + 22, oy + 10, c.danger, '', 2);
+        ctx.fillStyle = c.danger;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('δ⁻', cx + 16, oy - 4);
+        ctx.fillStyle = c.primary;
+        ctx.fillText('δ⁺', cx + 16, cy + 4);
+
+        // Sol ve sağ sübstitüentler
+        const dx = Math.min(64, W * 0.11);
+        const dy = Math.min(34, H * 0.13);
+        const drawSub = (sx: number, sy: number, label: string, bulky: boolean) => {
+          ctx.strokeStyle = c.text;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(sx, sy);
+          ctx.stroke();
+
+          if (bulky) {
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.arc(sx, sy, 26, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // I+ indüktif ok
+            const mx = (cx + sx) / 2;
+            const my = (cy + sy) / 2;
+            arrow(ctx, sx + (cx - sx) * 0.35, sy + (cy - sy) * 0.35, mx, my, '#d97706', '', 1.8);
+          }
+
+          ctx.fillStyle = c.surface;
+          ctx.beginPath();
+          ctx.arc(sx, sy, bulky ? 16 : 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = bulky ? '#b45309' : c.text;
+          ctx.font = `bold ${bulky ? 12 : 13}px system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, sx, sy);
+        };
+
+        drawSub(cx - dx, cy + dy, s.left, s.leftBulky);
+        drawSub(cx + dx, cy + dy, s.right, s.rightBulky);
+
+        // Merkez C ve O atomları
+        ctx.fillStyle = c.surface;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 15px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('C', cx, cy);
+
+        ctx.fillStyle = c.surface;
+        ctx.beginPath();
+        ctx.arc(cx, oy, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = c.danger;
+        ctx.fillText('O', cx, oy);
+
+        // Sterik etiket
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(
+          s.leftBulky && s.rightBulky
+            ? '2 hacimli –CH₃ → Yüksek sterik engel'
+            : s.leftBulky
+              ? '1 hacimli –CH₃ → Orta/düşük engel'
+              : 'Engel yok → Nükleofil rahatça yaklaşır',
+          cx,
+          H - 14
+        );
+
+        // Orta: Tepkime oku
+        const ax1 = W * 0.44;
+        const ax2 = W * 0.62;
+        const ay = H * 0.5;
+        arrow(ctx, ax1, ay, ax2, ay, reag === 'tollens' ? c.accent : c.success, '', 2.5);
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(reag === 'tollens' ? '[Ag(NH₃)₂]⁺' : '1. NaBH₄', (ax1 + ax2) / 2, ay - 16);
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(reag === 'tollens' ? 'OH⁻, Δ' : '2. H₂O / H⁺', (ax1 + ax2) / 2, ay + 16);
+
+        // Sağ bölüm: Sonuç görseli
+        const rx = W * 0.80;
+        if (reag === 'tollens') {
+          // Deney tüpü çizimi
+          const tx = rx;
+          const ty = H * 0.16;
+          const tw = 46;
+          const th = H * 0.62;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(tx - tw / 2, ty);
+          ctx.lineTo(tx - tw / 2, ty + th - tw / 2);
+          ctx.arc(tx, ty + th - tw / 2, tw / 2, Math.PI, 0, true);
+          ctx.lineTo(tx + tw / 2, ty);
+          ctx.closePath();
+
+          if (s.tollensPos) {
+            // Parlak gümüş aynası gradyanı
+            const sg = ctx.createLinearGradient(tx - tw / 2, ty, tx + tw / 2, ty + th);
+            sg.addColorStop(0, '#94a3b8');
+            sg.addColorStop(0.28, '#f8fafc');
+            sg.addColorStop(0.55, '#cbd5e1');
+            sg.addColorStop(0.8, '#ffffff');
+            sg.addColorStop(1, '#64748b');
+            ctx.fillStyle = sg;
+            ctx.fill();
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Parıltı çizgisi
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(tx - 8, ty + 16);
+            ctx.lineTo(tx - 8, ty + th - 26);
+            ctx.stroke();
+          } else {
+            // Berrak tepkimesiz çözelti
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
+            ctx.fill();
+            ctx.strokeStyle = c.border;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Tüp ağzı kenarı
+          ctx.strokeStyle = c.muted;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(tx - tw / 2 - 4, ty);
+          ctx.lineTo(tx + tw / 2 + 4, ty);
+          ctx.stroke();
+
+          // Durum rozeti
+          ctx.fillStyle = s.tollensPos ? c.success : c.danger;
+          ctx.font = 'bold 12px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(s.tollensPos ? '✓ GÜMÜŞ AYNASI!' : '✗ TEPKİME YOK', rx, H - 30);
+          ctx.fillStyle = c.muted;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.fillText(s.tollensPos ? 'Ag⁺ → Ag(k) indirgendi' : 'Keton yükseltgenmez', rx, H - 14);
+        } else {
+          // NaBH4 alkol ürünü kartı
+          const bw = Math.min(180, W * 0.32);
+          const bh = H * 0.62;
+          const bx = rx - bw / 2;
+          const by = H * 0.19;
+
+          ctx.fillStyle = c.surface;
+          ctx.strokeStyle = c.success;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = c.success;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('İNDİRGEME ÜRÜNÜ', rx, by + 20);
+
+          // Basit tetrahedral alkol şeması
+          const pcx = rx;
+          const pcy = by + bh * 0.52;
+          ctx.strokeStyle = c.text;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(pcx, pcy - 28);
+          ctx.lineTo(pcx, pcy + 26);
+          ctx.moveTo(pcx - 32, pcy);
+          ctx.lineTo(pcx + 32, pcy);
+          ctx.stroke();
+
+          ctx.fillStyle = c.surface;
+          ctx.beginPath();
+          ctx.arc(pcx, pcy, 11, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 13px system-ui, sans-serif';
+          ctx.fillText('C', pcx, pcy);
+          ctx.fillStyle = c.success;
+          ctx.fillText('OH', pcx, pcy - 36);
+          ctx.fillText('H', pcx, pcy + 36);
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.fillText(s.left, pcx - 42, pcy);
+          ctx.fillText(s.right, pcx + 42, pcy);
+
+          ctx.fillStyle = c.muted;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.fillText(s.nabh4Class, rx, by + bh - 12);
+        }
+
+        // Readout'ları güncelle
+        out('rate').textContent = s.rate;
+        out('steric').textContent = s.steric;
+        out('prod').textContent = reag === 'tollens' ? s.tollensProd : s.nabh4Prod;
+        out('note').textContent = reag === 'tollens' ? s.noteTollens : s.noteNabh4;
+      };
+
+      new ResizeObserver(() => {
+        cv = fitCanvas(canvas, 0.46);
+        draw();
+      }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-carbonyl')) customElements.define('ak-carbonyl', AkCarbonyl);
+</script>
+
+<style>
+  ak-carbonyl { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

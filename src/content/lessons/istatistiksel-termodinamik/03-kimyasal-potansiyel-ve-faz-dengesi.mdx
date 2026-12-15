@@ -1,0 +1,164 @@
+---
+title: "Kimyasal Potansiyel ve Faz Dengesi"
+description: Kimyasal potansiyelin tanımı, madde akışının yönü, sıcaklıkla değişim eğimi (-Sm), faz geçiş noktalarının belirlenmesi ve aktivite ile ideal olmayan sistemler.
+unit: istatistiksel-termodinamik
+order: 3
+duration: 18
+level: İleri
+objectives:
+  - Kimyasal potansiyeli ($\mu = (\partial G / \partial n)_{T,P}$) maddenin "kaçma eğilimi" ve akış yönü belirleyicisi olarak yorumlamak
+  - $\mu(T)$ doğrularının eğiminin $-S_m$ olduğunu kullanarak en kararlı fazı, $T_m$ ve $T_b$ geçiş noktalarını açıklamak
+  - Basınç ve derişimin kimyasal potansiyel üzerindeki etkisini $\mu = \mu^\circ + RT\ln a$ bağıntısıyla hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ChemPotentialSim from '../../../components/sims/ChemPotentialSim.astro';
+
+## Su neden yokuş aşağı akar, şeker neden çayda çözünür?
+
+Doğadaki tüm kendiliğinden akışların arkasında bir "potansiyel farkı" yatar: Su yüksek yerçekimi potansiyelinden düşüğe, ısı yüksek sıcaklıktan düşüğe akar. Peki bir buz küpü $25\ ^\circ\text{C}$'ta neden erir veya ıslak çamaşır neden kurur?
+
+Kimyada maddenin bir fazdan diğerine ya da bir bölgeden ötekine akış yönünü belirleyen evrensel niceliğe **kimyasal potansiyel ($\mu$)** denir! Kural kesindir: **Sabit $T$ ve $P$'de madde, her zaman yüksek $\mu$'dan düşük $\mu$'ya doğru kendiliğinden akar; iki fazın kimyasal potansiyeli eşitlendiğinde ($\mu_\alpha = \mu_\beta$) faz dengesi kurulur!**
+
+### Kimyasal Potansiyelin Termodinamik Tanımı
+
+Sabit $T$ ve $P$'de, bir karışıma $i$ bileşeninden $dn_i$ mol eklendiğinde toplam Gibbs serbest enerjisindeki değişim oranı kimyasal potansiyeli verir:
+
+$$
+\mu_i = \left(\frac{\partial G}{\partial n_i}\right)_{T, P, n_{j \neq i}}
+$$
+
+Saf bir maddede kimyasal potansiyel doğrudan **molar Gibbs serbest enerjisidir** ($\mu = G_m$). Sıcaklık ve basınçla değişimi ise iki temel türevle verilir:
+
+$$
+\left(\frac{\partial \mu}{\partial T}\right)_P = -S_m \qquad \text{ve} \qquad \left(\frac{\partial \mu}{\partial P}\right)_T = V_m
+$$
+
+Molar entropi ($S_m$) daima pozitif olduğundan $\mu(T)$ doğruları **aşağı eğimlidir**. $S_{m,\text{gaz}} \gg S_{m,\text{sıvı}} > S_{m,\text{katı}}$ olduğu için gaz doğrusu en dik, sıvı orta, katı ise en yatay eğimle aşağı iner.
+
+### Faz Geçişleri, Basınç Etkisi ve Aktivite
+
+Her sıcaklıkta **en altta** (en düşük $\mu$'da) kalan faz kararlıdır! Sıcaklık arttıkça daha dik inen sıvı doğrusu, **erime noktasında ($T_m$)** katıyı kesip altına geçer ($\mu_{\text{katı}} = \mu_{\text{sıvı}}$). Daha yüksek sıcaklıkta çok dik inen gaz doğrusu, **kaynama noktasında ($T_b$)** sıvıyı keserek en alta iner ($\mu_{\text{sıvı}} = \mu_{\text{gaz}}$).
+
+Basınç değiştiğinde $V_{m,\text{gaz}}$ çok büyük olduğu için esasen **gaz fazının** $\mu$'su kayar ($\Delta \mu_{\text{gaz}} = RT\ln(P/P^\circ)$). Basınç arttıkça (düdüklü tencerede) gaz doğrusu yukarı çıkar ve **kaynama noktası yükselir**! İdeal olmayan sistemlerde ise derişim ya da basınç yerine **aktivite ($a_i$)** kullanılır:
+
+| Sistem Türü | Aktivite ($a_i$) İfadesi | Standart Hal ($a_i = 1$) |
+| :--- | :---: | :--- |
+| **İdeal gaz** | $a_i = P_i / P^\circ$ | $P^\circ = 1\ \text{bar}$ |
+| **Gerçek gaz** | $a_i = f_i / P^\circ = \phi_i P_i / P^\circ$ | $f_i$: fugasite (etkili basınç) |
+| **Seyreltik çözelti** | $a_i = \gamma_i (c_i / c^\circ)$ | $c^\circ = 1\ \text{M}$ ($\gamma_i \to 1$) |
+| **Saf katı / sıvı** | $a_i = 1$ | Saf madde ($1\ \text{bar}$) |
+
+<Callout type="formul" title="Kimyasal Potansiyel, Faz Dengesi ve Aktivite">
+$$
+\mu_i = \left(\frac{\partial G}{\partial n_i}\right)_{T,P} \qquad\qquad \mu_i = \mu_i^\circ + RT \ln a_i
+$$
+$$
+\text{Faz dengesi: } \mu_{\alpha}(T,P) = \mu_{\beta}(T,P) \qquad\qquad \left(\frac{\partial \mu}{\partial T}\right)_P = -S_m
+$$
+**Akış kuralı:** $\mu_{\alpha} > \mu_{\beta}$ ise madde $\alpha$'dan $\beta$'ya kendiliğinden geçer ($\Delta G = (\mu_\beta - \mu_\alpha)\,dn < 0$).
+</Callout>
+
+<Callout type="dikkat" title="Kaynama noktasında neden sıcaklık sabit kalır, ama ΔG = 0 olur?">
+Tam kaynama sıcaklığında ($T = T_b$) iki faz **dengededir**, yani $\mu_{\text{sıvı}} = \mu_{\text{gaz}}$ ve $\Delta G_{\text{buh}} = 0$'dır! Verilen ısı sıcaklığı artırmak yerine $\Delta H_{\text{buh}}$ gizli ısısını karşılar; $\mu_{\text{gaz}} < \mu_{\text{sıvı}}$ eşitsizliği ancak $T > T_b$ olduğunda geçerlidir.
+</Callout>
+
+## Simülasyonla keşfet: $\mu(T)$ doğruları ve basıncın kaynama noktasına etkisi
+
+Aşağıdaki kimyasal potansiyel grafiğinde 3 adımlı deneyi uygula:
+
+1. **$1\ \text{atm}$ altında faz geçişlerini tara:** **🌊 1 atm** seçiliyken sürgüyü $200\ \text{K}$'den $450\ \text{K}$'e kaydır. Kalın çizgiyle vurgulanan en düşük $\mu$ zarfının $T_m = 273\ \text{K}$'de katıdan sıvıya, $T_b = 373\ \text{K}$'de sıvıdan gaza geçtiğini izle.
+2. **Yüksek dağ basıncını dene:** **⛰️ 0,5 atm** butonuna tıkla. Turuncu gaz doğrusunun aşağı kaydığını ($\ln(0{,}5) < 0$) ve kaynama noktasının $T_b \approx 356\ \text{K}$'e ($83\ ^\circ\text{C}$) düştüğünü gör.
+3. **Düdüklü tencere etkisini gözlemle:** **🍲 5 atm** butonuna bas. Gaz doğrusunun yukarı itildiğini, $T_b \approx 420\ \text{K}$'e ($147\ ^\circ\text{C}$) çıktığını, buna karşılık $T_m$'nin neredeyse sabit kaldığını fark et!
+
+<ChemPotentialSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$V_{m,\text{gaz}} \gg V_{m,\text{sıvı}} \approx V_{m,\text{katı}}$ olduğu için basınç esasen gaz doğrusunu kaydırır; $T_b$ basınca çok duyarlıyken $T_m$ neredeyse sabit kalır. Bir sıvıya tuz eklediğinde ise $\mu_{\text{sıvı}}$ aşağı iner ($RT\ln x_{\text{çözücü}} < 0$), böylece $T_m$ sola (donma noktası alçalması) ve $T_b$ sağa (kaynama noktası yükselmesi) kayar!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Clapeyron ve Clausius–Clapeyron denklemleri">
+İki fazın dengede kalması için $d\mu_\alpha = d\mu_\beta$ koşulu sağlanmalıdır. $-S_{m,\alpha}\,dT + V_{m,\alpha}\,dP = -S_{m,\beta}\,dT + V_{m,\beta}\,dP$ düzenlendiğinde **Clapeyron denklemi** ($dP/dT = \Delta H_m / (T\Delta V_m)$) ve ideal gaz yaklaşımıyla **Clausius–Clapeyron denklemi** ($d\ln P / dT = \Delta H_{\text{buh}} / RT^2$) elde edilir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): İdeal gazın basınçla kimyasal potansiyel değişimi">
+$298\ \text{K}$ sıcaklığında ideal $\text{N}_2$ gazının basıncı $1{,}0\ \text{bar}$'dan $10{,}0\ \text{bar}$'a çıkarılıyor. Kimyasal potansiyel değişimi $\Delta \mu$ kaç $\text{kJ/mol}$'dür? ($R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$, $\ln 10 \approx 2{,}303$)
+
+<Fragment slot="cozum">
+**1. Adım — İdeal gaz için $\mu$ bağıntısını yaz:**
+$$
+\mu(P) = \mu^\circ + RT \ln\left(\frac{P}{P^\circ}\right)
+$$
+İki basınç arasındaki fark:
+$$
+\Delta \mu = RT \ln\left(\frac{P_2}{P_1}\right)
+$$
+
+**2. Adım — $RT$ çarpımını $\text{kJ/mol}$ cinsinden hesapla:**
+$$
+RT = 8{,}314 \times 10^{-3}\ \text{kJ/(mol}\cdot\text{K)} \times 298\ \text{K} \approx 2{,}478\ \text{kJ/mol}
+$$
+
+**3. Adım — $\Delta \mu$ değerini bul:**
+$$
+\Delta \mu = 2{,}478 \times \ln(10) = 2{,}478 \times 2{,}303 \approx +5{,}71\ \text{kJ/mol}
+$$
+
+**Yorum:** Basınç arttıkça gazın kimyasal potansiyeli yükseldi; bu yüzden yüksek basınçlı gaz, vana açıldığında düşük basınçlı bölgeye doğru kendiliğinden akar. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İdeal çözeltide çözücünün kimyasal potansiyel düşüşü">
+$298\ \text{K}$'de saf suya uçucu olmayan şeker eklenerek suyun mol kesri $x_{\text{su}} = 0{,}90$ olan ideal bir çözelti hazırlanıyor. Bu çözeltideki suyun kimyasal potansiyeli saf suya göre kaç $\text{J/mol}$ değişmiştir? ($RT = 2478\ \text{J/mol}$, $\ln(0{,}90) \approx -0{,}1054$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Soruda çözeltideki **çözünenin** değil, **çözücünün (suyun)** kimyasal potansiyeli soruluyor ve işaretin **negatif** çıkması gerekiyor! Mol kesri $1$'den küçük olduğu için $\ln(0{,}90) < 0$'dır.
+
+**1. Adım — Raoult yasası ve kimyasal potansiyel bağıntısını yaz:**
+İdeal çözeltide çözücünün aktivitesi mol kesrine eşittir ($a_{\text{su}} = x_{\text{su}}$):
+$$
+\mu_{\text{su}} - \mu_{\text{su}}^* = RT \ln x_{\text{su}}
+$$
+
+**2. Adım — Değerleri yerine koy:**
+$$
+\Delta \mu_{\text{su}} = 2478\ \text{J/mol} \times \ln(0{,}90) = 2478 \times (-0{,}1054) \approx -261\ \text{J/mol}
+$$
+
+**Kontrol:** Çözeltideki suyun kimyasal potansiyeli saf suya göre $261\ \text{J/mol}$ **düşmüştür**. İşte bu düşüş yüzünden yarı geçirgen zardan saf su, şekerli suya doğru (yüksek $\mu$'dan düşük $\mu$'ya) akar — yani **ozmoz** gerçekleşir! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Sabit basınçta bir saf maddenin katı, sıvı ve gaz fazları için çizilen $\mu(T)$ doğrularında, gaz fazının doğrusunun en dik şekilde aşağı inmesinin temel termodinamik nedeni nedir?"
+  options={["Gaz fazının molar hacminin en büyük olması", "Gaz fazının molar entropisinin ($S_m$) en büyük olması", "Gaz moleküllerinin kütlesinin daha küçük olması", "Gaz fazında standart kimyasal potansiyelin sıfır olması"]}
+  answer={1}
+  explanation="$(\partial \mu / \partial T)_P = -S_m$ olduğundan doğrunun eğimi molar entropinin negatifidir. $S_{m,\text{gaz}} \gg S_{m,\text{sıvı}} > S_{m,\text{katı}}$ olduğu için gaz doğrusu en dik aşağı iner."
+/>
+
+<NumericQuestion
+  question="$300\ \text{K}$'de ($RT \approx 2{,}494\ \text{kJ/mol}$) bir ideal gazın basıncı $2{,}0\ \text{bar}$'dan $4{,}0\ \text{bar}$'a çıkarılırsa kimyasal potansiyel değişimi $\Delta \mu$ kaç $\text{kJ/mol}$ olur? ($\ln 2 \approx 0{,}693$)"
+  answer={1.73}
+  tolerance={0.05}
+  unit="kJ/mol"
+  hint="$\Delta \mu = RT\ln(P_2/P_1) = 2{,}494 \times \ln 2$."
+  explanation="$\Delta \mu = 2{,}494 \times 0{,}693 \approx +1{,}73\ \text{kJ/mol}$."
+/>
+
+<NumericQuestion
+  question="Bir çözeltideki $\text{Na}^+$ iyonunun derişimi $0{,}10\ \text{M}$ ve aktivite katsayısı $\gamma = 0{,}78$ olduğuna göre, bu iyonun aktivitesi ($a$) kaçtır?"
+  answer={0.078}
+  tolerance={0.002}
+  unit=""
+  hint="$a_i = \gamma_i \cdot (c_i / c^\circ)$ formülünü kullan ($c^\circ = 1\ \text{M}$)."
+  explanation="$a = 0{,}78 \times 0{,}10 = 0{,}078$ (aktivite birimsizdir)."
+/>
+
+## Özet
+
+- **Kimyasal potansiyel ($\mu = (\partial G/\partial n)_{T,P}$)**, sabit sıcaklık ve basınçta madde akışının yönünü belirler: madde her zaman yüksek $\mu$'dan düşük $\mu$'ya akar ve dengede $\mu_\alpha = \mu_\beta$ olur.
+- $\mu(T)$ doğrularının eğimi $-S_m$'dir; her sıcaklıkta en düşük $\mu$'ya sahip faz kararlıdır ve doğruların kesişimleri $T_m$ ile $T_b$ faz geçiş noktalarını verir.
+- İdeal olmayan sistemlerde derişim veya basınç yerine **aktivite ($a_i$)** kullanılır ve $\mu_i = \mu_i^\circ + RT\ln a_i$ bağıntısı koligatif özelliklerden kimyasal dengeye kadar tüm süreçleri yönetir.

@@ -1,0 +1,148 @@
+---
+title: Sıcaklık Etkisi, Maxwell–Boltzmann ve Arrhenius Denklemi
+description: Yemekleri neden buzdolabında saklarız? Sıcaklık artınca hızın üstel patlaması ve Arrhenius denklemi.
+unit: tepkime-hizi
+order: 3
+duration: 14
+level: İleri
+objectives:
+  - Sıcaklık artışının hem endotermik hem ekzotermik tüm tepkimeleri nasıl hızlandırdığını açıklamak
+  - Maxwell–Boltzmann dağılım eğrisinde $E_a$'yı aşan tanecik oranını yorumlamak
+  - Arrhenius denklemi ($k = A e^{-E_a / RT}$) ile hız sabitinin sıcaklığa bağlılığını analiz etmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import MaxwellBoltzmannSim from '../../../components/sims/MaxwellBoltzmannSim.astro';
+
+## Buzdolabı yemeklerin bozulmasını nasıl yavaşlatır?
+
+Sütün ekşimesi, elmanın kararması ya da etin bozulması aslında birer kimyasal tepkimedir. Yaz günü tezgahta ($25^\circ\text{C}$) bir gecede ekşiyen süt, buzdolabında ($4^\circ\text{C}$) günlerce taze kalır. Tam tersi, nohudu açık tencerede ($100^\circ\text{C}$) saatlerce kaynatmak gerekirken düdüklü tencerede ($\sim 120^\circ\text{C}$) sadece $20$ dakikada pişer!
+
+Burada insanı şaşırtan bir sayısal gerçek var: Sıcaklığı $25^\circ\text{C}$'den ($298\ \text{K}$) $35^\circ\text{C}$'ye ($308\ \text{K}$) çıkardığında Kelvin cinsinden mutlak sıcaklık yalnızca **%3,4** artar. Moleküllerin ortalama hızı ve çarpışma sıklığı da sadece birkaç yüzde büyür. Peki o zaman tepkime hızı neden çoğu tepkimede neredeyse **2 katına** fırlar?
+
+Bunu bir yüksek atlama yarışması gibi düşün: Çıtanın yüksekliği sabit (aktifleşme enerjisi $E_a$). Sporcuların ortalama sıçrama yüksekliği sadece birkaç santimetre artsa bile, çıtayı aşabilen en güçlü sporcuların yer aldığı **üst kuyruktaki** sporcu sayısı bir anda katlanarak artar! İşte moleküllerin kinetik enerji dağılımını gösteren **Maxwell–Boltzmann eğrisinde** de sıcaklık yükseldiğinde eğri sağa doğru yayılır ve basıklaşır (toplam alan = toplam molekül sayısı sabit kalır); bunun sonucunda $E_a$ eşik çizgisinin sağında kalan **etkin çarpışma yapabilecek molekül oranı üstel olarak patlar**.
+
+<Callout type="formul" title="Arrhenius Denklemi">
+Hız sabiti $k$, mutlak sıcaklığa ($T$, **Kelvin!**) ve aktifleşme enerjisine ($E_a$) üstel olarak bağlıdır:
+$$
+k = A \, e^{-E_a / (R T)}
+$$
+- **$A$ (frekans / ön-üstel faktör):** Birim zamandaki çarpışma sıklığı ve uygun geometri olasılığı.
+- **$e^{-E_a/(RT)}$:** Kinetik enerjisi $E_a$'yı aşan moleküllerin kesri ($0$ ile $1$ arasında).
+- İki farklı sıcaklık arasında logaritmik biçim:
+$$
+\ln\!\left(\dfrac{k_2}{k_1}\right) = \dfrac{E_a}{R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)
+$$
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Sıcaklık artınca ekzotermik tepkimeler yavaşlar mı?">
+**ASLA!** Bu, kimya sınavlarının en büyük tuzağıdır. Ekzotermik de olsa endotermik de olsa **sıcaklık artışı istisnasız TÜM tepkimelerin hızını ve hız sabitini ($k$) artırır!** Ekzotermik bir denge tepkimesinde sıcaklık artınca denge sola kayar; bunun nedeni ileri hızın azalması değil, **geri hızın ileri hızdan daha fazla artmasıdır** — yani her iki yön de hızlanmıştır!
+</Callout>
+
+## Sıcaklık artışı mı, katalizör mü?
+
+Hem sıcaklık artışı hem de katalizör eklenmesi tepkime hızını ve hız sabiti $k$'yi artırır; ama bunu **tamamen farklı iki yoldan** yaparlar. Bu farkı net biçimde karşılaştıralım:
+
+| Özellik | Sıcaklık Artışı ($T \uparrow$) | Katalizör Eklenmesi |
+| --- | --- | --- |
+| Aktifleşme enerjisi ($E_a$) | **Değişmez** (çizgi yerinde kalır) | **Azalır** (çizgi sola kayar) |
+| Moleküllerin ortalama kinetik enerjisi | **Artar** (eğri sağa yayılır) | **Değişmez** (eğri yerinde kalır) |
+| $E_a$'yı aşan tanecik sayısı | **Artar** | **Artar** |
+| Hız sabiti ($k$) ve tepkime hızı ($r$) | **Artar** | **Artar** |
+| Tepkime mekanizması | **Değişmez** | **Değişir** (alternatif yol) |
+| Tepkime entalpisi ($\Delta H$) | İhmal edilebilir düzeyde sabit | **Değişmez** |
+
+## Simülasyonla keşfet: Maxwell–Boltzmann kuyruğu
+
+Aşağıdaki simülasyonda sıcaklığın molekül enerji dağılımını nasıl şekillendirdiğini adım adım izle:
+
+1. **Soğuk ortamı dene:** Sıcaklığı **$250\ \text{K}$** yap. Eğrinin sola yığıldığını ve yeşil $E_a$ eşik çizgisinin sağında kalan taralı alanın (tepkime verebilen moleküllerin) neredeyse **sıfır** (`%0,9`) olduğunu gör.
+2. **Sıcaklığı yükselt:** Sürgüyü **$550\ \text{K}$**'ye kaydır. Eğrinin tepe noktasının alçalıp sağa yayıldığını, $E_a$ çizgisinin hiç kıpırdamadığını ama sağındaki taralı alanın **30 kattan fazla** büyüdüğünü izle!
+3. **Eşik farkını yorumla:** Ara bir değer olan **$400\ \text{K}$** ile **$550\ \text{K}$**'yi kıyasla; sıcaklıktaki mütevazı bir artışın bile kuyruktaki taralı alanı neden doğrusal değil üstel büyüttüğünü gözlemle.
+
+<MaxwellBoltzmannSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Sıcaklık artışı $E_a$ eşik çizgisinin yerini **değiştirmez** (onu yalnızca katalizör sola çeker); bunun yerine moleküllerin enerji dağılımını sağa kaydırarak eşiği aşan molekül sayısını katlar! Unutma: Eğrinin altındaki **toplam alan** kaptaki toplam molekül sayısını temsil ettiği için sıcaklık değişse de toplam alan sabit kalır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Arrhenius Grafiğinden $E_a$ Ölçümü">
+Arrhenius denkleminin iki yanının doğal logaritmasını aldığımızda $\ln k = \ln A - \dfrac{E_a}{R}\left(\dfrac{1}{T}\right)$ doğrusal denklemi elde edilir ($y = b + mx$). Farklı sıcaklıklarda ölçülen $\ln k$ değerleri $1/T$'ye karşı grafiğe geçirildiğinde doğrunun eğimi tam olarak **$-E_a / R$**'yi, y-ekseni kesim noktası ise $\ln A$'yı verir. Laboratuvarda aktifleşme enerjisi bu eğimden deneysel olarak bulunur.
+</Callout>
+
+## Problem çözme stratejisi
+
+Sıcaklık–hız ve Arrhenius sorularında en sık yapılan hatalardan kaçınmak için şu 3 adımı uygula:
+
+1. **Birimleri eşitle:** Arrhenius denkleminde $T$ daima **Kelvin ($\text{K} = ^\circ\text{C} + 273$)** olmalıdır. Ayrıca $R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$ kullanıyorsan $E_a$'yı mutlaka **$\text{J/mol}$** cinsine çevir ($\text{kJ} \times 1000$).
+2. **Kural sorularında adım say:** "Her $10^\circ\text{C}$'de $2$ kat" gibi sorularda $\Delta T / 10$ ile adım sayısı $n$'yi bul, hızı $2^n$ ile çarp.
+3. **Grafik sorularında işareti kontrol et:** $\ln k$ – $1/T$ doğrusunun eğimi her zaman **negatiftir** ($-E_a/R$); buradan bulduğun $E_a$ mutlaka pozitif çıkmalıdır.
+
+<Example title="Çözümlü Örnek 1 (Temel): Her 10 °C'de 2 kat hızlanan tepkime">
+Oda sıcaklığında ($20^\circ\text{C}$) hızı $r_0 = 0{,}05\ \text{M/s}$ olan bir tepkimenin hızı her $10^\circ\text{C}$ sıcaklık artışında $2$ katına çıkıyor. Sıcaklık $50^\circ\text{C}$'ye çıkarıldığında hız kaç $\text{M/s}$ olur?
+
+<Fragment slot="cozum">
+1. Toplam sıcaklık artışını ve kaç adet $10^\circ\text{C}$ adımı olduğunu bulalım:
+   $$\Delta T = 50 - 20 = 30^\circ\text{C} \implies n = \frac{30}{10} = 3\ \text{adım}$$
+2. Her adımda hız $2$ katına çıktığı için toplam artış çarpanı $2^3 = 8$ olur:
+$$
+r = r_0 \cdot 2^3 = 0{,}05 \times 8 = 0{,}40\ \text{M/s}
+$$
+
+**Kontrol:** Adım adım sayalım: $20^\circ\text{C} \to 0{,}05$, $30^\circ\text{C} \to 0{,}10$, $40^\circ\text{C} \to 0{,}20$, $50^\circ\text{C} \to 0{,}40\ \text{M/s}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İki tepkimenin sıcaklığa duyarlılığı ve birim tuzağı">
+Aynı sıcaklıkta gerçekleşen iki tepkimeden **I. tepkimenin** aktifleşme enerjisi $E_{a1} = 40\ \text{kJ/mol}$, **II. tepkimenin** aktifleşme enerjisi $E_{a2} = 100\ \text{kJ/mol}$'dür.
+(a) Sıcaklık aynı miktarda artırıldığında hangi tepkimenin hız sabiti **oransal olarak daha çok** artar?
+(b) I. tepkime için $\ln k$ – $1/T$ grafiğinin eğimi kaç $\text{K}$ olur? ($R \approx 8\ \text{J/(mol}\cdot\text{K)}$ alınız.)
+
+<Fragment slot="cozum">
+**(a) Sıcaklığa duyarlılık:**
+Arrhenius bağıntısında $\ln(k_2/k_1) = \dfrac{E_a}{R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$ olduğundan, aynı sıcaklık aralığında **$E_a$'sı büyük olan tepkimenin** $\ln(k_2/k_1)$ değeri daha büyüktür. Dolayısıyla **II. tepkime** ($E_{a2} = 100\ \text{kJ/mol}$) sıcaklık artışına oransal olarak daha fazla tepki verir! *(Tuzak: $E_a$'sı küçük olan zaten hızlıdır ama sıcaklık artışından oransal olarak en çok $E_a$'sı büyük olan yararlanır.)*
+
+**(b) Grafik eğimi ve birim tuzağı:**
+$E_{a1} = 40\ \text{kJ/mol}$ değerini $R$'nin birimiyle uyumlu olması için mutlaka **$\text{J/mol}$**'e çevirmeliyiz:
+$$
+E_{a1} = 40\,000\ \text{J/mol}
+$$
+$$
+\text{Eğim} = -\frac{E_{a1}}{R} = -\frac{40\,000}{8} = -5000\ \text{K}
+$$
+
+**Kontrol:** $-(-5000\ \text{K}) \times 8\ \text{J/(mol}\cdot\text{K)} = 40\,000\ \text{J/mol} = 40\ \text{kJ/mol}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir tepkimenin sıcaklığı artırıldığında Maxwell–Boltzmann enerji dağılımı ve tepkime hızı için hangisi doğrudur?"
+  options={["E_a değeri küçülür", "E_a değeri değişmez ancak E_a'yı aşan tanecik sayısı artar", "Ekzotermik tepkimelerin hızı azalır", "Hız sabiti k sabit kalır"]}
+  answer={1}
+  explanation="Sıcaklık artışı $E_a$'yı değiştirmez; moleküllerin ortalama kinetik enerjisini artırarak $E_a$'yı aşan etkin çarpışma sayısını ve hız sabiti $k$'yi artırır."
+/>
+
+<NumericQuestion
+  question="Her $10^\circ\text{C}$ artışta hızı $2$ katına çıkan bir tepkimenin sıcaklığı $20^\circ\text{C}$'den $60^\circ\text{C}$'ye çıkarılırsa hızı kaç katına çıkar?"
+  answer={16}
+  unit="kat"
+  hint="$60 - 20 = 40^\circ\text{C} \implies 4$ adım $\implies 2^4$."
+  explanation="$2^4 = 16$ katına çıkar."
+/>
+
+<NumericQuestion
+  question="Arrhenius grafiğinde ($\ln k$ vs $1/T$) doğrunun eğimi $-E_a/R = -6000\ \text{K}$ ölçülüyor. $R \approx 8\ \text{J/(mol}\cdot\text{K)}$ alınırsa $E_a$ kaç **kJ/mol** olur?"
+  answer={48}
+  unit="kJ/mol"
+  hint="$E_a = 6000 \times 8\ \text{J/mol} = ?\ \text{kJ/mol}$."
+  explanation="$E_a = 48\,000\ \text{J/mol} = 48\ \text{kJ/mol}$."
+/>
+
+## Özet
+
+- Sıcaklık artışı (ekzotermik veya endotermik fark etmeksizin) tüm tepkimelerin hız sabitini ($k$) ve hızını artırır.
+- Sıcaklık $E_a$'yı düşürmez; Maxwell–Boltzmann eğrisini sağa yayarak $E_a$'yı aşan tanecik oranını üstel olarak büyütür.
+- Arrhenius denklemi $k = A e^{-E_a / RT}$'de $T$ mutlaka Kelvin, $E_a$ ve $R$ aynı enerji biriminde ($\text{J}$) kullanılmalıdır.

@@ -1,0 +1,355 @@
+---
+// Polimer Mimarisi ve Camsı Geçiş (Tg) Simülatörü
+---
+
+<ak-polychain class="widget">
+  <div class="widget-header">🧬 Simülasyon: Polimer Mimarisi, Camsı Geçiş (T<sub>g</sub>) ve Erime (T<sub>m</sub>)</div>
+  <div class="widget-body">
+    <canvas aria-label="Farklı polimer mimarilerinin sıcaklığa bağlı zincir hareketliliği ve faz geçişi"></canvas>
+    <div class="controls">
+      <div class="control btn-row" role="group" aria-label="Polimer türü seçimi">
+        <button type="button" class="btn-secondary active" data-poly="hdpe">HDPE (Doğrusal)</button>
+        <button type="button" class="btn-secondary" data-poly="ldpe">LDPE (Dallı)</button>
+        <button type="button" class="btn-secondary" data-poly="rubber">Vulkanize Kauçuk (Çapraz Bağlı)</button>
+        <button type="button" class="btn-secondary" data-poly="ps">Polistiren (PS)</button>
+      </div>
+      <div class="control">
+        <label>Sıcaklık (T) <output data-for="temp" data-unit="°C"></output></label>
+        <input type="range" name="temp" min="-120" max="220" step="5" value="25" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Faz: <b data-r="phase">Kauçukumsu</b></span>
+      <span class="readout">T<sub>g</sub>: <b data-r="tg">-110 °C</b> · T<sub>m</sub>: <b data-r="tm">135 °C</b></span>
+      <span class="readout">Kristallik: <b data-r="cryst">%75</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Doğrusal HDPE zincirleri sıkı paketlenir; bu nedenle kristallik ve yoğunluk yüksektir.</p>
+  </div>
+</ak-polychain>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  type PolyKey = 'hdpe' | 'ldpe' | 'rubber' | 'ps';
+
+  interface PolySpec {
+    name: string;
+    tg: number;
+    tm: number | null;
+    cryst: number;
+    kind: string;
+    note: string;
+  }
+
+  const POLYS: Record<PolyKey, PolySpec> = {
+    hdpe: {
+      name: 'HDPE (Doğrusal)',
+      tg: -110,
+      tm: 135,
+      cryst: 75,
+      kind: 'Yarı-kristal Termoplastik',
+      note: 'Doğrusal HDPE zincirleri birbirine çok yakın paketlenir; kristallik (%75) ve çekme dayanımı yüksektir, Tm üstünde eriyip yeniden şekillenir.',
+    },
+    ldpe: {
+      name: 'LDPE (Dallı)',
+      tg: -110,
+      tm: 110,
+      cryst: 45,
+      kind: 'Yarı-kristal Termoplastik',
+      note: 'Yan dallar zincirlerin düzenli dizilmesini bozar; bu yüzden LDPE daha düşük kristalliğe (%45) ve daha düşük erime noktasına (110 °C) sahip, esnek bir filmdir.',
+    },
+    rubber: {
+      name: 'Vulkanize Kauçuk',
+      tg: -70,
+      tm: null,
+      cryst: 5,
+      kind: 'Çapraz Bağlı Elastomer',
+      note: 'Kükürt (-S-S-) çapraz bağları zincirleri birbirine kilitler! Tg üstünde esnek ve kauçukumsudur; ancak yüksek sıcaklıkta bile eriyip akmaz, aşırı ısınınca bozunur.',
+    },
+    ps: {
+      name: 'Polistiren (PS)',
+      tg: 100,
+      tm: null,
+      cryst: 0,
+      kind: 'Amorf Termoplastik',
+      note: 'İri fenil (-C₆H₅) yan grupları zincir dönüşünü zorlaştırır (Tg = 100 °C). Oda sıcaklığında camsı ve kırılgandır; 100 °C üstünde yumuşar, ~170 °C üstünde viskoz akar.',
+    },
+  };
+
+  class AkPolyChain extends HTMLElement {
+    private raf = 0;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-poly]'));
+      let active: PolyKey = 'hdpe';
+      let cv = fitCanvas(canvas, 0.48);
+      let time = 0;
+
+      const tempIn = bindRange(this, 'temp', () => updateReadouts(), 0);
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          active = btn.dataset.poly as PolyKey;
+          buttons.forEach((b) => b.classList.toggle('active', b === btn));
+          updateReadouts();
+        });
+      });
+
+      const getPhase = (spec: PolySpec, T: number) => {
+        if (T < spec.tg) return { label: 'Camsı (Sert & Kırılgan)', mode: 'glassy' as const };
+        if (spec.tm !== null && T >= spec.tm) return { label: 'Erimiş (Viskoz Akış)', mode: 'melted' as const };
+        if (active === 'ps' && T >= 170) return { label: 'Viskoz Akış (Yumuşamış)', mode: 'melted' as const };
+        if (active === 'rubber' && T >= 180) return { label: 'Kauçukumsu (Çapraz Bağ Kilitli — Erimez)', mode: 'rubbery' as const };
+        return { label: 'Kauçukumsu (Esnek)', mode: 'rubbery' as const };
+      };
+
+      const updateReadouts = () => {
+        const spec = POLYS[active];
+        const T = tempIn();
+        const ph = getPhase(spec, T);
+        out('phase').textContent = ph.label;
+        out('tg').textContent = `${fmt(spec.tg, 0)} °C`;
+        out('tm').textContent = spec.tm !== null ? `${fmt(spec.tm, 0)} °C` : 'Yok';
+        out('cryst').textContent = `%${spec.cryst}`;
+        out('note').textContent = spec.note;
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const spec = POLYS[active];
+        const T = tempIn();
+        const ph = getPhase(spec, T);
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Arka plan paneli
+        const pad = 16;
+        const boxH = H - 62;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(pad, 10, W - 2 * pad, boxH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Hareket parametreleri
+        const amp =
+          ph.mode === 'glassy'
+            ? 1.2
+            : ph.mode === 'rubbery'
+              ? 6 + Math.min(8, (T - spec.tg) * 0.04)
+              : 13;
+        const freq = ph.mode === 'glassy' ? 0.04 : ph.mode === 'rubbery' ? 0.08 : 0.11;
+        const drift = ph.mode === 'melted' ? (time * 1.4) % (W - 2 * pad) : 0;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(pad + 2, 12, W - 2 * pad - 4, boxH - 4, 8);
+        ctx.clip();
+
+        const rows = active === 'hdpe' ? 6 : 5;
+        const chainColors = [c.primary, c.accent, '#228be6', '#15aabf', '#40c057', '#7950f2'];
+        const ptsByRow: { x: number; y: number }[][] = [];
+
+        for (let r = 0; r < rows; r++) {
+          const baseY = 26 + ((boxH - 36) / (rows - 1 || 1)) * r;
+          const pts: { x: number; y: number }[] = [];
+          const steps = 22;
+          const xStart = pad + 18;
+          const span = W - 2 * pad - 36;
+          const rowDrift = ph.mode === 'melted' ? ((r % 2 === 0 ? 1 : -1) * Math.sin(time * 0.03 + r) * 26) : 0;
+
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            let x = xStart + u * span + rowDrift;
+            let y = baseY;
+
+            if (active === 'hdpe') {
+              // Kristal paketleme: eriyene kadar paralel düzenli şeritler
+              const disorder = ph.mode === 'melted' ? 1.0 : 0.22;
+              y += Math.sin(u * Math.PI * 4 + time * freq + r * 0.7) * amp * disorder;
+            } else if (active === 'ldpe') {
+              y += Math.sin(u * Math.PI * 3.5 + r * 1.6) * 9 + Math.sin(u * Math.PI * 5 + time * freq + r) * amp * 0.7;
+            } else if (active === 'rubber') {
+              y += Math.sin(u * Math.PI * 3 + r * 2.1) * 10 + Math.cos(u * Math.PI * 4 + time * freq + r) * amp * 0.75;
+            } else {
+              // Polistiren amorf kıvrımlı
+              y += Math.cos(u * Math.PI * 2.8 + r * 2.4) * 11 + Math.sin(u * Math.PI * 4 + time * freq + r) * amp * 0.65;
+            }
+            pts.push({ x, y });
+          }
+          ptsByRow.push(pts);
+
+          // Zinciri çiz
+          ctx.strokeStyle = chainColors[r % chainColors.length];
+          ctx.lineWidth = active === 'hdpe' ? 3.5 : 3;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          pts.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.stroke();
+
+          // Mimariye özgü ek detaylar
+          if (active === 'ldpe') {
+            ctx.lineWidth = 2.2;
+            for (let i = 3; i < steps - 2; i += 4) {
+              const p = pts[i];
+              const dir = (i + r) % 2 === 0 ? -1 : 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x + 10, p.y + dir * 15);
+              ctx.stroke();
+            }
+          } else if (active === 'ps') {
+            // İri fenil halkaları
+            ctx.fillStyle = c.accent;
+            for (let i = 2; i < steps; i += 3) {
+              const p = pts[i];
+              const dir = i % 2 === 0 ? -1 : 1;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y + dir * 8, 4.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        // Vulkanize kauçukta kükürt çapraz bağları (-S-S-)
+        if (active === 'rubber') {
+          ctx.strokeStyle = '#f59f00';
+          ctx.fillStyle = '#f59f00';
+          ctx.lineWidth = 2.5;
+          const links = [
+            [0, 1, 5],
+            [0, 1, 15],
+            [1, 2, 9],
+            [1, 2, 18],
+            [2, 3, 4],
+            [2, 3, 13],
+            [3, 4, 8],
+            [3, 4, 17],
+          ];
+          links.forEach(([r1, r2, idx]) => {
+            const p1 = ptsByRow[r1][idx];
+            const p2 = ptsByRow[r2][idx];
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+            const mx = (p1.x + p2.x) / 2;
+            const my = (p1.y + p2.y) / 2;
+            ctx.beginPath();
+            ctx.arc(mx, my, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Faz rozeti (sağ üst)
+        const badgeCol = ph.mode === 'glassy' ? '#3b82f6' : ph.mode === 'rubbery' ? '#10b981' : '#ef4444';
+        const badgeText = ph.mode === 'glassy' ? 'CAMSI FAZ' : ph.mode === 'rubbery' ? 'KAUÇUKUMSU' : 'ERİMİŞ / AKIŞ';
+        ctx.fillStyle = badgeCol;
+        ctx.beginPath();
+        ctx.roundRect(W - pad - 122, 18, 112, 22, 6);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badgeText, W - pad - 66, 29);
+
+        // Sol üst mimari bilgisi
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${spec.name} · ${spec.kind}`, pad + 10, 24);
+        ctx.restore();
+
+        // Alt sıcaklık ekseni (-120 °C .. 220 °C)
+        const barY = H - 32;
+        const barX = pad + 10;
+        const barW = W - 2 * pad - 20;
+        const tToX = (val: number) => barX + ((val + 120) / 340) * barW;
+
+        const grad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+        grad.addColorStop(0, '#3b82f6');
+        grad.addColorStop(0.5, '#10b981');
+        grad.addColorStop(1, '#ef4444');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(barX, barY, barW, 8, 4);
+        ctx.fill();
+
+        // Tg işaretçisi
+        const xTg = tToX(spec.tg);
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(xTg, barY - 4);
+        ctx.lineTo(xTg, barY + 12);
+        ctx.stroke();
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Tg (${spec.tg}°C)`, Math.max(barX + 28, xTg), barY + 22);
+
+        // Tm işaretçisi (varsa)
+        if (spec.tm !== null) {
+          const xTm = tToX(spec.tm);
+          ctx.beginPath();
+          ctx.moveTo(xTm, barY - 4);
+          ctx.lineTo(xTm, barY + 12);
+          ctx.stroke();
+          ctx.fillText(`Tm (${spec.tm}°C)`, Math.min(barX + barW - 28, xTm), barY + 22);
+        }
+
+        // Anlık T iğnesi
+        const xNow = tToX(T);
+        ctx.fillStyle = c.text;
+        ctx.beginPath();
+        ctx.moveTo(xNow, barY - 2);
+        ctx.lineTo(xNow - 6, barY - 12);
+        ctx.lineTo(xNow + 6, barY - 12);
+        ctx.closePath();
+        ctx.fill();
+
+        // Akış ipucu (drift kullanılıyor)
+        if (drift < 0) {
+          /* noop */
+        }
+
+        time += 1;
+        this.raf = requestAnimationFrame(draw);
+      };
+
+      new ResizeObserver(() => {
+        cv = fitCanvas(canvas, 0.48);
+      }).observe(canvas);
+      window.addEventListener('af-theme-change', updateReadouts);
+      updateReadouts();
+      this.raf = requestAnimationFrame(draw);
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.raf);
+    }
+  }
+
+  if (!customElements.get('ak-polychain')) customElements.define('ak-polychain', AkPolyChain);
+</script>
+
+<style>
+  ak-polychain { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-row button.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

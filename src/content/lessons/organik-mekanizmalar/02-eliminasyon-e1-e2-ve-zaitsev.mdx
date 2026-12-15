@@ -1,0 +1,139 @@
+---
+title: "Eliminasyon (E2, E1), Zaitsev Kuralı ve SN2/E2 Yarışı"
+description: Alkil halojenürlerden alken sentezinde E2 ve E1 eliminasyon mekanizmaları, Zaitsev ve Hofmann seçiciliği ile sıcaklık ve baz kuvvetine göre SN2/E2 yarışı.
+unit: organik-mekanizmalar
+order: 2
+duration: 18
+level: İleri
+objectives:
+  - E2 (tek basamak, anti-periplanar) ve E1 (iki basamak, karbokatyon) eliminasyon mekanizmalarının hız yasalarını ve koşullarını ayırt etmek
+  - Zaitsev kuralını alken kararlılığı üzerinden açıklayıp hacimli bazlarla Hofmann ürününe geçişi öngörmek
+  - Baz kuvveti, sterik hacim ve sıcaklık ölçütlerini kullanarak SN2, SN1, E2 ve E1 arasındaki yarışı çözmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import EliminationSim from '../../../components/sims/EliminationSim.astro';
+
+## Aynı molekülden hem yer değiştirme hem de çift bağ nasıl doğar?
+
+Bir alkil halojenürün ($\text{R–Br}$) karşısına negatif yüklü bir tür — örneğin etoksit iyonu ($\text{CH}_3\text{CH}_2\text{O}^-$) — çıkardığında ilginç bir ikilem yaşanır. Bu iyon hem iyi bir **nükleofildir** (karbona saldırıp $\text{Br}^-$'yi kovmak ister: $\text{S}_\text{N}2$) hem de kuvvetli bir **bazdır** (komşu $\beta$-karbondaki bir hidrojeni koparıp çift bağ kurmak ister: **eliminasyon / ayrılma**).
+
+Eliminasyon tepkimeleri, bir önceki ünitede gördüğün alken katılma tepkimelerinin tam tersidir: molekülden bir $\text{H}$ ve bir ayrılan grup ($\text{X}$) ayrılarak bir **$\pi$ bağı (alken)** oluşturur. Üstelik tıpkı $\text{S}_\text{N}2/\text{S}_\text{N}1$ ikilisi gibi, eliminasyonun da iki ana yolu vardır: tek basamaklı **$\text{E}2$** ve karbokatyon üzerinden yürüyen iki basamaklı **$\text{E}1$**.
+
+### $\text{E}2$ ve $\text{E}1$ Mekanizmalarının Karşılaştırması
+
+| Özellik | $\text{E}2$ (Bimoleküler Eliminasyon) | $\text{E}1$ (Unimoleküler Eliminasyon) |
+| :--- | :--- | :--- |
+| **Basamak sayısı** | $1$ basamak (eşzamanlı proton kopması + $\pi$ bağı + $\text{X}^-$ ayrılması) | $2$ basamak (1. karbokatyon oluşumu, 2. proton kopması) |
+| **Hız yasası** | $r = k\,[\text{RX}][\text{Baz}]$ (2. derece) | $r = k\,[\text{RX}]$ (1. derece, bazdan bağımsız) |
+| **Substrat hız sırası** | $3^\circ > 2^\circ > 1^\circ$ (daha kararlı alken verir!) | $3^\circ > 2^\circ \gg 1^\circ$ (karbokatyon kararlılığı!) |
+| **Gerekli baz** | **Kuvvetli baz** ($\text{EtO}^-, \text{HO}^-, t\text{-BuO}^-$) | **Zayıf baz** ($\text{H}_2\text{O}$, alkol) + ısıtma |
+| **Geometrik şart** | **Anti-periplanar** ($\text{H}$ ve $\text{X}$ arası $180^\circ$) | Yok (karbokatyon serbest döner) |
+| **Ana ürün kuralı** | Küçük baz $\to$ **Zaitsev**; Hacimli baz $\to$ **Hofmann** | Her zaman **Zaitsev** (düzenlenme olabilir) |
+
+### Zaitsev Kuralı ve Hacimli Bazla Hofmann Dönüşü
+
+Birden fazla farklı $\beta$-karbonunda hidrojen varsa (örneğin 2-bromo-2-metilbütanda hem uçta $-\text{CH}_3$ hem de içte $-\text{CH}_2-$ vardır), hangi alken oluşur? Rus kimyacı Aleksandr Zaitsev'in kuralı nettir: **Küçük bir baz kullanıldığında ana ürün her zaman daha çok alkil grubuyla sübstitüe olmuş (daha kararlı) alkendir (Zaitsev ürünü).** Çift bağ üzerindeki alkil grupları hiperkonjugasyon sayesinde alkeni kararlılaştırır: $\text{4-sübstitüe} > \text{3-sübstitüe} > \text{2-sübstitüe} > \text{1-sübstitüe}$.
+
+Ancak baz olarak çok iri, hantal bir molekül olan **potasyum *tert*-bütoksit ($t\text{-BuOK}$, $( \text{CH}_3 )_3\text{CO}^-$)** kullandığında oyun kuralları değişir! Bu dev baz, kalabalık iç karbondaki $\beta$-hidrojene yaklaşmakta zorlanır (sterik engel). Bunun yerine en dışta, açıkta duran uç $\beta$-hidrojeni kolayca koparır ve daha az sübstitüe olan **Hofmann ürününü** ana ürün olarak üretir!
+
+### Sıcaklık Neden Eliminasyonu Destekler?
+
+Eliminasyon tepkimesinde **$1$ molekülden $2$ veya $3$ parçacık** doğar ($\text{RX} + \text{B}^- \to \text{Alken} + \text{BH} + \text{X}^-$), yani sistemin düzensizliği (**entropi, $\Delta S > 0$**) artar. Gibbs serbest enerjisi denklemine ($\Delta G = \Delta H - T\Delta S$) baktığında, sıcaklık ($T$) yükseldikçe $-T\Delta S$ terimi daha negatif olur ve **eliminasyon ($\text{E}2/\text{E}1$) sübstitüsyona ($\text{S}_\text{N}2/\text{S}_\text{N}1$) üstün gelir**. Sınavlarda okun üzerinde **$\Delta$ (ısı)** işareti gördüğünde eliminasyon alarmı çalmalıdır!
+
+<Callout type="formul" title="Karar Matrisi: SN2, SN1, E2 ve E1 Yarışını 3 Saniyede Çöz">
+$$
+\text{Alken Kararlılığı:} \quad \text{R}_2\text{C=CR}_2\ (4^\circ) > \text{R}_2\text{C=CHR}\ (3^\circ) > \text{RCH=CHR}\ (2^\circ) > \text{RCH=CH}_2\ (1^\circ)
+$$
+**Hızlı karar rehberi:**
+1. **$1^\circ$ substrat:** Küçük kuvvetli nükleofil/baz $\to$ **$\text{S}_\text{N}2$**; hacimli kuvvetli baz ($t\text{-BuO}^-$) $\to$ **$\text{E}2$**.
+2. **$2^\circ$ substrat:** Zayıf baz + iyi nükleofil ($\text{I}^-, \text{CN}^-, \text{RS}^-$) $\to$ **$\text{S}_\text{N}2$**; kuvvetli baz ($\text{EtO}^-, \text{HO}^-, t\text{-BuO}^-$) + ısı $\to$ **$\text{E}2$**; zayıf baz/nükleofil ($\text{H}_2\text{O}$) $\to$ **$\text{S}_\text{N}1 + \text{E}1$**.
+3. **$3^\circ$ substrat:** Asla $\text{S}_\text{N}2$ olmaz! Kuvvetli baz $\to$ **%100 $\text{E}2$**; zayıf baz ($\text{H}_2\text{O}$, alkol) $\to$ **$\text{S}_\text{N}1$** (oda sıcaklığı) / **$\text{E}1$** (yüksek sıcaklık).
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: 3° substrat + kuvvetli baz kesinlikle E2 verir, SN2 değil!">
+Öğrencilerin en sık düştüğü tuzak, *tert*-bütil bromürü $\text{NaOH}$ veya $\text{NaOEt}$ ile tepkimeye sokup "eter veya alkol oluşur ($\text{S}_\text{N}2$)" yazmaktır! $3^\circ$ karbonun arkası tamamen tıkalıdır; kuvvetli baz asla karbona ulaşamaz, onun yerine kenardaki $\beta$-hidrojeni koparır ve neredeyse **%100 oranında $\text{E}2$ alkeni** (2-metilpropen) oluşturur!
+</Callout>
+
+## Simülasyonla keşfet: Zaitsev vs Hofmann seçiciliği ve sıcaklık etkisi
+
+Aşağıdaki eliminasyon simülatöründe 3 adımlı deneyi uygula:
+
+1. **Küçük bazla Zaitsev üstünlüğünü gör:** **Küçük Baz (EtO⁻ / NaOEt)** seçiliyken 2-bromo-2-metilbütanın eliminasyonunda 3-sübstitüe iç alkenin (**Zaitsev, %80**) 2-sübstitüe uç alkene (**Hofmann, %20**) üstün geldiğini ve sağdaki enerji diyagramında Zaitsev yolunun daha düşük aktivasyon enerjili olduğunu gözlemle.
+2. **Hacimli baza geçip ürünü tersine çevir:** **Hacimli Baz (t-BuO⁻ / KOtBu)** butonuna tıkla. Enerji tepelerinin yer değiştirdiğini ve artık sterik olarak erişilebilir olan **Hofmann ürününün (%75)** ana ürün hâline geldiğini fark et.
+3. **Sıcaklık sürgüsünü artır:** Sıcaklığı $20\ ^\circ\text{C}$'tan $100\ ^\circ\text{C}$'a kaydır. Entropi avantajı ($\Delta S > 0$) nedeniyle eliminasyon payının hızla yükselerek tepkimeyi tamamen $\text{E}2$'ye sürüklediğini doğrula.
+
+<EliminationSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$\text{E}2$ tepkimesinde hangi alkenin ana ürün olacağını **bazın sterik hacmi** belirler: küçük baz termodinamik olarak daha kararlı **Zaitsev** alkenini, hacimli baz ise kinetik olarak daha kolay ulaşılabilen **Hofmann** alkenini seçer. Sıcaklık artışı ise her zaman eliminasyonu sübstitüsyona karşı güçlendirir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Siklohekzanda anti-periplanar (trans-diaksiyel) şartı">
+$\text{E}2$ mekanizmasında kopan $\text{C–H}$ bağı ile kopan $\text{C–X}$ bağının birbirine tam $180^\circ$ (**anti-periplanar**) konumda olması gerekir; çünkü ancak bu hizada $\sigma_{\text{C–H}}$ elektronları doğrudan $\sigma^*_{\text{C–X}}$ antibağ orbitaline akarak yeni $\pi$ bağını kurabilir. Siklohekzan halkasında bu şart yalnızca **her iki grubun da aksiyel (*trans*-diaksiyel)** olduğu konformasyonda sağlanır! Bu nedenle örneğin *cis*-1-bromo-4-*tert*-bütilsiklohekzan (Br aksiyel) çok hızlı $\text{E}2$ verirken, *trans* izomeri (Br ekvatoryalde kilitli) neredeyse hiç $\text{E}2$ vermez.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): 2-Bromobütanın küçük ve hacimli bazla E2 ürünleri">
+2-Bromobütan ($\text{CH}_3\text{–CH(Br)–CH}_2\text{–CH}_3$) bileşiği ayrı kaplarda (a) $\text{NaOEt} / \text{EtOH}$ (ısı) ve (b) $t\text{-BuOK} / t\text{-BuOH}$ (ısı) ile tepkimeye sokuluyor. Her iki kapta oluşacak **ana alken ürününü** yazınız.
+
+<Fragment slot="cozum">
+**1. Adım — Olası $\beta$-hidrojenleri ve alkenleri belirle:**
+Br atomu C2'ye bağlıdır. İki farklı $\beta$-karbon vardır:
+- C3'ten $\text{H}$ koparsa: **2-büten** ($\text{CH}_3\text{–CH=CH–CH}_3$, 2-sübstitüe — daha kararlı, **Zaitsev**, ayrıca *trans* izomeri *cis*'ten daha kararlıdır).
+- C1'den $\text{H}$ koparsa: **1-büten** ($\text{CH}_2\text{=CH–CH}_2\text{–CH}_3$, 1-sübstitüe — **Hofmann**).
+
+**2. Adım — Baz hacmine göre karar ver:**
+- **(a) $\text{NaOEt}$ (küçük kuvvetli baz):** Ana ürün **(*E*)-2-büten (trans-2-büten)** (Zaitsev).
+- **(b) $t\text{-BuOK}$ (hacimli kuvvetli baz):** Ana ürün **1-büten** (Hofmann). ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): 1-Bromobütan + t-BuOK vs 1-Bromobütan + NaCN">
+Birincil ($1^\circ$) bir substrat olan 1-bromobütan ($\text{CH}_3\text{CH}_2\text{CH}_2\text{CH}_2\text{Br}$), (a) DMSO içinde $\text{NaCN}$ ile, (b) $t\text{-BuOH}$ içinde $t\text{-BuOK}$ (ısı) ile tepkimeye sokuluyor. Her iki tepkimenin baskın mekanizmasını ve ana ürününü bulunuz.
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Birçok öğrenci "$1^\circ$ substrat görünce her zaman $\text{S}_\text{N}2$ yaz!" diye ezberler. Oysa hacimli ve çok kuvvetli bir baz olan $t\text{-BuO}^-$, $1^\circ$ karbona bile arkadan saldırmakta zorlanır ve $\beta$-hidrojeni kopararak **$\text{E}2$** yapar!
+
+**1. Adım — (a) $\text{NaCN} / \text{DMSO}$:**
+$\text{CN}^-$ küçük, zayıf bazik ama çok kuvvetli bir nükleofildir; çözücü polar aprotiktir.
+$\implies$ **$\text{S}_\text{N}2$**, ana ürün: **pentannitril** ($\text{CH}_3\text{CH}_2\text{CH}_2\text{CH}_2\text{CN}$).
+
+**2. Adım — (b) $t\text{-BuOK}$ / ısı:**
+$t\text{-BuO}^-$ sterik olarak çok hacimli ve kuvvetli bir bazdır; arkadan saldırı engellenir.
+$\implies$ **$\text{E}2$**, ana ürün: **1-büten** ($\text{CH}_3\text{CH}_2\text{CH=CH}_2$). ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="2-Bromo-2-metilbütanın potasyum tert-bütoksit ($t\text{-BuOK}$) ile ısıtılması sonucunda oluşan ana organik ürün ve mekanizma aşağıdakilerden hangisidir?"
+  options={["2-Metil-2-büten (Zaitsev, E2)", "2-Metil-1-büten (Hofmann, E2)", "tert-Bütil eter (SN2)", "2-Metil-2-bütanol (SN1)"]}
+  answer={1}
+  explanation="3° substrat + kuvvetli hacimli baz (t-BuOK) kesinlikle E2 verir. Baz çok hacimli olduğu için kalabalık iç karbon yerine uçtaki β-hidrojeni kopararak Hofmann ürünü olan 2-metil-1-büteni ana ürün olarak oluşturur."
+/>
+
+<NumericQuestion
+  question="Bir $\text{E}2$ eliminasyon tepkimesinde $[\text{RX}]$ derişimi $3$ katına, baz derişimi $[\text{EtO}^-]$ ise $2$ katına çıkarılırsa tepkime hızı başlangıç hızının kaç katına çıkar?"
+  answer={6}
+  tolerance={0.05}
+  unit="kat"
+  hint="$\text{E}2$ hız yasası $r = k[\text{RX}][\text{Baz}]$ şeklindedir."
+  explanation="$r_{\text{yeni}} / r_{\text{ilk}} = 3 \times 2 = 6$ kat."
+/>
+
+<NumericQuestion
+  question="2-Metil-2-büten ($\text{(CH}_3)_2\text{C=CH–CH}_3$) alkeninde çift bağlı iki karbona doğrudan bağlı toplam kaç adet alkil (karbon) sübstitüenti vardır?"
+  answer={3}
+  tolerance={0.01}
+  unit="adet"
+  hint="Soldaki çift bağlı karbonda $2$ metil, sağdakinde $1$ metil ve $1$ hidrojen var."
+  explanation="Toplam $2 + 1 = 3$ alkil grubu bağlıdır (trisübstitüe alken); bu yüzden 2-metil-1-bütenden (disübstitüe) daha kararlıdır."
+/>
+
+## Özet
+
+- **$\text{E}2$** tek basamaklı ($r = k[\text{RX}][\text{Baz}]$), kuvvetli baz gerektiren ve **anti-periplanar** geometri isteyen bir eliminasyondur; **$\text{E}1$** ise zayıf bazla karbokatyon üzerinden yürür.
+- Küçük bazlar en kararlı, çok sübstitüe **Zaitsev** alkenini; hacimli $t\text{-BuO}^-$ gibi bazlar ise sterik olarak erişilebilir **Hofmann** alkenini ana ürün yapar.
+- Yüksek sıcaklık ($\Delta S > 0$), $3^\circ$ substrat yapısı ve kuvvetli/hacimli bazlar tepkimeyi $\text{S}_\text{N}2$'den **$\text{E}2$** yönüne çevirir.

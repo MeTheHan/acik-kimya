@@ -1,0 +1,87 @@
+---
+// Molarite ve Seyreltme: M = n/V ve M1*V1 = M2*V2 Canlı Renk Yoğunluğu
+---
+
+<ak-molar class="widget">
+  <div class="widget-header">🧪 Simülasyon: Molarite ve Seyreltme (M = n/V)</div>
+  <div class="widget-body">
+    <canvas aria-label="Çözünen mol sayısı ve çözelti hacmine göre renk koyuluğu değişen beher"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Çözünen CuSO₄ molü n <output data-for="n" data-unit="mol"></output></label>
+        <input type="range" name="n" min="0.1" max="2.0" step="0.1" value="0.6" />
+      </div>
+      <div class="control">
+        <label>Çözelti hacmi V <output data-for="V" data-unit="L"></output></label>
+        <input type="range" name="V" min="0.2" max="2.0" step="0.1" value="0.5" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Molarite M = <b data-r="m">1,20</b> mol/L (M)</span>
+      <span class="readout">Durum: <b data-r="st">Derişik</b></span>
+    </div>
+    <p class="sim-note">Hacmi (V) 2 katına çıkarıp su eklediğinde çözünen molü (n) değişmez; ama renk açılır ve molarite tam <b>yarıya iner</b> (M₁V₁ = M₂V₂)!</p>
+  </div>
+</ak-molar>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkMolar extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const nIn = bindRange(this, 'n', () => draw(), 1);
+      const VIn = bindRange(this, 'V', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const n = nIn(), V = VIn();
+        const M = n / V;
+        const bw = 150, bh = H - 46;
+        const bx = W / 2 - bw / 2, by = 22;
+        const fillH = Math.max(18, (V / 2.0) * (bh - 12));
+        const alpha = Math.min(0.92, 0.12 + M * 0.22);
+
+        // Sıvı dolumu (CuSO4 mavi-turkuaz)
+        ctx.fillStyle = `rgba(25, 113, 194, ${alpha})`;
+        ctx.fillRect(bx + 3, by + bh - fillH, bw - 6, fillH - 2);
+
+        // Beher duvarı
+        ctx.strokeStyle = c.text; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by);
+        ctx.stroke();
+
+        // Ölçek çizgileri
+        ctx.strokeStyle = c.muted; ctx.lineWidth = 1;
+        for (const v of [0.5, 1.0, 1.5, 2.0]) {
+          const y = by + bh - (v / 2.0) * (bh - 12);
+          ctx.beginPath(); ctx.moveTo(bx + bw - 14, y); ctx.lineTo(bx + bw, y); ctx.stroke();
+          ctx.fillStyle = c.muted; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+          ctx.fillText(`${fmt(v, 1)} L`, bx + bw + 8, y + 3);
+        }
+
+        ctx.fillStyle = c.text; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(`M = ${fmt(M, 2)} M`, W / 2, by + bh - fillH / 2 + 6);
+
+        out('m').textContent = fmt(M, 2);
+        out('st').textContent = M < 0.5 ? 'Seyreltik' : M < 1.5 ? 'Orta Derişim' : 'Çok Derişik';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-molar')) customElements.define('ak-molar', AkMolar);
+</script>
+
+<style>
+  ak-molar { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

@@ -1,0 +1,154 @@
+---
+title: "Kromatografi, Kalibrasyon Eğrisi ve Analitik Ölçüm"
+description: Sabit ve hareketli faz etkileşimleriyle TLC (Rf hesabı), GC ve HPLC ayırmaları; doğruluk-kesinlik farkı ve kalibrasyon eğrisiyle derişim tayini.
+unit: analitik-enstrumantal
+order: 3
+duration: 15
+level: Temel
+objectives:
+  - Kromatografide sabit faz ve hareketli faz arasındaki polarite yarışmasını açıklayarak TLC plakasında Rf değerini hesaplamak
+  - İnce tabaka (TLC), gaz (GC) ve yüksek performanslı sıvı kromatografisi (HPLC) yöntemlerini kullanım alanlarına göre karşılaştırmak
+  - Analitik ölçümlerde doğruluk (accuracy) ile kesinlik (precision) ayrımını yapmak ve doğrusal kalibrasyon eğrisinden bilinmeyen derişimi hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ChromatographySim from '../../../components/sims/ChromatographySim.astro';
+
+## Olimpiyat doping testleri ve ıspanak yaprağındaki gizli renkler
+
+Bir sporcunun kan veya idrar örneğinde yüzlerce doğal molekülün arasına karışmış milyarda bir oranındaki yasaklı madde nasıl yakalanır? Ya da bir ıspanak yaprağını ezip süzdüğünde tek renk yeşil gördüğün özütün içinde aslında sarı ksantofil ve turuncu karoten pigmentlerinin de gizlendiğini nasıl kanıtlarsın? İşte analitik kimyanın en güçlü ayırma tekniği olan **kromatografi** (Yunanca "renk yazımı") tam olarak bu mucizeyi gerçekleştirir.
+
+Kromatografiyi bir nehirde akıntıyla sürüklenen yapraklar ve ağır çakıl taşlarına benzetebilirsin. Her kromatografi sisteminde iki temel bileşen vardır:
+1. **Sabit faz:** Yerinden kıpırdamayan katı veya ince sıvı tabakadır (örneğin TLC plakasındaki **polar silika jel, $\text{SiO}_2$**).
+2. **Hareketli faz (elüent):** Sabit fazın üzerinden akarak karışımı sürükleyen sıvı veya gazdır.
+
+Karışımdaki her bileşen, sabit faza tutunma isteği ile hareketli fazda çözünüp akma isteği arasında kendi dengesini kurar ("benzer benzeri sever"). Polar silika sabit fazında **polar moleküller** silikayla hidrojen bağı yapıp geride kalırken, **apolar moleküller** hareketli fazın sırtına binip hızla ilerler — böylece karışım tertemiz bantlara ayrılır!
+
+### TLC ($R_f$ Değeri), GC ve HPLC Karşılaştırması
+
+**İnce Tabaka Kromatografisi (TLC)**'nde bir maddenin plaka üzerinde ne kadar yol aldığı, **alıkonma faktörü ($R_f$)** ile ölçülür. $R_f$ her zaman $0$ ile $1$ arasında boyutsuz bir sayıdır; çözücü cephesinin ne kadar yükseldiğinden bağımsız olarak, aynı plaka ve çözücü sisteminde her madde için karakteristiktir.
+
+| Kromatografi Türü | Hareketli Faz | Sabit Faz | Hangi Örnekler İçin İdealdir? |
+| :--- | :--- | :--- | :--- |
+| **TLC (İnce Tabaka)** | Sıvı çözücü (hekzan/etil asetat) | Cam/alüminyum üstünde polar silika jel | Hızlı tepkime takibi, saflık kontrolü |
+| **GC (Gaz Kromatografisi)** | İnert taşıyıcı gaz ($\text{He}, \text{N}_2$) | Kılcal kolon içi ince polimer film | Uçucu, ısıya dayanıklı küçük moleküller (alkol, parfüm, yakıt) |
+| **HPLC (Normal Faz)** | Apolar–orta polar sıvı | Polar silika dolu çelik kolon | Orta polar organik bileşikler (apolar ilk çıkar) |
+| **HPLC (Ters Faz — RP-HPLC)** | Polar sıvı (su / metanol / asetonitril) | **Apolar** $\text{C}_{18}$ kaplı silika kolon | İlaçlar, proteinler, doping ve gıda analizleri (**polar ilk çıkar!**) |
+
+### Doğruluk, Kesinlik ve Kalibrasyon Eğrisi
+
+Bir karışımı kromatografiyle ayırdıktan veya spektrometreye verdikten sonra, cihazın ürettiği sinyali (pik alanı veya absorbans) **gerçek derişime** çevirmek için **kalibrasyon eğrisi** hazırlanır. Derişimi kesin bilinen en az $4\text{–}5$ standart çözelti ölçülür ve $y = m x + b$ doğrusuna oturtulur (Beer-Lambert veya HPLC pik alanı doğrusallığı).
+
+Bu ölçümlerin kalitesi iki ayrı kavramla değerlendirilir:
+- **Doğruluk (Accuracy):** Ölçülen ortalama değerin **gerçek (referans) değere** ne kadar yakın olduğudur. (Okların hedefin tam ortasına isabet etmesi; sistematik hatanın azlığı.)
+- **Kesinlik (Precision):** Tekrarlanan ölçümlerin **birbirine** ne kadar yakın olduğudur. (Okların hedefin kenarında bile olsa aynı küçücük noktada toplanması; rastgele hatanın azlığı.)
+
+<Callout type="formul" title="TLC Alıkonma Faktörü (Rf) ve Doğrusal Kalibrasyon">
+$$
+R_f = \frac{d_{\text{madde}}}{d_{\text{çözücü cephesi}}} \qquad (0 < R_f < 1)
+$$
+$$
+\text{Sinyal } (y) = m \cdot C + b \implies C_{\text{bilinmeyen}} = \frac{y_{\text{ölçülen}} - b}{m}
+$$
+- **Normal fazda (polar silika):** Polarite $\uparrow \implies$ silikaya tutunma $\uparrow \implies R_f \downarrow$ ve HPLC alıkonma süresi $t_R \uparrow$.
+</Callout>
+
+<Callout type="dikkat" title="Sınavlarda iki büyük tuzak: Ters Faz HPLC ve Kesinlik ≠ Doğruluk!">
+1. **Normal Faz vs Ters Faz:** Standart TLC'de sabit faz **polardır** (apolar madde önde gider, büyük $R_f$). Oysa ilaç ve biyokimya laboratuvarlarının %80'inde kullanılan **Ters Faz HPLC ($\text{C}_{18}$)**'de sabit faz **apolardır**! Bu yüzden ters fazda roller tersine döner: **Polar madde kolondan ilk çıkar**, apolar madde $\text{C}_{18}$ zincirlerine yapışıp en son çıkar!
+2. **Kesin ama yanlış ölçüm:** Kalibrasyonu bozuk bir terazi, $10{,}00\ \text{g}$'lık kütleyi üst üste $9{,}41\ \text{g}$, $9{,}42\ \text{g}$, $9{,}40\ \text{g}$ ölçebilir. Bu ölçüm **yüksek kesinliğe** sahiptir ama **doğruluğu düşüktür** (sistematik hata)!
+</Callout>
+
+## Simülasyonla keşfet: Çözücü polaritesi ve TLC–HPLC bağlantısı
+
+Aşağıdaki Kromatografi Laboratuvarında 3 adımlı deneyi uygula:
+
+1. **Üç maddenin polarite yarışını izle:** Çözücü polaritesi $\%40$ Etil Asetat iken TLC plakasına bak. **C (Apolar)** polar silikaya neredeyse hiç tutunmadığı için en yukarıda ($R_f = 0{,}74$), **A (Polar)** ise silikaya yapışıp en aşağıda ($R_f = 0{,}21$) kalır. Sağdaki normal faz HPLC kromatogramında **C'nin ilk ($1{,}6\ \text{dk}$), A'nın en son ($5{,}5\ \text{dk}$)** çıktığını gör!
+2. **Çözücü polaritesini sıfıra indir (Saf Hekzan):** Polarite sürgüsünü **$\%0$** yap. Çözücü çok apolar olduğu için polar A maddesi başlangıç çizgisinden neredeyse hiç kıpırdayamaz ($R_f = 0{,}06$) ve HPLC'deki piki çok geç süreye kayar!
+3. **Çözücüyü aşırı polar yap (Saf Etil Asetat):** Sürgüyü **$\%100$**'e çek. Polar çözücü tüm maddeleri silikadan koparıp en tepeye sürükler; lekeler üst üste yaklaşır ve ayırma kalitesi (çözünürlük) bozulur. En iyi ayırma orta polaritede elde edilir!
+
+<ChromatographySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+TLC plakasında en ideal ayırma genellikle lekelerin **$R_f \approx 0{,}2\text{–}0{,}7$** aralığına dağıldığı çözücü karışımında elde edilir. Ayrıca $R_f$ ile normal faz HPLC alıkonma süresi ($t_R$) ters orantılıdır: TLC'de en yukarı koşan madde, kolondan da en kısa sürede çıkar!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Van Deemter Denklemi ve LOD / LOQ">
+Kolon kromatografisinde piklerin ne kadar keskin (dar) çıkacağını kuramsal plaka yüksekliği ($H$) belirler ve akış hızına ($u$) göre **Van Deemter denklemiyle** ($H = A + B/u + C u$) modellenir: Çok yavaş akışta boylamasına difüzyon ($B/u$), çok hızlı akışta ise kütle aktarım direnci ($Cu$) pikleri genişletir; bu yüzden her kolonun bir **optimum akış hızı** vardır. Ayrıca kalibrasyon analizinde bir yöntemin algılayabildiği en küçük derişime **Belirleme Sınırı ($\text{LOD} = 3{,}3\,\sigma/m$)**, güvenle ölçebildiği en küçük derişime ise **Tayin Sınırı ($\text{LOQ} = 10\,\sigma/m$)** denir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): TLC plakasında Rf hesabı ve polarite sırası">
+Bir polar silika TLC plakasında çözücü cephesi başlangıç çizgisinden $8{,}0\ \text{cm}$ yukarı ilerlemiştir. Karışımdaki X lekesi başlangıçtan $2{,}4\ \text{cm}$, Y lekesi ise $6{,}0\ \text{cm}$ yukarıda durmaktadır. X ve Y'nin $R_f$ değerlerini hesaplayıp hangisinin daha polar olduğunu belirtiniz.
+
+<Fragment slot="cozum">
+**1. Adım — X ve Y için $R_f$ formülünü uygula:**
+$$
+R_f(\text{X}) = \frac{d_{\text{X}}}{d_{\text{çözücü}}} = \frac{2{,}4\ \text{cm}}{8{,}0\ \text{cm}} = 0{,}30
+$$
+$$
+R_f(\text{Y}) = \frac{d_{\text{Y}}}{d_{\text{çözücü}}} = \frac{6{,}0\ \text{cm}}{8{,}0\ \text{cm}} = 0{,}75
+$$
+
+**2. Adım — Polarite karşılaştırması yap:**
+Sabit faz polar silika jel olduğundan, daha polar olan molekül plakaya daha sıkı tutunur ve daha az yol alır (küçük $R_f$).
+
+**3. Adım — Sonuç:**
+$R_f(\text{X}) = 0{,}30 < R_f(\text{Y}) = 0{,}75$ olduğundan **X maddesi Y'den daha polardır**. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Kalibrasyon eğrisi ve seyreltme faktörü">
+Bir içecekteki kafein miktarını HPLC ile ölçmek için hazırlanan doğrusal kalibrasyon eğrisi $A = 40\,C + 20$ ($A$: pik alanı, $C$: $\text{mg/L}$) olarak bulunuyor. Analiz öncesinde içecek örneği saf suyla **$5$ kat seyreltilip** cihaza enjekte edildiğinde pik alanı $A = 620$ çıkıyor. Orijinal (seyreltilmemiş) içeceğin kafein derişimi kaç $\text{mg/L}$'dir?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Kalibrasyon denkleminden bulacağımız $C$ değeri seyreltilmiş çözeltiye aittir; soruda **orijinal içeceğin** derişimi sorulduğu için sonucu $5$ (seyreltme faktörü) ile çarpmayı unutmamalıyız!
+
+**1. Adım — Kalibrasyon denkleminden seyreltilmiş derişimi bul:**
+$$
+620 = 40\,C_{\text{seyreltik}} + 20 \implies 40\,C_{\text{seyreltik}} = 600
+$$
+$$
+C_{\text{seyreltik}} = \frac{600}{40} = 15\ \text{mg/L}
+$$
+
+**2. Adım — Seyreltme faktörünü (DF = 5) uygula:**
+$$
+C_{\text{orijinal}} = 15\ \text{mg/L} \times 5 = 75\ \text{mg/L}
+$$
+
+**Kontrol:** $75\ \text{mg/L}$'yi $5$ kat seyreltirsek $15\ \text{mg/L}$ olur; $40(15) + 20 = 620$. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Gerçek derişimi $100{,}0\ \text{mg/L}$ olan bir standart çözeltiyi bir analist dört kez ölçüp $84{,}1$, $84{,}2$, $84{,}0$ ve $84{,}1\ \text{mg/L}$ sonuçlarını buluyor. Bu ölçüm seti nasıl tanımlanır?"
+  options={["Yüksek doğruluk, yüksek kesinlik", "Yüksek doğruluk, düşük kesinlik", "Düşük doğruluk, yüksek kesinlik", "Düşük doğruluk, düşük kesinlik"]}
+  answer={2}
+  explanation="Ölçümler birbirine son derece yakın olduğu için kesinlik (precision) yüksektir; ancak gerçek değer olan $100{,}0\ \text{mg/L}$'den çok uzak olduğu için doğruluk (accuracy) düşüktür."
+/>
+
+<NumericQuestion
+  question="Bir TLC deneyinde çözücü cephesi $10{,}0\ \text{cm}$ yükselirken bir pigment lekesi başlangıç çizgisinden $4{,}5\ \text{cm}$ yukarı çıkmıştır. Bu pigmentin $R_f$ değeri kaçtır?"
+  answer={0.45}
+  tolerance={0.01}
+  unit="Rf"
+  hint="Rf = d_madde / d_çözücü işlemini yap."
+  explanation="$R_f = 4{,}5 / 10{,}0 = 0{,}45$."
+/>
+
+<NumericQuestion
+  question="Bir spektrofotometrik kalibrasyon eğrisinin denklemi $y = 25\,C + 5$ şeklindedir ($C$: $\text{mg/L}$). Seyreltilmemiş bir su örneğinin sinyali $y = 305$ ölçüldüğüne göre örneğin derişimi kaç $\text{mg/L}$'dir?"
+  answer={12}
+  tolerance={0.1}
+  unit="mg/L"
+  hint="305 = 25 × C + 5 denkleminden C'yi çek."
+  explanation="$25\,C = 305 - 5 = 300 \implies C = 300 / 25 = 12\ \text{mg/L}$."
+/>
+
+## Özet
+
+- **Kromatografi**, karışımdaki bileşenleri **sabit faz** ve **hareketli faz** arasındaki polarite etkileşim farkına göre ayırır.
+- Polar silika TLC'de **apolar maddeler** daha hızlı ilerler (büyük $R_f = d_{\text{madde}}/d_{\text{çözücü}}$); **Ters Faz HPLC**'de ise sabit faz apolar olduğundan **polar maddeler** kolondan ilk çıkar.
+- **Doğruluk** gerçek değere yakınlığı, **kesinlik** tekrarlanabilirliği gösterir; bilinmeyen derişimler standart çözeltilerle çizilen **kalibrasyon eğrisinden** hesaplanır.

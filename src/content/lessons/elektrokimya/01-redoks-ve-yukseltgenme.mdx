@@ -1,0 +1,149 @@
+---
+title: "Redoks Tepkimeleri ve Yükseltgenme Basamağı"
+description: Elektron alışverişine dayalı yükseltgenme-indirgenme (redoks) tepkimeleri, yükseltgenme basamağı kuralları ve yarı-tepkime analizi.
+unit: elektrokimya
+order: 1
+duration: 15
+level: Temel
+objectives:
+  - Bileşik ve çok atomlu iyonlardaki elementlerin yükseltgenme basamaklarını kurallara göre belirlemek
+  - Yükseltgenen/indirgenen türler ile yükseltgen/indirgen madde kavramlarını birbirinden ayırmak
+  - Basit redoks tepkimelerini elektron denkliği ve yarı-tepkime yöntemiyle analiz etmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import RedoxSim from '../../../components/sims/RedoxSim.astro';
+
+## Paslanan demir ile telefon pilinin ortak sırrı nedir?
+
+Yağmurda kalmış bir bisiklet zincirinin paslanması, ortadan kesilmiş bir elmanın havada kararması, ocaktaki doğal gazın yanması ve elindeki akıllı telefonun bataryasının elektrik üretmesi... İlk bakışta bambaşka görünen bu dört olayın tamamı aynı mikroskobik mekanizmayla çalışır: **atomlar arası elektron alışverişi**, yani **redoks (indirgenme–yükseltgenme)** tepkimeleri!
+
+Bir redoks tepkimesini banka havalesine benzetebilirsin: bir hesaptan $2$ birim para çıkıyorsa, başka bir hesaba mutlaka tam $2$ birim para girmelidir. Kimyada da elektronlar havada kaybolamaz; bir tür elektron kaybederken (**yükseltgenme**), başka bir tür aynı elektronları kazanır (**indirgenme**). Bu alışverişi takip edebilmek için her atoma, sanki tüm bağları iyonikmiş gibi hayali bir yük atarız — buna **yükseltgenme basamağı (YB)** denir.
+
+### Yükseltgenme Basamağı Belirleme Kuralları
+
+Bir tepkimenin redoks olup olmadığını anlamanın en hızlı yolu, girenlerde ve ürünlerde atomların yükseltgenme basamaklarını karşılaştırmaktır. Aşağıdaki referans tablosu istisnalarıyla birlikte temel kuralları özetler:
+
+| Tür / Element | Standart Yükseltgenme Basamağı | Kritik İstisna | Örnek |
+| :--- | :---: | :--- | :--- |
+| **Serbest elementler** | **$0$** | Yok | $\text{Zn}, \text{O}_2, \text{Cl}_2, \text{S}_8 \to 0$ |
+| **Tek atomlu iyonlar** | **İyon yükü** | Yok | $\text{Fe}^{3+} \to +3$, $\text{S}^{2-} \to -2$ |
+| **1A ve 2A metalleri** | **$+1$** ve **$+2$** | Yok (bileşiklerde sabit) | $\text{Na}^+ (+1)$, $\text{Ca}^{2+} (+2)$ |
+| **Flor ($\text{F}$)** | **$-1$** | Yok (en elektronegatif!) | $\text{HF}, \text{OF}_2 \to \text{F} = -1$ |
+| **Hidrojen ($\text{H}$)** | **$+1$** | Metal hidrürlerde **$-1$** | $\text{H}_2\text{O} (+1)$, $\text{NaH} (-1)$ |
+| **Oksijen ($\text{O}$)** | **$-2$** | Peroksitlerde **$-1$**, $\text{OF}_2$'de **$+2$** | $\text{H}_2\text{O}_2 (-1)$, $\text{CO}_2 (-2)$ |
+
+<Callout type="formul" title="Yük Korunumu ve Redoks Temel İlişkileri">
+1. Nötr bir bileşikte tüm atomların yükseltgenme basamakları toplamı **$0$**, çok atomlu bir iyonda ise **iyon yüküne** eşittir:
+$$
+\sum \text{YB} = q_{\text{toplam}}
+$$
+2. **Yükseltgenme (Oksidasyon):** Elektron **verilir**, YB **artar** ($\text{Zn}^0 \to \text{Zn}^{2+} + 2e^-$).
+3. **İndirgenme (Redüksiyon):** Elektron **alınır**, YB **azalır** ($\text{Cu}^{2+} + 2e^- \to \text{Cu}^0$).
+4. Her dengeli redoks tepkimesinde **verilen elektron sayısı = alınan elektron sayısı** olmak zorundadır.
+</Callout>
+
+<Callout type="dikkat" title="En büyük kelime tuzağı: Yükseltgenen vs. Yükseltgen!">
+Sınavlarda en çok puan kaybettiren kavram çifti budur:
+- Elektron **veren** atomun kendisi **yükseltgenir**, ama elektronunu karşısındaki atoma verip *onu* indirgediği için **indirgen madde (indirgeyici)** adını alır!
+- Elektron **alan** atomun kendisi **indirgenir**, ama karşısındakinden elektron koparıp *onu* yükselttiği için **yükseltgen madde (yükseltgeyici)** adını alır!
+
+Kısacası: **Yükseltgenen = İndirgen madde**; **İndirgenen = Yükseltgen madde**.
+</Callout>
+
+## Simülasyonla keşfet: Çinko'dan Bakır'a elektron yolculuğu
+
+Aşağıdaki simülasyonda mavi bakır(II) sülfat çözeltisine çinko çubuk daldırıldığında gerçekleşen $\text{Zn} + \text{Cu}^{2+} \to \text{Zn}^{2+} + \text{Cu}$ tepkimesini 3 adımda izle:
+
+1. **Başlangıç durumuna git:** Sürgüyü **`%0`** konumuna çek. Solda nötr $\text{Zn}^0$ atomunun, sağda ise $2$ elektron eksikliği taşıyan $\text{Cu}^{2+}$ iyonunun hazır beklediğini gör.
+2. **Elektron transferini yakala:** Sürgüyü **`%50`**'ye kaydır. İki yeşil $e^-$ taneciğinin $\text{Zn}$'den koparak $\text{Cu}^{2+}$'ye doğru aktığını ve alttaki iki yarı-tepkimeyi incele.
+3. **Tepkimeyi tamamla:** Sürgüyü **`%100`**'e getir. Elektron kaybeden çinkonun çapı küçülerek $\text{Zn}^{2+}$'ye yükseltgendiğini ($0 \to +2$), bakırın ise $2$ elektron alarak büyüyüp metalik $\text{Cu}^0$'a indirgendiğini ($+2 \to 0$) gözlemle!
+
+<RedoxSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Elektron veren $\text{Zn}$ atomunun yükseltgenme basamağı $0$'dan $+2$'ye çıktı (yükseltgenme) ve dış kabuğundan elektron kaybettiği için yarıçapı küçüldü. Aynı $2$ elektronu alan $\text{Cu}^{2+}$ iyonu ise $+2$'den $0$'a indi (indirgenme) ve nötr bakır atomuna dönüştü. Verilen $2e^-$ ile alınan $2e^-$ birebir eşittir!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Asidik/bazik ortamda yarı-tepkime denkleştirme ve disproporsiyon">
+Karmaşık redoks tepkimelerini (ör. $\text{MnO}_4^- + \text{Fe}^{2+}$) denkleştirirken tepkimeyi yükseltgenme ve indirgenme yarı-tepkimelerine ayır: önce $\text{O}$ ve $\text{H}$ dışındaki atomları denkleştir, sonra oksijen eksiğini $\text{H}_2\text{O}$ ile, hidrojen eksiğini $\text{H}^+$ ile, yükü ise $e^-$ ile kapat. Bazik ortamdaysan her $\text{H}^+$ kadar iki tarafa $\text{OH}^-$ ekleyip $\text{H}_2\text{O}$ oluştur. Bazı tepkimelerde ise ($\text{Cl}_2 + 2\,\text{OH}^- \to \text{Cl}^- + \text{ClO}^- + \text{H}_2\text{O}$) **aynı element** hem yükseltgenir hem indirgenir; buna **disproporsiyon (kendi kendine redoks)** denir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Bileşik ve iyonda yükseltgenme basamağı bulma">
+$\text{K}_2\text{Cr}_2\text{O}_7$ bileşiğindeki krom ($\text{Cr}$) ve $\text{MnO}_4^-$ iyonundaki mangan ($\text{Mn}$) atomlarının yükseltgenme basamaklarını bulunuz.
+
+<Fragment slot="cozum">
+**1. Adım — $\text{K}_2\text{Cr}_2\text{O}_7$ için denklem kur:**
+Bileşik nötr olduğundan toplam yük $0$'dır. $\text{K}$ (1A grubu) $= +1$, $\text{O} = -2$, $\text{Cr} = x$ olsun:
+$$
+2(+1) + 2x + 7(-2) = 0 \implies 2 + 2x - 14 = 0 \implies 2x = +12 \implies x = +6
+$$
+
+**2. Adım — $\text{MnO}_4^-$ iyonu için denklem kur:**
+İyonun toplam yükü $-1$'dir. $\text{O} = -2$, $\text{Mn} = y$ olsun:
+$$
+y + 4(-2) = -1 \implies y - 8 = -1 \implies y = +7
+$$
+
+**Kontrol:** $\text{Cr}$ ($6\text{B}$ grubu) en fazla $+6$, $\text{Mn}$ ($7\text{B}$ grubu) en fazla $+7$ değerlik alabilir; bu yüzden dikromat ve permanganat çok güçlü yükseltgenlerdir! ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Kısmi indirgenen asit ve yükseltgen madde">
+$$
+\text{Cu}(k) + 4\,\text{HNO}_3(suda) \to \text{Cu(NO}_3)_2(suda) + 2\,\text{NO}_2(g) + 2\,\text{H}_2\text{O}(s)
+$$
+Tepkimesinde yükseltgenen elementi, **yükseltgen maddeyi** ve $1\ \text{mol}\ \text{Cu}$ tepkimeye girdiğinde aktarılan elektron mol sayısını bulunuz.
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Tepkimede $4\ \text{mol}\ \text{HNO}_3$ harcanıyor, ancak nitrat iyonlarının hepsi indirgenmiyor! $\text{Cu(NO}_3)_2$ içindeki iki azot hâlâ $+5$ değerliğinde kalıyor; yalnızca $\text{NO}_2$'ye dönüşen $2\ \text{mol}$ azot indirgeniyor.
+
+**1. Adım — Yükseltgenme basamaklarını belirle:**
+- $\text{Cu}$: $0 \to +2$ (YB arttı → **yükseltgenen element** $\text{Cu}$'dur).
+- $\text{HNO}_3$ içindeki $\text{N}$: $+1 + x + 3(-2) = 0 \implies x = +5$.
+- $\text{NO}_2$ içindeki $\text{N}$: $y + 2(-2) = 0 \implies y = +4$ (YB azaldı → $\text{N}$ indirgendi).
+
+**2. Adım — Yükseltgen maddeyi belirle:**
+İndirgenen atomu ($\text{N}$) barındıran bileşik **$\text{HNO}_3$**, bakırdan elektron koparıp onu yükselttiği için **yükseltgen madde**dir.
+
+**3. Adım — Aktarılan elektron mol sayısını hesapla:**
+- Yükseltgenme: $\text{Cu}^0 \to \text{Cu}^{2+} + 2e^-$ (verilen $2\ \text{mol}\ e^-$).
+- İndirgenme: $2\,\text{N}^{+5} + 2e^- \to 2\,\text{N}^{+4}$ (alınan $2\ \text{mol}\ e^-$).
+
+**Kontrol:** Verilen elektron ($2\ \text{mol}$) = Alınan elektron ($2\ \text{mol}$). $4\ \text{mol}\ \text{HNO}_3$'ün $2\ \text{mol}$'ü yükseltgen, $2\ \text{mol}$'ü tuz oluşturucu asit olarak görev yaptı! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="$\text{Fe}_2\text{O}_3(k) + 3\,\text{CO}(g) \to 2\,\text{Fe}(k) + 3\,\text{CO}_2(g)$ tepkimesinde **indirgen madde** (elektron veren) hangisidir?"
+  options={["Fe₂O₃", "CO", "Fe", "CO₂"]}
+  answer={1}
+  explanation="$\text{CO}$ içindeki karbon $+2$'den $\text{CO}_2$'de $+4$'e yükseltgenmiştir (elektron vermiştir). Kendisi yükseltgenip $\text{Fe}^{3+}$'ü indirgediği için $\text{CO}$ indirgen maddedir."
+/>
+
+<NumericQuestion
+  question="$\text{H}_2\text{SO}_4$ bileşiğindeki kükürt ($\text{S}$) atomunun yükseltgenme basamağı kaçtır?"
+  answer={6}
+  tolerance={0.01}
+  unit=""
+  hint="$2(+1) + x + 4(-2) = 0$ denklemini çöz."
+  explanation="$2 + x - 8 = 0 \implies x = +6$."
+/>
+
+<NumericQuestion
+  question="$\text{Cr}_2\text{O}_7^{2-} + 14\,\text{H}^+ + n\,e^- \to 2\,\text{Cr}^{3+} + 7\,\text{H}_2\text{O}$ indirgenme yarı tepkimesini yükçe denkleştirmek için $n$ (alınan elektron sayısı) kaç olmalıdır?"
+  answer={6}
+  tolerance={0.01}
+  unit="mol e⁻"
+  hint="Sol tarafın toplam yükü $(-2) + (+14) - n$, sağ tarafın toplam yükü $2(+3) = +6$."
+  explanation="$+12 - n = +6 \implies n = 6$ (her bir $\text{Cr}$ atomu $+6$'dan $+3$'e inerken $3e^-$, iki $\text{Cr}$ toplam $6e^-$ alır)."
+/>
+
+## Özet
+
+- **Redoks tepkimeleri**, atomlar arasında elektron transferinin gerçekleştiği tepkimelerdir; verilen elektron sayısı alınan elektron sayısına daima eşittir.
+- **Yükseltgenme** elektron verme (YB artışı), **indirgenme** elektron alma (YB azalışı) olayıdır.
+- Kendisi yükseltgenen tür **indirgen madde**, kendisi indirgenen tür **yükseltgen madde** olarak adlandırılır.

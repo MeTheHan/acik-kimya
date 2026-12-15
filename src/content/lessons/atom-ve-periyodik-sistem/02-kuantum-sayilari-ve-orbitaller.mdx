@@ -1,0 +1,137 @@
+---
+title: Kuantum Sayıları, Orbitaller ve Elektron Dizilimi
+description: Elektronlar atomda rastgele değil, kuantum kurallarıyla yerleşir. Aufbau, Pauli ve Hund kurallarıyla elektron dizilimi.
+unit: atom-ve-periyodik-sistem
+order: 2
+duration: 16
+level: Orta
+objectives:
+  - Baş ($n$), açısal momentum ($l$), manyetik ($m_l$) ve spin ($m_s$) kuantum sayılarını yorumlamak
+  - Aufbau, Pauli dışlama ve Hund kurallarına göre elektron dizilimi yazmak
+  - Eşleşmemiş elektron sayısını ve değerlik elektronlarını belirlemek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import OrbitalConfigSim from '../../../components/sims/OrbitalConfigSim.astro';
+
+## Elektronlar güneşin etrafındaki gezegenler gibi mi döner?
+
+Ders kitaplarındaki klasik atom çizimleri elektronları sanki tren rayında giden gezegenler gibi düzgün halkalar üzerinde gösterir. Bu Bohr modeli başlangıç için harikadır ama doğa çok daha ilginçtir! Heisenberg Belirsizlik İlkesi'ne göre bir elektronun hem yerini hem hızını aynı anda kesin olarak bilemeyiz. Bu yüzden modern kuantum mekaniğinde kesin yörüngeler değil, elektronun bulunma olasılığının yüksek olduğu 3 boyutlu "olasılık bulutları", yani **orbitaller** vardır.
+
+Bunu dönen bir vantilatörün pervanesi gibi düşün: pervane çok hızlı dönerken tek bir kanadın tam o an nerede olduğunu parmağınla gösteremezsin ama kanatların süpürdüğü dairesel hacmi net biçimde görürsün. İşte orbital de elektronun çekirdek çevresinde oluşturduğu bu 3 boyutlu buluttur.
+
+## Her elektronun dört satırlık ev adresi: Kuantum sayıları
+
+Dev bir apartman sitesinde (atomda) bir elektronu bulmak için dört bilgiden oluşan benzersiz bir **kuantum adresi** gerekir: hangi katta ($n$), hangi oda tipinde ($l$), odanın hangi yönünde ($m_l$) ve yatakta hangi yöne dönük ($m_s$)?
+
+| Kuantum Sayısı | Sembol | Alabileceği Değerler | Apartman Analojisi | Fiziksel Anlamı |
+| :--- | :---: | :--- | :--- | :--- |
+| **Baş** | $n$ | $1, 2, 3, 4 \dots$ | Apartmanın **katı** | Enerji düzeyi ve çekirdeğe ortalama uzaklık |
+| **Açısal Momentum** | $l$ | $0, 1, \dots, n-1$ | **Oda tipi** ($s, p, d, f$) | Orbitalin 3 boyutlu şekli |
+| **Manyetik** | $m_l$ | $-l, \dots, 0, \dots, +l$ | **Oda yönü** ($2l+1$ oda) | Orbitalin uzaydaki yönelimi ($x, y, z$) |
+| **Spin** | $m_s$ | $+\frac{1}{2}$ veya $-\frac{1}{2}$ | **Dönüş yönü** ($\uparrow$ / $\downarrow$) | Elektronun kendi manyetik dönme yönü |
+
+Açısal momentum kuantum sayısı ($l$) harflerle kodlanır ve her alt kabuğun kapasitesi sabittir:
+- **$l = 0$ ($s$ alt kabuğu):** 1 orbital ($m_l = 0$) → en fazla **$2\ e^-$** (küresel bulut)
+- **$l = 1$ ($p$ alt kabuğu):** 3 orbital ($m_l = -1, 0, +1$) → en fazla **$6\ e^-$** (papyon/lob biçimli: $p_x, p_y, p_z$)
+- **$l = 2$ ($d$ alt kabuğu):** 5 orbital ($m_l = -2 \dots +2$) → en fazla **$10\ e^-$**
+- **$l = 3$ ($f$ alt kabuğu):** 7 orbital ($m_l = -3 \dots +3$) → en fazla **$14\ e^-$**
+
+## Elektronlar odalara hangi sırayla yerleşir?
+
+Elektronlar da doğadaki her şey gibi **en az enerji harcayacağı** düzeni sever. Bir otelin zemin katı dolmadan 5. kata çıkmamak, aynı yatakta iki kişinin birbirini itmemesi ve boş oda varken kimsenin tanımadığı birinin yanına yerleşmemesi gibi üç sezgisel kural vardır:
+
+<Callout type="formul" title="Elektron Yerleştirmenin 3 Altın Kuralı">
+1. **Aufbau (İnşa) İlkesi:** Elektronlar en düşük enerjili orbitalden başlar. Enerji sırası **Madelung ($n + l$) kuralına** göre belirlenir ($n + l$ eşitse küçük $n$ önce gelir):
+$$
+1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p < 5s \dots
+$$
+2. **Pauli Dışlama İlkesi:** Aynı atomda iki elektronun dört kuantum sayısı da aynı olamaz. Yani bir orbital kutusunda en fazla **2 elektron** bulunur ve spinleri zıt ($+\frac{1}{2}$ ve $-\frac{1}{2}$, yani $\uparrow\downarrow$) olmalıdır.
+3. **Hund Kuralı:** Eş enerjili orbitallere (ör. $2p_x, 2p_y, 2p_z$) elektronlar itmeyi en aza indirmek için önce **tek tek ve aynı spinle ($\uparrow$)** yerleşir, tüm kutular yarı dolduktan sonra eşleşir!
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: 4s neden 3d'den önce dolar?">
+Baş kuantum sayısı $n = 3$ olmasına rağmen $3d$ için $n + l = 3 + 2 = 5$ iken $4s$ için $n + l = 4 + 0 = 4$'tür! Bu yüzden $4s$ daha düşük enerjilidir ve önce dolar. **Büyük sınav tuzağı:** Atom elektron **verirken (iyonlaşırken)** elektron her zaman en dış kabuk olan büyük $n$'den, yani **$3d$'den değil $4s$'ten** kopar!
+</Callout>
+
+## Simülasyonla keşfet: Aufbau ve Hund canlı orbital kutuları
+
+1. Atom numarasını **$Z = 7$ (Azot)** yap: $2p$ kutularının üçüne de önce birer yeşil $\uparrow$ ok yerleştiğini (3 eşleşmemiş elektron) gör ve Hund kuralını kendi gözünle izle!
+2. Şimdi **$Z = 8$ (Oksijen)**'e çıkar: 4. $p$ elektronunun mecbur kalıp ilk kutuya ters spinli turuncu $\downarrow$ olarak eşleştiğini, eşleşmemiş elektron sayısının $3$'ten $2$'ye düştüğünü incele.
+3. **$Z = 20$ (Kalsiyum)**'a kadar kaydır: $3p^6$'dan sonra $3d$ yerine $4s^2$'nin dolduğunu ve en dış kabuktaki değerlik elektronlarının nasıl değiştiğini doğrula!
+
+<OrbitalConfigSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Tıpkı belediye otobüsünde boş ikili koltuklar varken kimsenin tanımadığı birinin yanına oturmaması gibi, elektronlar da elektrostatik itme enerjisini en aza indirmek için eş enerjili $p$ ve $d$ orbitallerine önce **tek tek** yerleşir (Hund Kuralı)!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Küresel Simetri İstisnaları (Cr ve Cu)">
+Yarı dolu ($d^5$) ve tam dolu ($d^{10}$) alt kabukların ekstra değiş-tokuş enerjisi kararlılığı nedeniyle Krom ($_{24}\text{Cr}$) ve Bakır ($_{29}\text{Cu}$) beklenen $4s^2 3d^4$ / $4s^2 3d^9$ yerine kendiliğinden **$[\text{Ar}]\,4s^1 3d^5$** ve **$[\text{Ar}]\,4s^1 3d^{10}$** dizilimine geçer. Bu durum aynı zamanda bu metallerin manyetik özelliklerini (paramanyetizma) doğrudan belirler.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Magnezyum (Z = 12) dizilimi ve değerlik elektronu">
+Atom numarası $Z = 12$ olan Magnezyum ($\text{Mg}$) atomunun temel hâl elektron dizilimini yaz, en dış kabuktaki değerlik elektron sayısını ve periyodik tablodaki yerini bul.
+
+<Fragment slot="cozum">
+Aufbau sırasıyla $12$ elektronu orbitallere yerleştirelim:
+$$
+_{12}\text{Mg}: 1s^2\ 2s^2\ 2p^6\ 3s^2
+$$
+- En yüksek baş kuantum sayısı $n = 3$ olduğu için 3. periyottadır.
+- En dış kabuktaki değerlik orbitali $3s^2$'dir → **$2$ değerlik elektronu** (2A grubu).
+- Tüm orbitaller tam dolu olduğundan eşleşmemiş elektron sayısı **$0$**'dır.
+
+**Kontrol:** $2 + 2 + 6 + 2 = 12$ elektron ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Geçiş metali iyonu dizilimi (Fe²⁺)">
+Atom numarası $Z = 26$ olan Demir ($\text{Fe}$) atomu $2$ elektron vererek $\text{Fe}^{2+}$ katyonuna dönüştüğünde elektron dizilimi nasıl olur? (Kaç eşleşmemiş elektronu kalır?)
+
+<Fragment slot="cozum">
+Önce **nötr** $_{26}\text{Fe}$ atomunun dizilimini yazalım ($[\text{Ar}] = 18\ e^-$):
+$$
+_{26}\text{Fe}: 1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^6\ 4s^2\ 3d^6 \quad (\text{veya } [\text{Ar}]\,4s^2 3d^6)
+$$
+**Sınav Tuzağı:** Öğrencilerin çoğu son yazılan $3d^6$'dan 2 elektron koparıp $4s^2 3d^4$ yazar — **YANLIŞ!** Elektron her zaman çekirdekten en uzak, yani en büyük $n$ değerine sahip kabuktan ($n = 4$, yani **$4s^2$**) koparılır:
+$$
+_{26}\text{Fe}^{2+}: [\text{Ar}]\,3d^6
+$$
+Şimdi $3d^6$'daki 5 kutuyu Hund kuralına göre dolduralım: önce 5 kutuya tek tek $\uparrow$, sonra 6. elektron ilk kutuya $\downarrow$ olarak yerleşir ($\uparrow\downarrow\ \uparrow\ \uparrow\ \uparrow\ \uparrow$). Dolayısıyla **$4$ eşleşmemiş elektron** vardır.
+
+**Kontrol:** $18 + 6 = 24$ elektron ve $26 - 24 = +2$ yük ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Azot ($Z = 7$, $1s^2 2s^2 2p^3$) atomunun $2p$ orbitallerinde kaç tane **eşleşmemiş (tek)** elektron bulunur?"
+  options={["0", "1", "2", "3"]}
+  answer={3}
+  explanation="Hund kuralına göre 3 adet $2p$ elektronu üç eş enerjili $2p$ orbitaline tek tek ($\uparrow, \uparrow, \uparrow$) yerleşir; dolayısıyla $3$ eşleşmemiş elektron vardır."
+/>
+
+<NumericQuestion
+  question="Baş kuantum sayısı $n = 3$ olan kabukta toplam en fazla kaç elektron ($2n^2$) bulunabilir?"
+  answer={18}
+  unit="elektron"
+  hint="$2n^2 = 2 \cdot 3^2$ (veya $3s^2 + 3p^6 + 3d^{10}$)."
+  explanation="$2 \cdot 3^2 = 18$ elektron ($2 + 6 + 10 = 18$)."
+/>
+
+<NumericQuestion
+  question="Klor ($Z = 17$) atomunun temel hâl diziliminde ($1s^2 2s^2 2p^6 3s^2 3p^5$) en dış katmandaki toplam değerlik elektron sayısı kaçtır?"
+  answer={7}
+  unit="elektron"
+  hint="$n = 3$ katmanındaki $3s$ ve $3p$ elektronlarını topla."
+  explanation="$3s^2 3p^5 \implies 2 + 5 = 7$ değerlik elektronu (7A halojen)."
+/>
+
+## Özet
+
+- Her elektronun atom içindeki adresi dört kuantum sayısıyla ($n, l, m_l, m_s$) benzersiz biçimde tanımlanır.
+- Elektronlar **Aufbau** ($n + l$ artışı), **Pauli** (orbital başına en fazla $2\ e^-$, zıt spin) ve **Hund** (eş enerjili kutulara önce tek tek) kurallarına göre yerleşir.
+- İyon oluşurken elektron her zaman en yüksek baş kuantum sayılı ($n$) dış kabuktan koparılır.

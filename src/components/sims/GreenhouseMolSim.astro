@@ -1,0 +1,326 @@
+---
+// Sera Gazları ve Kızılötesi (IR) Soğurma Mekanizması Simülasyonu
+---
+
+<ak-ghg class="widget">
+  <div class="widget-header">🌍 Simülasyon: Sera Gazları ve Kızılötesi (IR) Işın Soğurma</div>
+  <div class="widget-body">
+    <canvas aria-label="N2, O2, CO2, CH4 ve H2O moleküllerinin kızılötesi ışınlarla etkileşimi ve dipol değişimi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-mol="N2">N₂ (Azot)</button>
+        <button type="button" class="btn-secondary" data-mol="O2">O₂ (Oksijen)</button>
+        <button type="button" class="btn-secondary active" data-mol="CO2">CO₂ (Karbondioksit)</button>
+        <button type="button" class="btn-secondary" data-mol="CH4">CH₄ (Metan)</button>
+        <button type="button" class="btn-secondary" data-mol="H2O">H₂O (Su Buharı)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">IR Aktivitesi: <b data-r="ir">IR-Aktif (Sera Gazı) 🔴</b></span>
+      <span class="readout">Dipol Değişimi: <b data-r="dip">Δμ ≠ 0</b></span>
+      <span class="readout">100 Yıllık GWP: <b data-r="gwp">1 (Referans)</b></span>
+    </div>
+    <p class="sim-note" data-r="note">CO₂ doğrusal ve apolar olsa da <b>bükülme ve asimetrik gerilme</b> titreşimleri sırasında geçici bir dipol momenti (Δμ ≠ 0) kazanır; bu yüzden IR ışınlarını soğurup her yöne geri yayar!</p>
+  </div>
+</ak-ghg>
+
+<script>
+  import { fitCanvas, themeColors } from '../../scripts/canvas';
+
+  type MolKey = 'N2' | 'O2' | 'CO2' | 'CH4' | 'H2O';
+
+  interface MolInfo {
+    name: string;
+    active: boolean;
+    dip: string;
+    gwp: string;
+    note: string;
+  }
+
+  const MOLS: Record<MolKey, MolInfo> = {
+    N2: {
+      name: 'N₂ (Homonükleer — %78)',
+      active: false,
+      dip: 'Δμ = 0 (Değişmez)',
+      gwp: '0 (Sera gazı değil)',
+      note: 'N₂ simetrik iki özdeş azot atomundan oluşur. Gerilme titreşimi sırasında yük dağılımı hiç bozulmaz (Δμ = 0); kızılötesi ışın molekülü uyarmadan doğrudan uzaya geçer.',
+    },
+    O2: {
+      name: 'O₂ (Homonükleer — %21)',
+      active: false,
+      dip: 'Δμ = 0 (Değişmez)',
+      gwp: '0 (Sera gazı değil)',
+      note: 'O₂ tıpkı N₂ gibi homonükleerdir. Bağın uzayıp kısalması elektriksel dipol oluşturmaz (Δμ = 0); bu yüzden atmosferin %99’unu oluşturan N₂ ve O₂ sera etkisine yol açmaz.',
+    },
+    CO2: {
+      name: 'CO₂ (Doğrusal — ~420 ppm)',
+      active: true,
+      dip: 'Δμ ≠ 0 (Asimetrik/Bükülme)',
+      gwp: '1 (Referans)',
+      note: 'CO₂ dengede apolar olsa da bükülme ve asimetrik gerilme titreşimleri sırasında geçici dipol momenti (Δμ ≠ 0) kazanır; IR ışınlarını soğurup yeryüzüne geri yayar!',
+    },
+    CH4: {
+      name: 'CH₄ (Düzgün Dörtyüzlü — ~1,9 ppm)',
+      active: true,
+      dip: 'Δμ ≠ 0 (Asimetrik Titreşim)',
+      gwp: '28 (Çok güçlü)',
+      note: 'CH₄ (metan) dengede apolardır ancak C–H bağlarının asimetrik gerilme ve bükülme modları güçlü dipol değişimi (Δμ ≠ 0) yaratır; 100 yıllık ölçekte CO₂’den 28 kat daha güçlü ısı tutar.',
+    },
+    H2O: {
+      name: 'H₂O (Kırık Doğru — Değişken)',
+      active: true,
+      dip: 'Δμ ≠ 0 (Kalıcı + Titreşim)',
+      gwp: 'Geri besleme gazı',
+      note: 'H₂O (su buharı) zaten kalıcı bir dipole sahiptir ve tüm titreşim modları IR-aktiftir. Doğal sera etkisinin en büyük payını oluşturur, ancak atmosferdeki ömrü sadece birkaç gündür.',
+    },
+  };
+
+  class AkGhg extends HTMLElement {
+    private raf = 0;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cv = fitCanvas(canvas, 0.48);
+      let current: MolKey = 'CO2';
+      let t = 0;
+
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-mol]');
+
+      const selectMol = (key: MolKey) => {
+        current = key;
+        btns.forEach((b) => b.classList.toggle('active', b.dataset.mol === key));
+        const info = MOLS[key];
+        out('ir').textContent = info.active ? 'IR-Aktif (Sera Gazı) 🔴' : 'IR-İnaktif (Geçirgen) 🟢';
+        out('dip').textContent = info.dip;
+        out('gwp').textContent = info.gwp;
+        out('note').textContent = info.note;
+      };
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => selectMol(b.dataset.mol as MolKey));
+      });
+
+      const drawAtom = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, label: string) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y + 0.5);
+      };
+
+      const drawWave = (ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, color: string, phase: number, amp = 7) => {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 10) return;
+        const ang = Math.atan2(dy, dx);
+        ctx.save();
+        ctx.translate(x1, y1);
+        ctx.rotate(ang);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let s = 0; s <= len; s += 3) {
+          const wy = Math.sin(s * 0.22 - phase) * amp;
+          if (s === 0) ctx.moveTo(s, wy);
+          else ctx.lineTo(s, wy);
+        }
+        ctx.stroke();
+        // Ok ucu
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(len, 0);
+        ctx.lineTo(len - 8, -4);
+        ctx.lineTo(len - 8, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const info = MOLS[current];
+        const cx = W * 0.5;
+        const cy = H * 0.52;
+
+        // Başlık etiketi
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(info.name, cx, 20);
+
+        // Sol: Yeryüzünden gelen IR ışını
+        ctx.fillStyle = '#f03e3e';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Yeryüzünden Gelen IR', 14, cy - 22);
+        drawWave(ctx, 16, cy, cx - 58, cy, '#f03e3e', t * 5.5, 7);
+
+        if (!info.active) {
+          // IR ışını molekülü etkilemeden geçer
+          drawWave(ctx, cx + 58, cy, W - 18, cy, '#f03e3e', t * 5.5, 7);
+          ctx.fillStyle = '#2f9e44';
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('Uzaya Kaçan IR (Soğurulmadı) →', W - 14, cy - 22);
+        } else {
+          // Her yöne yeniden yayılan IR ışınları (sera etkisi)
+          const dirs = [
+            { a: -Math.PI * 0.72, lbl: '' },
+            { a: -Math.PI * 0.28, lbl: '' },
+            { a: 0, lbl: '' },
+            { a: Math.PI * 0.28, lbl: '' },
+            { a: Math.PI * 0.72, lbl: '' },
+          ];
+          const rStart = 54;
+          const rEnd = Math.min(W * 0.36, H * 0.44);
+          dirs.forEach((d) => {
+            const x1 = cx + Math.cos(d.a) * rStart;
+            const y1 = cy + Math.sin(d.a) * rStart;
+            const x2 = cx + Math.cos(d.a) * rEnd;
+            const y2 = cy + Math.sin(d.a) * rEnd;
+            drawWave(ctx, x1, y1, x2, y2, '#fd7e14', t * 4.5, 5);
+          });
+
+          // Uyarılmış enerji halesi
+          const pulse = 36 + Math.sin(t * 7) * 5;
+          ctx.strokeStyle = 'rgba(253, 126, 20, 0.35)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, pulse, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#d9480f';
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('IR Soğuruldu & Her Yöne Yayıldı!', W - 14, 40);
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.fillText('(Isı yeryüzüne geri hapsedilir)', W - 14, 54);
+        }
+
+        // Molekül çizimi ve titreşimi
+        const vib = Math.sin(t * 7.5);
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 3;
+
+        if (current === 'N2') {
+          const d = 22 + Math.sin(t * 3) * 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - d, cy - 4); ctx.lineTo(cx + d, cy - 4);
+          ctx.moveTo(cx - d, cy); ctx.lineTo(cx + d, cy);
+          ctx.moveTo(cx - d, cy + 4); ctx.lineTo(cx + d, cy + 4);
+          ctx.stroke();
+          drawAtom(ctx, cx - d, cy, 15, '#1971c2', 'N');
+          drawAtom(ctx, cx + d, cy, 15, '#1971c2', 'N');
+        } else if (current === 'O2') {
+          const d = 22 + Math.sin(t * 3) * 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - d, cy - 3); ctx.lineTo(cx + d, cy - 3);
+          ctx.moveTo(cx - d, cy + 3); ctx.lineTo(cx + d, cy + 3);
+          ctx.stroke();
+          drawAtom(ctx, cx - d, cy, 15, '#e03131', 'O');
+          drawAtom(ctx, cx + d, cy, 15, '#e03131', 'O');
+        } else if (current === 'CO2') {
+          // Bükülme + hafif asimetrik gerilme
+          const bend = vib * 12;
+          const asym = Math.cos(t * 7.5) * 5;
+          const cPos = { x: cx + asym, y: cy - bend * 0.55 };
+          const oL = { x: cx - 36, y: cy + bend * 0.45 };
+          const oR = { x: cx + 36, y: cy + bend * 0.45 };
+          ctx.beginPath();
+          ctx.moveTo(oL.x, oL.y - 2.5); ctx.lineTo(cPos.x, cPos.y - 2.5);
+          ctx.moveTo(oL.x, oL.y + 2.5); ctx.lineTo(cPos.x, cPos.y + 2.5);
+          ctx.moveTo(cPos.x, cPos.y - 2.5); ctx.lineTo(oR.x, oR.y - 2.5);
+          ctx.moveTo(cPos.x, cPos.y + 2.5); ctx.lineTo(oR.x, oR.y + 2.5);
+          ctx.stroke();
+          drawAtom(ctx, oL.x, oL.y, 13, '#e03131', 'O');
+          drawAtom(ctx, oR.x, oR.y, 13, '#e03131', 'O');
+          drawAtom(ctx, cPos.x, cPos.y, 15, '#495057', 'C');
+        } else if (current === 'CH4') {
+          const s1 = 30 + vib * 7;
+          const s2 = 30 - vib * 7;
+          const hs = [
+            { x: cx, y: cy - s1 },
+            { x: cx + s2 * 0.9, y: cy + s2 * 0.5 },
+            { x: cx - s1 * 0.85, y: cy + s1 * 0.55 },
+            { x: cx + vib * 6, y: cy + s2 * 0.85 },
+          ];
+          hs.forEach((h) => {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(h.x, h.y);
+            ctx.stroke();
+          });
+          hs.forEach((h) => drawAtom(ctx, h.x, h.y, 10, '#868e96', 'H'));
+          drawAtom(ctx, cx, cy, 15, '#495057', 'C');
+        } else if (current === 'H2O') {
+          const spread = 0.88 + vib * 0.16;
+          const len = 30 + Math.cos(t * 7.5) * 4;
+          const hL = { x: cx - Math.sin(spread) * len, y: cy + Math.cos(spread) * len + 4 };
+          const hR = { x: cx + Math.sin(spread) * len, y: cy + Math.cos(spread) * len + 4 };
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 6); ctx.lineTo(hL.x, hL.y);
+          ctx.moveTo(cx, cy - 6); ctx.lineTo(hR.x, hR.y);
+          ctx.stroke();
+          drawAtom(ctx, hL.x, hL.y, 10, '#868e96', 'H');
+          drawAtom(ctx, hR.x, hR.y, 10, '#868e96', 'H');
+          drawAtom(ctx, cx, cy - 6, 15, '#e03131', 'O');
+        }
+
+        // Alt durum çubuğu
+        ctx.fillStyle = info.active ? '#e03131' : '#2f9e44';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(
+          info.active
+            ? '⚡ Titreşim sırasında elektriksel dipol değişir (Δμ ≠ 0) → SERA GAZI'
+            : '✓ Titreşimde dipol momenti hep sıfırdır (Δμ = 0) → SERA GAZI DEĞİL',
+          cx,
+          H - 12,
+        );
+
+        t += 0.025;
+        this.raf = requestAnimationFrame(draw);
+      };
+
+      new ResizeObserver(() => {
+        cv = fitCanvas(canvas, 0.48);
+      }).observe(canvas);
+      window.addEventListener('af-theme-change', () => selectMol(current));
+
+      selectMol('CO2');
+      this.raf = requestAnimationFrame(draw);
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.raf);
+    }
+  }
+
+  if (!customElements.get('ak-ghg')) customElements.define('ak-ghg', AkGhg);
+</script>
+
+<style>
+  ak-ghg { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

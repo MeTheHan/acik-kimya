@@ -1,0 +1,81 @@
+---
+// Fonksiyonel Grup İzomerisi: Aynı Kapalı Formül (C2H6O) — Etanol vs Dimetil Eter
+---
+
+<ak-isomer class="widget">
+  <div class="widget-header">🔀 Simülasyon: Yapı İzomerisi (C₂H₆O — Etanol vs. Dimetil Eter)</div>
+  <div class="widget-body">
+    <canvas aria-label="Aynı C2H6O formülüne sahip Etanol ve Dimetil Eter izomerlerinin yapı ve kaynama noktası karşılaştırması"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-primary" data-iso="etoh">🍷 Etanol (CH₃–CH₂–OH)</button>
+        <button type="button" class="btn-secondary" data-iso="dme">💨 Dimetil Eter (CH₃–O–CH₃)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Kapalı Formül: <b>C₂H₆O (Aynı!)</b></span>
+      <span class="readout">Fonksiyonel Grup: <b data-r="fg">Alkol (–OH)</b></span>
+      <span class="readout">Kaynama Noktası: <b data-r="bp">+78 °C (Sıvı)</b></span>
+    </div>
+    <p class="sim-note">Aynı 9 atom (2 C, 6 H, 1 O) farklı sırayla bağlandığında bambaşka iki madde doğar! Etanoldeki <b>–OH grubu hidrojen bağı</b> yaptığı için +78 °C'de kaynarken, Dimetil Eter −24 °C'de gazdır!</p>
+  </div>
+</ak-isomer>
+
+<script>
+  import { fitCanvas, themeColors } from '../../scripts/canvas';
+
+  class AkIsomer extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cur = 'etoh';
+      let cv = fitCanvas(canvas, 0.4);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-iso]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = b.dataset.iso!;
+          this.querySelectorAll('[data-iso]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const cy = H * 0.5;
+        const nodes = cur === 'etoh'
+          ? [{ x: W * 0.24, l: 'CH₃', col: '#0ca678' }, { x: W * 0.5, l: 'CH₂', col: '#0ca678' }, { x: W * 0.76, l: 'OH', col: '#e03131' }]
+          : [{ x: W * 0.24, l: 'CH₃', col: '#0ca678' }, { x: W * 0.5, l: 'O', col: '#e03131' }, { x: W * 0.76, l: 'CH₃', col: '#0ca678' }];
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(nodes[0].x, cy); ctx.lineTo(nodes[2].x, cy); ctx.stroke();
+
+        for (const n of nodes) {
+          ctx.fillStyle = n.col;
+          ctx.beginPath(); ctx.arc(n.x, cy, 26, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(n.l, n.x, cy + 5);
+        }
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(cur === 'etoh' ? 'Hidrojen Bağı VAR → K.N. = +78 °C' : 'Hidrojen Bağı YOK (Dipol–Dipol) → K.N. = −24 °C', W / 2, H - 14);
+
+        out('fg').textContent = cur === 'etoh' ? 'Alkol (–OH)' : 'Eter (–O–)';
+        out('bp').textContent = cur === 'etoh' ? '+78 °C (Oda sıcaklığında sıvı)' : '−24 °C (Oda sıcaklığında gaz)';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.4); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-isomer')) customElements.define('ak-isomer', AkIsomer);
+</script>
+
+<style>
+  ak-isomer { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

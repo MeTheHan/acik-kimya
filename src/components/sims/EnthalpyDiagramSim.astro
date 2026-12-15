@@ -1,0 +1,86 @@
+---
+// Entalpi (ΔH) Profili: Ekzotermik (ΔH < 0) vs Endotermik (ΔH > 0)
+---
+
+<ak-enthalpy class="widget">
+  <div class="widget-header">🔥 Simülasyon: Tepkime Entalpisi (ΔH = H_ürün − H_giren)</div>
+  <div class="widget-body">
+    <canvas aria-label="Giren ve ürün potansiyel enerjilerine göre ekzotermik ve endotermik tepkime grafiği"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Girenler Enerjisi H_g <output data-for="hg" data-unit="kJ"></output></label>
+        <input type="range" name="hg" min="20" max="120" step="10" value="80" />
+      </div>
+      <div class="control">
+        <label>Ürünler Enerjisi H_ü <output data-for="hu" data-unit="kJ"></output></label>
+        <input type="range" name="hu" min="20" max="120" step="10" value="30" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">ΔH = H_ü − H_g = <b data-r="dh">−50</b> kJ</span>
+      <span class="readout">Tepkime Türü: <b data-r="kind">Ekzotermik (Isı Verir 🔥)</b></span>
+    </div>
+    <p class="sim-note">Ürünler girenlerden daha düşük enerjiliyse aradaki fark dışarıya ısı olarak salınır (<b>Ekzotermik, ΔH &lt; 0</b>). Ürünler daha yüksek enerjiliyse tepkime çevreden ısı emer (<b>Endotermik, ΔH &gt; 0</b>)!</p>
+  </div>
+</ak-enthalpy>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  class AkEnthalpy extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const hgIn = bindRange(this, 'hg', () => draw(), 0);
+      const huIn = bindRange(this, 'hu', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.45);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const hg = hgIn(), hu = huIn(), dH = hu - hg;
+        const peak = Math.max(hg, hu) + 35;
+        const padL = 44, padR = 20, padT = 18, padB = 26;
+        const Y = (e: number) => padT + (1 - e / 170) * (H - padT - padB);
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+        const x1 = padL + 16, x2 = W * 0.34, xm = W * 0.52, x3 = W * 0.7, x4 = W - padR - 12;
+        ctx.strokeStyle = dH < 0 ? '#e8590c' : '#1971c2'; ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(x1, Y(hg)); ctx.lineTo(x2, Y(hg));
+        ctx.bezierCurveTo(x2 + 24, Y(peak), x3 - 24, Y(peak), x3, Y(hu));
+        ctx.lineTo(x4, Y(hu));
+        ctx.stroke();
+
+        // ΔH oku
+        ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 2.4; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(x2, Y(hg)); ctx.lineTo(x3, Y(hg)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(xm, Y(hg)); ctx.lineTo(xm, Y(hu)); ctx.stroke();
+
+        ctx.fillStyle = c.text; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(`Girenler (${hg})`, (x1 + x2) / 2, Y(hg) - 8);
+        ctx.fillText(`Ürünler (${hu})`, (x3 + x4) / 2, Y(hu) - 8);
+        ctx.fillStyle = '#0ca678';
+        ctx.fillText(`ΔH = ${dH > 0 ? '+' : ''}${dH} kJ`, xm + 42, (Y(hg) + Y(hu)) / 2 + 4);
+
+        out('dh').textContent = `${dH > 0 ? '+' : ''}${dH}`;
+        out('kind').textContent = dH < 0 ? 'Ekzotermik (Isı Verir 🔥)' : dH > 0 ? 'Endotermik (Isı Alır ❄️)' : 'Isı Değişimi Yok (ΔH = 0)';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.45); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-enthalpy')) customElements.define('ak-enthalpy', AkEnthalpy);
+</script>
+
+<style>
+  ak-enthalpy { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

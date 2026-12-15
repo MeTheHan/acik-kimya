@@ -1,0 +1,149 @@
+---
+title: "Kolloidler, Miseller ve Yüzey Gerilimi"
+description: Gerçek çözelti, kolloid ve süspansiyon farkları, Tyndall ışık saçılması, Brown hareketi, yüzey aktif maddeler ve sabunun misel oluşturarak yağ temizleme mekanizması.
+unit: yuzey-kimyasi-kataliz
+order: 3
+duration: 15
+level: Temel
+objectives:
+  - Dağılan tanecik boyutuna göre gerçek çözelti, kolloid ve süspansiyon sistemlerini ayırt etmek
+  - Tyndall saçılması ve Brown hareketinin kolloidleri nasıl tanımladığını ve çökmekten koruduğunu açıklamak
+  - Amfifilik yüzey aktif maddelerin (sabun/deterjan) kritik misel derişimi (CMC) üzerinde misel kurarak yağı nasıl temizlediğini kavramak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import MicelleColloidSim from '../../../components/sims/MicelleColloidSim.astro';
+
+## Sisli gecede araba farları neden parlar, sabun yağı nasıl söker?
+
+Sisli bir akşamda otomobilin farlarını yaktığında, normalde havada görünmeyen ışık demetinin bembeyaz bir koni gibi netleştiğini görürsün. Sabah güneş ışığı tozlu bir odanın penceresinden süzülürken de aynı parlak ışık huzmesi belirir. Oysa bir bardak temiz tuzlu sudan lazer ışığı geçirirsen suyun içinde hiçbir ışın yolu göremezsin. Aradaki fark nedir? Sis, süt, duman, kan plazması ve sabunlu su ne gerçek bir çözelti ne de kaba bir karışımdır — bunlar kimyanın büyülü ara dünyası olan **kolloidler**dir!
+
+Benzer bir günlük mucizeyi her elini yıkadığında yaşarsın: Zeytinyağı bulaşmış ellerini yalnızca suyla ne kadar ovalarsan ovala yağ çıkmaz; çünkü su polar, yağ ise apolardır ("benzer benzeri çözer"). Ama bir damla sıvı sabun eklediğin anda yağ mucizevi biçimde suya karışıp akıp gider. Bunu başaran şey, sabunun yüzey gerilimini düşürüp nanometre ölçeğinde **misel** adı verilen kolloidal kargo küreleri inşa etmesidir.
+
+### Gerçek Çözelti, Kolloid ve Süspansiyon: Boyut Her Şeydir!
+
+Bir karışımda dağılan taneciklerin çapı, o karışımın hem optik görünümünü hem de kararlılığını belirler:
+
+| Karışım Türü | Tanecik Boyutu | Bekleyince Çöker mi? | Süzgeç Kâğıdından Geçer mi? | Tyndall Etkisi | Günlük Örnekler |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Gerçek Çözelti** | $< 1\ \text{nm}$ | Hayır | Evet | **Yok** (ışın görünmez) | Tuzlu su, şekerli su, hava |
+| **Kolloid** | **$1$ – $1000\ \text{nm}$** | Hayır | Evet (yarı geçirgen zardan geçmez) | **Var** (ışığı saçar) | Süt, sis, duman, jöle, sabunlu su |
+| **Süspansiyon** | $> 1000\ \text{nm}$ | **Evet** (yerçekimiyle çöker) | Hayır | Opak / ışığı keser | Çamurlu su, tebeşir tozu + su |
+
+Kolloid tanecikleri çıplak gözle seçilemeyecek kadar küçüktür ama görünür ışığın dalga boyuyla ($400$–$700\ \text{nm}$) kıyaslanabilir büyüklükte oldukları için ışığı her yöne saçarlar; buna **Tyndall etkisi** denir. Peki kolloid tanecikleri (örneğin sütteki yağ damlacıkları veya altın nanoparçacıkları) neden yerçekimiyle dibe çökmez? İki temel kalkan sayesinde: (1) Çevrelerindeki su moleküllerinin durmaksızın her yönden çarpmasıyla oluşan zikzaklı **Brown hareketi**, (2) Aynı cins yüzey elektrik yüküne sahip kolloid taneciklerinin birbirini elektrostatik olarak itmesi (topaklanıp ağırlaşmalarını engeller).
+
+### Yüzey Gerilimi, Yüzey Aktif Maddeler ve Kritik Misel Derişimi (CMC)
+
+Suyun yüzeyindeki moleküller birbirlerini hidrojen bağlarıyla sıkıca çeker; bu yüzden su yüzeyi gergin bir trambolin gibi davranır (**yüzey gerilimi**, $\gamma \approx 72{,}8\ \text{mN/m}$). Sabun (ör. sodyum stearat, $\text{C}_{17}\text{H}_{35}\text{COO}^-\text{Na}^+$) ve deterjanlar **yüzey aktif maddelerdir (sürfaktanlar)**. Her sürfaktan molekülü iki zıt uçlu (**amfifilik**) bir yapıya sahiptir:
+- **Hidrofilik (suyu seven) baş:** İyonik/polar $-\text{COO}^-$ veya $-\text{SO}_3^-$ grubu.
+- **Hidrofobik (suyu sevmeyen) kuyruk:** Uzun apolar hidrokarbon zinciri.
+
+Suya çok az sabun koyduğunda bu moleküller su yüzeyine dizilip hidrojen bağlarını zayıflatır ve **yüzey gerilimini hızla düşürür** (su artık kumaşı daha iyi ıslatır). Sabun derişimi belirli bir eşik değerini — **Kritik Misel Derişimi (CMC)** — aştığında ise su yüzeyinde yer kalmaz; sabun molekülleri suyun içinde kendiliğinden bir araya gelerek küresel **miseller** kurar! Miselin dış kabuğu suya bakan hidrofilik başlardan, içi ise apolar yağ damlacıklarını hapseden hidrofobik kuyruklardan oluşur. Böylece yağ damlacığı suda çözünür bir kolloid paketine dönüşür ve suyla akıp gider!
+
+<Callout type="formul" title="Yüzey Gerilimi ve Sert Suda Sabun–Deterjan Farkı">
+Yüzey gerilimi ($\gamma$), sıvı yüzey alanını birim miktar artırmak için gereken iştir:
+$$
+\gamma = \frac{\Delta W}{\Delta A} \quad \left(\text{birim: } \text{N/m} = \text{J/m}^2\right)
+$$
+**Sert suda ($\text{Ca}^{2+}, \text{Mg}^{2+}$) klasik sabunun çökmesi:**
+$$
+2\,\text{RCOO}^-(suda) + \text{Ca}^{2+}(suda) \longrightarrow \text{Ca(RCOO)}_2(k)\downarrow \quad (\text{sabun taşı / köpük kaybı})
+$$
+Sentetik deterjanların sülfonat başları ($\text{R}-\text{SO}_3^-$) $\text{Ca}^{2+}$ ve $\text{Mg}^{2+}$ ile suda çözünür tuzlar oluşturduğundan **sert suda bile köpürür ve temizler**.
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: Kolloidler homojen midir, heterojen midir?">
+Süt veya sabunlu su çıplak gözle bakıldığında tekdüze (homojen) gibi görünür — ama bu bir göz yanılmasıdır! Mikroskop ve Tyndall testi, kolloidlerin dağılan faz ve dağıtıcı fazdan oluşan **heterojen karışımlar** olduğunu kanıtlar. Ayrıca gerçek bir çözelti ile kolloidi ayırt etmenin en pratik deneysel yolu üzerine bir ışık demeti tutup **Tyndall saçılmasına** bakmaktır.
+</Callout>
+
+## Simülasyonla keşfet: CMC eşiğinde misel oluşumu ve Tyndall lazeri
+
+Aşağıdaki simülasyonda 3 adımlı deneyi gerçekleştir:
+
+1. **CMC altını gözlemle:** Sabun derişimi sürgüsünü **$0{,}4 \times \text{CMC}$** değerine indir. Soldaki panelde sabun moleküllerinin dağınık monomerler hâlinde yüzdüğünü ve ortadaki yağ damlacığını henüz saramadığını gör.
+2. **CMC eşiğini aş ve misel kur:** Sürgüyü **$1{,}0 \times \text{CMC}$** üzerine (ör. $1{,}6 \times \text{CMC}$) çıkar. Hidrofobik sarı kuyrukların yağ damlacığına saplanıp onu hapsettiğini, hidrofilik mavi başların ise dışa (suya) dönerek koruyucu bir **misel** küresi kurduğunu incele!
+3. **Tyndall testini uygula:** Sağ panel için **Gerçek Çözelti (Tuzlu Su)** ve **Kolloid (Sabun / Süt)** butonları arasında geçiş yap. Gerçek çözeltide lazer ışınının beher içinde kaybolduğunu, kolloidde ise taneciklerden saçılarak parlak kırmızı bir **Tyndall konisi** oluşturduğunu doğrula.
+
+<MicelleColloidSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Sabunun etkin temizlik yapabilmesi için derişimin **CMC'nin üzerine** çıkıp misel kurması şarttır. Misel oluştuğunda karışım artık nanometre ölçeğinde (yaklaşık $3$–$10\ \text{nm}$) paketler içeren bir **kolloid** hâline gelir ve lazer ışığını saçarak Tyndall etkisi gösterir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: DLVO teorisi ve kolloidlerin tuzla çöktürülmesi (koagülasyon)">
+Kolloid taneciklerinin birleşip çökmesini engelleyen elektrostatik itme ile onları birbirine çeken van der Waals kuvvetleri arasındaki denge **DLVO teorisi** (Derjaguin–Landau–Verwey–Overbeek) ile tanımlanır. Bir kolloide yüksek yüklü bir elektrolit (ör. nehir deltalarında tuzlu deniz suyu veya atık su arıtmada $\text{Al}^{3+}$ içeren şap) eklendiğinde yüzey yükü perdelenir, itme bariyeri çöker ve tanecikler topaklanıp dibe iner (**koagülasyon**). **Schulze–Hardy kuralına** göre çöktürme gücü karşı iyonun yükünün altıncı kuvvetiyle ($z^6$) orantılı arttığından $\text{Al}^{3+}$ iyonu, $\text{Na}^+$ iyonundan yüzlerce kat daha güçlü bir pıhtılaştırıcıdır!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Tanecik boyutuna göre karışım sınıflandırması">
+Laboratuvarda üç farklı kapta hazırlanan su bazlı karışımlardaki dağılan taneciklerin ortalama çapları şöyle ölçülmüştür:
+- **Kap A:** $0{,}4\ \text{nm}$
+- **Kap B:** $85\ \text{nm}$
+- **Kap C:** $4500\ \text{nm}$
+
+Bu kaplardan hangileri gerçek çözelti, kolloid ve süspansiyondur? Hangisi bekletilince dibe çöker ve hangisi lazer ışığında belirgin Tyndall etkisi verir?
+
+<Fragment slot="cozum">
+**1. Adım — Boyut sınırlarını ($1\ \text{nm}$ ve $1000\ \text{nm}$) uygula:**
+- **Kap A ($0{,}4\ \text{nm} < 1\ \text{nm}$):** **Gerçek çözelti** (ör. tuzlu su).
+- **Kap B ($1\ \text{nm} < 85\ \text{nm} < 1000\ \text{nm}$):** **Kolloid** (ör. süt veya sabun miseli).
+- **Kap C ($4500\ \text{nm} > 1000\ \text{nm}$):** **Süspansiyon** (ör. çamurlu su).
+
+**2. Adım — Fiziksel davranışları eşleştir:**
+- **Bekleyince çöken:** Yalnızca **Kap C** (süspansiyon).
+- **Belirgin Tyndall saçılması gösteren:** **Kap B** (kolloid); Kap A'daki iyonlar ışıktan çok küçük olduğu için ışığı saçmaz. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Sabun derişimi, CMC ve yüzey gerilimi">
+Sodyum dodesil sülfat (SDS) deterjanının $25\ ^\circ\text{C}$'taki kritik misel derişimi $\text{CMC} = 8{,}2\ \text{mM}$'dir. $500\ \text{mL}$ saf suya $0{,}010\ \text{mol}$ SDS eklenerek çözülüyor.
+1. Çözeltideki SDS derişimi kaç $\text{mM}$'dir?
+2. Bu çözeltide miseller oluşmuş mudur?
+3. Çözeltiye bir miktar daha SDS eklenirse yüzey gerilimi ($\gamma$) belirgin biçimde düşmeye devam eder mi?
+
+<Fragment slot="cozum">
+**1. Adım — Molariteyi ve milimolar ($\text{mM}$) derişimi bul:**
+$$
+M = \frac{n}{V} = \frac{0{,}010\ \text{mol}}{0{,}500\ \text{L}} = 0{,}020\ \text{M} = 20\ \text{mM}
+$$
+
+**2. Adım — CMC ile karşılaştır:**
+$20\ \text{mM} > 8{,}2\ \text{mM}$ (CMC'nin $2{,}4$ katı) olduğu için çözeltide bol miktarda **misel oluşmuştur**.
+
+**3. Adım — Tuzak soruyu yanıtla (CMC sonrası yüzey gerilimi):**
+**Hayır!** Sürfaktan derişimi CMC'ye ulaşana kadar su yüzeyi dolarken yüzey gerilimi hızla düşer. Ancak **CMC aşıldıktan sonra** su yüzeyi zaten tamamen doyduğu için yeni eklenen deterjan molekülleri yüzeye değil, doğrudan su içindeki **misellere** gider; dolayısıyla yüzey gerilimi ($\gamma$) CMC sonrasında neredeyse **sabit kalır!** ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir sabun molekülünün su içindeki bir yağ damlacığını temizlerken oluşturduğu küresel miselin yapısı nasıldır?"
+  options={["Hidrofobik kuyruklar dışa (suya), hidrofilik başlar içe (yağa) bakar", "Hidrofilik başlar dışa (suya), hidrofobik kuyruklar içe (yağa) bakar", "Hem baş hem kuyruk tamamen yağın içine gömülür", "Sabun molekülleri yağla kovalent bağ kurarak katı çökelti oluşturur"]}
+  answer={1}
+  explanation="Benzer benzeri çözer ilkesine göre apolar (hidrofobik) kuyruklar yağ damlacığının içine yönelir, polar/iyonik (hidrofilik) başlar ise dışta kalarak suyla etkileşir ve miseli suda askıda tutar."
+/>
+
+<NumericQuestion
+  question="Bir sürfaktanın kritik misel derişimi $\text{CMC} = 4{,}0\ \text{mM}$'dir. $250\ \text{mL}$ suya $0{,}0025\ \text{mol}$ sürfaktan eklendiğinde elde edilen derişim kaç $\text{mM}$ olur?"
+  answer={10}
+  tolerance={0.1}
+  unit="mM"
+  hint="$M = 0{,}0025\ \text{mol} / 0{,}250\ \text{L}$ işlemini yap ve $1000$ ile çarparak $\text{mM}$'ye çevir."
+  explanation="$M = 0{,}0025 / 0{,}250 = 0{,}010\ \text{M} = 10\ \text{mM}$ (CMC üstünde olduğundan misel oluşur)."
+/>
+
+<NumericQuestion
+  question="Yüzey gerilimi $\gamma = 0{,}072\ \text{J/m}^2$ olan saf suyun yüzey alanını $0{,}50\ \text{m}^2$ artırmak için yapılması gereken minimum iş ($\Delta W$) kaç $\text{mJ}$'dir?"
+  answer={36}
+  tolerance={0.5}
+  unit="mJ"
+  hint="$\Delta W = \gamma \cdot \Delta A$ ile Joule cinsinden bul, sonra $1000$ ile çarpıp milijoule ($\text{mJ}$) yaz."
+  explanation="$\Delta W = 0{,}072 \times 0{,}50 = 0{,}036\ \text{J} = 36\ \text{mJ}$."
+/>
+
+## Özet
+
+- Tanecik çapı $1$–$1000\ \text{nm}$ arasında olan **kolloidler** heterojendir, çökmezler ve ışığı saçarak **Tyndall etkisi** gösterirler; **Brown hareketi** ve yüzey yük itmesi onları kararlı kılar.
+- Sabun ve deterjanlar **amfifilik** yüzey aktif maddelerdir; derişim **CMC**'yi aştığında hidrofobik kuyruklar yağı içe hapsederek küresel **miseller** kurar.
+- Klasik sabun sert sudaki $\text{Ca}^{2+}/\text{Mg}^{2+}$ ile çökerken, sülfonatlı sentetik deterjanlar sert suda da etkin temizlik sağlar.

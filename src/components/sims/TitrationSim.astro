@@ -1,0 +1,98 @@
+---
+// Asit–Baz Titrasyon Eğrisi: 50 mL 0,1 M HCl üzerine 0,1 M NaOH Eklenmesi
+---
+
+<ak-titrat class="widget">
+  <div class="widget-header">💧 Simülasyon: Asit–Baz Titrasyon Eğrisi (HCl + NaOH)</div>
+  <div class="widget-body">
+    <canvas aria-label="Eklenen NaOH hacmine göre S-biçimli pH titrasyon eğrisi ve eşdeğerlik noktası"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Eklenen 0,1 M NaOH Hacmi <output data-for="vb" data-unit="mL"></output></label>
+        <input type="range" name="vb" min="0" max="100" step="1" value="25" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Eklenen Baz: <b data-r="vb">25</b> mL</span>
+      <span class="readout">Anlık pH: <b data-r="ph">1,48</b></span>
+      <span class="readout">Bölge: <b data-r="reg">Asit Fazlası</b></span>
+    </div>
+    <p class="sim-note">50 mL 0,1 M HCl'ye 0,1 M NaOH damlattıkça pH başta çok yavaş yükselir; ama tam <b>50 mL eşdeğerlik noktasında (M_a V_a = M_b V_b)</b> tek bir damlayla pH 3'ten 11'e dikey sıçrama yapar!</p>
+  </div>
+</ak-titrat>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  const calcPh = (vb: number) => {
+    const na = 50 * 0.1, nb = vb * 0.1, vt = 50 + vb;
+    if (Math.abs(na - nb) < 1e-6) return 7.0;
+    if (na > nb) return -Math.log10((na - nb) / vt);
+    return 14 + Math.log10((nb - na) / vt);
+  };
+
+  class AkTitrat extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const vbIn = bindRange(this, 'vb', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.46);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const padL = 42, padR = 16, padT = 18, padB = 28;
+        const X = (v: number) => padL + (v / 100) * (W - padL - padR);
+        const Y = (p: number) => padT + (1 - p / 14) * (H - padT - padB);
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+        // pH = 7 çizgisi
+        ctx.strokeStyle = c.border; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(padL, Y(7)); ctx.lineTo(W - padR, Y(7)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(X(50), padT); ctx.lineTo(X(50), H - padB); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // S-eğrisi
+        ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let v = 0; v <= 100; v += 0.5) {
+          const x = X(v), y = Y(calcPh(v));
+          v === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Eşdeğerlik noktası
+        ctx.fillStyle = '#f08c00';
+        ctx.beginPath(); ctx.arc(X(50), Y(7), 5, 0, Math.PI * 2); ctx.fill();
+
+        // Seçili nokta
+        const vb = vbIn(), ph = calcPh(vb);
+        ctx.fillStyle = ph < 6.9 ? '#e03131' : ph > 7.1 ? '#3b5bdb' : '#0ca678';
+        ctx.beginPath(); ctx.arc(X(vb), Y(ph), 7.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = c.muted; ctx.font = '11px system-ui'; ctx.textAlign = 'right';
+        ctx.fillText('pH 7', padL - 5, Y(7) + 4);
+        ctx.textAlign = 'center';
+        ctx.fillText('Eşdeğerlik (50 mL)', X(50), H - 8);
+
+        out('vb').textContent = String(vb);
+        out('ph').textContent = fmt(ph, 2);
+        out('reg').textContent = vb < 50 ? 'Asit Fazlası' : vb > 50 ? 'Baz Fazlası' : '🎯 Eşdeğerlik Noktası (pH = 7)';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.46); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-titrat')) customElements.define('ak-titrat', AkTitrat);
+</script>
+
+<style>
+  ak-titrat { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

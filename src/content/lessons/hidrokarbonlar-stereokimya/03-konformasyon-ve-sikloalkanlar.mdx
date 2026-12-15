@@ -1,0 +1,151 @@
+---
+title: "Konformasyon Analizi ve Sikloalkanlar"
+description: Newman izdüşümüyle etan ve bütanda burulma ve sterik gerilim, siklohekzanın sandalye konformasyonu, aksiyel-ekvatoryal konumlar ve halka çevrilmesi.
+unit: hidrokarbonlar-stereokimya
+order: 3
+duration: 18
+level: İleri
+objectives:
+  - Newman izdüşümünde çapraz (staggered), çakışık (eclipsed), anti ve gauche konformasyonlarını enerji diyagramıyla yorumlamak
+  - Burulma gerilimi, sterik gerilim ve açı gerilimi arasındaki farkları küçük ve büyük sikloalkanlarda açıklamak
+  - Siklohekzanın sandalye konformasyonunda aksiyel ve ekvatoryal konumları belirleyip halka çevrilmesi dengesini öngörmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ConformationSim from '../../../components/sims/ConformationSim.astro';
+
+## Moleküller kaskatı heykeller değil, sürekli dönen dansçılardır
+
+Kağıt üzerinde bir bütan molekülünü ($\text{CH}_3\text{–CH}_2\text{–CH}_2\text{–CH}_3$) dümdüz bir çizgi gibi çizeriz; ama oda sıcaklığında bu molekül bir saniyede milyarlarca kez tekli $\text{C–C}$ bağları etrafında fırıldak gibi döner. Bir tekli bağ etrafındaki dönme sonucu ortaya çıkan farklı üç boyutlu düzenlemelere **konformasyon** (konformer) denir. Konformasyonlar yeni birer bileşik değildir; hiçbir bağ kırılmadan birbirine dönüşürler — tıpkı senin bir sandalyede bağdaş kurup oturmanla bacaklarını uzatıp oturman arasındaki fark gibi.
+
+Ancak her oturuş aynı derecede rahat değildir! Molekül de tıpkı bizim gibi **en düşük enerjili, en rahat** duruşta daha uzun zaman geçirir. İki komşu karbondaki bağlar üst üste hizalandığında elektron bulutları birbirini iter (**burulma gerilimi**); üstelik o bağların ucunda kocaman metil ($\text{–CH}_3$) grupları varsa fiziksel olarak da birbirlerine çarparlar (**sterik gerilim**).
+
+### Newman İzdüşümü: Etan ve Bütanın Enerji Tepeleri
+
+Bir $\text{C–C}$ bağına tam uçtan, sanki bir dürbünle bakar gibi baktığında gördüğün çizime **Newman izdüşümü** denir: öndeki karbon bir nokta, arkadaki karbon ise büyük bir çember olarak gösterilir. İki karbonun bağları arasındaki açıya **dihedral (burulma) açı ($\theta$)** denir.
+
+| Konformasyon (Bütan, C2–C3) | Dihedral Açı ($\theta$) | Bağıl Enerji ($\text{kJ/mol}$) | Gerilim Kaynağı | Kararlılık |
+| :--- | :---: | :---: | :--- | :---: |
+| **Anti** (çapraz) | $180^\circ$ | $0{,}0$ | Gerilim yok (en uzak $\text{–CH}_3$'ler) | En kararlı (Global min.) |
+| **Gauche** (çapraz) | $60^\circ,\ 300^\circ$ | $3{,}8$ | Yalnızca $\text{CH}_3/\text{CH}_3$ sterik etkileşimi | Yerel minimum |
+| **Kısmi Çakışık** (*eclipsed*) | $120^\circ,\ 240^\circ$ | $16{,}0$ | $2 \times (\text{CH}_3/\text{H}) + 1 \times (\text{H}/\text{H})$ çakışması | Enerji tepesi |
+| **Tam Çakışık** (*syn-periplanar*) | $0^\circ$ | $19{,}0$ | $\text{CH}_3/\text{CH}_3$ sterik + $2 \times (\text{H}/\text{H})$ burulma | En kararsız (Global maks.) |
+
+Etanda tüm gruplar hidrojen olduğundan her $\text{H}/\text{H}$ çakışması yaklaşık $4{,}0\ \text{kJ/mol}$ enerji maliyeti yaratır; üç çift aynı anda çakıştığında ($0^\circ, 120^\circ, 240^\circ$) toplam dönme bariyeri $3 \times 4{,}0 = 12{,}0\ \text{kJ/mol}$ olur. Bu engel oda sıcaklığındaki termal enerjiye ($RT \approx 2{,}5\ \text{kJ/mol}$) kıyasla küçük olduğundan etan hızla döner.
+
+### Sikloalkanlar ve Siklohekzanın Sandalye Sırrı
+
+Halka yapılı alkanlarda (sikloalkanlarda) bir de **açı gerilimi** devreye girer. Bir $sp^3$ karbonun ideal tetrahedral açısı **$109{,}5^\circ$**'dir. Siklopropanda ($60^\circ$) ve siklobütanda ($88^\circ$) bağlar şiddetli biçimde büküldüğü için halka çok gergindir. Peki $6$ karbonlu **siklohekzan** ($\text{C}_6\text{H}_{12}$) düz bir altıgen olsaydı iç açıları $120^\circ$ olacak ve hem açı hem de $12$ adet $\text{H}/\text{H}$ burulma gerilimi yaşayacaktı. Doğa buna dahiyane bir çözüm bulmuştur: siklohekzan düzlem dışına bükülerek **sandalye (chair) konformasyonunu** alır!
+
+Sandalye konformasyonunda tüm $\text{C–C–C}$ açıları neredeyse tam **$109{,}5^\circ$**'dir ve komşu tüm bağlar kusursuz biçimde **çaprazdır (staggered)** — yani toplam halka gerilimi pratikte **sıfırdır**. Sandalyede her karbona bağlı iki hidrojen iki farklı konumda bulunur:
+- **Aksiyel (eksenel):** Halka düzlemine dik (yukarı veya aşağı) uzanan $6$ bağ.
+- **Ekvatoryal:** Halkanın çevresine doğru dışarı eğimli uzanan $6$ bağ.
+
+Siklohekzan oda sıcaklığında saniyede yüz binlerce kez **halka çevrilmesi (ring flip)** yapar. Bu çevrilme sırasında **tüm aksiyel gruplar ekvatoryale, tüm ekvatoryal gruplar aksiyel konuma geçer** — ama yukarı bakan grup yine yukarı, aşağı bakan grup yine aşağı bakar!
+
+<Callout type="formul" title="Bütan Gerilim Maliyetleri ve 1,3-Diaksiyel Etkileşim">
+$$
+E_{\text{H/H çakışık}} \approx 4{,}0\ \text{kJ/mol} \qquad E_{\text{CH}_3\text{/H çakışık}} \approx 6{,}0\ \text{kJ/mol} \qquad E_{\text{CH}_3\text{/CH}_3\ \text{gauche}} \approx 3{,}8\ \text{kJ/mol}
+$$
+$$
+\Delta G^\circ_{\text{aksiyel} \to \text{ekvatoryal}} (\text{metilsiklohekzan}) \approx -7{,}6\ \text{kJ/mol} \implies \sim\%95\ \text{ekvatoryal}
+$$
+**Neden $7{,}6\ \text{kJ/mol}$?** Siklohekzanda aksiyel konumdaki bir $\text{–CH}_3$ grubu, halkanın aynı yüzündeki 3. ve 5. karbonların aksiyel hidrojenleriyle çarpışır (**1,3-diaksiyel etkileşim**). Bu tam olarak **$2$ adet gauche bütan etkileşimine** ($2 \times 3{,}8 = 7{,}6\ \text{kJ/mol}$) eşdeğerdir! Bu yüzden büyük gruplar her zaman **ekvatoryal** konumu tercih eder.
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: cis/trans ile aksiyel/ekvatoryal aynı şey değildir!">
+En yaygın hata, "trans izomer kesinlikle iki grup da ekvatoryaldir" demektir. Hayır! Karbon numaralarına bakmalısın:
+- **1,2-disübstitüe** veya **1,4-disübstitüe** siklohekzanda **trans** izomer `(ekv, ekv)` olabilir (en kararlı); **cis** ise `(aks, ekv)` zorundadır.
+- **1,3-disübstitüe** siklohekzanda durum tam tersidir: **cis** izomer `(ekv, ekv)` olarak en kararlıdır, **trans** ise `(aks, ekv)` olur!
+</Callout>
+
+## Simülasyonla keşfet: Newman izdüşümü ve enerji tepeleri
+
+Aşağıdaki konformasyon simülasyonunda 3 adımlı deneyi gerçekleştir:
+
+1. **Anti ve Gauche minimumlarını karşılaştır:** **Bütan (C2–C3)** seçiliyken sırasıyla **Anti (180°)** ve **Gauche (60°)** butonlarına bas. Her ikisinin de enerji çukurunda (çapraz) olduğunu ama Gauche'ta iki $\text{–CH}_3$ grubu birbirine $60^\circ$ yaklaştığı için enerjinin $0{,}0$'dan **$3{,}8\ \text{kJ/mol}$**'e yükseldiğini gör.
+2. **Sterik çarpışmayı zirvede izle:** **Tam Çakışık (0°)** butonuna tıkla. Ön ve arka $\text{–CH}_3$ gruplarının üst üste bindiği noktada enerjinin **$19{,}0\ \text{kJ/mol}$** tepe değerine ulaştığını doğrula.
+3. **Etanla farkını gözlemle:** **Etan (C1–C2)** moduna geç ve sürgüyü $0^\circ$'den $360^\circ$'ye kaydır. Tüm gruplar hidrojen olduğu için üç tepenin de eşit yükseklikte ($12{,}0\ \text{kJ/mol}$) ve kusursuz sinüzoidal biçimde tekrarlandığını fark et.
+
+<ConformationSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Tekli bağ etrafında dönme tamamen "serbest" değildir; periyodik bir potansiyel enerji engeli vardır. Etanda yalnızca burulma gerilimi ($12\ \text{kJ/mol}$) varken, bütanda büyük $\text{–CH}_3$ gruplarının eklenmesiyle hem Gauche çukuru ($3{,}8\ \text{kJ/mol}$) hem de $0^\circ$ zirvesi ($19\ \text{kJ/mol}$) belirgin biçimde yükselir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: tert-Bütil kilidi ve A-değerleri">
+Bir grubun aksiyel yerine ekvatoryal konumu tercih etme eğilimi **A-değeri** ($\Delta G^\circ$, $\text{kJ/mol}$) ile ölçülür. Metil için $A \approx 7{,}6\ \text{kJ/mol}$ iken çok hacimli ***tert*-bütil** ($\text{–C(CH}_3)_3$) grubu için $A \approx 20{,}5\ \text{kJ/mol}$'dür. Boltzmann dağılımı $K = e^{-\Delta G^\circ / RT}$ ile hesaplandığında *tert*-bütilsiklohekzanın **%99,97'si** ekvatoryal konformasyonda bulunur. Organik kimyacılar bu devasa sterik tercihten yararlanarak *tert*-bütil grubunu bir **"konformasyonel kilit"** gibi kullanır ve halka çevrilmesini pratikte dondurup tepkime mekanizmalarını incelerler.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Bütanın $120^\circ$ kısmi çakışık enerjisinin hesabı">
+Bütanın C2–C3 bağı boyunca dihedral açı $\theta = 120^\circ$ olduğunda hangi bağ çiftleri birbiriyle çakışır? Toplam gerilim enerjisini bileşenlerinden hesaplayınız.
+
+<Fragment slot="cozum">
+**1. Adım — $120^\circ$ Newman izdüşümündeki çakışan çiftleri listele:**
+Ön karbonda $\text{CH}_3$ ($0^\circ$), $\text{H}$ ($120^\circ$), $\text{H}$ ($240^\circ$) olsun. Arka karbon $120^\circ$ döndüğünde arka $\text{CH}_3$ ($120^\circ$), $\text{H}$ ($240^\circ$), $\text{H}$ ($0^\circ$) konumuna gelir.
+Çakışan 3 çift:
+- $1$ adet $\text{CH}_3/\text{H}$ çakışması ($0^\circ$)
+- $1$ adet $\text{H}/\text{CH}_3$ çakışması ($120^\circ$)
+- $1$ adet $\text{H}/\text{H}$ çakışması ($240^\circ$)
+
+**2. Adım — Her çiftin enerji maliyetini topla:**
+$$
+E_{\text{toplam}} = 2 \times E_{\text{CH}_3\text{/H}} + 1 \times E_{\text{H/H}} = 2 \times (6{,}0) + 4{,}0 = 16{,}0\ \text{kJ/mol}
+$$
+
+**Kontrol:** Bu değer $0^\circ$ tam çakışık tepesinden ($19{,}0\ \text{kJ/mol}$) düşük, Gauche çukurundan ($3{,}8\ \text{kJ/mol}$) yüksektir. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): cis- ve trans-1-tert-bütil-4-metilsiklohekzan karşılaştırması">
+*cis*-1-*tert*-bütil-4-metilsiklohekzan ile *trans*-1-*tert*-bütil-4-metilsiklohekzan izomerlerinden hangisi daha kararlıdır? Daha kararlı olmayan izomerin baskın sandalye konformasyonunda hangi grup aksiyel konumda kalır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Birçok öğrenci *cis* izomerde ikisinin de aksiyel olacağını sanır; oysa 1,4-disübstitüe halkada *cis* her zaman `(ekv, aks)` ikilisidir ve halka çevrilmesiyle büyük grup mutlaka ekvatoryale kaçar!
+
+**1. Adım — 1,4 konumlarının yukarı/aşağı düzenini kontrol et:**
+Sandalyede C1 yukarı=aksiyel ise C4 yukarı=ekvatoryal, aşağı=aksiyel olur.
+- ***trans*-1,4** (biri yukarı, biri aşağı): `(ekv, ekv)` $\rightleftharpoons$ `(aks, aks)`. İki grup da aynı anda **ekvatoryal** olabilir $\implies$ **En kararlı izomer *trans*'tır!**
+- ***cis*-1,4** (ikisi de yukarı): `(aks, ekv)` $\rightleftharpoons$ `(ekv, aks)`. Gruplardan biri mutlaka aksiyel kalmak zorundadır.
+
+**2. Adım — *cis* izomerde hangi konformasyonun baskın olduğunu bul:**
+*tert*-bütilin aksiyel maliyeti ($20{,}5\ \text{kJ/mol}$), metilin maliyetinden ($7{,}6\ \text{kJ/mol}$) çok daha büyüktür.
+
+**3. Adım — Sonucu yaz:**
+*cis* izomerde dev ***tert*-bütil ekvatoryalde** kilitlenir, daha küçük olan **metil ($\text{–CH}_3$) aksiyel** konumda kalır. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Siklohekzanın sandalye konformasyonu oda sıcaklığında halka çevrilmesi (ring flip) geçirdiğinde aşağıdakilerden hangisi kesinlikle gerçekleşir?"
+  options={["Yukarı bakan tüm gruplar aşağı bakmaya başlar", "Aksiyel konumdaki tüm gruplar ekvatoryale, ekvatoryaldekiler aksiyel konuma geçer", "Molekül cis izomerden trans izomere dönüşür", "C–C bağları kopup yeniden oluşur"]}
+  answer={1}
+  explanation="Halka çevrilmesi yalnızca tekli bağların dönmesidir; bağ kopmaz ve yukarı/aşağı (cis/trans) ilişkisi asla değişmez. Yalnızca aksiyel ve ekvatoryal konumlar tamamen yer değiştirir."
+/>
+
+<NumericQuestion
+  question="Etanda tek bir $\text{H}/\text{H}$ çakışmasının enerji maliyeti $4{,}0\ \text{kJ/mol}$ olduğuna göre, etanın çakışık (eclipsed) konformasyonu çapraz (staggered) konformasyonundan kaç $\text{kJ/mol}$ daha yüksek enerjilidir?"
+  answer={12}
+  tolerance={0.2}
+  unit="kJ/mol"
+  hint="Etanda aynı anda $3$ adet $\text{H}/\text{H}$ çifti çakışır."
+  explanation="$3 \times 4{,}0 = 12{,}0\ \text{kJ/mol}$ toplam burulma gerilimi oluşur."
+/>
+
+<NumericQuestion
+  question="Metilsiklohekzanın aksiyel konformasyonunda metil grubu, halkanın aynı yüzündeki iki aksiyel hidrojenle 1,3-diaksiyel etkileşime girer. Her bir etkileşim $3{,}8\ \text{kJ/mol}$ maliyete sahip olduğuna göre, aksiyel konformasyon ekvatoryal konformasyondan kaç $\text{kJ/mol}$ daha kararsızdır?"
+  answer={7.6}
+  tolerance={0.2}
+  unit="kJ/mol"
+  hint="$2$ adet gauche (1,3-diaksiyel) etkileşimi topla."
+  explanation="$2 \times 3{,}8 = 7{,}6\ \text{kJ/mol}$."
+/>
+
+## Özet
+
+- **Newman izdüşümü** tekli $\text{C–C}$ bağı etrafındaki dönme enerjisini gösterir: bütanda kararlılık sırası $\text{Anti}\ (0) > \text{Gauche}\ (3{,}8) > \text{Kısmi Çakışık}\ (16) > \text{Tam Çakışık}\ (19\ \text{kJ/mol})$ şeklindedir.
+- **Siklohekzanın sandalye konformasyonu** açı ve burulma gerilimini sıfırlar; halka çevrilmesinde aksiyel $\leftrightarrow$ ekvatoryal yer değiştirir.
+- 1,3-diaksiyel sterik çarpışmalardan kaçınmak için hacimli gruplar (özellikle *tert*-bütil) her zaman **ekvatoryal** konumu tercih eder.

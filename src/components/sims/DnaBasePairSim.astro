@@ -1,0 +1,191 @@
+---
+// DNA Baz Eşleşmesi (A=T vs G≡C), Chargaff Kuralı ve Erime Sıcaklığı (Tm) Simülasyonu
+---
+
+<ak-dna class="widget">
+  <div class="widget-header">🧬 Simülasyon: DNA Baz Eşleşmesi (A=T, G≡C), Chargaff Oranları ve Tₘ</div>
+  <div class="widget-body">
+    <canvas aria-label="Pürin-pirimidin hidrojen bağı köprüsü ve DNA erime sıcaklığı grafiği"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-pair="at">A = T (2 H-Bağı)</button>
+        <button type="button" class="btn-secondary" data-pair="gc">G ≡ C (3 H-Bağı)</button>
+      </div>
+      <div class="control">
+        <label>DNA %GC İçeriği <output data-for="gc" data-unit="%"></output></label>
+        <input type="range" name="gc" min="20" max="80" step="2" value="42" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">%A = <b data-r="a">29</b> · %T = <b data-r="t">29</b></span>
+      <span class="readout">%G = <b data-r="g">21</b> · %C = <b data-r="c">21</b></span>
+      <span class="readout">Erime Tₘ ≈ <b data-r="tm">86,5</b> °C</span>
+    </div>
+    <p class="sim-note"><b>Chargaff kuralına</b> göre çift sarmal DNA'da her zaman <b>%A = %T</b> ve <b>%G = %C</b>'dir. <b>G≡C</b> çifti 3 hidrojen bağıyla tutunduğu için %GC arttıkça çift sarmalı ayırmak için gereken erime sıcaklığı (<b>Tₘ</b>) doğrusal olarak yükselir!</p>
+  </div>
+</ak-dna>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkDna extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const btns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-pair]'));
+      let pair: 'at' | 'gc' = 'at';
+
+      const gcIn = bindRange(this, 'gc', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.48);
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          pair = b.dataset.pair as 'at' | 'gc';
+          btns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      const drawHex = (ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) => {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i - Math.PI / 6;
+          const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const gc = gcIn();
+        const at = 100 - gc;
+        const pG = gc / 2, pC = gc / 2, pA = at / 2, pT = at / 2;
+        const tm = 69.3 + 0.41 * gc;
+
+        // Sol bölge: Pürin - Pirimidin baz çifti çizimi
+        const leftW = W * 0.66;
+        const cy = H * 0.50;
+        const isAT = pair === 'at';
+        const purineCol = isAT ? '#3b82f6' : '#10b981';
+        const pyrimCol = isAT ? '#f59e0b' : '#8b5cf6';
+
+        // Başlık
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 13px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          isAT ? 'Adenin (Pürin) = Timin (Pirimidin) · 2 Hidrojen Bağı' : 'Guanin (Pürin) ≡ Sitozin (Pirimidin) · 3 Hidrojen Bağı',
+          leftW / 2, 22,
+        );
+
+        // Pürin (çift halka: altıgen + beşgen)
+        const px = leftW * 0.28;
+        ctx.fillStyle = purineCol + '28';
+        ctx.strokeStyle = purineCol;
+        ctx.lineWidth = 2.2;
+        drawHex(ctx, px + 18, cy, 28);
+        ctx.fill(); ctx.stroke();
+
+        ctx.beginPath();
+        ctx.rect(px - 24, cy - 20, 26, 40);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = purineCol;
+        ctx.font = 'bold 18px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(isAT ? 'A' : 'G', px + 14, cy);
+        ctx.font = '11px system-ui';
+        ctx.fillStyle = c.muted;
+        ctx.fillText('Pürin (2 halka)', px + 6, cy + 44);
+
+        // Pirimidin (tek halka: altıgen)
+        const qx = leftW * 0.76;
+        ctx.fillStyle = pyrimCol + '28';
+        ctx.strokeStyle = pyrimCol;
+        ctx.lineWidth = 2.2;
+        drawHex(ctx, qx, cy, 28);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = pyrimCol;
+        ctx.font = 'bold 18px system-ui';
+        ctx.fillText(isAT ? 'T' : 'C', qx, cy);
+        ctx.font = '11px system-ui';
+        ctx.fillStyle = c.muted;
+        ctx.fillText('Pirimidin (1 halka)', qx, cy + 44);
+
+        // Hidrojen bağı köprüleri
+        const hCount = isAT ? 2 : 3;
+        const yOffsets = isAT ? [-12, 12] : [-18, 0, 18];
+        const x1 = px + 46, x2 = qx - 28;
+        ctx.save();
+        ctx.strokeStyle = c.danger || '#ef4444';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 4]);
+        yOffsets.forEach((dy) => {
+          ctx.beginPath();
+          ctx.moveTo(x1, cy + dy);
+          ctx.lineTo(x2, cy + dy);
+          ctx.stroke();
+        });
+        ctx.restore();
+        ctx.fillStyle = c.danger || '#ef4444';
+        ctx.font = 'bold 11px system-ui';
+        ctx.fillText(`${hCount} H-Bağı`, (x1 + x2) / 2, cy - 34);
+
+        // Ayırıcı dikey çizgi
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(leftW, 14); ctx.lineTo(leftW, H - 14); ctx.stroke();
+
+        // Sağ bölge: Tm Termometresi & %GC barı
+        const rx = leftW + (W - leftW) * 0.5;
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui';
+        ctx.fillText('Termal Kararlılık (Tₘ)', rx, 22);
+
+        const barH = H - 82, barW = 26, barTop = 40;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(rx - barW / 2, barTop, barW, barH);
+        ctx.strokeRect(rx - barW / 2, barTop, barW, barH);
+
+        const frac = Math.max(0, Math.min(1, (tm - 70) / 35));
+        const fillH = frac * barH;
+        const grad = ctx.createLinearGradient(0, barTop + barH, 0, barTop);
+        grad.addColorStop(0, '#3b82f6');
+        grad.addColorStop(0.5, '#f59e0b');
+        grad.addColorStop(1, '#ef4444');
+        ctx.fillStyle = grad;
+        ctx.fillRect(rx - barW / 2 + 2, barTop + barH - fillH, barW - 4, fillH);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 13px system-ui';
+        ctx.fillText(`${fmt(tm, 1)} °C`, rx, H - 20);
+
+        out('a').textContent = fmt(pA, 0);
+        out('t').textContent = fmt(pT, 0);
+        out('g').textContent = fmt(pG, 0);
+        out('c').textContent = fmt(pC, 0);
+        out('tm').textContent = fmt(tm, 1);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-dna')) customElements.define('ak-dna', AkDna);
+</script>
+
+<style>
+  ak-dna { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-row button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

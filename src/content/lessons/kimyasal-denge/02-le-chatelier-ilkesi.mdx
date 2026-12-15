@@ -1,0 +1,133 @@
+---
+title: Le Chatelier İlkesi ve Dengeyi Etkileyen Faktörler
+description: Dengedeki bir tepkimeye madde eklersek, basıncı artırırsak veya ısıtırsak sistem nasıl tepki verir? Le Chatelier İlkesi.
+unit: kimyasal-denge
+order: 2
+duration: 15
+level: Orta
+objectives:
+  - Derişim, basınç/hacim ve sıcaklık değişikliklerinin dengeyi hangi yöne kaydırdığını tahmin etmek
+  - Denge sabiti $K_c$'yi yalnızca sıcaklığın değiştirdiğini vurgulamak
+  - Katalizörün denge konumunu değiştirmediğini, yalnızca dengeye ulaşma süresini kısalttığını açıklamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import LeChatelierSim from '../../../components/sims/LeChatelierSim.astro';
+
+## Doğa dengesini bozan etkiye nasıl direnir?
+
+Elinle esnek bir yaya bastırdığını ya da dengede duran bir tahterevallinin bir ucuna ekstra ağırlık koyduğunu hayal et. Sistem o dış etkiye "boyun eğip dağılmak" yerine, yükü hafifletecek yönde bir karşı tepki verir. Fransız kimyager Henry Le Chatelier 1884'te kimyasal dengeler için aynı sezgisel kuralı ortaya koydu: **Dengedeki bir sisteme dışarıdan bir etki yapıldığında, sistem bu etkiyi azaltacak yöne kayarak yeni bir denge kurar!**
+
+Burada çok ince ama hayati bir nokta var: Sistem dış etkiyi **tamamen yok edemez, yalnızca kısmen azaltır**. Örneğin kaba ekstra $\text{N}_2$ eklersen, sistem eklenen $\text{N}_2$'nin bir kısmını harcar ama yeni dengede $[\text{N}_2]$ hâlâ ilk dengedekinden yüksektir!
+
+Dört temel dış etkiyi sezgisel olarak inceleyelim:
+
+1. **Derişim (madde ekleme / çekme):** Kaba gaz veya çözünmüş bir madde eklediğinde sistem o fazlalığı eritmek için **karşı tarafa** kayar; bir maddeyi çektiğinde ise boşluğu doldurmak için **o tarafa** kayar. *(Saf katı veya sıvı eklemek derişimi değiştirmediği için dengeyi kaydırmaz!)*
+2. **Basınç / Hacim değişimi:** Kabın hacmini küçültüp gazları sıkıştırdığında ($P \uparrow$), sistem bu sıkışmayı rahatlatmak için **toplam gaz mol sayısının daha az olduğu tarafa** kayar. İki tarafta gaz molü eşitse ($\Delta n = 0$) basınç değişimi dengeyi hiç bozmaz!
+3. **Sıcaklık değişimi:** En pratik yol, **ısıyı tepkimedeki bir madde gibi** yazmaktır! Ekzotermik tepkimede ($\text{Giren} \rightleftharpoons \text{Ürün} + \text{Isı}$) ısıtmak ısıyı artırdığı için dengeyi **girenlere ($\leftarrow$)** iter; endotermik tepkimede ($\text{Giren} + \text{Isı} \rightleftharpoons \text{Ürün}$) ise **ürünlere ($\to$)** iter.
+4. **Katalizör:** İleri ve geri hızı aynı oranda artırdığı için dengeyi hiçbir tarafa kaydırmaz; sadece dengeye daha çabuk varılmasını sağlar.
+
+## Le Chatelier etki–tepki ve $K_c$ başvuru tablosu
+
+| Yapılan Etki | Denge Kayma Yönü | $K_c$ Değeri | Önemli Not |
+| --- | --- | --- | --- |
+| Giren (gaz/suda) ekleme | Ürünlere ($\to$) | **Değişmez** | Eklenen maddenin derişimi ilk hâline göre yüksek kalır |
+| Ürün (gaz/suda) çekme | Ürünlere ($\to$) | **Değişmez** | Endüstride verimi artırmak için ürün sürekli çekilir |
+| Hacmi küçültme ($P \uparrow$) | Gaz molü **az** olan tarafa | **Değişmez** | $\Delta n = 0$ ise denge kaymaz, tüm derişimler artar |
+| Sıcaklık artışı ($T \uparrow$, ekzotermik) | Girenlere ($\leftarrow$) | **Azalır** | Geri hız ileri hızdan daha çok artar |
+| Sıcaklık artışı ($T \uparrow$, endotermik) | Ürünlere ($\to$) | **Artar** | İleri hız geri hızdan daha çok artar |
+| Katalizör ekleme | **Kaymaz** | **Değişmez** | Sadece dengeye ulaşma süresi kısalır |
+| Saf katı / sıvı ekleme | **Kaymaz** | **Değişmez** | Katı/sıvı derişimi sabittir |
+
+<Callout type="formul" title="Denge Sabiti K_c Altın Kuralı">
+- **Derişim değişimi:** Denge kayar, **$K_c$ DEĞİŞMEZ!**
+- **Basınç / Hacim değişimi:** Denge kayar (eğer $\Delta n \ne 0$), **$K_c$ DEĞİŞMEZ!**
+- **Katalizör:** Denge kaymaz, **$K_c$ DEĞİŞMEZ** (yalnızca dengeye daha hızlı ulaşılır).
+- **Sıcaklık ($T$):** **$K_c$'yi değiştiren TEK faktördür!** (Ekzotermikte $T \uparrow \implies K_c \downarrow$; endotermikte $T \uparrow \implies K_c \uparrow$.)
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Katalizör daha fazla ürün (verim) sağlar mı?">
+**Hayır!** Katalizör hem ileri hem geri hızı eşit oranda artırdığı için denge konumunu ve ürün yüzdesini **değiştirmez**; yalnızca o dengeye saatler yerine saniyeler içinde ulaşmanı sağlar! Verimi artırmak istiyorsan derişimi, basıncı veya sıcaklığı değiştirmelisin.
+</Callout>
+
+## Simülasyonla keşfet: Haber Amonyak Sentezi ($\text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3 + \text{Isı}$)
+
+Dünyadaki tarım gübrelerinin temelini oluşturan Haber–Bosch sürecinde her etkinin amonyak verimine etkisini test et:
+
+1. **➕ $\text{N}_2$ Ekle** düğmesine bas: Sistem eklenen $\text{N}_2$'yi harcamak için **ürünlere ($\to$)** kayar ve $\text{NH}_3$ verimi `%50 → %68` olur — üstelik $K_c$'nin hiç değişmediğini gör!
+2. **⬇️ Basıncı Artır** düğmesine bas: Solda $1 + 3 = 4\ \text{mol}$, sağda $2\ \text{mol}$ gaz olduğu için sistem sıkışmayı azaltmak adına az mol olan **ürünlere** kayar (`%78` verim!).
+3. **🔥 Isıt ($T \uparrow$)** düğmesine bas: Tepkime ekzotermik olduğu için ısıtmak dengeyi **girenlere ($\leftarrow$)** bozar; hem $\text{NH}_3$ verimi hem de **$K_c$ azalır**!
+
+<LeChatelierSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Endüstriyel amonyak (gübre) üretiminde mühendisler harika bir ikilemle karşılaşır: Yüksek basınç ($200\ \text{atm}$) verimi artırır, düşük sıcaklık da verimi artırır — ama düşük sıcaklıkta tepkime çok yavaşlar! Bu yüzden fabrikalar **orta sıcaklık ($\sim 450^\circ\text{C}$) + demir katalizör** kullanarak hız ve verim arasında altın dengeyi kurar.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: van 't Hoff Denklemi">
+$K$'nın sıcaklıkla nicel değişimi **van 't Hoff denklemiyle** verilir: $\ln\!\left(\dfrac{K_2}{K_1}\right) = -\dfrac{\Delta H^\circ}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$. Bu denklem endotermik ($\Delta H^\circ > 0$) tepkimede $T$ arttıkça $K$'nın büyüdüğünü, ekzotermikte ($\Delta H^\circ < 0$) ise küçüldüğünü matematiksel olarak kanıtlar.
+</Callout>
+
+## Problem çözme stratejisi
+
+Le Chatelier sorularını 3 adımda hatasız çöz:
+
+1. **Isıyı ve gaz mollerini işaretle:** Tepkimenin endotermik mi ekzotermik mi olduğuna göre "Isı"yı uygun tarafa yaz; her iki taraftaki **yalnızca gaz** katsayılarını topla.
+2. **Etkiyi tanı ve tersine git:** Derişim/ısı arttıysa karşı tarafa, azaldıysa o tarafa; hacim küçüldüyse az gaz molüne, büyüdüyse çok gaz molüne kaydır.
+3. **$K_c$ kontrolü yap:** Etki sıcaklık mı? Evet ise yön sağa kaydıysa $K_c$ artar, sola kaydıysa $K_c$ azalır. Hayır ise **$K_c$ kesinlikle değişmez!**
+
+<Example title="Çözümlü Örnek 1 (Temel): Basınç ve sıcaklık etkisi">
+$\text{N}_2\text{O}_4(g) + \text{Isı} \rightleftharpoons 2\text{NO}_2(g)$ (endotermik) dengesinde (a) sıcaklık artırılırsa, (b) sabit sıcaklıkta hacim yarıya indirilirse denge hangi yöne kayar ve $K_c$ nasıl değişir?
+
+<Fragment slot="cozum">
+1. **(a) Sıcaklık artışı:** Isı girenlerde olduğundan sistem fazla ısıyı tüketmek için **ürünlere ($\to$)** kayar. Etki sıcaklık olduğu ve ürünler arttığı için **$K_c$ büyür**.
+2. **(b) Hacim yarıya inerse (Basınç $\uparrow$):** Solda $1\ \text{mol}$, sağda $2\ \text{mol}$ gaz var. Sistem sıkışmayı azaltmak için az gaz molü olan **girenlere ($\leftarrow$)** kayar. Sıcaklık sabit olduğundan **$K_c$ değişmez**.
+
+**Kontrol:** Endotermikte $T \uparrow \to$ sağa ($K_c \uparrow$); $P \uparrow \to$ az mole, yani sola ($K_c$ sabit) ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Soy gaz (He) eklenmesi — sabit hacim mi, pistonlu kap mı?">
+$\text{PCl}_5(g) \rightleftharpoons \text{PCl}_3(g) + \text{Cl}_2(g)$ dengesine sabit sıcaklıkta tepkimeye girmeyen helyum ($\text{He}$) gazı ekleniyor:
+(a) Kap **sabit hacimli** ise denge hangi yöne kayar?
+(b) Kap **ideal sürtünmesiz pistonlu (sabit basınçlı)** ise denge hangi yöne kayar?
+
+<Fragment slot="cozum">
+1. **(a) Sabit hacimli kap:** Kaba $\text{He}$ eklemek toplam basıncı artırır ama **tuzak buradadır!** $\text{PCl}_5$, $\text{PCl}_3$ ve $\text{Cl}_2$ gazlarının molleri ve kap hacmi değişmediği için **hiçbirinin derişimi ($n/V$) ve kısmi basıncı değişmez!** Dolayısıyla $Q_c = K_c$ kalır ve **denge hiç kaymaz!**
+2. **(b) Pistonlu (sabit basınçlı) kap:** $\text{He}$ eklendikçe piston yukarı çıkar ve **kabın hacmi büyür!** Hacim büyüdüğü için tepkimedeki tüm gazların derişimleri (ve kısmi basınçları) düşer. Sistem bu seyrelmeyi telafi etmek için **gaz mol sayısının daha çok olduğu tarafa** (solda $1\ \text{mol}$, sağda $2\ \text{mol}$), yani **ürünlere ($\to$)** kayar! Her iki durumda da sıcaklık sabit olduğundan $K_c$ değişmez.
+
+**Kontrol:** Sabit $V \implies$ derişimler sabit (kayma yok); Sabit $P \implies V \uparrow \implies$ çok gaz molüne (sağa) ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Dengedeki $\text{N}_2(g) + 3\text{H}_2(g) \rightleftharpoons 2\text{NH}_3(g) + \text{Isı}$ sisteminde **denge sabiti $K_c$'nin değerini değiştirebilecek** tek etki hangisidir?"
+  options={["Kaba N₂ gazı eklemek", "Pistonu itip basıncı artırmak", "Sıcaklığı değiştirmek", "Katalizör eklemek"]}
+  answer={2}
+  explanation="Denge sabiti $K_c$ yalnızca **sıcaklığa** bağlıdır; derişim, basınç ve katalizör $K_c$'yi asla değiştirmez."
+/>
+
+<NumericQuestion
+  question="$\text{N}_2(g) + 3\text{H}_2(g) \rightleftharpoons 2\text{NH}_3(g)$ tepkimesinde girenlerdeki toplam gaz mol katsayısı kaçtır?"
+  answer={4}
+  unit="mol"
+  hint="$1\ (\text{N}_2) + 3\ (\text{H}_2)$"
+  explanation="$1 + 3 = 4\ \text{mol}$ giren gazı (ürünlerde $2\ \text{mol}$ olduğu için yüksek basınç ürünlere kaydırır)."
+/>
+
+<NumericQuestion
+  question="$\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)$ tepkimesinde $\Delta n_{\text{gaz}} = n_{\text{ürün}} - n_{\text{giren}}$ kaçtır?"
+  answer={0}
+  unit=""
+  hint="$2 - (1 + 1)$"
+  explanation="$\Delta n = 0$ olduğu için basınç/hacim değişimi bu tepkimenin dengesini **hiç kaydırmaz**!"
+/>
+
+## Özet
+
+- Le Chatelier ilkesine göre dengedeki sisteme yapılan her etki, sistem tarafından o etkiyi azaltacak yönde karşılanır (basınç artışı $\to$ az gaz molüne).
+- Denge sabiti $K_c$'yi yalnızca **sıcaklık** değiştirir; derişim, basınç ve katalizör $K_c$'yi değiştirmez.
+- Katalizör denge verimini artırmaz; yalnızca dengeye daha hızlı ulaşılmasını sağlar.

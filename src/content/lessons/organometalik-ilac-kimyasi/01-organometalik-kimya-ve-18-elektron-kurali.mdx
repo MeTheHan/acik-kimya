@@ -1,0 +1,165 @@
+---
+title: "Organometalik Kimya ve 18-Elektron Kuralı"
+description: Metal-karbon bağlarının doğası, Ferrosen sandviç bileşiği, haptisite, karbonil ligandlarında pi-geri bağlanma ve 18-elektron kuralıyla kararlılık analizi.
+unit: organometalik-ilac-kimyasi
+order: 1
+duration: 17
+level: Orta
+objectives:
+  - Organometalik bileşikleri tanımlamak, Ferrosen sandviç yapısını ve haptisite ($\eta^n$) kavramını açıklamak
+  - Karbonil ($\text{M}-\text{CO}$) komplekslerinde $\sigma$-vericilik ile $\pi$-geri bağlanma sinerjisini yorumlamak
+  - Nötr ligand yöntemini kullanarak geçiş metali komplekslerinin toplam değerlik elektron sayısını hesaplamak ve $18\ \text{e}^-$ ile $16\ \text{e}^-$ sistemlerini ayırt etmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ElectronRule18Sim from '../../../components/sims/ElectronRule18Sim.astro';
+
+## İki dünyanın kesişimi: Demir atomu nasıl "sandviç" oldu?
+
+Kimya derslerinde şimdiye dek iki büyük kıtayı ayrı ayrı gezdin: bir yanda karbon temelli organik moleküller, diğer yanda geçiş metallerinin renkli dünyası olan anorganik kompleksler. Peki ya bir geçiş metali atomu, doğrudan bir karbon atomuna kovalent bağla tutunursa ne olur? İşte bu köprüye **organometalik kimya** diyoruz! Bir bileşiğin organometalik sayılabilmesi için yapısında **en az bir doğrudan metal–karbon ($\text{M}-\text{C}$) bağı** bulunması gerekir. Örneğin klasik $\text{Fe(CN)}_6^{4-}$ veya organometalik devrimi başlatan **Ferrosen** bu ailenin en parlak üyeleridir; oysa metalin yalnızca oksijen veya azota bağlandığı $\text{Fe(H}_2\text{O)}_6^{2+}$ organometalik değildir.
+
+1951 yılında kimyacılar turuncu, şaşırtıcı derecede ısıya dayanıklı bir demir bileşiği ($\text{FeC}_{10}\text{H}_{10}$) sentezlediklerinde yapıyı çözemediler. Kısa süre sonra Wilkinson ve Fischer (1973 Nobel Kimya Ödülü) akıllara durgunluk veren gerçeği ortaya çıkardı: Demir atomu, iki düzlemsel beşgen siklopentadienil ($\text{C}_5\text{H}_5$, kısaca $\text{Cp}$) halkasının tam ortasına, tıpkı iki ekmek dilimi arasındaki köfte gibi sıkışmıştı! Bu **sandviç bileşiğine** **Ferrosen** adı verildi.
+
+### Haptisite ($\eta^n$) ve $\pi$-Geri Bağlanma (Back-Bonding)
+
+Ferrosendeki demir, $\text{Cp}$ halkasının tek bir karbonuna değil, **beş karbonunun tamamına** aynı anda delokalize $\pi$ elektronları üzerinden bağlanır. Bir ligandın kaç bitişik atomuyla metale aynı anda koordine olduğunu göstermek için Yunanca eta harfiyle **haptisite** ($\eta^n$) kullanılır. Dolayısıyla Ferrosen $\text{Fe}(\eta^5\text{-C}_5\text{H}_5)_2$ şeklinde yazılır.
+
+Karbon monoksit ($\text{CO}$) gibi ligandlar ise geçiş metalleriyle olağanüstü güçlü bir **"karşılıklı el sıkışma"** kurar. Buna **sinerjik $\pi$-geri bağlanma** denir:
+1. **$\sigma$-Bağışlama:** $\text{CO}$'nun karbonundaki ortaklanmamış elektron çifti, metalin boş $d$ orbitaline verilir ($\text{M} \leftarrow \text{CO}$).
+2. **$\pi$-Geri Bağlanma:** Metalin dolu $d$ orbitallerindeki elektron yoğunluğu, $\text{CO}$'nun boş karşıt-bağ ($\pi^*$) orbitaline geri aktarılır ($\text{M} \to \text{CO}$).
+
+Bu iki yönlü alışveriş, **$\text{M}-\text{C}$ bağını güçlendirirken** $\text{CO}$'nun kendi $\pi^*$ orbitali dolduğu için **$\text{C}\equiv\text{O}$ bağını hafifçe zayıflatır**. IR spektroskopisinde serbest $\text{CO}$'nun gerilme frekansı $2143\ \text{cm}^{-1}$ iken, metal karbonil komplekslerinde bu değerin $1900\text{–}2050\ \text{cm}^{-1}$ aralığına düşmesi $\pi$-geri bağlanmanın doğrudan kanıtıdır!
+
+### 18-Elektron Kuralı: Geçiş Metallerinin "Okteti"
+
+Ana grup elementleri $s^2 p^6$ düzeniyle **$8$ değerlik elektronuna** (oktet) ulaşınca nasıl kararlı oluyorsa, geçiş metallerinde de $1$ adet $s$, $3$ adet $p$ ve $5$ adet $d$ olmak üzere toplam $9$ değerlik orbitali vardır ($9 \times 2 = 18$). Bu yüzden organometalik komplekslerin çoğu toplam **$18$ değerlik elektronuna** ulaştığında en kararlı hâline kavuşur. Elektron sayımında en pratik ve hatasız yol **nötr ligand yöntemidir**: metalin grup numarasını (nötr değerlik elektron sayısını) al, her ligandın nötr hâlde kaç elektron verdiğini ekle, varsa kompleksin toplam yükünü düzelt!
+
+| Ligand Türü | Örnek Ligandlar | Nötr Yöntem Katkısı | Tip / Açıklama |
+| :--- | :--- | :---: | :--- |
+| **$\text{L}$-tipi (Nötr 2 e⁻)** | $\text{CO},\ \text{PPh}_3,\ \text{NH}_3,\ \eta^2\text{-C}_2\text{H}_4$ | $2\ \text{e}^-$ | Ortaklanmamış çift veya $\pi$ bağı verir |
+| **$\text{X}$-tipi (Radikal 1 e⁻)** | $\text{Cl},\ \text{Br},\ \text{H},\ \text{CH}_3,\ \text{Ar}$ | $1\ \text{e}^-$ | Tek elektron paylaşan kovalent ligand |
+| **$\eta^3$-Alil** | $\eta^3\text{-C}_3\text{H}_5$ | $3\ \text{e}^-$ | $3$ karbonlu delokalize sistem ($\text{LX}$) |
+| **$\eta^5$-Siklopentadienil ($\text{Cp}$)** | $\eta^5\text{-C}_5\text{H}_5$ | $5\ \text{e}^-$ | Ferrosen sandviç halkası ($\text{L}_2\text{X}$) |
+| **$\eta^6$-Benzen** | $\eta^6\text{-C}_6\text{H}_6$ | $6\ \text{e}^-$ | Altıgen aromatik halka ($\text{L}_3$) |
+
+<Callout type="formul" title="18-Elektron Kuralı (Nötr Ligand Yöntemi)">
+$$
+\text{Toplam Değerlik } e^- = G_{\text{metal}} + \sum n_i\,e_{\text{ligand},i} - q_{\text{kompleks}}
+$$
+Burada:
+- $G_{\text{metal}}$: Geçiş metalinin periyodik tablodaki **grup numarası** (örneğin $\text{Cr} = 6$, $\text{Mn} = 7$, $\text{Fe} = 8$, $\text{Rh/Ir} = 9$, $\text{Ni/Pd} = 10$).
+- $e_{\text{ligand},i}$: Ligandın nötr yöntemdeki elektron katkısı ($\text{CO} = 2$, $\text{Cl} = 1$, $\eta^5\text{-Cp} = 5$).
+- $q_{\text{kompleks}}$: Kompleksin net yükü (katyonlar için çıkarılır, anyonlar için eklenir; yani $+1$ yüklü iyon $1$ elektron eksiltir, $-1$ yüklü iyon $1$ elektron ekler).
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: 16-elektronlu kompleksler 'hatalı' değildir!">
+Bir kompleksin toplamı $16\ \text{e}^-$ çıkınca yanlış hesapladığını sanma! Özellikle geç geçiş metallerinin ($d^8$ yapılı $\text{Rh(I)}$, $\text{Ir(I)}$, $\text{Pd(II)}$, $\text{Pt(II)}$) kare düzlem kompleksleri bilinçli olarak **$16\ \text{e}^-$** yapısındadır. Bu $2$ elektronluk boşluk ("koordinatif doymamışlık"), katalizörlerin tepkimeye girecek yeni molekülleri bağlayabilmesi için şarttır. Tam dolu $18\ \text{e}^-$ kompleksler çok kararlı ama genelde katalitik olarak tembeldir!
+</Callout>
+
+## Simülasyonla keşfet: Sandviçten kare düzlem katalizörlere
+
+Aşağıdaki etkileşimli simülasyonda $5$ ikonik organometalik kompleksi karşılaştırarak 3 adımlı deneyi uygula:
+
+1. **Ferrosen'i incele:** **🥪 Ferrosen [Fe(Cp)₂]** seçiliyken demir atomunun (Grup $8$) iki $\eta^5$-Cp halkası ($2 \times 5 = 10\ \text{e}^-$) arasına nasıl yerleştiğini ve göstergenin tam $18\ \text{e}^-$ çizgisinde durduğunu gözlemle.
+2. **Metal karbonilleri karşılaştır:** Sırasıyla **🔷 Cr(CO)₆** (oktahedral, Grup $6$) ve **🔺 Ni(CO)₄** (tetrahedral, Grup $10$) butonlarına bas. Metalin grup numarası $4$ arttığında, $18\ \text{e}^-$ kuralını korumak için bağlı $\text{CO}$ sayısının $6$'dan $4$'e düştüğünü fark et.
+3. **16-elektronlu aktif katalizörlere geç:** **⚡ Wilkinson [RhCl(PPh₃)₃]** ve **🔬 Vaska [IrCl(CO)(PPh₃)₂]** komplekslerini seç. Kare düzlem geometride göstergenin $16\ \text{e}^-$'de kaldığını ve "Katalitik Aktif" uyarısının yandığını gör.
+
+<ElectronRule18Sim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Geçiş metalinin grup numarası büyüdükçe (örneğin $\text{Cr} \to \text{Fe} \to \text{Ni}$), $18\ \text{e}^-$ hedefine ulaşmak için daha az sayıda ligand gerekir. Öte yandan Wilkinson ve Vaska gibi $16\ \text{e}^-$ kare düzlem komplekslerdeki $2\ \text{e}^-$'lik açık, bir sonraki derste göreceğimiz katalitik döngülerin kapısını aralar!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: İyonik yöntem ve Metal–Metal bağları">
+Nötr yöntemin yanında **iyonik (yükseltgenme basamağı) yöntemi** de aynı toplamı verir: örneğin Ferrosen'de $\text{Cp}^-$ ($6\ \text{e}^-$) ve $\text{Fe}^{2+}$ ($d^6$) sayılır, $6 + 2 \times 6 = 18\ \text{e}^-$. Ayrıca $\text{Mn}_2(\text{CO})_{10}$ gibi iki metal merkezli komplekslerde her $\text{Mn(CO)}_5$ parçası $7 + 5 \times 2 = 17\ \text{e}^-$ taşır; iki mangan atomu aralarında bir **$\text{Mn}-\text{Mn}$ tekli kovalent bağı** kurarak her biri $18\ \text{e}^-$'e ulaşır!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Demir pentakarbonilin elektron sayımı">
+$\text{Fe(CO)}_5$ kompleksinin toplam değerlik elektron sayısını nötr ligand yöntemiyle hesaplayarak $18$-elektron kuralına uyup uymadığını belirleyiniz ($\text{Fe}$: Grup $8$).
+
+<Fragment slot="cozum">
+**1. Adım — Metalin değerlik elektron sayısını yaz:**
+Demir ($\text{Fe}$) periyodik tablonun $8.$ grubundadır; nötr hâlde $8\ \text{e}^-$ getirir.
+
+**2. Adım — Ligandların toplam elektron katkısını hesapla:**
+Her $\text{CO}$ molekülü nötr $\text{L}$-tipi bir liganddır ve $2\ \text{e}^-$ verir. $5$ adet $\text{CO}$ ligandı:
+$$
+5 \times 2\ \text{e}^- = 10\ \text{e}^-
+$$
+
+**3. Adım — Toplamı bul ve yorumla:**
+Kompleks nötr ($q = 0$) olduğundan:
+$$
+\text{Toplam} = 8 + 10 = 18\ \text{e}^-
+$$
+**Sonuç:** $\text{Fe(CO)}_5$ tam $18\ \text{e}^-$ ile kurala uyar ve oda sıcaklığında izole edilebilen kararlı (trigonal bipiramidal) bir sıvıdır. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Yüklü bir karışık ligand kompleksinde bilinmeyen sayı">
+$[\text{Fe}(\eta^5\text{-Cp})(\text{CO})_x]^+$ katyonu $18$-elektron kuralına uymaktadır. Demir ($\text{Fe}$) Grup $8$ elementi olduğuna göre $x$ sayısı kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** İki kritik nokta var: (1) $\eta^5\text{-Cp}$ nötr yöntemde $6$ değil **$5\ \text{e}^-$** verir, (2) Kompleks **$+1$ yüklü** bir katyon olduğu için toplamdan **$1\ \text{e}^-$ çıkarılmalıdır**!
+
+**1. Adım — 18-elektron denklemini kur:**
+$$
+G_{\text{Fe}} + e_{\text{Cp}} + x \cdot e_{\text{CO}} - q = 18
+$$
+
+**2. Adım — Bilinen değerleri yerine koy:**
+- $G_{\text{Fe}} = 8$
+- $e_{\text{Cp}} = 5$ (nötr yöntemde $\eta^5\text{-C}_5\text{H}_5$)
+- $e_{\text{CO}} = 2$
+- $q = +1$ (katyon olduğu için $-1$ yazılır)
+
+$$
+8 + 5 + 2x - 1 = 18
+$$
+
+**3. Adım — $x$'i çöz ve doğrula:**
+$$
+12 + 2x = 18 \implies 2x = 6 \implies x = 3
+$$
+**Kontrol:** $[\text{Fe}(\eta^5\text{-Cp})(\text{CO})_3]^+$ için toplam $8 + 5 + 3(2) - 1 = 18\ \text{e}^-$. Eğer katyon yükünü çıkarmayı unutsaydın $2x = 5$ çıkıp tam sayı vermezdi — bu her zaman harika bir hata kontrolüdür! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir metal karbonil kompleksinde ($\text{M}-\text{CO}$) metalden ligandın $\pi^*$ orbitaline elektron aktarılmasına ne ad verilir ve bu olay $\text{C}\equiv\text{O}$ bağını nasıl etkiler?"
+  options={[
+    "σ-bağışlama; C≡O bağını güçlendirir",
+    "π-geri bağlanma; C≡O bağını zayıflatır, M−C bağını güçlendirir",
+    "Haptisite artışı; CO ligandını metalden koparır",
+    "İyonik bağlanma; C≡O gerilme frekansını yükseltir"
+  ]}
+  answer={1}
+  explanation="π-geri bağlanma sırasında metalin dolu $d$ orbitallerinden $\text{CO}$'nun boş karşıt-bağ ($\pi^*$) orbitaline elektron geçer. Bu olay $\text{M}-\text{C}$ bağını kuvvetlendirirken $\text{C}\equiv\text{O}$ bağ derecesini ve IR gerilme frekansını düşürür."
+/>
+
+<NumericQuestion
+  question="Grup 6 elementi olan molibdenin $\text{Mo}(\eta^6\text{-C}_6\text{H}_6)(\text{CO})_3$ kompleksinde toplam değerlik elektron sayısı kaçtır?"
+  answer={18}
+  tolerance={0.1}
+  unit="e⁻"
+  hint="Mo (Grup 6) = 6 e⁻, η⁶-benzen = 6 e⁻, 3 × CO = 6 e⁻."
+  explanation="Nötr yöntemle: $6\ (\text{Mo}) + 6\ (\eta^6\text{-C}_6\text{H}_6) + 3 \times 2\ (\text{CO}) = 18\ \text{e}^-$."
+/>
+
+<NumericQuestion
+  question="Grup 9 elementi rodyum içeren Wilkinson katalizörü $[\text{RhCl}(\text{PPh}_3)_3]$ kompleksinin toplam değerlik elektron sayısı kaçtır?"
+  answer={16}
+  tolerance={0.1}
+  unit="e⁻"
+  hint="Rh = 9 e⁻, Cl (X-tipi) = 1 e⁻, her PPh₃ (L-tipi) = 2 e⁻."
+  explanation="Nötr yöntemle: $9\ (\text{Rh}) + 1\ (\text{Cl}) + 3 \times 2\ (\text{PPh}_3) = 16\ \text{e}^-$. Bu koordinatif doymamışlık katalitik aktivitenin kaynağıdır."
+/>
+
+## Özet
+
+- **Organometalik bileşikler** en az bir doğrudan metal–karbon ($\text{M}-\text{C}$) bağı içerir; **Ferrosen** $[\text{Fe}(\eta^5\text{-Cp})_2]$ delokalize $\eta^5$ haptisitesiyle en ünlü sandviç bileşiğidir.
+- **$\pi$-geri bağlanma** ($\text{M} \to \text{CO}\ \pi^*$) metal–karbon bağını güçlendirirken $\text{C}\equiv\text{O}$ bağını hafifçe zayıflatır.
+- **18-elektron kuralı** geçiş metallerinin kararlılık pusulasıdır; **$16\ \text{e}^-$** kare düzlem kompleksler ise iki elektronluk boşlukları sayesinde üstün katalizörlerdir.

@@ -1,0 +1,241 @@
+---
+// Amino Asit Zwitteriyon, Protonasyon Durumu ve İzoelektrik Nokta (pI) Simülasyonu
+---
+
+<ak-zwitter class="widget">
+  <div class="widget-header">🧬 Simülasyon: Amino Asit Zwitteriyon Yapısı, İzoelektrik Nokta (pI) ve Elektroforez</div>
+  <div class="widget-body">
+    <canvas aria-label="Amino asit protonasyon durumu, net yük ve elektroforez yönü simülasyonu"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-aa="gly">Glisin (pI = 6,0)</button>
+        <button type="button" class="btn-secondary" data-aa="glu">Glutamik Asit (pI = 3,2)</button>
+        <button type="button" class="btn-secondary" data-aa="lys">Lizin (pI = 9,7)</button>
+      </div>
+      <div class="control">
+        <label>Ortam pH Değeri <output data-for="ph" data-unit=""></output></label>
+        <input type="range" name="ph" min="0" max="14" step="0.1" value="6.0" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Seçili: <b data-r="name">Glisin</b> (pI = <b data-r="pi">6,0</b>)</span>
+      <span class="readout">Net Yük: <b data-r="q">0,00</b></span>
+      <span class="readout">Elektroforez: <b data-r="mig">Durur (Zwitteriyon)</b></span>
+    </div>
+    <p class="sim-note"><b>pH &lt; pI</b> iken amino asit fazla proton alır (<b>katyon, +</b>) ve <b>katoda (−)</b> göçer; <b>pH &gt; pI</b> iken proton kaybeder (<b>anyon, −</b>) ve <b>anoda (+)</b> göçer; <b>pH = pI</b> noktasında net yük sıfırdır ve elektrik alanda hareket etmez!</p>
+  </div>
+</ak-zwitter>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors, arrow } from '../../scripts/canvas';
+
+  interface AA {
+    name: string;
+    pi: number;
+    pka1: number; // -COOH
+    pka2: number; // -NH3+
+    pkaR?: number;
+    rType: 'neutral' | 'acid' | 'base';
+    rProt: string;
+    rDeprot: string;
+  }
+
+  const AMINO_ACIDS: Record<string, AA> = {
+    gly: { name: 'Glisin (Gly)', pi: 6.0, pka1: 2.34, pka2: 9.60, rType: 'neutral', rProt: '−H', rDeprot: '−H' },
+    glu: { name: 'Glutamik Asit (Glu)', pi: 3.2, pka1: 2.19, pka2: 9.67, pkaR: 4.25, rType: 'acid', rProt: '−(CH₂)₂−COOH', rDeprot: '−(CH₂)₂−COO⁻' },
+    lys: { name: 'Lizin (Lys)', pi: 9.7, pka1: 2.18, pka2: 8.95, pkaR: 10.53, rType: 'base', rProt: '−(CH₂)₄−NH₃⁺', rDeprot: '−(CH₂)₄−NH₂' },
+  };
+
+  class AkZwitter extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const phSlider = this.querySelector<HTMLInputElement>('input[name="ph"]')!;
+      const btns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-aa]'));
+      let aaKey = 'gly';
+
+      const phIn = bindRange(this, 'ph', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.50);
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          aaKey = b.dataset.aa!;
+          btns.forEach((x) => x.classList.toggle('active', x === b));
+          phSlider.value = String(AMINO_ACIDS[aaKey].pi);
+          phSlider.dispatchEvent(new Event('input'));
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const aa = AMINO_ACIDS[aaKey];
+        const ph = phIn();
+
+        // Henderson-Hasselbalch ile ortalama net yük
+        const qNH3 = 1 / (1 + Math.pow(10, ph - aa.pka2));
+        const qCOO = -1 / (1 + Math.pow(10, aa.pka1 - ph));
+        let qR = 0;
+        if (aa.rType === 'acid' && aa.pkaR !== undefined) {
+          qR = -1 / (1 + Math.pow(10, aa.pkaR - ph));
+        } else if (aa.rType === 'base' && aa.pkaR !== undefined) {
+          qR = 1 / (1 + Math.pow(10, ph - aa.pkaR));
+        }
+        const netQ = qNH3 + qCOO + qR;
+
+        // Baskın protonasyon durumları
+        const nhProt = ph < aa.pka2;
+        const coohProt = ph < aa.pka1;
+        const rProt = aa.pkaR !== undefined ? ph < aa.pkaR : true;
+
+        // Elektroforez elektrotları (üst şerit)
+        const elY = 26;
+        ctx.fillStyle = '#3b82f622';
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(14, elY - 14, 82, 28);
+        ctx.strokeRect(14, elY - 14, 82, 28);
+        ctx.fillStyle = '#3b82f6';
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('KATOT (−)', 55, elY);
+
+        ctx.fillStyle = '#ef444422';
+        ctx.strokeStyle = '#ef4444';
+        ctx.fillRect(W - 96, elY - 14, 82, 28);
+        ctx.strokeRect(W - 96, elY - 14, 82, 28);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillText('ANOT (+)', W - 55, elY);
+
+        // Göç oku
+        const cx = W / 2;
+        if (netQ > 0.08) {
+          const len = Math.min((W / 2 - 115), 40 + Math.abs(netQ) * 55);
+          arrow(ctx, cx, elY, cx - len, elY, '#3b82f6', '', 3);
+          ctx.fillStyle = '#3b82f6';
+          ctx.font = 'bold 11px system-ui';
+          ctx.fillText('Katoda göç (+)', cx, elY + 18);
+        } else if (netQ < -0.08) {
+          const len = Math.min((W / 2 - 115), 40 + Math.abs(netQ) * 55);
+          arrow(ctx, cx, elY, cx + len, elY, '#ef4444', '', 3);
+          ctx.fillStyle = '#ef4444';
+          ctx.font = 'bold 11px system-ui';
+          ctx.fillText('Anoda göç (−)', cx, elY + 18);
+        } else {
+          ctx.fillStyle = c.success || '#16a34a';
+          ctx.font = 'bold 12px system-ui';
+          ctx.fillText('⏸ Net yük ≈ 0 · Hareket yok (pH ≈ pI)', cx, elY);
+        }
+
+        // Merkez α-karbon ve moleküler yapı
+        const cy = H * 0.56;
+        const bondLen = Math.min(95, W * 0.18);
+
+        // Bağ çizgileri
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - bondLen, cy); ctx.lineTo(cx + bondLen, cy); // NH - Cα - COO
+        ctx.moveTo(cx, cy - 46); ctx.lineTo(cx, cy + 52); // H - Cα - R
+        ctx.stroke();
+
+        // α-Karbon kutusu
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 14px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Cα', cx, cy);
+
+        // Üst -H
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 14px system-ui';
+        ctx.fillText('H', cx, cy - 58);
+
+        // Sol Amino grubu
+        const nhText = nhProt ? 'H₃N⁺' : 'H₂N';
+        const nhCol = nhProt ? '#3b82f6' : c.muted;
+        drawBadge(ctx, cx - bondLen - 34, cy, 68, 32, nhText, nhCol, c.surface);
+
+        // Sağ Karboksil grubu
+        const cooText = coohProt ? 'COOH' : 'COO⁻';
+        const cooCol = coohProt ? c.muted : '#ef4444';
+        drawBadge(ctx, cx + bondLen + 36, cy, 72, 32, cooText, cooCol, c.surface);
+
+        // Alt R yan zinciri
+        const rText = rProt ? aa.rProt : aa.rDeprot;
+        let rCol = c.muted;
+        if (aa.rType === 'acid' && !rProt) rCol = '#ef4444';
+        if (aa.rType === 'base' && rProt) rCol = '#3b82f6';
+        drawBadge(ctx, cx, cy + 68, Math.max(70, rText.length * 9 + 18), 30, rText, rCol, c.surface);
+
+        // Alt pH / pI ölçek şeridi
+        const barX = 24, barW = W - 48, barY = H - 22;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(barX, barY); ctx.lineTo(barX + barW, barY); ctx.stroke();
+
+        const piX = barX + (aa.pi / 14) * barW;
+        ctx.fillStyle = c.success || '#16a34a';
+        ctx.beginPath(); ctx.arc(piX, barY, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 10px system-ui';
+        ctx.fillText(`pI=${fmt(aa.pi, 1)}`, piX, barY - 12);
+
+        const curX = barX + (ph / 14) * barW;
+        ctx.fillStyle = c.primary;
+        ctx.beginPath(); ctx.arc(curX, barY, 6, 0, Math.PI * 2); ctx.fill();
+
+        // Readouts
+        out('name').textContent = aa.name;
+        out('pi').textContent = fmt(aa.pi, 1);
+        out('q').textContent = (netQ > 0.005 ? '+' : '') + fmt(netQ, 2);
+        out('mig').textContent =
+          netQ > 0.08 ? 'Katoda (−) Göçer ⬅️' :
+          netQ < -0.08 ? 'Anoda (+) Göçer ➡️' :
+          'Durur (Zwitteriyon) ⏸';
+      };
+
+      function drawBadge(
+        ctx: CanvasRenderingContext2D,
+        x: number, y: number, w: number, h: number,
+        text: string, color: string, bg: string,
+      ) {
+        ctx.save();
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(x - w / 2, y - h / 2, w, h, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = 'bold 13px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y);
+        ctx.restore();
+      }
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.50); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-zwitter')) customElements.define('ak-zwitter', AkZwitter);
+</script>
+
+<style>
+  ak-zwitter { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-row button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

@@ -1,0 +1,389 @@
+---
+// Kristal Alan Kuramı (CFT): Oktahedral d-Orbital Yarılması, Yüksek/Düşük Spin ve Tamamlayıcı Renkler
+---
+
+<ak-cft class="widget">
+  <div class="widget-header">🌈 Simülasyon: Oktahedral Kristal Alan Yarılması (Δ₀), Spin ve Kompleks Rengi</div>
+  <div class="widget-body">
+    <canvas aria-label="Oktahedral d-orbital yarılması t2g ve eg enerji diyagramı ile gözlenen kompleks rengi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Ligand (Spektrokimyasal Seri: Zayıf Alan → Kuvvetli Alan)</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" data-lig="I">I⁻ (Çok Zayıf)</button>
+          <button type="button" class="btn-secondary" data-lig="Cl">Cl⁻ (Zayıf)</button>
+          <button type="button" class="btn-secondary active" data-lig="H2O">H₂O (Orta)</button>
+          <button type="button" class="btn-secondary" data-lig="NH3">NH₃ (Kuvvetli)</button>
+          <button type="button" class="btn-secondary" data-lig="CN">CN⁻ (Çok Kuvvetli)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>d-Elektron Sayısı</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" data-d="4">d⁴</button>
+          <button type="button" class="btn-secondary" data-d="5">d⁵</button>
+          <button type="button" class="btn-secondary active" data-d="6">d⁶</button>
+          <button type="button" class="btn-secondary" data-d="7">d⁷</button>
+        </div>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Spin Durumu: <b data-r="spin">Yüksek Spin (Δ₀ &lt; P)</b></span>
+      <span class="readout">Eşleşmemiş e⁻: <b data-r="unpaired">4 (Paramanyetik)</b></span>
+      <span class="readout">CFSE: <b data-r="cfse">−0,4 Δ₀</b></span>
+      <span class="readout">Soğurulan λ: <b data-r="lam">562 nm (Sarı-Yeşil)</b></span>
+      <span class="readout">Gözlenen Renk: <b data-r="col">Mor / Menekşe</b></span>
+    </div>
+    <p class="sim-note">Eşleşme enerjisi <b>P = 20 000 cm⁻¹</b> kabul edilmiştir. Kuvvetli alan ligandı seçtiğinde (<b>Δ₀ &gt; P</b>) elektronlar üstteki e_g seviyesine çıkmak yerine alttaki t₂g orbitallerinde eşleşir!</p>
+  </div>
+</ak-cft>
+
+<script>
+  import { fitCanvas, fmt, themeColors } from '../../scripts/canvas';
+
+  interface LigandInfo {
+    name: string;
+    delta: number; // cm^-1
+    absNm: number;
+    absName: string;
+    obsName: string;
+    obsHex: string;
+  }
+
+  const LIGANDS: Record<string, LigandInfo> = {
+    I: {
+      name: 'I⁻',
+      delta: 13500,
+      absNm: 740,
+      absName: 'Koyu Kırmızı',
+      obsName: 'Zümrüt Yeşil',
+      obsHex: '#2f9e44',
+    },
+    Cl: {
+      name: 'Cl⁻',
+      delta: 15200,
+      absNm: 658,
+      absName: 'Kırmızı',
+      obsName: 'Mavi-Yeşil',
+      obsHex: '#15aabf',
+    },
+    H2O: {
+      name: 'H₂O',
+      delta: 17800,
+      absNm: 562,
+      absName: 'Sarı-Yeşil',
+      obsName: 'Mor / Menekşe',
+      obsHex: '#7950f2',
+    },
+    NH3: {
+      name: 'NH₃',
+      delta: 22500,
+      absNm: 444,
+      absName: 'Mavi',
+      obsName: 'Turuncu',
+      obsHex: '#f76707',
+    },
+    CN: {
+      name: 'CN⁻',
+      delta: 26000,
+      absNm: 385,
+      absName: 'Mor / Yakın UV',
+      obsName: 'Açık Sarı',
+      obsHex: '#fcc419',
+    },
+  };
+
+  const PAIRING_ENERGY = 20000;
+
+  class AkCft extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let ligKey = 'H2O';
+      let dCount = 6;
+      let cv = fitCanvas(canvas, 0.54);
+
+      const ligBtns = this.querySelectorAll<HTMLButtonElement>('[data-lig]');
+      ligBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          ligBtns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          ligKey = b.dataset.lig!;
+          draw();
+        });
+      });
+
+      const dBtns = this.querySelectorAll<HTMLButtonElement>('[data-d]');
+      dBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          dBtns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          dCount = Number(b.dataset.d);
+          draw();
+        });
+      });
+
+      const distributeElectrons = (n: number, lowSpin: boolean) => {
+        // t2g: 3 orbital, eg: 2 orbital; her biri 0, 1 veya 2 elektron alır
+        const t2g = [0, 0, 0];
+        const eg = [0, 0];
+        let rem = n;
+        // İlk 3 elektron her zaman t2g'ye tek tek yerleşir
+        for (let i = 0; i < 3 && rem > 0; i++) {
+          t2g[i] = 1;
+          rem--;
+        }
+        if (lowSpin) {
+          for (let i = 0; i < 3 && rem > 0; i++) {
+            t2g[i] = 2;
+            rem--;
+          }
+          for (let i = 0; i < 2 && rem > 0; i++) {
+            eg[i] = 1;
+            rem--;
+          }
+          for (let i = 0; i < 2 && rem > 0; i++) {
+            eg[i] = 2;
+            rem--;
+          }
+        } else {
+          for (let i = 0; i < 2 && rem > 0; i++) {
+            eg[i] = 1;
+            rem--;
+          }
+          for (let i = 0; i < 3 && rem > 0; i++) {
+            t2g[i] = 2;
+            rem--;
+          }
+          for (let i = 0; i < 2 && rem > 0; i++) {
+            eg[i] = 2;
+            rem--;
+          }
+        }
+        return { t2g, eg };
+      };
+
+      const drawSpinOrbital = (
+        ctx: CanvasRenderingContext2D,
+        x: number,
+        y: number,
+        w: number,
+        occ: number,
+        lineCol: string,
+        spinCol: string,
+      ) => {
+        ctx.save();
+        ctx.strokeStyle = lineCol;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x - w / 2, y);
+        ctx.lineTo(x + w / 2, y);
+        ctx.stroke();
+
+        // Yukarı ok
+        if (occ >= 1) {
+          const ax = occ === 2 ? x - 6 : x;
+          ctx.strokeStyle = spinCol;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(ax, y - 3);
+          ctx.lineTo(ax, y - 24);
+          ctx.lineTo(ax - 4, y - 18);
+          ctx.stroke();
+        }
+        // Aşağı ok
+        if (occ >= 2) {
+          const ax = x + 6;
+          ctx.strokeStyle = '#e03131';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(ax, y - 24);
+          ctx.lineTo(ax, y - 3);
+          ctx.lineTo(ax + 4, y - 9);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const lig = LIGANDS[ligKey];
+        const lowSpin = lig.delta > PAIRING_ENERGY;
+        const { t2g, eg } = distributeElectrons(dCount, lowSpin);
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Sol: Enerji ekseni
+        const axisX = 28;
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(axisX, H - 22);
+        ctx.lineTo(axisX, 20);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(axisX - 4, 28);
+        ctx.lineTo(axisX, 18);
+        ctx.lineTo(axisX + 4, 28);
+        ctx.stroke();
+        ctx.save();
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Enerji', axisX + 10, 14);
+        ctx.restore();
+
+        // Küresel (serbest) alan referans çizgisi (barycenter)
+        const baryY = H * 0.54;
+        const splitPx = ((lig.delta - 10000) / 18000) * (H * 0.36) + H * 0.24;
+        const egY = baryY - splitPx * 0.6;
+        const t2gY = baryY + splitPx * 0.4;
+
+        // Serbest iyon 5 eş enerjili orbital
+        const freeX = W * 0.17;
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(freeX - 30, baryY);
+        ctx.lineTo(freeX + 30, baryY);
+        ctx.stroke();
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Serbest iyon', freeX, baryY + 16);
+        ctx.fillText('(5 eş d-orbitali)', freeX, baryY + 29);
+
+        // Kesikli barycenter ve yarılma çizgileri
+        const splitCenterX = W * 0.48;
+        ctx.save();
+        ctx.strokeStyle = c.border;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(freeX + 32, baryY);
+        ctx.lineTo(splitCenterX + 86, baryY);
+        ctx.stroke();
+
+        ctx.strokeStyle = c.muted;
+        ctx.beginPath();
+        ctx.moveTo(freeX + 32, baryY);
+        ctx.lineTo(splitCenterX - 45, egY);
+        ctx.moveTo(freeX + 32, baryY);
+        ctx.lineTo(splitCenterX - 68, t2gY);
+        ctx.stroke();
+        ctx.restore();
+
+        // e_g orbitalleri (2 adet)
+        drawSpinOrbital(ctx, splitCenterX - 24, egY, 34, eg[0], c.text, c.primary);
+        drawSpinOrbital(ctx, splitCenterX + 24, egY, 34, eg[1], c.text, c.primary);
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'left';
+        ctx.fillText('e_g (+0,6 Δ₀)', splitCenterX + 52, egY + 4);
+
+        // t_2g orbitalleri (3 adet)
+        drawSpinOrbital(ctx, splitCenterX - 46, t2gY, 34, t2g[0], c.text, c.primary);
+        drawSpinOrbital(ctx, splitCenterX, t2gY, 34, t2g[1], c.text, c.primary);
+        drawSpinOrbital(ctx, splitCenterX + 46, t2gY, 34, t2g[2], c.text, c.primary);
+        ctx.fillStyle = c.text;
+        ctx.fillText('t₂g (−0,4 Δ₀)', splitCenterX + 70, t2gY + 4);
+
+        // Δ₀ çift yönlü ok
+        const dArrowX = splitCenterX - 82;
+        ctx.save();
+        ctx.strokeStyle = c.accent;
+        ctx.fillStyle = c.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(dArrowX, egY + 4);
+        ctx.lineTo(dArrowX, t2gY - 4);
+        ctx.stroke();
+        // Üst/alt ok başları
+        ctx.beginPath();
+        ctx.moveTo(dArrowX, egY + 2);
+        ctx.lineTo(dArrowX - 4, egY + 10);
+        ctx.lineTo(dArrowX + 4, egY + 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(dArrowX, t2gY - 2);
+        ctx.lineTo(dArrowX - 4, t2gY - 10);
+        ctx.lineTo(dArrowX + 4, t2gY - 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'right';
+        ctx.fillText('Δ₀', dArrowX - 6, (egY + t2gY) / 2 - 4);
+        ctx.font = '10px system-ui';
+        ctx.fillText(`${lig.delta.toLocaleString('tr-TR')} cm⁻¹`, dArrowX - 6, (egY + t2gY) / 2 + 10);
+        ctx.restore();
+
+        // Sağ panel: Gözlenen çözelti rengi tüpü / kartı
+        const boxW = Math.min(132, W * 0.23);
+        const boxX = W - boxW - 14;
+        const boxY = 26;
+        const boxH = H - 52;
+        ctx.save();
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Çözelti renk dairesi
+        const swCx = boxX + boxW / 2;
+        const swCy = boxY + boxH * 0.42;
+        const swR = Math.min(34, boxW * 0.32);
+        ctx.beginPath();
+        ctx.arc(swCx, swCy, swR, 0, Math.PI * 2);
+        ctx.fillStyle = lig.obsHex;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 10px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('GÖZLENEN RENK', swCx, boxY + 18);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui';
+        ctx.fillText(lig.obsName, swCx, swCy + swR + 20);
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '10px system-ui';
+        ctx.fillText(`Soğurulan: ${lig.absNm} nm`, swCx, swCy + swR + 36);
+        ctx.fillText(`(${lig.absName})`, swCx, swCy + swR + 49);
+        ctx.restore();
+
+        // Hesaplamalar
+        const nT2g = t2g.reduce((a, b) => a + b, 0);
+        const nEg = eg.reduce((a, b) => a + b, 0);
+        const unpaired = [...t2g, ...eg].filter((v) => v === 1).length;
+        const cfse = -0.4 * nT2g + 0.6 * nEg;
+
+        out('spin').textContent = lowSpin ? 'Düşük Spin (Δ₀ > P)' : 'Yüksek Spin (Δ₀ < P)';
+        out('unpaired').textContent =
+          unpaired === 0 ? '0 (Diyamanyetik)' : `${unpaired} (Paramanyetik)`;
+        out('cfse').textContent = `${cfse >= 0 ? '' : '−'}${fmt(Math.abs(cfse), 1)} Δ₀`;
+        out('lam').textContent = `${lig.absNm} nm (${lig.absName})`;
+        out('col').textContent = lig.obsName;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.54); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-cft')) customElements.define('ak-cft', AkCft);
+</script>
+
+<style>
+  ak-cft { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

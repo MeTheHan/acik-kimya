@@ -1,0 +1,131 @@
+---
+title: Periyodik Sistem ve Periyodik Özellikler
+description: Atom yarıçapı, iyonlaşma enerjisi ve elektronegatiflik periyodik tabloda neden düzenli değişir?
+unit: atom-ve-periyodik-sistem
+order: 3
+duration: 15
+level: Temel
+objectives:
+  - Periyot ve grup numarasını elektron diziliminden bulmak
+  - Atom yarıçapı, iyonlaşma enerjisi ve elektronegatiflik eğilimlerini çekirdek çekimiyle açıklamak
+  - 2A–3A ve 5A–6A iyonlaşma enerjisi istisnalarını (üç aşağı beş yukarı) yorumlamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import PeriodicTrendsSim from '../../../components/sims/PeriodicTrendsSim.astro';
+
+## Periyodik tablo neden kimyanın en büyük hile kağıdıdır?
+
+Dmitri Mendeleyev 1869'da elementleri benzer özelliklerine göre kartlara yazıp sıraladığında, tabloda bazı yerlerin boş kalması gerektiğini fark etti. Henüz keşfedilmemiş elementler için boş kutular bıraktı; hatta onların erime noktalarını ve yoğunluklarını bile nokta atışı tahmin etti! Yıllar sonra Galyum ve Germanyum bulunduğunda Mendeleyev'in tahminleriyle birebir örtüştü.
+
+Modern periyodik tabloda elementler artan **atom numarasına ($Z$)** göre sıralanır ve bu düzenin arkasında tamamen elektron dizilimi vardır:
+- **Yatay sıralar (Periyot):** Atomun sahip olduğu katman (en büyük $n$) sayısını gösterir.
+- **Düşey sütunlar (Grup):** En dış katmanındaki **değerlik elektron sayısı** aynı olan "kimyasal aileleri" alt alta toplar (1A alkali metaller, 2A toprak alkali metaller, 7A halojenler, 8A soygazlar).
+
+## Eğilimleri ezberleme: Mıknatıs ve katman mantığını kur!
+
+Öğrenciler periyodik özellikleri "sağa gidince artar, aşağı inince azalır" diye ezberlemeye çalışır ve sınavda okların yönünü karıştırır. Oysa her şey tek bir basit fiziksel mücadeleyle açıklanır: **çekirdeğin çekim gücü** ile **katman sayısı (uzaklık)** arasındaki denge!
+
+1. **Yukarıdan aşağıya ($\downarrow$) inerken** her adımda atoma yepyeni bir elektron katmanı eklenir (tıpkı soğanın üzerine yeni bir kabuk eklemek gibi). Dış elektron çekirdekten iyice uzaklaşır; bu yüzden atom büyür, o uzak elektronu koparmak kolaylaşır (iyonlaşma enerjisi düşer) ve atomun başka elektronları çekme gücü zayıflar.
+2. **Soldan sağa ($\to$) giderken** katman sayısı hiç değişmez — tüm elektronlar aynı kata yerleşir! Ama çekirdekteki proton sayısı birer birer artar. Yani merkezdeki mıknatıs sürekli güçlenir! Daha güçlü çekirdek, aynı kattaki elektron bulutunu kendine doğru **sıkıca büzerek çeker**. Sonuç: atom küçülür, elektron koparmak zorlaşır ve elektronegatiflik artar.
+
+| Periyodik Özellik | Soldan Sağa ($\to$) | Yukarıdan Aşağı ($\downarrow$) | Fiziksel Nedeni |
+| :--- | :---: | :---: | :--- |
+| **Atom Yarıçapı** | **Azalır** | **Artar** | Sağa: çekirdek çekimi artar (büzülme); Aşağı: katman sayısı artar |
+| **İyonlaşma Enerjisi (İE)** | **Genellikle artar** | **Azalır** | Küçük atomda elektron çekirdeğe sıkı bağlıdır, koparmak zordur |
+| **Elektronegatiflik (EN)** | **Artar** (8A hariç) | **Azalır** | Küçük ve güçlü çekirdekli atomlar bağ elektronlarını kendine çeker |
+| **Metalik Özellik** | **Azalır** | **Artar** | Elektron verme isteği büyük yarıçaplı atomlarda daha yüksektir |
+
+<Callout type="formul" title="Periyodik Eğilimlerin Özeti">
+Aynı periyotta **soldan sağa ($\to$)** gidildikçe katman sayısı sabit kalır, çekirdek yükü ($Z$) artar:
+- **Atom Yarıçapı:** **Azalır** (elektronlar merkeze daha sıkı çekilir).
+- **1. İyonlaşma Enerjisi (İE):** Genellikle **artar**, küresel simetri nedeniyle tam sıra şöyledir:
+$$
+1\text{A} < 3\text{A} < 2\text{A} < 4\text{A} < 6\text{A} < 5\text{A} < 7\text{A} < 8\text{A}
+$$
+- **Elektronegatiflik (EN):** **Artar** (soygazlar bağ yapmadığı için hariç; en yüksek Flor $\text{F} = 3{,}98$).
+
+Aynı grupta **yukarıdan aşağı ($\downarrow$)** gidildikçe katman sayısı artar → **yarıçap büyür**, İE ve EN **azalır**.
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: 2A–3A ve 5A–6A istisnası (Üç Aşağı Beş Yukarı)!">
+Aynı periyotta 1. iyonlaşma enerjisi dümdüz artmaz! **2A ($s^2$ tam dolu)** ve **5A ($p^3$ yarı dolu)** grupları küresel simetri nedeniyle ekstra kararlıdır. 3A'daki tek $p$ elektronu ve 6A'daki ($p^4$) aynı kutuda eşleşip itişen 4. elektron daha kolay koparılır. Bu yüzden Berilyum'un İE'si Bor'dan ($900 > 801\ \text{kJ/mol}$), Azot'unki ise Oksijen'den ($1402 > 1314\ \text{kJ/mol}$) büyüktür!
+</Callout>
+
+## Simülasyonla keşfet: İlk 18 elementin ısı haritası
+
+1. **📏 Atom Yarıçapı** modunda sol alt köşedeki Sodyum'un ($\text{Na} = 190\ \text{pm}$) en büyük, sağ üstteki Helyum'un ($\text{He} = 31\ \text{pm}$) en küçük olduğuna bak; aynı satırda sağa gittikçe dairelerin küçüldüğünü izle!
+2. **⚡ İyonlaşma Enerjisi** düğmesine bas: 2. periyotta $\text{Be} > \text{B}$ ve $\text{N} > \text{O}$ küresel simetri çıkıntısını (ve 3. periyotta $\text{Mg} > \text{Al}$ ile $\text{P} > \text{S}$ çıkıntısını) renk tonundan yakala!
+3. **🧲 Elektronegatiflik** moduna geç: 8A soygazlarının bağ yapmadığı için boş (`—`) olduğunu ve **Flor ($\text{F} = 3{,}98$)**'un zirvede parladığını gör!
+
+<PeriodicTrendsSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Tüm periyodik eğilimler tek bir fiziksel nedene dayanır: **çekirdek ne kadar güçlü çekiyorsa ve elektron çekirdeğe ne kadar yakınsa**, atom o kadar küçülür, elektron koparmak (İE) zorlaşır ve bağ elektronlarını çekme gücü (EN) artar! Kısaca: **Yarıçap küçüldükçe İE ve EN büyür.**
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Etkin Çekirdek Yükü (Slater Kuralları)">
+İç kabuk elektronları dış elektronları çekirdeğin tam yükünden perdeler (perdeleme sabiti $\sigma$). Değerlik elektronunun hissettiği net çekim **etkin çekirdek yükü** $Z_{\text{eff}} = Z - \sigma$ ile ifade edilir. Aynı periyotta sağa gidildikçe $Z$ birer artarken aynı kabuktaki elektronlar birbirini yalnızca $\approx 0{,}35$ oranında zayıf perdelediği için $Z_{\text{eff}}$ hızla yükselir ve atom büzülür.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): 3 elementin yarıçap sıralaması">
+$_3\text{Li}$, $_6\text{C}$ ve $_{11}\text{Na}$ atomlarının atom yarıçaplarını büyükten küçüğe sırala.
+
+<Fragment slot="cozum">
+Önce her elementin katman (periyot) ve grup yerini belirleyelim:
+- $_{11}\text{Na}$ ($2, 8, 1$): 3. periyot, 1A → **3 katmanlı**, yani en büyük!
+- $_3\text{Li}$ ($2, 1$) ve $_6\text{C}$ ($2, 4$): İkisi de 2. periyotta (2 katmanlı). Karbonun çekirdeğinde daha fazla proton ($6 > 3$) olduğundan elektronları daha sıkı çeker ve küçülür.
+
+Dolayısıyla yarıçap sıralaması: **$\text{Na} > \text{Li} > \text{C}$**
+
+**Kontrol:** Simülasyondaki deneysel değerler: $190 > 167 > 67\ \text{pm}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İyonlaşma enerjisi sıçramasından grup bulma">
+Baş grup (A grubu) elementi olan $\text{X}$ atomunun ardışık iyonlaşma enerjileri (kJ/mol) sırasıyla şöyledir:
+$\text{İE}_1 = 738$, $\text{İE}_2 = 1451$, $\text{İE}_3 = 7733$, $\text{İE}_4 = 10540$.
+Buna göre $\text{X}$ elementi hangi A grubundadır?
+
+<Fragment slot="cozum">
+Ardışık iyonlaşma enerjileri arasındaki **büyük sıçramayı** (en az $3{,}5\text{–}4$ kat artış) arayalım:
+- $\text{İE}_1 \to \text{İE}_2$: $1451 / 738 \approx 2{,}0$ kat (normal artış)
+- $\text{İE}_2 \to \text{İE}_3$: $7733 / 1451 \approx \mathbf{5{,}3\text{ kat}}$ (DEVASA SIÇRAMA!)
+
+Bu sıçrama bize ne anlatır? Atom ilk $2$ değerlik elektronunu kolayca vermiş, 3. elektronu koparmak istediğimizde ise artık **soygaz kararlılığındaki iç kabuğa** çarpmışız! Demek ki $\text{X}$'in $2$ değerlik elektronu vardır → **2A grubu** (hatta bu değerler birebir Magnezyum'a aittir!).
+
+**Kontrol:** 2 elektron koptuktan sonra sıçrama oluştu → 2A grubu ($\text{Mg}^{2+}$ kararlı) ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aynı periyotta soldan sağa gidildikçe 1. iyonlaşma enerjisinin **Azot (5A)**'ta **Oksijen (6A)**'den daha büyük olmasının temel nedeni nedir?"
+  options={["Azotun atom yarıçapının daha büyük olması", "Azotun 2p³ yarı dolu küresel simetri kararlılığına sahip olması", "Oksijenin soygaz olması", "Azotun daha fazla katmana sahip olması"]}
+  answer={1}
+  explanation="Azotun $2p^3$ dizilimi yarı dolu küresel simetriye sahiptir; Oksijende ($2p^4$) aynı orbitalde eşleşen 4. elektron itme yarattığı için daha kolay koparılır."
+/>
+
+<NumericQuestion
+  question="Elektron dizilimi $1s^2 2s^2 2p^6 3s^2 3p^1$ olan Alüminyum ($\text{Al}$) elementi periyodik sistemde kaçıncı periyotta bulunur?"
+  answer={3}
+  unit=". periyot"
+  hint="En büyük baş kuantum sayısı ($n$) periyot numarasını verir."
+  explanation="En yüksek katman $n = 3$ olduğu için Alüminyum $3.$ periyottadır."
+/>
+
+<NumericQuestion
+  question="Elektron dizilimi $1s^2 2s^2 2p^5$ olan Flor ($\text{F}$) elementi kaç A grubundadır? (Sadece rakamı yaz)"
+  answer={7}
+  unit="A"
+  hint="2. katmandaki toplam değerlik elektronu: $2s^2 + 2p^5$."
+  explanation="$2 + 5 = 7 \implies 7\text{A}$ grubu (Halojenler)."
+/>
+
+## Özet
+
+- Yarıçap sola ve aşağı artar; iyonlaşma enerjisi ve elektronegatiflik sağa ve yukarı artar.
+- İyonlaşma enerjisinde **2A > 3A** ve **5A > 6A** küresel simetri istisnasına ("üç aşağı beş yukarı") dikkat et!
+- Ardışık iyonlaşma enerjilerindeki ani sıçrama ($> 3{,}5$ kat) elementin değerlik elektron sayısını ve A grubunu ele verir.

@@ -1,0 +1,95 @@
+---
+// pH ve pOH Skalası: Canlı İndikatör Rengi, [H+] ve [OH-] İlişkisi (25 °C)
+---
+
+<ak-ph class="widget">
+  <div class="widget-header">🧫 Simülasyon: pH Skalası, İndikatör Rengi ve [H⁺]·[OH⁻] = 10⁻¹⁴</div>
+  <div class="widget-body">
+    <canvas aria-label="0 ile 14 arası canlı pH renk skalası ve günlük örnekler"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>pH Değeri <output data-for="ph" data-unit=""></output></label>
+        <input type="range" name="ph" min="0" max="14" step="0.5" value="3.0" />
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-p="2">🍋 Limon (2)</button>
+        <button type="button" class="btn-secondary" data-p="7">💧 Saf Su (7)</button>
+        <button type="button" class="btn-secondary" data-p="12">🧼 Çamaşır Suyu (12)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">pH = <b data-r="ph">3,0</b> · pOH = <b data-r="poh">11,0</b></span>
+      <span class="readout">[H⁺] = <b data-r="h">10⁻³</b> M</span>
+      <span class="readout">Ortam: <b data-r="st">Asidik 🔴</b></span>
+    </div>
+    <p class="sim-note">pH logaritmik bir ölçektir! pH'ın <b>1 birim düşmesi</b> (ör. 3 → 2), çözeltideki [H⁺] iyon derişiminin <b>tam 10 kat artması</b> demektir!</p>
+  </div>
+</ak-ph>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  const PH_COLS = [
+    '#c92a2a','#e03131','#f03e3e','#f76707','#fd7e14','#fab005','#a9e34b',
+    '#40c057','#20c997','#15aabf','#228be6','#3b5bdb','#5f3dc4','#7048e8','#862e9c',
+  ];
+
+  class AkPh extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const slider = this.querySelector<HTMLInputElement>('input[name="ph"]')!;
+      const phIn = bindRange(this, 'ph', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.36);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => {
+        b.addEventListener('click', () => {
+          slider.value = b.dataset.p!;
+          slider.dispatchEvent(new Event('input'));
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const ph = phIn(), poh = 14 - ph;
+        const pad = 22, barY = H * 0.42, barH = 34, bw = (W - 2 * pad) / 15;
+
+        PH_COLS.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(pad + i * bw, barY, bw + 1, barH);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(String(i), pad + i * bw + bw / 2, barY + 21);
+        });
+
+        // İşaretçi üçgen
+        const px = pad + (ph + 0.5) * bw;
+        ctx.fillStyle = c.text;
+        ctx.beginPath(); ctx.moveTo(px, barY - 4); ctx.lineTo(px - 8, barY - 16); ctx.lineTo(px + 8, barY - 16); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'left'; ctx.fillText('← KUVVETLİ ASİT ([H⁺] ↑)', pad, barY + barH + 22);
+        ctx.textAlign = 'center'; ctx.fillText('NÖTR (7)', W / 2, barY + barH + 22);
+        ctx.textAlign = 'right'; ctx.fillText('KUVVETLİ BAZ ([OH⁻] ↑) →', W - pad, barY + barH + 22);
+
+        out('ph').textContent = fmt(ph, 1);
+        out('poh').textContent = fmt(poh, 1);
+        out('h').textContent = `10^(${fmt(-ph, 1)})`;
+        out('st').textContent = ph < 6.9 ? 'Asidik 🔴' : ph > 7.1 ? 'Bazik 🔵' : 'Nötr 🟢';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.36); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-ph')) customElements.define('ak-ph', AkPh);
+</script>
+
+<style>
+  ak-ph { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

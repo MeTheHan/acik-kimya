@@ -1,0 +1,174 @@
+---
+title: "Atmosfer Kimyası, Ozon Tabakası ve Asit Yağmurları"
+description: Atmosfer katmanları, stratosferik ve troposferik ozon farkı, Chapman döngüsü, CFC kaynaklı katalitik ozon yıkımı, Montreal Protokolü ve asit yağmurları.
+unit: cevre-yesil-kimya
+order: 1
+duration: 16
+level: Temel
+objectives:
+  - Stratosferdeki koruyucu "iyi ozon" ile troposferdeki kirletici "kötü ozon" arasındaki farkı açıklamak
+  - Chapman döngüsünü ve CFC'lerden kopan $\text{Cl}\cdot$ radikalinin katalitik ozon yıkım mekanizmasını analiz etmek
+  - Doğal yağmurun neden hafif asidik ($\text{pH} \approx 5{,}6$) olduğunu ve $\text{SO}_2 / \text{NO}_x$ gazlarının asit yağmuruna dönüşümünü kavramak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import OzoneCycleSim from '../../../components/sims/OzoneCycleSim.astro';
+
+## Yeryüzünü koruyan 3 milimetrelik görünmez kalkan
+
+Başını kaldırıp gökyüzüne baktığında uçsuz bucaksız bir boşluk görürsün; oysa atmosfer, Dünya'yı tıpkı bir elmanın kabuğu kadar ince ama hayati bir kimyasal kalkanla sarar. Bu kalkanın en ünlü kahramanı, yerden $15\text{–}35\ \text{km}$ yüksekte bulunan **stratosferik ozon tabakasıdır** ($\text{O}_3$). Şaşırtıcı bir gerçek: Stratosferdeki tüm ozon moleküllerini toplayıp deniz seviyesindeki standart basınç ve sıcaklığa ($0\ ^\circ\text{C}$, $1\ \text{atm}$) sıkıştırabilseydin, kalınlığı yalnızca **yaklaşık $3\ \text{mm}$** — yani üst üste konmuş iki madeni para kadar — olurdu!
+
+İşte bu $3\ \text{mm}$'lik incecik perde, Güneş'ten gelen ve DNA bağlarını doğrudan parçalayabilecek yüksek enerjili **UV-B ($280\text{–}315\ \text{nm}$)** ve **UV-C ($<280\ \text{nm}$)** morötesi ışınlarını süzerek karadaki yaşamı mümkün kılar. Ancak kimyada konum her şeydir: Aynı $\text{O}_3$ molekülü stratosferde yaşamı koruyan bir kahramanken, soluduğumuz **troposferde** akciğer dokusunu tahriş eden ve bitkileri yakan zehirli bir kirleticiye dönüşür. Çevre kimyacıları bu durumu tek cümleyle özetler: *"Yukarıda iyi, aşağıda kötü!"*
+
+### Atmosfer Katmanları: İyi Ozon ve Kötü Ozon
+
+Atmosfer, yükseldikçe sıcaklığın değişim yönüne göre **troposfer** ($0\text{–}12\ \text{km}$), **stratosfer** ($12\text{–}50\ \text{km}$), **mezosfer** ($50\text{–}85\ \text{km}$) ve **termosfer** ($>85\ \text{km}$) katmanlarına ayrılır. Hava olaylarının tamamı troposferde yaşanırken, stratosferdeki ozon molekülleri UV ışığını soğurup ısıya dönüştürdüğü için stratosferde yükseldikçe sıcaklık **artar**.
+
+| Özellik | Stratosferik Ozon ("İyi Ozon") | Troposferik Ozon ("Kötü Ozon") |
+| :--- | :--- | :--- |
+| **Bulunduğu yükseklik** | $15\text{–}35\ \text{km}$ (Stratosfer) | $0\text{–}12\ \text{km}$ (Yeryüzüne yakın) |
+| **Atmosferdeki ozon payı** | Yaklaşık **%90** | Yaklaşık **%10** |
+| **Oluşum kaynağı** | $\text{O}_2$'nin yüksek enerjili UV-C ile doğal fotolizi | Egzozdan çıkan $\text{NO}_x$ ve uçucu organiklerin güneş ışığıyla tepkimesi (fotokimyasal duman) |
+| **Çevre ve sağlık etkisi** | DNA'yı bozan UV-B ışınlarını süzerek canlıları korur | Solunum yollarını tahriş eder, astımı tetikler, tarım ürünlerine zarar verir |
+
+### Chapman Döngüsü ve CFC'lerin Katalitik Yıkımı
+
+Doğal koşullarda stratosferdeki ozon miktarı, **Chapman döngüsü** adı verilen dinamik bir dengeyle sabit tutulur. Yüksek enerjili UV ışığı $\text{O}_2$ molekülünü iki oksijen atomuna ($\text{O}\cdot$) parçalar; bu atomlar başka $\text{O}_2$ molekülleriyle birleşerek $\text{O}_3$ oluşturur. Oluşan $\text{O}_3$ ise zararlı UV-B ışınını soğurarak tekrar $\text{O}_2$ ve $\text{O}\cdot$'ye ayrışır ve bu sırada UV enerjisini zararsız ısıya çevirir.
+
+Ancak 1930'lardan itibaren buzdolaplarında, klimalarda ve aerosol spreylerde kullanılan **kloroflorokarbonlar (CFC'ler, örneğin $\text{CF}_2\text{Cl}_2$)** bu dengeyi altüst etti. CFC'ler troposferde o kadar kararlı ve tepkisizdir ki yağmurla yıkanmaz, parçalanmadan on yıllar içinde stratosfere kadar yükselirler. Stratosferde sert UV ışığına maruz kaldıklarında ise $\text{C}-\text{Cl}$ bağı kopar ve son derece reaktif bir **klor radikali ($\text{Cl}\cdot$)** serbest kalır.
+
+Asıl felaket burada başlar: $\text{Cl}\cdot$ radikali ozon molekülünü parçalarken kendisi **tükenmez**, bir sonraki adımda yeniden oluşur. Yani bir **katalizör** gibi davranır! Tek bir $\text{Cl}\cdot$ radikali, stratosferden uzaklaşmadan önce yaklaşık **$100\,000$ ozon molekülünü** yok edebilir. Bu mekanizmayı aydınlatan Paul Crutzen, Mario Molina ve F. Sherwood Rowland, 1995 Nobel Kimya Ödülü'nü kazandı. Bilimsel uyarıların ardından 1987'de imzalanan **Montreal Protokolü**, CFC üretimini küresel ölçekte yasaklayarak insanlık tarihinin en başarılı çevre anlaşması oldu; ozon tabakası bugün yavaş ama istikrarlı biçimde iyileşmektedir.
+
+### Asit Yağmurları: $\text{SO}_2$ ve $\text{NO}_x$ Gazlarının Gökyüzündeki Dönüşümü
+
+Atmosfer kimyasının yeryüzüne doğrudan dokunan bir diğer boyutu da **asit yağmurlarıdır**. Önce şaşırtıcı bir temel bilgiyle başlayalım: Tamamen temiz, insan etkisinden uzak bir atmosferde bile yağmur suyu nötr ($\text{pH} = 7{,}0$) değildir! Havadaki doğal $\text{CO}_2$ yağmur damlalarında çözünerek zayıf **karbonik asit ($\text{H}_2\text{CO}_3$)** oluşturur ve doğal yağmurun pH'ını yaklaşık **$5{,}6$** seviyesine indirir.
+
+Bir yağışın **asit yağmuru** sayılması için pH değerinin **$5{,}6$'nın altına** düşmesi gerekir. Buna yol açan başlıca kirleticiler, kömürlü termik santrallerden yayılan **kükürt dioksit ($\text{SO}_2$)** ile motorlu taşıtlardan yayılan **azot oksitlerdir ($\text{NO}_x$)**. Bu gazlar atmosferdeki su buharı ve oksijenle tepkimeye girerek kuvvetli **sülfürik asit ($\text{H}_2\text{SO}_4$)** ve **nitrik asit ($\text{HNO}_3$)** damlacıklarına dönüşür; gölleri asitleştirir, ormanları kurutur ve mermer ($\text{CaCO}_3$) tarihî eserleri aşındırır.
+
+<Callout type="formul" title="Ozon Döngüsü, CFC Katalizi ve Asit Yağmuru Tepkimeleri">
+**1. Doğal Chapman Döngüsü:**
+$$
+\text{O}_2 + h\nu \longrightarrow 2\,\text{O}\cdot \qquad\qquad \text{O}\cdot + \text{O}_2 \rightleftharpoons \text{O}_3 + \text{ısı}
+$$
+**2. CFC Katalitik Yıkım Döngüsü ($\text{Cl}\cdot$ katalizör, $\text{ClO}\cdot$ ara ürün):**
+$$
+\text{Cl}\cdot + \text{O}_3 \longrightarrow \text{ClO}\cdot + \text{O}_2
+$$
+$$
+\text{ClO}\cdot + \text{O}\cdot \longrightarrow \text{Cl}\cdot + \text{O}_2
+$$
+$$
+\text{Net tepkime:}\quad \text{O}_3 + \text{O}\cdot \xrightarrow{\text{Cl}\cdot} 2\,\text{O}_2
+$$
+**3. Asit Yağmuru Oluşumu ($\text{pH} < 5{,}6$):**
+$$
+2\,\text{SO}_2 + \text{O}_2 \longrightarrow 2\,\text{SO}_3 \qquad\qquad \text{SO}_3 + \text{H}_2\text{O} \longrightarrow \text{H}_2\text{SO}_4
+$$
+$$
+4\,\text{NO}_2 + 2\,\text{H}_2\text{O} + \text{O}_2 \longrightarrow 4\,\text{HNO}_3
+$$
+</Callout>
+
+<Callout type="dikkat" title="İki büyük sınav tuzağı: Ozon deliği ≠ Küresel ısınma ve pH = 5,6!">
+Birincisi, **ozon tabakasının incelmesi** ile **küresel ısınma (sera etkisi)** tamamen farklı iki olaydır! Ozon tabakası UV ışınlarını süzer; delinmesi küresel ısınmanın ana nedeni değil, UV-B radyasyonunun artmasıdır. İkincisi, "Saf yağmur suyunun pH'ı $7{,}0$'dır" ifadesi yanlıştır: Doğal yağmur çözünmüş $\text{CO}_2$ nedeniyle **$\text{pH} \approx 5{,}6$** değerindedir; yalnızca $\text{pH} < 5{,}6$ olan yağışlar asit yağmuru olarak adlandırılır.
+</Callout>
+
+## Simülasyonla keşfet: Stratosferik ozon ve CFC katalitik döngüsü
+
+Aşağıdaki simülasyonda sürgüyü ve hazır senaryo butonlarını kullanarak 3 adımlı deneyi gerçekleştir:
+
+1. **Doğal dengeyi gör:** **🌿 Doğal Chapman Dengesi** konumunda (%0 CFC) ozon kalınlığının $320\ \text{DU}$ olduğunu ve UV-B ışınlarının neredeyse tamamının stratosferde soğurulduğunu izle.
+2. **1985 krizini tetikle:** **❄️ 1985 Antarktika Ozon Deliği** butonuna tıkla. $\text{Cl}\cdot$ radikalinin sağdaki katalitik döngüde durmaksızın dönerek ozon tabakasını $220\ \text{DU}$ eşiğinin altına çektiğini ve kırmızı UV-B ışınlarının yeryüzüne ulaştığını gör.
+3. **İyileşmeyi gözlemle:** **🌍 Montreal Protokolü İyileşmesi** butonuna bas. CFC düzeyi azaldıkça ozon kalınlığının yeniden $220\ \text{DU}$ üzerine çıktığını ve yeryüzündeki UV-B riskinin düştüğünü doğrula.
+
+<OzoneCycleSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+CFC düzeyi arttıkça ozon kalınlığı (Dobson Birimi) hızla düşerken, yeryüzüne ulaşan zararlı UV-B oranı keskin biçimde yükselir. Sağdaki döngüde $\text{Cl}\cdot$ radikalinin her turda yeniden serbest kaldığını fark ettin mi? İşte bu **katalitik yenilenme**, çok küçük miktarlardaki CFC gazının bile gezegen ölçeğinde dev bir ozon deliğine yol açmasının kimyasal sebebidir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Antarktika'da neden ilkbaharda ozon deliği açılır?">
+CFC gazları tüm dünyada salındığı hâlde ozon deliğinin en şiddetli biçimde Antarktika'da ve Güney Yarımküre ilkbaharında (Eylül–Ekim) görülmesinin nedeni **heterojen yüzey kimyasıdır**. Antarktika kışında stratosfer $-80\ ^\circ\text{C}$'ın altına düşer ve **Kutup Stratosferik Bulutları (PSC)** adı verilen buz kristalleri oluşur. Normalde zararsız rezervuar moleküller olan $\text{HCl}$ ve $\text{ClONO}_2$, bu buz kristallerinin yüzeyinde tepkimeye girerek $\text{Cl}_2$ gazı üretir ($\text{ClONO}_2 + \text{HCl} \to \text{Cl}_2 + \text{HNO}_3$). İlkbahar güneşi doğduğunda $\text{Cl}_2$ anında fotoliz olup devasa bir $\text{Cl}\cdot$ radikali patlamasına yol açar.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Katalitik yıkımın dev ölçeği">
+Stratosferde tek bir $\text{Cl}\cdot$ radikalinin devre dışı kalmadan önce ortalama $100\,000$ ($10^5$) adet $\text{O}_3$ molekülünü parçaladığı bilinmektedir. Buna göre yalnızca $1{,}0\ \text{mol}$ $\text{Cl}\cdot$ radikali ($35{,}5\ \text{g}$), teorik olarak kaç **ton** ozon ($\text{O}_3$, $M = 48\ \text{g/mol}$) parçalayabilir?
+
+<Fragment slot="cozum">
+**1. Adım — Parçalanan ozonun mol sayısını bul:**
+$1$ adet $\text{Cl}\cdot$ radikali $10^5$ adet $\text{O}_3$ parçaladığına göre, $1{,}0\ \text{mol}$ $\text{Cl}\cdot$ radikali:
+$$
+n(\text{O}_3) = 1{,}0\ \text{mol} \times 10^5 = 10^5\ \text{mol}\ \text{O}_3
+$$
+
+**2. Adım — Kütleyi gram ve ton cinsinden hesapla:**
+$$
+m(\text{O}_3) = n \times M = 10^5\ \text{mol} \times 48\ \text{g/mol} = 4{,}8 \times 10^6\ \text{g}
+$$
+$1\ \text{ton} = 10^6\ \text{g}$ olduğundan:
+$$
+m(\text{O}_3) = \frac{4{,}8 \times 10^6\ \text{g}}{10^6\ \text{g/ton}} = 4{,}8\ \text{ton}\ \text{O}_3
+$$
+
+**Kontrol:** Yalnızca bir avuç tuza eşdeğer kütledeki $35{,}5\ \text{g}$ klor radikali, katalitik döngü sayesinde **$4{,}8\ \text{ton}$** ozonu yok edebilir! ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Asit yağmuru ve pH karşılaştırması">
+Bir sanayi kentinde yağan yağmurun pH değeri $3{,}6$ olarak ölçülmüştür. Bu yağmur suyundaki $[\text{H}^+]$ iyon derişimi, temiz bir doğada yağan doğal yağmur suyundakinin ($\text{pH} = 5{,}6$) kaç katıdır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** İki yaygın hata vardır: (1) Doğal yağmurun pH'ını $7{,}0$ sanmak (doğrusu $5{,}6$'dır), (2) pH farkını ($5{,}6 - 3{,}6 = 2$) doğrudan "$2$ kat" diye yorumlamak! pH **logaritmik** bir ölçektir.
+
+**1. Adım — İki yağmurun $[\text{H}^+]$ derişimlerini yaz:**
+$$
+[\text{H}^+]_{\text{asit}} = 10^{-3{,}6}\ \text{M} \qquad\qquad [\text{H}^+]_{\text{doğal}} = 10^{-5{,}6}\ \text{M}
+$$
+
+**2. Adım — Derişimleri oranla:**
+$$
+\frac{[\text{H}^+]_{\text{asit}}}{[\text{H}^+]_{\text{doğal}}} = \frac{10^{-3{,}6}}{10^{-5{,}6}} = 10^{-3{,}6 - (-5{,}6)} = 10^2 = 100\ \text{kat}
+$$
+
+**Kontrol:** pH'ın $2$ birim düşmesi, asitliğin (hidrojen iyonu derişiminin) tam **$100$ kat** artması demektir. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Stratosferdeki ozon yıkım mekanizmasında ($\text{Cl}\cdot + \text{O}_3 \to \text{ClO}\cdot + \text{O}_2$ ve $\text{ClO}\cdot + \text{O}\cdot \to \text{Cl}\cdot + \text{O}_2$) klor radikali ($\text{Cl}\cdot$) nasıl bir kimyasal rol üstlenir?"
+  options={[
+    "Tepkimede tamamen tükenen sınırlayıcı bileşendir",
+    "Tükenmeden yeniden oluşan bir katalizördür",
+    "Yalnızca ara ürün olarak oluşup ortamdan ayrılır",
+    "UV-B ışınlarını soğurarak ozon üretimini hızlandırır"
+  ]}
+  answer={1}
+  explanation="Cl· radikali ilk basamakta harcanır ancak ikinci basamakta yeniden oluşur. Net tepkimede yer almaz ve tükenmeden binlerce O₃ molekülünü parçalayan bir katalizör gibi çalışır."
+/>
+
+<NumericQuestion
+  question="Ozon tabakası kalınlığı Dobson Birimi (DU) ile ölçülür ve $1\ \text{DU}$, standart koşullarda $0{,}01\ \text{mm}$ saf ozon kalınlığına eşittir. Sağlıklı bir stratosferde $300\ \text{DU}$ ölçülen ozon tabakası kaç milimetre kalınlığa karşılık gelir?"
+  answer={3}
+  tolerance={0.05}
+  unit="mm"
+  hint="$300\ \text{DU} \times 0{,}01\ \text{mm/DU}$ işlemini yap."
+  explanation="$300 \times 0{,}01\ \text{mm} = 3{,}0\ \text{mm}$. Tüm stratosferik ozon kalkanı sıkıştırıldığında yalnızca 3 mm kalınlığındadır!"
+/>
+
+<NumericQuestion
+  question="$\text{pH} = 4{,}6$ olan bir asit yağmurundaki $[\text{H}^+]$ iyon derişimi, $\text{pH} = 5{,}6$ olan doğal yağmur suyundaki $[\text{H}^+]$ derişiminin kaç katıdır?"
+  answer={10}
+  tolerance={0.1}
+  unit="kat"
+  hint="pH değerindeki her $1$ birimlik düşüş, $[\text{H}^+]$ derişimini $10^1$ kat artırır."
+  explanation="$\Delta\text{pH} = 5{,}6 - 4{,}6 = 1{,}0 \implies 10^{1{,}0} = 10$ kat daha fazla $\text{H}^+$ iyonu içerir."
+/>
+
+## Özet
+
+- **Ozon ($\text{O}_3$)** stratosferde ($15\text{–}35\ \text{km}$) zararlı UV-B ışınlarını süzen bir kalkan ("iyi ozon"), troposferde ise solunum yollarına zararlı bir kirleticidir ("kötü ozon").
+- **CFC'lerden** UV ışığıyla kopan $\text{Cl}\cdot$ radikali, tükenmeden dönen bir **katalizör** olarak tek başına $\sim 100\,000$ ozon molekülünü parçalar; 1987 **Montreal Protokolü** bu yıkımı durdurmayı başarmıştır.
+- Doğal yağmur çözünmüş $\text{CO}_2$ nedeniyle $\text{pH} \approx 5{,}6$'dır; **asit yağmurları** ($\text{pH} < 5{,}6$) ise $\text{SO}_2$ ve $\text{NO}_x$ gazlarının atmosferde $\text{H}_2\text{SO}_4$ ve $\text{HNO}_3$'e dönüşmesiyle oluşur.

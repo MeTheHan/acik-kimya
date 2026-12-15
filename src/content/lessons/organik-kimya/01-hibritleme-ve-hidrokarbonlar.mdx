@@ -1,0 +1,144 @@
+---
+title: "Karbonun Hibritleşmesi ve Hidrokarbonlar: Alkan, Alken, Alkin"
+description: Karbon atomu nasıl milyonlarca farklı molekül kurar? sp3, sp2, sp hibritleşmesi, sigma ve pi bağları ile hidrokarbon aileleri.
+unit: organik-kimya
+order: 1
+duration: 16
+level: Orta
+objectives:
+  - Karbonun $sp^3$, $sp^2$ ve $sp$ hibritleşme türlerini bağ sayısı, geometri ve bağ açılarıyla ilişkilendirmek
+  - Sigma ($\sigma$) ve pi ($\pi$) bağlarını ayırt edip bir organik molekülde toplam $\sigma$ ve $\pi$ bağı saymak
+  - Alkan, alken ve alkinlerin genel formüllerini ve temel fiziksel/kimyasal farklarını karşılaştırmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import HybridizationSim from '../../../components/sims/HybridizationSim.astro';
+
+## Neden tüm canlılık tek bir elementin, karbonun omuzlarında duruyor?
+
+Periyodik tabloda 118 element var ama evrendeki bilinen bileşiklerin yüzde doksandan fazlası tek bir elementin etrafında örülür: **karbon ($Z = 6$)**. DNA'nın çift sarmalı, kaslarını oluşturan proteinler, telefonunun plastik kasası ve arabaların yakıtı hep karbon iskeletlidir. Peki karbonu bu kadar eşsiz bir "kimyasal Lego parçası" yapan sır nedir?
+
+İki temel yeteneği vardır: Birincisi, karbon her zaman **4 kovalent bağ** yapabilir; ne 1 bağla tıkanan hidrojen gibidir ne de fazla seçici. İkincisi, karbon atomları kendi kendileriyle son derece sağlam bağlar kurarak metrelerce uzayabilen zincirler, dallanmalar ve halkalar örebilir. Üstelik karbon bu 4 bağı tek tip değil, **üç farklı mimari tarzda** kurabilir: tekli, ikili ve üçlü bağ! İşte bu esnekliğin kuantum mekaniksel kaynağı **hibritleşmedir**.
+
+## Hibritleşme: Orbitalleri harmanlayıp özdeş bağlar kurmak
+
+Temel hâldeki bir karbon atomunun değerlik dizilimi $2s^2\,2p^2$ şeklindedir; yani sadece $2$ yarı dolu $p$ orbitali vardır. Bu hâliyle karbonun yalnızca 2 bağ yapması beklenirdi! Oysa metan ($\text{CH}_4$) molekülünde karbonun dört özdeş $\text{C}-\text{H}$ bağı yaptığını ve tüm bağ açılarının tam $109{,}5^\circ$ olduğunu deneyler gösterir.
+
+Bunu mutfakta hamur yoğurmaya benzetebilirsin: elinde bir adet küresel $2s$ orbitali ve üç adet papyon biçimli $2p$ orbitali var. Karbon, bağ yaparken bu farklı şekilli orbitalleri enerji ve şekil bakımından karıştırarak (harmanlayarak) **özdeş hibrit orbitaller** üretir. Kaç adet $p$ orbitali karışıma girerse hibritleşmenin adı da o olur:
+
+- **$sp^3$ hibritleşmesi:** $1$ tane $s$ + $3$ tane $p$ orbitali harmanlanır → $4$ özdeş $sp^3$ orbitali. Hepsi tekli bağ yapar (ör. alkanlar).
+- **$sp^2$ hibritleşmesi:** $1$ tane $s$ + $2$ tane $p$ orbitali harmanlanır → $3$ özdeş $sp^2$ orbitali + $1$ adet **hibritleşmemiş $p$ orbitali** kalır (ör. alkenler).
+- **$sp$ hibritleşmesi:** $1$ tane $s$ + $1$ tane $p$ orbitali harmanlanır → $2$ özdeş $sp$ orbitali + $2$ adet **hibritleşmemiş $p$ orbitali** kalır (ör. alkinler).
+
+## Sigma ($\sigma$) ve Pi ($\pi$) bağları: Uç uca mı, yan yana mı?
+
+İki atom arasında kurulan ilk bağ her zaman orbitallerin **uç uca** (bağ ekseni boyunca) örtüşmesiyle oluşan güçlü **sigma ($\sigma$) bağıdır**. İki eli doğrudan sıkışmak gibi düşün: son derece sağlamdır ve bağ ekseni etrafında serbestçe dönebilir.
+
+Peki ikili veya üçlü bağdaki ikinci ve üçüncü bağlar nereden gelir? İşte onlar, hibritleşmeye katılmayıp dikey bekleyen saf $p$ orbitallerinin **yan yana** örtüşmesiyle oluşan **pi ($\pi$) bağlarıdır**. Yan yana temas daha zayıftır ve molekülün o bağ etrafında dönmesini kilitler!
+
+| Hidrokarbon Ailesi | C–C Bağ Türü | Hibritleşme | Geometri ve Bağ Açısı | C–C Bağ Uzunluğu | Genel Formül (Açık Zincir) | Örnek |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Alkan** (Doymuş) | Tekli ($1\,\sigma$) | $sp^3$ | Düzgün dörtyüzlü ($109{,}5^\circ$) | $154\ \text{pm}$ | $\text{C}_n\text{H}_{2n+2}$ | Etan ($\text{C}_2\text{H}_6$) |
+| **Alken** (Doymamış) | İkili ($1\,\sigma + 1\,\pi$) | $sp^2$ | Üçgen düzlem ($120^\circ$) | $134\ \text{pm}$ | $\text{C}_n\text{H}_{2n}$ | Eten ($\text{C}_2\text{H}_4$) |
+| **Alkin** (Doymamış) | Üçlü ($1\,\sigma + 2\,\pi$) | $sp$ | Doğrusal ($180^\circ$) | $120\ \text{pm}$ | $\text{C}_n\text{H}_{2n-2}$ | Etin ($\text{C}_2\text{H}_2$) |
+
+<Callout type="formul" title="Hibritleşme ve Sigma/Pi Bağı Kısayol Kuralları">
+$$
+\text{Hibritleşme} \longleftrightarrow \text{Karbonun yaptığı } \sigma \text{ bağı sayısı}
+$$
+- Karbon **$4\,\sigma$** bağı yapıyorsa (tümü tekli) → **$sp^3$**
+- Karbon **$3\,\sigma + 1\,\pi$** bağı yapıyorsa (1 ikili bağ) → **$sp^2$**
+- Karbon **$2\,\sigma + 2\,\pi$** bağı yapıyorsa (1 üçlü veya 2 ikili bağ) → **$sp$**
+- Açık zincirli bir molekülde toplam $\sigma$ bağı sayısı her zaman: $\sigma_{\text{toplam}} = (\text{Toplam atom sayısı}) - 1$. (Halka varsa her halka $+1\,\sigma$ bağı ekler!)
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Pi bağı hibritleşmeye katılır mı?">
+Bir karbonun hibritleşmesini bulurken **sadece $\sigma$ bağlarını** (ve varsa ortaklanmamış elektron çiftlerini) saymalısın; **$\pi$ bağları hibritleşmeye ASLA katılmaz!** Örneğin $\text{CO}_2$ ($\text{O}=\text{C}=\text{O}$) veya allende ($\text{CH}_2=\text{C}=\text{CH}_2$) ortadaki karbonun iki yanında birer ikili bağ vardır. Toplamda $2\,\sigma$ ve $2\,\pi$ bağı yaptığı için hibritleşmesi $sp^2$ değil, **$sp$** olur ve geometrisi doğrusaldır ($180^\circ$).
+</Callout>
+
+## Simülasyonla keşfet: Tekliden üçlüye karbon bağları
+
+1. Başlangıçta seçili olan **Etan $\text{C}_2\text{H}_6$ ($sp^3$)** molekülünde $\text{C}-\text{C}$ bağ uzunluğunun **$154\ \text{pm}$**, bağ açısının **$109{,}5^\circ$** ve bağ türünün **$1\,\sigma,\ 0\,\pi$** olduğuna dikkat et.
+2. **Eten $\text{C}_2\text{H}_4$ ($sp^2$)** düğmesine tıkla: karbonlar arasına turuncu bir **$\pi$ bağı** eklendiğini, iki karbonun birbirine yaklaşıp bağ uzunluğunun **$134\ \text{pm}$**'ye kısaldığını ve açının **$120^\circ$**'ye açıldığını izle.
+3. Son olarak **Etin $\text{C}_2\text{H}_2$ ($sp$)** düğmesine geç: kırmızı ikinci $\pi$ bağının eklenmesiyle bağın **$120\ \text{pm}$**'ye kadar sıkıştığını ve molekülün tam **$180^\circ$ doğrusal** bir çubuğa dönüştüğünü doğrula!
+
+<HybridizationSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Karbonlar arasındaki bağ derecesi arttıkça ($1 \to 2 \to 3$) yeni **$\pi$ bağları** eklenir, çekirdekler birbirini daha sıkı çektiği için **bağ uzunluğu kısalır** ($154 \to 134 \to 120\ \text{pm}$), **bağ enerjisi artar** ve $s$ karakteri büyüdüğü için ($\%25 \to \%33 \to \%50$) bağ açısı genişler!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: $s$-Karakteri ve Terminal Alkinlerin Asitliği">
+Bir hibrit orbitalde $s$ orbitali yüzdesi ne kadar yüksekse elektronlar çekirdeğe o kadar yakın ve sıkı tutulur ($sp$: $\%50\ s$, $sp^2$: $\%33{,}3\ s$, $sp^3$: $\%25\ s$). Bu nedenle $sp$ hibritleşmiş karbonun etkin elektronegatifliği $sp^3$ karbonundan belirgin biçimde yüksektir. Sonuç olarak asetilen ($\text{H}-\text{C}\equiv\text{C}-\text{H}$, $\text{p}K_a \approx 25$), etana ($\text{p}K_a \approx 50$) göre $10^{25}$ kat daha asidiktir ve güçlü bazlarla ($\text{NaNH}_2$) deprotone edilip karbon–karbon bağı sentezinde nükleofil olarak kullanılır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Propende hibritleşme ve bağ sayımı">
+Propen ($\text{CH}_2=\text{CH}-\text{CH}_3$) molekülündeki her bir karbonun hibritleşme türünü ve moleküldeki toplam $\sigma$ ile $\pi$ bağı sayısını bul.
+
+<Fragment slot="cozum">
+1. **Karbonların hibritleşmesi (soldan sağa):**
+   - $1.\text{ C}$ ($\text{CH}_2=$): $2$ tane $\text{C}-\text{H}$ ($\sigma$) + $1$ tane $\text{C}=\text{C}$'nin $\sigma$'sı → toplam $3\,\sigma$ → **$sp^2$**
+   - $2.\text{ C}$ ($=\text{CH}-$): $1$ tane $\text{C}-\text{H}$ + $2$ tane $\text{C}-\text{C}$ $\sigma$'sı → toplam $3\,\sigma$ → **$sp^2$**
+   - $3.\text{ C}$ ($-\text{CH}_3$): $3$ tane $\text{C}-\text{H}$ + $1$ tane $\text{C}-\text{C}$ → toplam $4\,\sigma$ → **$sp^3$**
+2. **Toplam $\sigma$ ve $\pi$ bağları:**
+   - Kapalı formül $\text{C}_3\text{H}_6$, yani toplam $3 + 6 = 9$ atom var. Açık zincirli olduğu için:
+   $$
+   \sigma_{\text{toplam}} = 9 - 1 = 8
+   $$
+   - Molekülde $1$ adet ikili bağ bulunduğundan **$\pi_{\text{toplam}} = 1$**.
+
+**Kontrol:** $6$ adet $\text{C}-\text{H}$ ($\sigma$) + $2$ adet $\text{C}-\text{C}$ ($\sigma$) = $8\,\sigma$ ve $1\,\pi$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Halkalı alken ve açık zincir formülü tuzağı">
+Siklohekzen ($\text{C}_6\text{H}_{10}$) molekülü bir altıgen halka ve halka içinde $1$ adet $\text{C}=\text{C}$ ikili bağı içerir. Bu moleküldeki toplam $\sigma$ bağı sayısı kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak uyarısı:** "Toplam atom sayısı $- 1$" kuralı yalnızca **açık zincirli** moleküllerde geçerlidir! Bir zincirin iki ucunu kapatıp halka oluşturduğunda fazladan $1$ yeni $\sigma$ bağı kurarsın.
+
+1. Toplam atom sayısı: $6 + 10 = 16$ atom.
+2. Halkalı yapı olduğu için formüle $+1$ eklenir (kısaca halkalı yapıda $\sigma = \text{atom sayısı}$):
+$$
+\sigma_{\text{toplam}} = (16 - 1) + 1 = 16
+$$
+3. Tek tek sayarak doğrulayalım:
+   - Altıgen halkadaki $\text{C}-\text{C}$ $\sigma$ bağları: $6$ adet
+   - Karbonlara bağlı $\text{C}-\text{H}$ $\sigma$ bağları: $10$ adet
+   - Toplam $\sigma = 6 + 10 = 16$ (Ayrıca ikili bağdan $1\,\pi$ bağı vardır).
+
+**Kontrol:** $16$ atomlu tek halkalı molekülde tam $16\,\sigma$ bağı vardır ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="$\text{CH}_3-\text{C}\equiv\text{C}-\text{H}$ (propin) molekülünde karbon atomlarının soldan sağa hibritleşme türleri sırasıyla hangisidir?"
+  options={["sp³, sp², sp²", "sp³, sp, sp", "sp², sp, sp", "sp³, sp³, sp"]}
+  answer={1}
+  explanation="İlk karbon (–CH₃) dört tekli bağ yaptığı için sp³; üçlü bağa katılan ikinci ve üçüncü karbonların her biri 2 σ ve 2 π bağı yaptığı için sp hibritleşmesine sahiptir."
+/>
+
+<NumericQuestion
+  question="Açık zincirli bütan ($\text{C}_4\text{H}_{10}$) molekülünde toplam kaç tane sigma ($\sigma$) bağı vardır?"
+  answer={13}
+  unit="σ bağı"
+  hint="Açık zincirli molekülde $\sigma = \text{toplam atom sayısı} - 1$."
+  explanation="Toplam $4 + 10 = 14$ atom vardır; açık zincirli olduğu için $\sigma = 14 - 1 = 13$ bağ."
+/>
+
+<NumericQuestion
+  question="1,3-bütadien ($\text{CH}_2=\text{CH}-\text{CH}=\text{CH}_2$) molekülünde toplam kaç tane pi ($\pi$) bağı bulunur?"
+  answer={2}
+  unit="π bağı"
+  hint="Her ikili bağda $1\,\sigma$ ve $1\,\pi$ bağı vardır."
+  explanation="Molekülde $2$ adet ikili bağ olduğundan toplam $2$ adet $\pi$ bağı vardır."
+/>
+
+## Özet
+
+- Karbon atomu yaptığı $\sigma$ bağı sayısına göre **$sp^3$ ($109{,}5^\circ$)**, **$sp^2$ ($120^\circ$)** veya **$sp$ ($180^\circ$)** hibritleşmesi yapar; $\pi$ bağları hibritleşmeye katılmaz.
+- Tekli bağda $1\,\sigma$, ikili bağda $1\,\sigma + 1\,\pi$, üçlü bağda $1\,\sigma + 2\,\pi$ bağı bulunur; bağ derecesi arttıkça bağ kısalır ve güçlenir.
+- Açık zincirli hidrokarbonlarda alkanlar $\text{C}_n\text{H}_{2n+2}$, alkenler $\text{C}_n\text{H}_{2n}$ ve alkinler $\text{C}_n\text{H}_{2n-2}$ genel formülüne uyar.

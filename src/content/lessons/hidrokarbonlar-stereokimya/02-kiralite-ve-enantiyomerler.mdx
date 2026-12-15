@@ -1,0 +1,153 @@
+---
+title: "Kiralite, Enantiyomerler ve R/S Adlandırma"
+description: Kiral karbon merkezi, ayna görüntüsü enantiyomerler, Cahn–Ingold–Prelog (CIP) kurallarıyla R/S belirleme, optik aktivite ve ilaç kimyasında kiralite.
+unit: hidrokarbonlar-stereokimya
+order: 2
+duration: 17
+level: Orta
+objectives:
+  - Bir molekülün kiral (asimetrik) olup olmadığını 4 farklı grup ve iç simetri düzlemi ölçütleriyle belirlemek
+  - Cahn–Ingold–Prelog (CIP) öncelik kurallarını uygulayarak kiral merkezlere $(R)$ ve $(S)$ konfigürasyonu atamak
+  - Enantiyomer, diyastereomer, rasemik karışım ve optik aktivite kavramlarını biyolojik örneklerle ilişkilendirmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ChiralitySim from '../../../components/sims/ChiralitySim.astro';
+
+## Sağ elini neden sol eldivene giyemezsin?
+
+İki elini avuç içlerin sana bakacak şekilde yan yana tut. İkisinde de aynı beş parmak, aynı eklemler, aynı uzunluklar var; yani kağıt üzerindeki "formülleri" tamamen aynı. Ama sağ elini ne kadar çevirirsen çevir, sol elinin üstüne birebir oturtamazsın. Sağ elin, sol elinin **ayna görüntüsüdür** ama onunla **çakışmaz**. İşte doğanın bu üç boyutlu el-eldiven özelliğine Yunanca "el" (*cheir*) sözcüğünden türeyen **kiralite** adı verilir.
+
+Moleküller dünyasında kiralite şaka değildir; kelimenin tam anlamıyla koku, tat ve yaşam-ölüm farkı yaratır. Örneğin **karvon** molekülünün iki ayna görüntüsü vardır: $(R)\text{-karvon}$ burnuna ferahlatıcı **nane** kokusu olarak gelirken, birebir aynı atomlara sahip ayna görüntüsü $(S)\text{-karvon}$ keskin **kimyon** kokusu verir! Neden mi? Çünkü burnundaki koku reseptörleri de kiral proteinlerden yapılmıştır — yani birer "eldivendir". Sağ elin sağ eldivene, sol elin sol eldivene farklı oturması gibi, enantiyomerler de biyolojik reseptörlerle bambaşka biçimlerde etkileşir.
+
+### Kiral Merkez, Enantiyomer ve Diyastereomer
+
+Bir $sp^3$ karbon atomuna **dört farklı atom veya atom grubu** bağlıysa o karbona **kiral merkez (asimetrik karbon, $\text{C}^*$)** denir. Molekülde tek bir kiral merkez varsa molekül kesinlikle kiraldir ve birbiriyle çakışmayan ayna görüntüsü çifti oluşturur; bu çifte **enantiyomer** denir. Eğer molekülde birden fazla kiral merkez varsa, birbirinin ayna görüntüsü **olmayan** stereoizomerlere **diyastereomer** adı verilir.
+
+| Stereoizomer Türü | Ayna Görüntüsü mü? | Erime / Kaynama Noktası | Polarize Işığı Çevirme | Biyolojik Reseptör Etkisi |
+| :--- | :---: | :---: | :---: | :---: |
+| **Enantiyomer çifti** | Evet (çakışmaz) | Birebir aynı | Eşit büyüklükte, **zıt yönde** ($+$ / $-$) | Genellikle çok farklı |
+| **Diyastereomer çifti** | Hayır | Farklı | Farklı büyüklük ve yön | Farklı |
+| **Mezo bileşik** | Evet (çakışır — akiral!) | Tek bileşik | **$0^\circ$ (optikçe inaktif)** | Kiral merkezleri vardır ama iç simetri düzlemi taşır |
+| **Rasemik karışım** ($50:50$) | Eşit enantiyomer karışımı | Saf enantiyomerden farklı olabilir | **$0^\circ$ (etkiler birbirini götürür)** | Karışık etki |
+
+### Cahn–Ingold–Prelog (CIP) Kurallarıyla $(R)$ ve $(S)$ Atama
+
+İki enantiyomeri birbirinden karıştırmadan adlandırmak için evrensel **CIP sistemi** kullanılır. Yapman gereken işlem sadece üç adımdır:
+
+1. **Öncelik ver ($1 \to 4$):** Kiral karbona doğrudan bağlı dört atomun **atom numarasına ($Z$)** bak. En büyük $Z$ değerine sahip atom **$1$**, en küçük $Z$ (genellikle $\text{H}$, $Z=1$) **$4$** önceliğini alır. Örneğin $\text{–Br}\ (35) > \text{–Cl}\ (17) > \text{–OH}\ (8) > \text{–CH}_3\ (6) > \text{–H}\ (1)$.
+2. **Eşitlik varsa bir adım dışa çık:** Bağlı iki atom aynıysa (örneğin ikisi de karbon), bu karbonlara bağlı atomları büyükten küçüğe sıralayıp ilk fark bulduğun noktada karar ver ($\text{–CH}_2\text{CH}_3 > \text{–CH}_3$). Çift bağ ($C=O$), karbonun oksijene iki kez bağlı olması gibi sayılır.
+3. **Yönü oku:** En düşük öncelikli **4. grubu arka düzleme** (kesikli bağa) koyarak $1 \to 2 \to 3$ yolunu izle. Ok **saat yönünde** dönüyorsa **$(R)$** (*rectus*: sağ), **saat yönünün tersinde** dönüyorsa **$(S)$** (*sinister*: sol) konfigürasyonudur.
+
+<Callout type="formul" title="Optik Aktivite, Özgül Çevirme ve Stereoizomer Sayısı">
+$$
+[\alpha]_\lambda^T = \frac{\alpha_{\text{gözlenen}}}{l \cdot c} \qquad\qquad N_{\text{maks}} = 2^n
+$$
+- $[\alpha]$: Özgül çevirme açısı, $\alpha$: polarimetrede ölçülen açı (derece), $l$: tüp uzunluğu ($\text{dm}$), $c$: derişim ($\text{g/mL}$).
+- $n$: Moleküldeki kiral merkez sayısı. İç simetri düzlemi (mezo yapı) yoksa en fazla $2^n$ stereoizomer oluşur.
+- **Pratik kural:** Eğer 4. grup kesikli (arka) değil de **kama (ön)** bağdaysa, okuduğun yönü tam tersine çevirmen yeterlidir ($R \leftrightarrow S$)!
+</Callout>
+
+<Callout type="dikkat" title="İki büyük sınav tuzağı: (R)/(S) ile (+)/(−) aynı şey değildir!">
+Birincisi, **$(R)$ olmak ışığı mutlaka sağa ($+$) çevireceği anlamına gelmez!** $(R)/(S)$ yalnızca 3 boyutlu geometrik etikettir; ışığın sağa ($+$ / dekstrorotatori) mı yoksa sola ($-$ / levorotatori) mı döndüğü **yalnızca polarimetre deneyiyle** ölçülür. İkincisi, kiral karbon içeren her molekül optikçe aktif değildir: **mezo-tartarik asit** $2$ kiral merkeze sahip olmasına rağmen ortasından geçen iç simetri düzlemi yüzünden **akiral** ve optikçe inaktiftir!
+</Callout>
+
+## Simülasyonla keşfet: CIP öncelikleri ve ayna testi
+
+Aşağıdaki 3B tetrahedral simülasyonda 3 adımlı deneyi gerçekleştir:
+
+1. **Öncelik ve dönüş yönünü oku:** Başlangıçta $\text{–Br}\ (1)$, $\text{–Cl}\ (2)$, $\text{–CH}_3\ (3)$ ve arkada $\text{–H}\ (4)$ bağlıdır. $1 \to 2 \to 3$ okunun saat yönünde döndüğünü (**$(R)$**) ve ayna düzleminin sağındaki görüntüsünün saat yönünün tersine (**$(S)$**) döndüğünü gözlemle.
+2. **İki grubu yer değiştir:** **⇄ B ↔ C Değiştir** butonuna tıkla. Tek bir çift değişiminin bile konfigürasyonu anında $(R) \leftrightarrow (S)$ şeklinde tersine çevirdiğini fark et.
+3. **Kiraliteyi boz:** **⚖️ Akiral Yap (İki –Cl)** butonuna bas. Karbona aynı gruptan iki tane bağlandığında ayna görüntüsünün artık yeni bir bileşik değil, **aynı molekül** olduğunu doğrula.
+
+<ChiralitySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Bir kiral merkezde herhangi **iki grubun yerini bir kez değiştirmek** konfigürasyonu her zaman tersine çevirir ($R \to S$ veya $S \to R$). Ayrıca dört gruptan ikisi özdeş olduğu anda molekül bir simetri düzlemi kazanır, kiralitesini kaybeder ve ayna görüntüsüyle çakışabilir hâle gelir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Talidomid trajedisi ve enantiyomerik aşırılık (ee)">
+1950'lerin sonunda hamilelerde sabah bulantısını önlemek için piyasaya sürülen **talidomid** ilacı rasemik karışım ($50:50$) hâlinde satılmıştı. $(R)$-talidomid güvenli bir yatıştırıcıyken, $(S)$-talidomid embriyoda ağır uzuv gelişim bozukluklarına (teratojenik etki) yol açtı; üstelik saf $(R)$ verilse bile vücut içi pH'ta rasemizasyon gerçekleşiyordu. Bu trajedi modern ilaç sanayisinde her enantiyomerin ayrı ayrı test edilmesini zorunlu kıldı. Karışımın optik saflığı **enantiyomerik aşırılık** ile ölçülür: $\%ee = \frac{|[\alpha]_{\text{karışım}}|}{|[\alpha]_{\text{saf}}|} \times 100 = |\%R - \%S|$.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): 2-Bütanolün kiral merkez sayısı ve CIP önceliği">
+2-Bütanol ($\text{CH}_3\text{–CH(OH)–CH}_2\text{CH}_3$) molekülünde kaç kiral karbon vardır? Kiral karbona bağlı dört grubun CIP öncelik sırasını büyükten küçüğe yazınız.
+
+<Fragment slot="cozum">
+**1. Adım — Her karbonun bağlı olduğu grupları kontrol et:**
+- C1 ($\text{–CH}_3$): $3$ özdeş $\text{H}$ $\to$ akiral.
+- C2 ($\text{–CH(OH)–}$): $\text{–OH}$, $\text{–CH}_2\text{CH}_3$, $\text{–CH}_3$ ve $\text{–H}$ bağlı $\to$ **4 farklı grup, KİRAL!**
+- C3 ($\text{–CH}_2\text{–}$): $2$ özdeş $\text{H}$ $\to$ akiral.
+- C4 ($\text{–CH}_3$): $3$ özdeş $\text{H}$ $\to$ akiral.
+Toplam **$1$ kiral karbon** (C2) vardır.
+
+**2. Adım — Doğrudan bağlı atomların atom numaralarını ($Z$) karşılaştır:**
+- $\text{–OH}$: Oksijen ($Z = 8$) $\to$ **1. öncelik**
+- $\text{–CH}_2\text{CH}_3$ ve $\text{–CH}_3$: İkisi de Karbon ($Z = 6$) — eşitlik var!
+- $\text{–H}$: Hidrojen ($Z = 1$) $\to$ **4. öncelik**
+
+**3. Adım — Eşitliği bir adım dışa çıkarak boz:**
+- Etil karbonu ($-\text{CH}_2\text{CH}_3$) atom listesi: $(\text{C, H, H})$.
+- Metil karbonu ($-\text{CH}_3$) atom listesi: $(\text{H, H, H})$.
+İlk farkta $\text{C} > \text{H}$ olduğu için **etil ($2.$)** metilden **($3.$)** önceliklidir.
+
+**Sonuç:** $\text{–OH}\ (1) > \text{–CH}_2\text{CH}_3\ (2) > \text{–CH}_3\ (3) > \text{–H}\ (4)$. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Rasemik olmayan karışımda özgül çevirme ve enantiyomer yüzdesi">
+Saf $(S)$-ibuprofenin özgül çevirmesi $[\alpha] = +54^\circ$'dir. Laboratuvarda sentezlenen bir ibuprofen örneğinin özgül çevirmesi $[\alpha] = +27^\circ$ ölçülüyor. Bu karışımda **$(S)$-ibuprofen** yüzdesi kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Birçok öğrenci $+27^\circ / +54^\circ = \%50$ bulup "$(S)$ yüzdesi %50'dir" diye atlar! Oysa %50 $(S)$ + %50 $(R)$ bir **rasemik karışımdır** ve açısı $0^\circ$ olur! Bulunan %50 değer **enantiyomerik aşırılıktır ($ee$)**; geri kalan %50'lik rasemik kısmın yarısı da $(S)$'dir!
+
+**1. Adım — Enantiyomerik aşırılığı ($ee$) hesapla:**
+$$
+\%ee = \frac{+27^\circ}{+54^\circ} \times 100 = \%50\ \text{fazla }(S)
+$$
+
+**2. Adım — Kalan rasemik kısmı ikiye böl:**
+Karışımın $\%50$'si saf $(S)$ fazlalığı, kalan $\%50$'si ise eşit oranlı rasemik karışımdır ($\%25\ (S) + \%25\ (R)$).
+
+**3. Adım — Toplam $(S)$ ve $(R)$ yüzdelerini topla:**
+$$
+\%(S) = 50 + 25 = \%75 \qquad\qquad \%(R) = \%25
+$$
+
+**Kontrol:** $\%75 - \%25 = \%50\ ee$, toplam $75 + 25 = \%100$. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir kiral karbon atomuna bağlı $\text{–F}$, $\text{–Cl}$, $\text{–OH}$ ve $\text{–CH}_3$ gruplarının Cahn–Ingold–Prelog (CIP) kurallarına göre 1'den 4'e doğru öncelik sırası aşağıdakilerden hangisidir? ($Z$: $\text{C}=6, \text{O}=8, \text{F}=9, \text{Cl}=17$)"
+  options={["–OH > –F > –Cl > –CH₃", "–Cl > –F > –OH > –CH₃", "–F > –Cl > –OH > –CH₃", "–Cl > –OH > –F > –CH₃"]}
+  answer={1}
+  explanation="CIP önceliği doğrudan kiral karbona bağlı atomun atom numarasına (Z) göre verilir: Cl (17) > F (9) > O (8) > C (6). Bu nedenle sıra –Cl > –F > –OH > –CH₃ şeklindedir."
+/>
+
+<NumericQuestion
+  question="İç simetri düzlemi (mezo yapısı) bulunmayan ve yapısında $3$ adet kiral karbon merkezi taşıyan bir organik molekülün en fazla kaç adet stereoizomeri olabilir?"
+  answer={8}
+  tolerance={0.01}
+  unit="adet"
+  hint="$N_{\text{maks}} = 2^n$ formülünde $n = 3$ yerine koy."
+  explanation="$3$ kiral merkez için $2^3 = 8$ farklı stereoizomer (4 enantiyomer çifti) oluşabilir."
+/>
+
+<NumericQuestion
+  question="Saf $(R)$ enantiyomeri $-60^\circ$ özgül çevirmeye sahip bir bileşiğin $\%80\ (R)$ ve $\%20\ (S)$ içeren karışımının özgül çevirme açısı kaç derecedir?"
+  answer={-36}
+  tolerance={0.5}
+  unit="°"
+  hint="Önce $\%ee = 80 - 20 = \%60$ bul, sonra saf $(R)$ açısının $\%60$'ını al."
+  explanation="$\%ee = \%80 - \%20 = \%60\ (R)$. Karışımın özgül çevirmesi: $0{,}60 \times (-60^\circ) = -36^\circ$."
+/>
+
+## Özet
+
+- **Kiral karbon ($\text{C}^*$)** dört farklı gruba bağlı $sp^3$ karbondur; ayna görüntüsüyle çakışmayan çifte **enantiyomer**, ayna görüntüsü olmayan stereoizomerlere **diyastereomer** denir.
+- **CIP kuralları** atom numarası ($Z$) sırasıyla $1 \to 2 \to 3$ yönünü saat yönüyse **$(R)$**, tersiyse **$(S)$** olarak tanımlar (4. grup arkada iken).
+- Enantiyomerler aynı kaynama/erime noktasına sahiptir ama düzlem polarize ışığı eşit ve zıt yönde çevirirler; biyolojik reseptörlerde ise bambaşka etki gösterebilirler.

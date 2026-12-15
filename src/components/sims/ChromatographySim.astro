@@ -1,0 +1,245 @@
+---
+// Kromatografi Laboratuvarı: Polar Silika TLC Plakası (Rf Hesabı) ve Normal Faz HPLC Alıkonma Pikleri
+---
+
+<ak-chrom class="widget">
+  <div class="widget-header">🧪 Simülasyon: İnce Tabaka (TLC) ve HPLC Kromatografisi — Polarite &amp; R_f</div>
+  <div class="widget-body">
+    <canvas aria-label="Polar silika TLC plakasında 3 maddenin ayrılması ve HPLC kromatogramı"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Çözücü Polaritesi (Hekzan → Etil Asetat) <output data-for="pol" data-unit="%"></output></label>
+        <input type="range" name="pol" min="0" max="100" step="5" value="40" />
+      </div>
+      <div class="control">
+        <label>Yürütme İlerlemesi <output data-for="run" data-unit="%"></output></label>
+        <input type="range" name="run" min="10" max="100" step="2" value="90" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">A (Polar): R_f = <b data-r="rfa">0,21</b></span>
+      <span class="readout">B (Orta): R_f = <b data-r="rfb">0,42</b></span>
+      <span class="readout">C (Apolar): R_f = <b data-r="rfc">0,74</b></span>
+      <span class="readout">Çözücü: <b data-r="solv">%40 Etil Asetat</b></span>
+    </div>
+    <p class="sim-note">Sabit faz <b>polar silika jel (SiO₂)</b>'dir. Polar madde (A) silikaya sıkı tutunup geride kalırken, apolar madde (C) hareketli faz ile hızla yukarı tırmanır (büyük R_f, kısa HPLC alıkonma süresi).</p>
+  </div>
+</ak-chrom>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkChrom extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const polIn = bindRange(this, 'pol', () => draw(), 0);
+      const runIn = bindRange(this, 'run', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.52);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const p = polIn() / 100; // 0 (apolar hekzan) -> 1 (polar etil asetat)
+        const prog = runIn() / 100; // 0.1 -> 1.0
+
+        // Normal faz (polar silika sabit faz) için Rf değerleri
+        const rfA = Math.min(0.92, 0.06 + 0.52 * Math.pow(p, 1.25)); // Polar
+        const rfB = Math.min(0.94, 0.18 + 0.58 * p); // Orta
+        const rfC = Math.min(0.97, 0.50 + 0.44 * Math.pow(p, 0.7)); // Apolar
+
+        ctx.clearRect(0, 0, W, H);
+
+        // --- SOL PANEL: TLC PLAKASI ---
+        const plateX = 24;
+        const plateY = 26;
+        const plateW = Math.min(200, W * 0.36);
+        const plateH = H - 52;
+
+        ctx.save();
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(plateX, plateY, plateW, plateH, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('TLC Plakası (Polar Silika)', plateX + plateW / 2, plateY - 8);
+
+        const origY = plateY + plateH - 28;
+        const maxDist = plateH - 52;
+        const frontY = origY - prog * maxDist;
+
+        // Islak çözücü bölgesi
+        ctx.fillStyle = 'rgba(51, 154, 240, 0.10)';
+        ctx.fillRect(plateX + 2, frontY, plateW - 4, origY - frontY + 26);
+
+        // Başlangıç çizgisi (kurşun kalem)
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(plateX + 8, origY);
+        ctx.lineTo(plateX + plateW - 8, origY);
+        ctx.stroke();
+
+        // Çözücü cephesi çizgisi
+        ctx.strokeStyle = '#228be6';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(plateX + 6, frontY);
+        ctx.lineTo(plateX + plateW - 6, frontY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#228be6';
+        ctx.font = 'bold 9px system-ui';
+        ctx.textAlign = 'right';
+        ctx.fillText('Çözücü cephesi', plateX + plateW - 8, frontY - 4);
+
+        const spots = [
+          { id: 'A', label: 'A (Polar)', rf: rfA, col: '#e03131', fracX: 0.24 },
+          { id: 'B', label: 'B (Orta)', rf: rfB, col: '#f76707', fracX: 0.50 },
+          { id: 'C', label: 'C (Apolar)', rf: rfC, col: '#2f9e44', fracX: 0.76 },
+        ];
+
+        spots.forEach((s) => {
+          const sx = plateX + plateW * s.fracX;
+          const sy = origY - s.rf * prog * maxDist;
+
+          // Başlangıç noktası izi
+          ctx.fillStyle = c.border;
+          ctx.beginPath();
+          ctx.arc(sx, origY, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Yürüyen leke
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, 9, 6.5, 0, 0, Math.PI * 2);
+          ctx.fillStyle = s.col;
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 9px system-ui';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(s.id, sx, sy);
+
+          // Rf etiketi
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 9px system-ui';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(fmt(s.rf, 2), sx, sy - 9);
+        });
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '9px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Başlangıç çizgisi (d = 0)', plateX + plateW / 2, origY + 14);
+        ctx.restore();
+
+        // --- SAĞ PANEL: NORMAL FAZ HPLC KROMATOGRAMI ---
+        const gx = plateX + plateW + 34;
+        const gy = 30;
+        const gw = W - gx - 18;
+        const gh = H - 68;
+        const gBaseY = gy + gh;
+
+        ctx.save();
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.fillRect(gx, gy, gw, gh);
+        ctx.strokeRect(gx, gy, gw, gh);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('HPLC Kromatogramı (Normal Faz)', gx + gw / 2, gy - 10);
+
+        // t_R (dk) hesabı: Rf büyüdükçe alıkonma süresi küçülür! t_R = t_0 / Rf (t_0 = 1.0 dk)
+        const tMax = 12;
+        const trOf = (rf: number) => Math.min(tMax - 0.6, 1.15 / Math.max(0.11, rf));
+        const xT = (t: number) => gx + (t / tMax) * gw;
+
+        const peaks = [
+          { id: 'C (Apolar)', tr: trOf(rfC), col: '#2f9e44', w: 0.28, h: 0.78 },
+          { id: 'B (Orta)', tr: trOf(rfB), col: '#f76707', w: 0.34, h: 0.68 },
+          { id: 'A (Polar)', tr: trOf(rfA), col: '#e03131', w: 0.42, h: 0.62 },
+        ];
+
+        // Gauss pikleri
+        peaks.forEach((pk) => {
+          ctx.save();
+          ctx.strokeStyle = pk.col;
+          ctx.fillStyle = pk.col + '28';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          let started = false;
+          for (let px = 0; px <= gw; px += 2) {
+            const t = (px / gw) * tMax;
+            const z = (t - pk.tr) / pk.w;
+            const val = Math.exp(-0.5 * z * z) * pk.h * (gh - 26);
+            const y = gBaseY - val;
+            if (!started) {
+              ctx.moveTo(gx + px, gBaseY);
+              started = true;
+            }
+            ctx.lineTo(gx + px, y);
+          }
+          ctx.lineTo(gx + gw, gBaseY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Pik etiketi
+          const peakX = xT(pk.tr);
+          const peakY = gBaseY - pk.h * (gh - 26);
+          ctx.fillStyle = pk.col;
+          ctx.font = 'bold 10px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText(pk.id.split(' ')[0], peakX, peakY - 14);
+          ctx.fillStyle = c.muted;
+          ctx.font = '9px system-ui';
+          ctx.fillText(`${fmt(pk.tr, 1)} dk`, peakX, peakY - 3);
+          ctx.restore();
+        });
+
+        // X ekseni etiketleri
+        ctx.fillStyle = c.muted;
+        ctx.font = '10px system-ui';
+        ctx.textAlign = 'center';
+        [0, 3, 6, 9, 12].forEach((t) => {
+          const x = xT(t);
+          ctx.fillText(String(t), x, gBaseY + 14);
+        });
+        ctx.font = 'bold 10px system-ui';
+        ctx.fillText('Alıkonma Süresi, t_R (dk)', gx + gw / 2, H - 8);
+        ctx.restore();
+
+        out('rfa').textContent = fmt(rfA, 2);
+        out('rfb').textContent = fmt(rfB, 2);
+        out('rfc').textContent = fmt(rfC, 2);
+        out('solv').textContent =
+          polIn() === 0
+            ? '%100 Hekzan (Apolar)'
+            : polIn() === 100
+              ? '%100 Etil Asetat (Polar)'
+              : `%${polIn()} Etil Asetat`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.52); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-chrom')) customElements.define('ak-chrom', AkChrom);
+</script>
+
+<style>
+  ak-chrom { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

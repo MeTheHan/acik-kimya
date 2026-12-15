@@ -1,0 +1,142 @@
+---
+title: "Moleküler Orbital (MO) Teorisi: Sıvı Oksijen Neden Mıknatısa Yapışır?"
+description: Lewis yapılarının çuvalladığı gizem! Bağlayıcı ve karşıt-bağlayıcı orbitaller, bağ derecesi, paramanyetizma ve 2. periyot diyagramları.
+unit: kuantum-kimyasi
+order: 2
+duration: 18
+level: İleri
+objectives:
+  - Atomik orbitallerin yapıcı ve yıkıcı girişimiyle bağlayıcı ($\sigma, \pi$) ve karşıt-bağlayıcı ($\sigma^*, \pi^*$) moleküler orbitalleri ayırt etmek
+  - Bağ derecesini ($\text{BD} = (N_b - N_a)/2$) hesaplayıp molekülün kararlılığını ve bağ gücünü yorumlamak
+  - MO teorisiyle $\text{He}_2$'nin neden oluşmadığını ve $\text{O}_2$'nin neden paramanyetik olduğunu açıklamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import MoDiagramSim from '../../../components/sims/MoDiagramSim.astro';
+
+## Lewis yapısını şaşkına çeviren deney: Mıknatısın arasında asılı kalan sıvı oksijen!
+
+Lisede çizdiğimiz Lewis yapısına bakarsan oksijen molekülü ($\ddot{\text{O}}=\ddot{\text{O}}$) son derece masum görünür: tüm değerlik elektronları ikişer ikişer eşleşmiştir, ortada hiç tek (eşleşmemiş) elektron yoktur. Öyleyse oksijenin mıknatıstan etkilenmeyen (**diyamanyetik**) bir madde olması gerekir, değil mi?
+
+Şimdi laboratuvarda çok soğuk, soluk mavi **sıvı oksijeni** güçlü bir mıknatısın iki kutbu arasına döküyoruz… Ve inanılmaz bir şey oluyor: sıvı oksijen yere akmak yerine **iki mıknatıs kutbu arasında havada asılı kalıyor!** Yani $\text{O}_2$ aslında **paramanyetiktir** ve içinde eşleşmemiş elektronlar taşır! Lewis yapısı ve değerlik bağ teorisi bu basit deneyi açıklayamaz. İşte bu gizemi çözen ve modern kimyanın en güçlü bağ modeli olan kuram **Moleküler Orbital (MO) Teorisi**dir.
+
+## Dalga girişimi: Bağlayıcı ($\sigma, \pi$) ve Karşıt-Bağlayıcı ($\sigma^*, \pi^*$) orbitaller
+
+Kuantum mekaniğinde elektronlar sadece parçacık değil, aynı zamanda **dalgalardır**. İki atom yaklaşıp atomik orbitalleri ($\psi_A$ ve $\psi_B$) üst üste bindiğinde, tıpkı göldeki iki su dalgasının karşılaşması gibi iki farklı girişim gerçekleşir:
+
+1. **Yapıcı girişim ($\psi_A + \psi_B$) → Bağlayıcı MO ($\sigma, \pi$):** Dalgalar birbirini güçlendirir. İki çekirdek arasında elektron yoğunluğu artar; bu negatif yüklü "yapıştırıcı" iki artı çekirdeği bir arada tutar. Enerjisi atomik orbitallerden **daha düşüktür** (kararlı!).
+2. **Yıkıcı girişim ($\psi_A - \psi_B$) → Karşıt-Bağlayıcı MO ($\sigma^*, \pi^*$):** Dalgalar birbirini söndürür ve iki çekirdek arasında elektron bulunmayan bir **düğüm düzlemi** oluşur. Çekirdekler birbirini iter; enerjisi atomik orbitallerden **daha yüksektir** (bağı zayıflatır!).
+
+Kritik kural: Kaç tane atomik orbital birleşirse **tam o kadar** moleküler orbital oluşur! İki $1s$ orbitalinden bir $\sigma_{1s}$ (bağlayıcı) ve bir $\sigma^*_{1s}$ (karşıt-bağlayıcı) doğar.
+
+| Molekül | Toplam $e^-$ | Bağlayıcı $e^-$ ($N_b$) | Karşıt-Bağlayıcı $e^-$ ($N_a$) | Bağ Derecesi (BD) | Eşleşmemiş $e^-$ | Manyetik Özellik |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **$\text{H}_2$** | $2$ | $2$ | $0$ | $1{,}0$ (Tekli bağ) | $0$ | Diyamanyetik |
+| **$\text{He}_2$** | $4$ | $2$ | $2$ | $0{,}0$ (**Oluşmaz!**) | $0$ | Kararsız (bağ yok) |
+| **$\text{N}_2$** | $14$ | $10$ | $4$ | $3{,}0$ (Üçlü bağ) | $0$ | Diyamanyetik |
+| **$\text{O}_2$** | $16$ | $10$ | $6$ | $2{,}0$ (İkili bağ) | **$2$** ($\pi^*_{2p}$'de) | **Paramanyetik!** |
+| **$\text{F}_2$** | $18$ | $10$ | $8$ | $1{,}0$ (Tekli bağ) | $0$ | Diyamanyetik |
+
+<Callout type="formul" title="Bağ Derecesi (Bond Order) ve Kararlılık">
+$$
+\text{Bağ Derecesi (BD)} = \frac{N_b - N_a}{2}
+$$
+- **$N_b$:** Bağlayıcı orbitallerdeki ($\sigma, \pi$) toplam elektron sayısı.
+- **$N_a$:** Karşıt-bağlayıcı orbitallerdeki ($\sigma^*, \pi^*$) toplam elektron sayısı.
+- **$\text{BD} = 0$** ise kararlı kovalent bağ oluşmaz ($\text{He}_2$, $\text{Ne}_2$).
+- **$\text{BD}$ büyüdükçe** bağ enerjisi **artar**, bağ uzunluğu **kısalır**. (Örn: $\text{N}_2$'nin $\text{BD}=3$ olduğundan bağı $\text{O}_2$'den kısa ve çok daha güçlüdür.)
+- MO teorisinde kesirli bağ dereceleri de mümkündür! (Örn: $\text{H}_2^+$ için $\text{BD} = 0{,}5$, $\text{O}_2^-$ için $\text{BD} = 1{,}5$.)
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: N₂ ile O₂ arasındaki orbital sırası farkı ($s$–$p$ karışımı)">
+2. periyot iki atomlu moleküllerde **$\text{B}_2, \text{C}_2, \text{N}_2$** ($Z \le 7$) için $2s$ ve $2p$ orbitalleri birbirine enerji olarak yakın olduğundan karışır ve $\pi_{2p}$ orbitalleri $\sigma_{2p}$'nin **altında** yer alır:
+$$\sigma_{2s} < \sigma^*_{2s} < \pi_{2p} < \sigma_{2p} < \pi^*_{2p} < \sigma^*_{2p}$$
+**$\text{O}_2, \text{F}_2, \text{Ne}_2$** ($Z \ge 8$) için ise çekirdek yükü arttığından $s$–$p$ karışımı azalır ve normal sıra geçerlidir:
+$$\sigma_{2s} < \sigma^*_{2s} < \sigma_{2p} < \pi_{2p} < \pi^*_{2p} < \sigma^*_{2p}$$
+Bu fark $\text{B}_2$'nin paramanyetik, $\text{C}_2$'nin ise diyamanyetik olmasını açıklar!
+</Callout>
+
+## Simülasyonla keşfet: $\text{He}_2$ neden yok, $\text{O}_2$ neden manyetik?
+
+1. Başlangıçta seçili olan **$\text{O}_2$ (Paramanyetik!)** düğmesinde $N_b = 10$, $N_a = 6$, **Bağ Derecesi $= 2{,}0$** ve turuncu sütunda **$2$ eşleşmemiş elektron** (iki eş enerjili $\pi^*_{2p}$ orbitalinde Hund kuralıyla birer tane!) olduğunu gör.
+2. **$\text{He}_2$ (BD=0!)** düğmesine tıkla: bağlayıcı ($2$) ve karşıt-bağlayıcı ($2$) elektronların birbirini tam olarak götürdüğünü ($\text{BD} = 0{,}0$) ve bu yüzden doğada $\text{He}_2$ molekülünün oluşmadığını incele.
+3. **$\text{N}_2$ (BD=3)** ve **$\text{H}_2$ (BD=1)** düğmelerini karşılaştır: $\text{N}_2$'de $N_b = 10$, $N_a = 4$ ile bağ derecesinin **$3{,}0$**'a fırladığını ve eşleşmemiş elektronun **$0$** (diyamanyetik) kaldığını doğrula!
+
+<MoDiagramSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$\text{O}_2$'nin en yüksek enerjili $2$ elektronu, aynı enerjiye sahip iki $\pi^*_{2p}$ karşıt-bağlayıcı orbitaline **Hund kuralı** gereği paralel spinlerle tek tek yerleşir! İşte bu $2$ eşleşmemiş elektron, sıvı oksijene minik birer mıknatıs özelliği kazandırır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: HOMO, LUMO ve Elektronik Geçişler">
+Bir molekülde elektron içeren en yüksek enerjili moleküler orbitale **HOMO** (*Highest Occupied Molecular Orbital*), boş olan en düşük enerjili orbitale ise **LUMO** (*Lowest Unoccupied Molecular Orbital*) denir. Kimyasal tepkimelerde elektron veren (nükleofil) tür HOMO'sundan elektron verir; elektron alan (elektrofil) tür ise LUMO'suna kabul eder. Ayrıca moleküllerin UV-Vis ışık soğurarak renkli görünmesi, elektronların $\text{HOMO} \to \text{LUMO}$ uyarılmasıyla gerçekleşir!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): $\text{O}_2^+$ ve $\text{O}_2^-$ iyonlarının bağ dereceleri">
+Nötr $\text{O}_2$ molekülünden $1$ elektron koparılırsa $\text{O}_2^+$ katyonu, $1$ elektron eklenirse $\text{O}_2^-$ (süperoksit) anyonu oluşur. Hangisinin $\text{O}-\text{O}$ bağı nötr $\text{O}_2$'den daha güçlüdür?
+
+<Fragment slot="cozum">
+Nötr $\text{O}_2$'de $N_b = 10$, $N_a = 6$ ve son elektronlar **karşıt-bağlayıcı $\pi^*_{2p}$** orbitalindedir ($\text{BD} = 2{,}0$).
+1. **$\text{O}_2^+$ için ($1$ elektron koptu):** Elektron en yüksek enerjili orbitalden, yani **$\pi^*_{2p}$ (karşıt-bağlayıcı)** orbitalden kopar! $N_a$, $6$'dan $5$'e düşer:
+$$
+\text{BD}(\text{O}_2^+) = \frac{10 - 5}{2} = 2{,}5
+$$
+2. **$\text{O}_2^-$ için ($1$ elektron eklendi):** Yeni elektron yine **$\pi^*_{2p}$** orbitaline girer! $N_a$, $6$'dan $7$'ye çıkar:
+$$
+\text{BD}(\text{O}_2^-) = \frac{10 - 7}{2} = 1{,}5
+$$
+3. **Bağ gücü sıralaması:** $\text{O}_2^+\ (2{,}5) > \text{O}_2\ (2{,}0) > \text{O}_2^-\ (1{,}5)$.
+Yani **$\text{O}_2^+$** iyonunun bağı nötr $\text{O}_2$'den daha güçlü ve daha kısadır!
+
+**Kontrol:** Karşıt-bağlayıcıdan elektron koparmak bağı güçlendirir, oraya elektron eklemek bağı zayıflatır ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): $\text{N}_2^+$ mi daha güçlü, $\text{O}_2^+$ mı daha şaşırtıcı?">
+Nötr $\text{N}_2$ molekülünden $1$ elektron koparılarak $\text{N}_2^+$ elde edildiğinde $\text{N}-\text{N}$ bağı **güçlenir mi, zayıflar mı**?
+
+<Fragment slot="cozum">
+**Tuzak uyarısı:** Bir önceki örnekte $\text{O}_2 \to \text{O}_2^+$ geçişinde bağ güçlenmişti diye hemen "elektron koparsa bağ güçlenir" genellemesi yapma! Hangi orbitalden koptuğuna bakmalısın!
+1. $\text{N}_2$'nin ($14\,e^-$) değerlik dizilimi: $(\sigma_{2s})^2 (\sigma^*_{2s})^2 (\pi_{2p})^4 (\sigma_{2p})^2$.
+2. En yüksek enerjili dolu orbital (HOMO) olan **$\sigma_{2p}$ bir bağlayıcı orbitaldir!**
+3. $1$ elektron koparılınca $N_b$, $10$'dan $9$'a düşer ($N_a = 4$ sabit):
+$$
+\text{BD}(\text{N}_2^+) = \frac{9 - 4}{2} = 2{,}5 < 3{,}0 = \text{BD}(\text{N}_2)
+$$
+Sonuç: $\text{N}_2$'den elektron koparılınca bağ **zayıflar** ve uzar!
+
+**Kontrol:** $\text{N}_2$'de HOMO bağlayıcı ($\sigma_{2p}$), $\text{O}_2$'de HOMO karşıt-bağlayıcı ($\pi^*_{2p}$) olduğu için iki molekül elektron kaybına zıt tepki verir ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="MO teorisine göre $\text{O}_2$ molekülünün paramanyetik olmasının nedeni aşağıdakilerden hangisidir?"
+  options={["Toplam elektron sayısının tek olması", "Bağlayıcı σ₂ₚ orbitalinde 2 eşleşmemiş elektron bulunması", "Karşıt-bağlayıcı π*₂ₚ orbitallerinde Hund kuralıyla yerleşmiş 2 eşleşmemiş elektron bulunması", "Bağ derecesinin 2,5 olması"]}
+  answer={2}
+  explanation="O₂'nin toplam 16 (çift sayıda) elektronu vardır; ancak en yüksek enerjili 2 elektronu eş enerjili iki π*₂ₚ karşıt-bağlayıcı orbitaline birer birer (eşleşmemiş) yerleştiği için molekül paramanyetiktir."
+/>
+
+<NumericQuestion
+  question="$\text{F}_2$ molekülünde toplam $10$ bağlayıcı ($N_b = 10$) ve $8$ karşıt-bağlayıcı ($N_a = 8$) elektron bulunduğuna göre $\text{F}_2$'nin bağ derecesi kaçtır?"
+  answer={1}
+  unit="bağ derecesi"
+  hint="$\text{BD} = (N_b - N_a) / 2$"
+  explanation="$\text{BD} = (10 - 8)/2 = 1$ (kararlı tekli bağ)."
+/>
+
+<NumericQuestion
+  question="$\text{He}_2^+$ iyonunda $N_b = 2$ ve $N_a = 1$ elektron vardır. Bu iyonun bağ derecesi kaçtır?"
+  answer={0.5}
+  unit="bağ derecesi"
+  hint="$\text{BD} = (2 - 1) / 2$"
+  explanation="$\text{BD} = (2 - 1)/2 = 0{,}5$; yani $\text{He}_2$ oluşmaz ama $\text{He}_2^+$ iyonu gaz fazında gözlenebilir!"
+/>
+
+## Özet
+
+- **Moleküler Orbital (MO) Teorisi**, atomik orbitallerin yapıcı girişimle **bağlayıcı ($\sigma, \pi$)** ve yıkıcı girişimle **karşıt-bağlayıcı ($\sigma^*, \pi^*$)** orbitaller oluşturduğunu gösterir.
+- **Bağ derecesi** $\text{BD} = (N_b - N_a)/2$ ile hesaplanır; $\text{BD} = 0$ ise bağ oluşmaz ($\text{He}_2$), $\text{BD}$ büyüdükçe bağ kısalır ve güçlenir.
+- MO teorisi, $\text{O}_2$'nin $\pi^*_{2p}$ orbitallerindeki $2$ eşleşmemiş elektronu göstererek sıvı oksijenin **paramanyetik** olmasını eksiksiz açıklar.

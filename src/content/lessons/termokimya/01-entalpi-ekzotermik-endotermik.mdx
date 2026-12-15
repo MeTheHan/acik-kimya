@@ -1,0 +1,150 @@
+---
+title: "Tepkime Entalpisi: Ekzotermik ve Endotermik Süreçler"
+description: Bir tepkime neden etrafı ısıtır veya soğutur? Entalpi değişimi (ΔH = H_ürün − H_giren) ve standart oluşum entalpisi.
+unit: termokimya
+order: 1
+duration: 14
+level: Temel
+objectives:
+  - Ekzotermik ($\Delta H < 0$) ve endotermik ($\Delta H > 0$) tepkimeleri potansiyel enerji grafiğinden okumak
+  - Standart oluşum entalpileriyle $\Delta H^\circ_{\text{tepk}} = \sum \Delta H^\circ_f(\text{ürün}) - \sum \Delta H^\circ_f(\text{giren})$ hesaplamak
+  - Tepkime entalpisinin madde miktarıyla doğru orantılı olduğunu uygulamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import EnthalpyDiagramSim from '../../../components/sims/EnthalpyDiagramSim.astro';
+
+## Neden kamp ateşi bizi ısıtırken ani soğuk kompres buz gibi olur?
+
+Soğuk bir akşamda kamp ateşinin başına oturduğunda odunun yanması ellerini ısıtır. Öte yandan bir sporcu bileğini burktuğunda sıktığı tek kullanımlık soğuk kompres poşeti (içinde amonyum nitrat ve su vardır) saniyeler içinde buz gibi olur. İkisinde de bir kimyasal/fiziksel süreç gerçekleşiyor; peki biri etrafa ısı saçarken diğeri neden elimizdeki ısıyı çekip alıyor?
+
+Cevap, kimyasal bağların içinde saklı **potansiyel enerjide** gizli! Bir tepkimeyi tıpkı banka hesabındaki nakit akışı gibi düşünebilirsin:
+- Tepkimeye giren maddelerin bağlarını koparmak için bir miktar enerji harcanır; ürünlerin yeni bağları kurulurken enerji açığa çıkar.
+- Sabit basınç altındaki bu net ısı alışverişine **Entalpi Değişimi ($\Delta H$)** denir ve işaretini her zaman **sistemin (tepkimenin) kendi bakış açısından** yazarız!
+  - Sistem dışarıya enerji verdiğinde kendi enerji "hesabı" azalır $\implies \Delta H < 0$ (**ekzotermik**). Çevreye ısı aktığı için elimiz veya termometre **ısınır**.
+  - Sistem çevreden enerji aldığında kendi enerji "hesabı" artar $\implies \Delta H > 0$ (**endotermik**). Çevreden ısı çekildiği için elimiz veya kap **soğur**.
+
+### Ekzotermik vs. Endotermik Süreçler: Tek Bakışta Karşılaştırma
+
+| Özellik | Ekzotermik Tepkime | Endotermik Tepkime |
+| :--- | :--- | :--- |
+| **$\Delta H$ işareti** | Negatif ($\Delta H < 0$) | Pozitif ($\Delta H > 0$) |
+| **Enerji seviyesi** | $H_{\text{ürün}} < H_{\text{giren}}$ (ürünler daha düşük enerjili) | $H_{\text{ürün}} > H_{\text{giren}}$ (ürünler daha yüksek enerjili) |
+| **Isı akış yönü** | Sistemden çevreye (ısı verir) | Çevreden sisteme (ısı alır) |
+| **Termometre / kap sıcaklığı** | **Yükselir** (ortam ısınır) | **Düşer** (ortam soğur) |
+| **Düşük sıcaklıkta daha kararlı olan** | Ürünler (düşük enerjili taraf) | Girenler (düşük enerjili taraf) |
+| **Denklemde "Isı"nın yeri** | Ürünler tarafında ($A \to B + \text{ısı}$) | Girenler tarafında ($A + \text{ısı} \to B$) |
+| **Günlük örnekler** | Yanma, donma, yoğuşma, asit–baz nötralleşmesi | Erime, buharlaşma, fotosentez, suyun elektrolizi |
+
+### Standart Oluşum Entalpisi ($\Delta H^\circ_f$) Neden Kullanılır?
+
+Bir maddenin mutlak entalpisini ($H$) tek başına ölçmek mümkün değildir; tıpkı bir dağın deniz seviyesine göre yüksekliğini ölçmek için deniz seviyesini "$0\ \text{metre}$" kabul etmemiz gibi, kimyacılar da kendilerine bir sıfır referansı seçmiştir: **Elementlerin standart koşullardaki ($25^\circ\text{C}, 1\ \text{atm}$) en kararlı hâllerinin oluşum entalpisi sıfırdır ($\Delta H^\circ_f = 0$).**
+
+Örneğin $\text{O}_2(g)$, $\text{H}_2(g)$, $\text{N}_2(g)$, $\text{Fe}(k)$ ve $\text{C}(\text{grafit})$ için $\Delta H^\circ_f = 0$'dır. Bir bileşiğin $1\ \text{mol}$'ünün bu kararlı elementlerinden oluşması sırasındaki ısı değişimine ise **standart molar oluşum entalpisi ($\Delta H^\circ_f$)** denir.
+
+<Callout type="formul" title="Tepkime Entalpisi (ΔH)">
+$$
+\Delta H = H_{\text{ürün}} - H_{\text{giren}} = \sum n\,\Delta H^\circ_f(\text{ürünler}) - \sum m\,\Delta H^\circ_f(\text{girenler})
+$$
+**Adım adım çözüm stratejisi:**
+1. Tepkime denkleminin **denk** olduğundan emin ol (katsayılar çarpım olarak girer!).
+2. Elementlerin standart kararlı hâllerine ($25^\circ\text{C}, 1\ \text{atm}$) doğrudan $0$ yaz — ama fiziksel hâle dikkat et ($\text{H}_2\text{O}(s)$ ile $\text{H}_2\text{O}(g)$'nin değerleri farklıdır!).
+3. Önce ürünlerin toplamını, sonra girenlerin toplamını köşeli parantez içinde ayrı ayrı hesaplayıp **Ürün $-$ Giren** farkını al (eksi işaretlerine ekstra dikkat!).
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Ekzotermik tepkimede kabın sıcaklığı düşer mi?">
+$\Delta H < 0$ (negatif) işareti **sistemin** enerji kaybettiğini gösterir; kaybedilen o ısı **çevreye (çözeltiye/kaba)** verildiği için termometre **YÜKSELİR**! Endotermik tepkimede ($\Delta H > 0$) ise sistem çevreden ısı çektiği için kap **soğur**. Bir diğer kritik nokta: "$-50\ \text{kJ}$ ısı açığa çıkar" denmez; ya "$\Delta H = -50\ \text{kJ}$" ya da "$50\ \text{kJ}$ ısı açığa çıkar" denir!
+</Callout>
+
+## Simülasyonla keşfet: Potansiyel enerji profilini değiştir!
+
+Aşağıdaki potansiyel enerji diyagramında girenlerin ($H_g$) ve ürünlerin ($H_ü$) enerji seviyelerini değiştirerek $\Delta H$'nin nasıl oluştuğunu 3 adımda incele:
+
+1. **Ekzotermik profili incele:** Başlangıçta $H_g = 80\ \text{kJ}$ ve $H_ü = 30\ \text{kJ}$ iken ürünlerin girenlerden daha aşağıda bittiğini ve $\Delta H = 30 - 80 = -50\ \text{kJ}$ (**Ekzotermik**) olduğunu gör.
+2. **Endotermik profile geçir:** Şimdi $H_ü$'yü **$110\ \text{kJ}$**'ye çıkar. Eğrinin başlangıç seviyesinin yukarısında bittiğini ve $\Delta H = 110 - 80 = +30\ \text{kJ}$ (**Endotermik**) olduğunu izle.
+3. **Eşitlik sınırını test et:** $H_g$ ve $H_ü$'yü birbirine yaklaştırıp eşitlediğinde $\Delta H$'nin $0$'a gittiğini, ancak aradaki enerji tepesinin (aktifleşme enerjisi) $\Delta H$ değerini hiç değiştirmediğini doğrula!
+
+<EnthalpyDiagramSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$\Delta H$ yalnızca başlangıç ($H_g$) ve bitiş ($H_ü$) seviyelerinin düşey farkıdır; tepenin ne kadar yüksek olduğu (aktifleşme enerjisi) tepkimenin hızını belirler ama $\Delta H$'yi kesinlikle etkilemez!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Entalpi ($H = U + PV$) ve İç Enerji">
+Sabit hacimli bomba kalorimetresinde ölçülen ısı iç enerji değişimidir ($q_V = \Delta U$). Sabit basınçlı açık laboratuvar kaplarında ise gaz genleşmesi veya sıkışması işi ($P\Delta V$) de devrededir; bu yüzden kimyacılar $H = U + PV$ hâl fonksiyonunu tanımlayarak $q_P = \Delta H = \Delta U + \Delta n_{\text{gaz}} R T$ bağıntısını kullanır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Oluşum entalpilerinden ΔH hesabı">
+$\text{CH}_4(g) + 2\text{O}_2(g) \to \text{CO}_2(g) + 2\text{H}_2\text{O}(s)$ tepkimesinin $\Delta H^\circ$ değerini bul. ($\Delta H^\circ_f$: $\text{CH}_4 = -75$, $\text{CO}_2 = -394$, $\text{H}_2\text{O}(s) = -286\ \text{kJ/mol}$)
+
+<Fragment slot="cozum">
+**1. Adım — Elementleri işaretle:**
+$\text{O}_2(g)$ standart koşullardaki kararlı element olduğundan $\Delta H^\circ_f(\text{O}_2) = 0$'dır.
+
+**2. Adım — Ürünler ve girenler toplamını ayrı ayrı yaz:**
+- Ürünler: $\Delta H^\circ_f(\text{CO}_2) + 2\,\Delta H^\circ_f(\text{H}_2\text{O}) = (-394) + 2(-286) = -394 - 572 = -966\ \text{kJ}$
+- Girenler: $\Delta H^\circ_f(\text{CH}_4) + 2\,\Delta H^\circ_f(\text{O}_2) = (-75) + 0 = -75\ \text{kJ}$
+
+**3. Adım — Ürün − Giren farkını al:**
+$$
+\Delta H^\circ = (-966) - (-75) = -966 + 75 = -891\ \text{kJ}
+$$
+
+**Kontrol:** Metanın yanması güçlü bir ekzotermik olaydır; $\Delta H^\circ < 0$ ve büyüklüğü yaklaşık $-890\ \text{kJ/mol}$ çıktı! ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Katsayılı tepkimede madde miktarı ve ısı hesabı">
+$2\text{H}_2(g) + \text{O}_2(g) \to 2\text{H}_2\text{O}(s) \quad \Delta H = -572\ \text{kJ}$ tepkimesine göre, **$9\ \text{g}$ $\text{H}_2\text{O}(s)$** oluştuğunda kaç $\text{kJ}$ ısı açığa çıkar? ($\text{H}_2\text{O} = 18\ \text{g/mol}$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Denklemde $-572\ \text{kJ}$ değeri $1\ \text{mol}$ su için değil, katsayısı **$2$** olduğu için **$2\ \text{mol}$ $\text{H}_2\text{O}$** oluştuğunda açığa çıkan ısıdır! Bunu $1\ \text{mol}$ gibi alanlar cevabı tam $2$ kat büyük bulur.
+
+**1. Adım — Oluşan suyun mol sayısını bul:**
+$$
+n(\text{H}_2\text{O}) = \frac{m}{M_A} = \frac{9\ \text{g}}{18\ \text{g/mol}} = 0{,}5\ \text{mol}
+$$
+
+**2. Adım — Denklemdeki katsayıyla oran kur:**
+- $2\ \text{mol}$ $\text{H}_2\text{O}$ oluşurken $572\ \text{kJ}$ ısı açığa çıkıyorsa,
+- $1\ \text{mol}$ $\text{H}_2\text{O}$ oluşurken $572 / 2 = 286\ \text{kJ}$ ısı açığa çıkar.
+- $0{,}5\ \text{mol}$ $\text{H}_2\text{O}$ oluşurken:
+$$
+q = 0{,}5 \times 286 = 143\ \text{kJ ısı açığa çıkar}
+$$
+
+**Kontrol:** $0{,}5\ \text{mol}$, $2\ \text{mol}$'ün $4$'te $1$'idir; $572 / 4 = 143\ \text{kJ}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir kimyasal tepkimede ürünlerin toplam potansiyel enerjisi girenlerin toplam potansiyel enerjisinden **küçükse** hangisi doğrudur?"
+  options={["Tepkime endotermiktir (ΔH > 0)", "Tepkime ekzotermiktir (ΔH < 0) ve çevreye ısı verir", "Ortam sıcaklığı düşer", "ΔH = 0 olur"]}
+  answer={1}
+  explanation="$H_{\text{ürün}} < H_{\text{giren}} \implies \Delta H = H_{\text{ürün}} - H_{\text{giren}} < 0$; tepkime ekzotermiktir ve dışarıya ısı verir."
+/>
+
+<NumericQuestion
+  question="Girenlerin enerjisi $H_g = 40\ \text{kJ}$, ürünlerin enerjisi $H_ü = 95\ \text{kJ}$ olan bir tepkimenin $\Delta H$ değeri kaç kJ'dir?"
+  answer={55}
+  unit="kJ"
+  hint="$\Delta H = H_ü - H_g = 95 - 40$"
+  explanation="$\Delta H = 95 - 40 = +55\ \text{kJ}$ (endotermik)."
+/>
+
+<NumericQuestion
+  question="$1\ \text{mol}$ metan yandığında $890\ \text{kJ}$ ısı açığa çıkıyor. $0{,}5\ \text{mol}$ metan yakıldığında kaç kJ ısı açığa çıkar?"
+  answer={445}
+  unit="kJ"
+  hint="Entalpi madde miktarıyla doğru orantılıdır: $0{,}5 \times 890$."
+  explanation="$0{,}5 \times 890 = 445\ \text{kJ}$."
+/>
+
+## Özet
+
+- $\Delta H = H_{\text{ürün}} - H_{\text{giren}}$; $\Delta H < 0$ ekzotermik (ısı verir, kap ısınır), $\Delta H > 0$ endotermik (ısı alır, kap soğur).
+- Standart kararlı elementlerin oluşum entalpisi $\Delta H^\circ_f = 0$'dır ve $\Delta H^\circ_{\text{tepk}} = \sum \Delta H^\circ_f(\text{ürün}) - \sum \Delta H^\circ_f(\text{giren})$.
+- Tepkime entalpisi madde miktarıyla (denklem katsayılarıyla) doğrudan orantılıdır.

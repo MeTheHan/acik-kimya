@@ -1,0 +1,157 @@
+---
+title: "Karbonhidratlar, Lipitler, ATP ve DNA Kimyası"
+description: Glikozidik bağlar (nişasta vs selüloz), doymuş ve doymamış yağ asitleri, fosfolipit çift katmanı, ATP enerji akışı ve DNA baz eşleşmesi ile Chargaff kuralı.
+unit: biyokimya
+order: 3
+duration: 16
+level: Orta
+objectives:
+  - $\alpha(1\to 4)$ ve $\beta(1\to 4)$ glikozidik bağ farkının nişasta ile selülozun sindirilebilirliğini nasıl belirlediğini açıklamak
+  - Doymuş/doymamış yağ asitlerinin erime noktasını, fosfolipit çift katmanını ve ATP hidroliz enerjisini yorumlamak
+  - DNA'da A=T ve G≡C hidrojen bağı eşleşmesini, Chargaff kuralını ve %GC ile erime sıcaklığı ($T_m$) ilişkisini hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import DnaBasePairSim from '../../../components/sims/DnaBasePairSim.astro';
+
+## Neden patatesi sindirebiliriz de kâğıdı sindiremeyiz?
+
+Bir dilim ekmek veya haşlanmış patates yediğinde ağzındaki tükürük amilazı saniyeler içinde onu glikoza parçalamaya başlar. Oysa aynı glikoz moleküllerinden yapılmış bir parça kâğıdı veya pamuğu yutarsan vücudun ondan tek bir kalori bile çıkaramaz. İkisi de neredeyse %100 glikoz polimeri olduğu hâlde nasıl olur da biri temel besinimiz, diğeri sindirilemeyen lif olur?
+
+Cevap, organik kimyanın ne kadar hassas olduğunu gösteren tek bir geometrik ayrıntıda gizlidir: **glikozidik bağın yönü!** Glikoz halkası suda kapandığında $C_1$ karbonundaki $-\text{OH}$ grubu aşağı bakıyorsa **$\alpha$-glikoz**, yukarı bakıyorsa **$\beta$-glikoz** oluşur. **Nişasta** (ve hayvanlardaki glikojen) **$\alpha(1\to 4)$ glikozidik bağlarla** örülür ve sarmal bir yapı kazanır; insan amilaz enzimi tam bu açıya uyacak biçimde evrimleşmiştir. **Selüloz** ise **$\beta(1\to 4)$ glikozidik bağlarla** örülür; zincirler cetvel gibi dümdüz uzanır, yan yana dizilip aralarında yoğun hidrojen bağları kurar ve oduna taş gibi sağlamlık verir. İnsan vücudunda $\beta(1\to 4)$ bağını kesebilen selülaz enzimi olmadığı için selülozu sindiremeyiz.
+
+### Lipitler, Hücre Zarı ve Hücrenin Enerji Parası: ATP
+
+**Lipitler**, karbonhidratlar ve proteinler gibi tek tip monomerden oluşan polimerler değil; suda çözünmeyen (hidrofobik) biyomoleküller ailesidir. Yağ asitleri uzun hidrokarbon zincirinin ucunda bir karboksil grubu taşır. Zincirde yalnızca tekli $\text{C}-\text{C}$ bağları varsa **doymuş yağ asidi** (ör. tereyağındaki palmitik asit) düz çubuklar gibi sıkı paketlenir, van der Waals etkileşimleri güçlüdür ve oda sıcaklığında **katıdır**. Zincirde bir veya daha fazla *cis* çift bağ ($\text{C}=\text{C}$) varsa **doymamış yağ asidi** (ör. zeytinyağındaki oleik asit) bükük bir dirsek oluşturur; sıkı paketlenemediği için erime noktası düşer ve oda sıcaklığında **sıvıdır**.
+
+Hücre zarının temel yapı taşı olan **fosfolipitler** ise "iki yüzlü" (**amfifilik**) moleküllerdir: polar, suyu seven (**hidrofilik**) fosfat başı dışarıdaki suya bakarken, iki uzun suyu sevmeyen (**hidrofobik**) yağ asidi kuyruğu içeri saklanır. Böylece kendiliğinden **fosfolipit çift katmanı** oluşur. Hücre içindeki tüm bu yapım işlerinin enerji faturası ise **ATP (adenozin trifosfat)** ile ödenir. ATP'nin ucundaki üç negatif yüklü fosfat grubu birbirini elektrostatik olarak iter; son fosfat bağı hidrolizle koptuğunda bu itme rahatlar ve ürünlerin rezonans kararlılığı artar:
+
+<Callout type="formul" title="ATP Hidrolizi ve DNA Chargaff Kuralı">
+**ATP'nin standart biyokimyasal hidroliz enerjisi ($\text{pH} = 7{,}0$, $25\ ^\circ\text{C}$):**
+$$
+\text{ATP}^{4-} + \text{H}_2\text{O} \longrightarrow \text{ADP}^{3-} + \text{P}_i^{2-} + \text{H}^+ \qquad \Delta G^{\circ\prime} = -30{,}5\ \text{kJ/mol}
+$$
+**Çift sarmal DNA'da Chargaff Kuralı ve Yaklaşık Erime Sıcaklığı ($T_m$):**
+$$
+\%\text{A} = \%\text{T}, \qquad \%\text{G} = \%\text{C}, \qquad \%\text{A} + \%\text{T} + \%\text{G} + \%\text{C} = 100\%
+$$
+$$
+T_m \approx 69{,}3 + 0{,}41 \times (\%\text{GC})\ ^\circ\text{C}
+$$
+</Callout>
+
+### DNA Çift Sarmalı: Kimyasal Bir Fermuar
+
+Yaşamın genetik şifresini taşıyan **DNA**, deoksiriboz şekeri, fosfat omurgası ve dört azotlu bazdan oluşur. Çift halkalı **pürinler** (Adenin $\text{A}$ ve Guanin $\text{G}$), tek halkalı **pirimidinlerle** (Timin $\text{T}$ ve Sitozin $\text{C}$) eşleşerek çift sarmalın çapının her noktada sabit ($2{,}0\ \text{nm}$) kalmasını sağlar.
+
+| Biyomolekül Sınıfı | Temel Yapı Taşı | Karakteristik Kovalent Bağ | Başlıca Görev |
+| :--- | :--- | :--- | :--- |
+| **Karbonhidratlar** | Monosakkarit (Glikoz) | **Glikozidik bağ** ($\alpha$ veya $\beta$) | Hızlı enerji (nişasta) ve yapısal destek (selüloz) |
+| **Lipitler (Trigliserit / Fosfolipit)** | Gliserol + Yağ asitleri | **Ester bağı** | Uzun süreli enerji deposu, hücre zarı |
+| **Nükleik Asitler (DNA / RNA)** | Nükleotit (Şeker + Fosfat + Baz) | **Fosfodiester bağı** (omurgada) | Genetik bilginin depolanması ve aktarımı |
+
+DNA'nın iki ipliğini bir arada tutan şey kovalent bağ değil, bazlar arasındaki **hidrojen bağlarıdır**: **$\text{A} = \text{T}$ çifti $2$ hidrojen bağı**, **$\text{G} \equiv \text{C}$ çifti ise $3$ hidrojen bağı** ile bağlanır. Bu nedenle $\text{G}\equiv\text{C}$ oranı yüksek bir DNA molekülü, termal olarak çok daha dayanıklıdır ve iki ipliğini birbirinden ayırmak (**denatürasyon / erime**) için daha yüksek bir **erime sıcaklığı ($T_m$)** gerekir.
+
+<Callout type="dikkat" title="Sınav tuzağı: ATP'de 'yüksek enerjili bağ' yanılgısı ve tek iplikli RNA!">
+İki klasik tuzağa dikkat et: (1) ATP'deki fosfoanhidrit bağı "kırılınca enerji fışkıran" büyülü bir bağ değildir — her bağın kırılması enerji gerektirir! Net $\Delta G^{\circ\prime} = -30{,}5\ \text{kJ/mol}$ değeri, oluşan ürünlerin ($\text{ADP} + \text{P}_i$) rezonans ve hidratasyon bakımından ATP'den çok daha kararlı olmasından kaynaklanır. (2) **Chargaff kuralı** ($\%\text{A}=\%\text{T}$, $\%\text{G}=\%\text{C}$) yalnızca **çift iplikli DNA** için kesin geçerlidir; tek iplikli RNA'da (T yerine U bulunur) $\%\text{A} = \%\text{U}$ olmak zorunda değildir!
+</Callout>
+
+## Simülasyonla keşfet: Baz çiftleri, Chargaff oranları ve DNA erime sıcaklığı
+
+Aşağıdaki DNA simülasyonunda 3 adımlı deneyi uygula:
+
+1. **Hidrojen bağı köprülerini karşılaştır:** **A = T (2 H-Bağı)** ve **G ≡ C (3 H-Bağı)** butonları arasında geçiş yap. Her iki eşleşmede de daima bir çift halkalı **pürinin** bir tek halkalı **pirimidinle** eşleştiğini ve $\text{G}\equiv\text{C}$'nin ekstra bir hidrojen bağı köprüsü kurduğunu gör.
+2. **İnsan DNA'sını incele:** Sürgü başlangıçta $\%42\ \text{GC}$ (insan genomu ortalaması) konumundayken Chargaff dağılımının $\%29\ \text{A}, \%29\ \text{T}, \%21\ \text{G}, \%21\ \text{C}$ ve erime sıcaklığının $T_m \approx 86{,}5\ ^\circ\text{C}$ olduğunu doğrula.
+3. **Termofil bakterileri test et:** Sürgüyü $\%76\ \text{GC}$'ye sürükle. Sağdaki termometre çubuğunun kırmızıya doğru yükseldiğini ve $T_m$'nin $100\ ^\circ\text{C}$'a yaklaştığını gözlemle — sıcak su kaynaklarında yaşayan bakteriler DNA'larını böyle korur!
+
+<DnaBasePairSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Çift sarmal DNA'da tek bir bazın yüzdesini bilmek, kalan üç bazın tamamını ve termal kararlılığı belirlemeye yeter! $\text{G}\equiv\text{C}$ çifti fazladan hidrojen bağı ve daha güçlü $\pi$-istiflenme (stacking) etkileşimi sağladığı için $\% \text{GC}$ arttıkça $T_m$ doğrusal olarak yükselir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: DNA çift sarmalında baz istiflenmesi ve ATP'nin hücre içi ΔG değeri">
+DNA çift sarmalının kararlılığında yalnızca bazlar arası yatay hidrojen bağları değil, üst üste dizilen aromatik baz halkalarının arasındaki **$\pi$–$\pi$ istiflenme (base stacking)** van der Waals etkileşimleri de en az hidrojen bağları kadar büyük pay sahibidir. Öte yandan, ATP hidrolizinin standart değeri $\Delta G^{\circ\prime} = -30{,}5\ \text{kJ/mol}$ olmasına rağmen, gerçek bir hücrede $[\text{ATP}] \gg [\text{ADP}][\text{P}_i]$ korunduğundan ve $\text{Mg}^{2+}$ iyonları fosfatları stabilize ettiğinden, gerçek hücre içi serbest enerji değişimi $\Delta G = \Delta G^{\circ\prime} + RT\ln([\text{ADP}][\text{P}_i]/[\text{ATP}]) \approx -50\ \text{kJ/mol}$ civarındadır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Chargaff kuralı ile DNA baz yüzdeleri">
+Bir canlıdan izole edilen çift iplikli bir DNA örneğinde bazların **$\%18$'inin Guanin ($\text{G}$)** olduğu belirlenmiştir. Bu DNA'daki Sitozin ($\text{C}$), Adenin ($\text{A}$) ve Timin ($\text{T}$) yüzdelerini bulunuz.
+
+<Fragment slot="cozum">
+**1. Adım — Guanin ve Sitozin eşitliğini kullan:**
+Chargaff kuralına göre çift sarmalda her $\text{G}$ bir $\text{C}$ ile eşleşir:
+$$
+\%\text{C} = \%\text{G} = 18\%
+$$
+
+**2. Adım — Toplam $\% \text{GC}$ ve kalan $\% \text{AT}$ payını hesapla:**
+$$
+\%\text{G} + \%\text{C} = 18\% + 18\% = 36\%
+$$
+$$
+\%\text{A} + \%\text{T} = 100\% - 36\% = 64\%
+$$
+
+**3. Adım — Adenin ve Timin yüzdelerini paylaştır:**
+$\%\text{A} = \%\text{T}$ olduğundan:
+$$
+\%\text{A} = \%\text{T} = \frac{64\%}{2} = 32\%
+$$
+
+**Kontrol:** $32 + 32 + 18 + 18 = 100\%$, pürinler ($\text{A}+\text{G} = 50\%$) $=$ pirimidinler ($\text{T}+\text{C} = 50\%$). ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): DNA'da toplam hidrojen bağı sayısı">
+Toplam **$1000$ nükleotit** (yani $500$ baz çifti) içeren çift sarmal bir DNA parçasında **$150$ adet Adenin** bazı bulunmaktadır. Bu DNA parçasının iki ipliğini bir arada tutan toplam **hidrojen bağı sayısı** kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** $1000$ nükleotit = $1000$ baz çifti **değildir!** Çift iplikli DNA'da her baz çifti $2$ nükleotitten oluştuğu için $1000$ nükleotit $= 500$ baz çiftidir.
+
+**1. Adım — Baz çiftlerinin sayılarını belirle:**
+- $150$ Adenin varsa, karşısında $150$ Timin bulunur $\implies$ **$150$ adet $\text{A}=\text{T}$ çifti** ($300$ nükleotit).
+- Kalan nükleotit sayısı: $1000 - 300 = 700$ nükleotit $\implies$ **$350$ adet $\text{G}\equiv\text{C}$ çifti** ($350\ \text{G}$ ve $350\ \text{C}$).
+
+**2. Adım — Hidrojen bağlarını topla:**
+Her $\text{A}=\text{T}$ çiftinde $2$, her $\text{G}\equiv\text{C}$ çiftinde $3$ hidrojen bağı vardır:
+$$
+\text{Toplam H-bağı} = (150 \times 2) + (350 \times 3) = 300 + 1050 = 1350
+$$
+
+**Kontrol:** $500$ baz çiftinin tamamı $\text{A}=\text{T}$ olsaydı $1000$, tamamı $\text{G}\equiv\text{C}$ olsaydı $1500$ bağ olurdu; bulduğumuz $1350$ tam beklenen aralıktadır. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="İnsanların nişastayı sindirebilip selülozu sindirememesinin temel kimyasal nedeni aşağıdakilerden hangisidir?"
+  options={["Selülozun glikoz yerine fruktoz içermesi", "Nişastada α(1→4), selülozda ise β(1→4) glikozidik bağ bulunması", "Selülozun yağ asidi zincirleriyle kaplı olması", "Nişastanın suda hiç çözünmemesi"]}
+  answer={1}
+  explanation="Her ikisi de glikoz polimeridir; ancak nişasta α(1→4), selüloz β(1→4) glikozidik bağlarıyla kurulur ve insan sindirim enzimleri yalnızca α-glikozidik bağları hidroliz edebilir."
+/>
+
+<NumericQuestion
+  question="Çift sarmal bir DNA örneğinde $\%22$ Timin ($\text{T}$) bulunduğuna göre Guanin ($\text{G}$) yüzdesi kaçtır?"
+  answer={28}
+  tolerance={0.1}
+  unit="%"
+  hint="$\%\text{A} = \%\text{T} = 22\%$ olduğuna göre kalan $100 - 44 = 56\%$ değeri G ve C arasında eşit paylaşılır."
+  explanation="$\%\text{A} + \%\text{T} = 44\% \implies \%\text{G} + \%\text{C} = 56\% \implies \%\text{G} = 28\%$."
+/>
+
+<NumericQuestion
+  question="Toplam $200$ baz çiftinden oluşan bir DNA parçasında $80$ adet $\text{A}=\text{T}$ çifti ve $120$ adet $\text{G}\equiv\text{C}$ çifti vardır. İki iplik arasındaki toplam hidrojen bağı sayısı kaçtır?"
+  answer={520}
+  tolerance={1}
+  unit="bağ"
+  hint="$\text{A}=\text{T}$ çiftlerini $2$ ile, $\text{G}\equiv\text{C}$ çiftlerini $3$ ile çarpıp topla."
+  explanation="$(80 \times 2) + (120 \times 3) = 160 + 360 = 520$ hidrojen bağı."
+/>
+
+## Özet
+
+- **Nişasta** ($\alpha(1\to 4)$) ve **selüloz** ($\beta(1\to 4)$) aynı glikoz monomerinden oluşsa da bağ geometrisi biyolojik işlevi tamamen değiştirir.
+- *Cis* çift bağ içeren **doymamış yağ asitleri** düşük erime noktalı sıvılardır; amfifilik **fosfolipitler** hücre zarını oluşturur; **ATP hidrolizi** ($\Delta G^{\circ\prime} = -30{,}5\ \text{kJ/mol}$) hücrenin enerji para birimidir.
+- Çift sarmal DNA'da **Chargaff kuralı** ($\%\text{A}=\%\text{T}$, $\%\text{G}=\%\text{C}$) geçerlidir; $3$ hidrojen bağlı $\text{G}\equiv\text{C}$ oranı arttıkça erime sıcaklığı ($T_m$) yükselir.

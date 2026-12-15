@@ -1,0 +1,264 @@
+---
+// Stratosferik Ozon (O3) Tabakası, UV-B Soğurumu ve CFC (Cl·) Katalitik Yıkım Simülasyonu
+---
+
+<ak-ozone class="widget">
+  <div class="widget-header">🛡️ Simülasyon: Stratosferik Ozon (O₃) ve CFC Katalitik Yıkımı</div>
+  <div class="widget-body">
+    <canvas aria-label="Stratosferik ozon tabakası, UV-B ışınlarının soğurulması ve Cl radikali katalitik yıkım döngüsü"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>CFC / Cl· Radikal Düzeyi <output data-for="cfc" data-unit="%"></output></label>
+        <input type="range" name="cfc" min="0" max="100" step="5" value="0" />
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-cfc="0">🌿 Doğal Chapman Dengesi</button>
+        <button type="button" class="btn-secondary" data-cfc="85">❄️ 1985 Antarktika Ozon Deliği</button>
+        <button type="button" class="btn-secondary" data-cfc="25">🌍 Montreal Protokolü İyileşmesi</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Ozon Kalınlığı: <b data-r="du">320 DU</b></span>
+      <span class="readout">Yeryüzüne Ulaşan UV-B: <b data-r="uv">%8</b></span>
+      <span class="readout">Durum: <b data-r="st">Sağlıklı Denge 🟢</b></span>
+    </div>
+    <p class="sim-note">Ozon kalınlığı <b>220 Dobson Birimi (DU)</b> altına indiğinde <b>ozon deliği</b> oluşur. Tek bir <b>Cl·</b> radikali, katalitik döngü sayesinde tükenmeden yaklaşık <b>100.000 O₃</b> molekülünü parçalayabilir.</p>
+  </div>
+</ak-ozone>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkOzone extends HTMLElement {
+    private raf = 0;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const slider = this.querySelector<HTMLInputElement>('input[name="cfc"]')!;
+      let cv = fitCanvas(canvas, 0.52);
+      let phase = 0;
+
+      const updateReadouts = (cfc: number) => {
+        const du = Math.round(320 - cfc * 2.25);
+        const uv = Math.min(95, Math.round(8 + cfc * 0.82));
+        out('du').textContent = `${du} DU`;
+        out('uv').textContent = `%${uv}`;
+        if (du >= 290) out('st').textContent = 'Sağlıklı Denge 🟢';
+        else if (du >= 220) out('st').textContent = 'İncelme / İyileşme 🟡';
+        else out('st').textContent = 'Ozon Deliği! (< 220 DU) 🔴';
+      };
+
+      const cfcIn = bindRange(this, 'cfc', () => updateReadouts(cfcIn()), 0);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-cfc]').forEach((b) => {
+        b.addEventListener('click', () => {
+          slider.value = b.dataset.cfc!;
+          slider.dispatchEvent(new Event('input'));
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const cfc = cfcIn();
+        const du = Math.round(320 - cfc * 2.25);
+        const uvFrac = Math.min(0.95, 0.08 + cfc * 0.0082);
+        const ozoneAlpha = Math.max(0.12, (du - 60) / 300);
+
+        const stratTop = H * 0.24;
+        const stratBot = H * 0.58;
+        const earthY = H * 0.84;
+
+        // Üst atmosfer / Uzay etiketi
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('☀️ GÜNEŞTEN GELEN UV-B IŞINLARI (280–315 nm)', 14, 18);
+
+        // Stratosfer ozon bandı
+        const grad = ctx.createLinearGradient(0, stratTop, 0, stratBot);
+        grad.addColorStop(0, `rgba(34, 139, 230, ${ozoneAlpha * 0.15})`);
+        grad.addColorStop(0.5, `rgba(34, 139, 230, ${ozoneAlpha * 0.55})`);
+        grad.addColorStop(1, `rgba(34, 139, 230, ${ozoneAlpha * 0.15})`);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, stratTop, W, stratBot - stratTop);
+
+        ctx.strokeStyle = c.border;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(0, stratTop); ctx.lineTo(W, stratTop);
+        ctx.moveTo(0, stratBot); ctx.lineTo(W, stratBot);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = c.primary;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`STRATOSFER — OZON TABAKASI (15–35 km) · ${du} DU`, 14, stratTop + 16);
+
+        // O3 molekülleri (sol ve orta bölge)
+        const leftAreaW = W * 0.62;
+        const o3Count = Math.max(3, Math.round(18 * (1 - cfc / 115)));
+        for (let i = 0; i < o3Count; i++) {
+          const ox = 28 + ((i * 73) % (leftAreaW - 44));
+          const oy = stratTop + 32 + ((i * 41) % (stratBot - stratTop - 44)) + Math.sin(phase * 1.5 + i) * 3;
+          ctx.fillStyle = '#228be6';
+          ctx.beginPath();
+          ctx.arc(ox - 5, oy + 2, 4.2, 0, Math.PI * 2);
+          ctx.arc(ox, oy - 3, 4.5, 0, Math.PI * 2);
+          ctx.arc(ox + 5, oy + 2, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // UV-B Işınları (sol/orta bölgede 7 ışın)
+        const rayCount = 7;
+        const passingCount = Math.round(rayCount * uvFrac);
+        for (let i = 0; i < rayCount; i++) {
+          const rx = 36 + (i * (leftAreaW - 56)) / (rayCount - 1);
+          const passes = i < passingCount;
+          const endY = passes ? earthY : stratTop + (stratBot - stratTop) * (0.45 + (i % 3) * 0.16);
+
+          ctx.strokeStyle = passes ? '#e03131' : '#7950f2';
+          ctx.lineWidth = passes ? 2.2 : 1.8;
+          ctx.beginPath();
+          for (let y = 26; y <= endY; y += 3) {
+            const xOff = Math.sin((y - phase * 42) * 0.18 + i) * 4.5;
+            if (y === 26) ctx.moveTo(rx + xOff, y);
+            else ctx.lineTo(rx + xOff, y);
+          }
+          ctx.stroke();
+
+          if (!passes) {
+            // Soğurma parıltısı
+            ctx.fillStyle = 'rgba(121, 80, 242, 0.35)';
+            ctx.beginPath();
+            ctx.arc(rx, endY, 7 + Math.sin(phase * 4 + i) * 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Yeryüzüne çarpma oku
+            ctx.fillStyle = '#e03131';
+            ctx.beginPath();
+            ctx.moveTo(rx, earthY + 2);
+            ctx.lineTo(rx - 4, earthY - 6);
+            ctx.lineTo(rx + 4, earthY - 6);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+
+        // Sağ panel: Katalitik döngü veya Doğal Chapman döngüsü kutusu
+        const boxX = W * 0.64;
+        const boxW = W - boxX - 12;
+        const boxY = stratTop + 6;
+        const boxH = stratBot - stratTop - 12;
+
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = cfc > 0 ? '#f03e3e' : '#2f9e44';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        const cx = boxX + boxW / 2;
+        const cy = boxY + boxH / 2 + 6;
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+
+        if (cfc === 0) {
+          ctx.fillStyle = '#2f9e44';
+          ctx.fillText('Doğal Chapman Dengesi', cx, boxY + 16);
+          ctx.fillStyle = c.text;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.fillText('O₂ + UV → 2 O·', cx, cy - 10);
+          ctx.fillText('O· + O₂ ⇌ O₃ + Isı', cx, cy + 10);
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.fillText('Üretim = Yıkım (Denge)', cx, cy + 28);
+        } else {
+          ctx.fillStyle = '#e03131';
+          ctx.fillText('CFC Katalitik Yıkımı', cx, boxY + 16);
+
+          // Dönen Cl· katalizör halkası
+          const r = Math.min(boxW * 0.24, boxH * 0.24);
+          ctx.strokeStyle = '#fd7e14';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy + 4, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const speed = 1.2 + (cfc / 100) * 3.5;
+          const ang = phase * speed;
+          const px = cx + Math.cos(ang) * r;
+          const py = cy + 4 + Math.sin(ang) * r;
+          ctx.fillStyle = '#2b8a3e';
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 8px system-ui, sans-serif';
+          ctx.fillText('Cl·', px, py + 3);
+
+          ctx.fillStyle = c.text;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.fillText('Cl· + O₃ → ClO· + O₂', cx, boxY + 30);
+          ctx.fillText('ClO· + O· → Cl· + O₂', cx, boxY + boxH - 8);
+        }
+
+        // Yeryüzü (Troposfer tabanı)
+        ctx.fillStyle = du < 220 ? 'rgba(224, 49, 49, 0.14)' : 'rgba(47, 158, 68, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(0, earthY);
+        ctx.quadraticCurveTo(W / 2, earthY - 12, W, earthY);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = du < 220 ? '#e03131' : '#2f9e44';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, earthY);
+        ctx.quadraticCurveTo(W / 2, earthY - 12, W, earthY);
+        ctx.stroke();
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        const earthMsg =
+          du < 220
+            ? 'YERYÜZÜ — ⚠️ YÜKSEK UV-B RİSKİ (DNA hasarı ve ekosistem tehlikesi)'
+            : du < 290
+              ? 'YERYÜZÜ — 🟡 ORTA UV-B GEÇİŞİ (Kısmi Koruma)'
+              : 'YERYÜZÜ — 🛡️ GÜVENLİ BÖLGE (UV-B büyük ölçüde süzüldü)';
+        ctx.fillText(earthMsg, W / 2, H - 12);
+
+        phase += 0.025;
+        this.raf = requestAnimationFrame(draw);
+      };
+
+      new ResizeObserver(() => {
+        cv = fitCanvas(canvas, 0.52);
+      }).observe(canvas);
+      window.addEventListener('af-theme-change', () => updateReadouts(cfcIn()));
+
+      updateReadouts(cfcIn());
+      this.raf = requestAnimationFrame(draw);
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.raf);
+    }
+  }
+
+  if (!customElements.get('ak-ozone')) customElements.define('ak-ozone', AkOzone);
+</script>
+
+<style>
+  ak-ozone { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

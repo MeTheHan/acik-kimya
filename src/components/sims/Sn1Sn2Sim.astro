@@ -1,0 +1,233 @@
+---
+// SN2 ve SN1 Mekanizma Karşılaştırıcısı: Substrat, Çözücü, Enerji Profili ve Stereokimya
+---
+
+<ak-snsim class="widget">
+  <div class="widget-header">⚡ Simülasyon: Sₙ2 vs Sₙ1 Mekanizma, Enerji Profili ve Stereokimya</div>
+  <div class="widget-body">
+    <canvas aria-label="SN2 tek basamaklı ve SN1 iki basamaklı enerji diyagramı, hız yasası ve stereokimyasal sonuç"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-sub="1">1° Substrat (CH₃CH₂Br)</button>
+        <button type="button" class="btn-secondary" data-sub="2">2° Substrat (i-PrBr)</button>
+        <button type="button" class="btn-secondary" data-sub="3">3° Substrat (t-BuBr)</button>
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-sol="aprotic">Polar Aprotik (DMSO / Aseton)</button>
+        <button type="button" class="btn-secondary" data-sol="protic">Polar Protik (H₂O / EtOH)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Baskın Yol: <b data-r="mech">Sₙ2 (Tek Basamak)</b></span>
+      <span class="readout">Hız Yasası: <b data-r="rate">r = k[RX][Nu⁻]</b></span>
+      <span class="readout">Stereokimya: <b data-r="stereo">Walden Tersinmesi (%100)</b></span>
+      <span class="readout">Ara Ürün: <b data-r="inter">Yok (Geçiş Hâli)</b></span>
+    </div>
+    <p class="sim-note" data-r="note">1° substratlarda arka taraf sterik olarak açıktır; polar aprotik çözücü nükleofili serbest bırakarak Sₙ2 hızını patlatır.</p>
+  </div>
+</ak-snsim>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  type SubType = '1' | '2' | '3';
+  type SolType = 'aprotic' | 'protic';
+
+  class AkSnSim extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const subBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-sub]'));
+      const solBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-sol]'));
+      let sub: SubType = '1';
+      let sol: SolType = 'aprotic';
+      let cv = fitCanvas(canvas, 0.5);
+      void bindRange; void fmt;
+
+      subBtns.forEach((b) => b.addEventListener('click', () => {
+        subBtns.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        sub = b.dataset.sub as SubType;
+        draw();
+      }));
+      solBtns.forEach((b) => b.addEventListener('click', () => {
+        solBtns.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        sol = b.dataset.sol as SolType;
+        draw();
+      }));
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        // Mekanizma kararı
+        let isSN2 = true;
+        let isSlow = false;
+        if (sub === '1') {
+          isSN2 = true;
+          isSlow = sol === 'protic';
+        } else if (sub === '3') {
+          isSN2 = false;
+          isSlow = sol === 'aprotic';
+        } else {
+          // 2° substrat: çözücü belirler!
+          isSN2 = sol === 'aprotic';
+          isSlow = false;
+        }
+
+        // SOL PANEL: Potansiyel Enerji Profili (Tepkime Koordinatı)
+        const gx = 28, gy = 30, gw = W * 0.56, gh = H - 64;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.fillRect(gx, gy, gw, gh);
+        ctx.strokeRect(gx, gy, gw, gh);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isSN2 ? 'Sₙ2 Enerji Profili (1 Tepe — Eşzamanlı)' : 'Sₙ1 Enerji Profili (2 Tepe — Karbokatyon)', gx + 8, gy + 16);
+
+        const yStart = gy + gh * 0.65;
+        const yEnd = gy + gh * 0.80;
+        const barrierScale = isSlow ? 0.14 : 0.24;
+
+        ctx.strokeStyle = isSN2 ? c.primary : c.danger;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+
+        if (isSN2) {
+          // Tek tepe (geçiş hali ‡)
+          const peakY = gy + gh * barrierScale;
+          ctx.moveTo(gx + 16, yStart);
+          ctx.bezierCurveTo(gx + gw * 0.30, yStart, gx + gw * 0.36, peakY, gx + gw * 0.50, peakY);
+          ctx.bezierCurveTo(gx + gw * 0.64, peakY, gx + gw * 0.72, yEnd, gx + gw - 16, yEnd);
+          ctx.stroke();
+
+          // Etiketler
+          ctx.fillStyle = c.primary;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('[Nu···C···X]‡', gx + gw * 0.50, peakY - 8);
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.fillText(isSlow ? 'Ea yüksek (protik kafes)' : 'Ea düşük (hızlı)', gx + gw * 0.50, peakY + 14);
+        } else {
+          // İki tepe + arada karbokatyon çukuru
+          const peak1Y = gy + gh * barrierScale;
+          const midY = gy + gh * 0.50;
+          const peak2Y = gy + gh * 0.36;
+          ctx.moveTo(gx + 16, yStart);
+          ctx.bezierCurveTo(gx + gw * 0.20, yStart, gx + gw * 0.26, peak1Y, gx + gw * 0.36, peak1Y);
+          ctx.bezierCurveTo(gx + gw * 0.44, peak1Y, gx + gw * 0.48, midY, gx + gw * 0.54, midY);
+          ctx.bezierCurveTo(gx + gw * 0.60, midY, gx + gw * 0.64, peak2Y, gx + gw * 0.70, peak2Y);
+          ctx.bezierCurveTo(gx + gw * 0.78, peak2Y, gx + gw * 0.84, yEnd, gx + gw - 16, yEnd);
+          ctx.stroke();
+
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('1. Tepe (Yavaş: C–X kopar)', gx + gw * 0.36, peak1Y - 8);
+          ctx.fillStyle = c.accent;
+          ctx.fillText('R⁺ Karbokatyon', gx + gw * 0.54, midY + 15);
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.fillText('2. Tepe (Hızlı)', gx + gw * 0.73, peak2Y - 8);
+        }
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '10px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Girenler (RX + Nu⁻)', gx + 10, yStart + 14);
+        ctx.textAlign = 'right';
+        ctx.fillText('Ürünler (R–Nu + X⁻)', gx + gw - 10, yEnd + 14);
+        ctx.textAlign = 'center';
+        ctx.fillText('Tepkime Koordinatı →', gx + gw / 2, gy + gh + 15);
+
+        // SAĞ PANEL: Stereokimya & Saldırı Şeması
+        const rx = W * 0.64, ry = 30, rw = W * 0.33, rh = H - 64;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        const rcx = rx + rw / 2, rcy = ry + rh * 0.52;
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isSN2 ? 'Arkadan Saldırı (Şemsiye)' : 'Düzlemsel C⁺ (Çift Yönlü)', rcx, ry + 18);
+
+        if (isSN2) {
+          // Nu soldan yaklaşır, X sağdan çıkar -> ters şemsiye
+          ctx.fillStyle = c.primary;
+          ctx.font = 'bold 13px system-ui, sans-serif';
+          ctx.fillText('Nu⁻  →', rcx - 48, rcy);
+          ctx.beginPath(); ctx.arc(rcx, rcy, 14, 0, Math.PI * 2);
+          ctx.fillStyle = c.primary; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui, sans-serif';
+          ctx.fillText('C', rcx, rcy + 4);
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 13px system-ui, sans-serif';
+          ctx.fillText('→  X⁻', rcx + 46, rcy);
+
+          ctx.fillStyle = c.success;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.fillText('%100 Walden Tersinmesi', rcx, ry + rh - 24);
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.fillText('(R) → (S)  veya  (S) → (R)', rcx, ry + rh - 9);
+        } else {
+          // Düzlemsel sp2 karbokatyon: soldan ve sağdan eşit saldırı
+          ctx.fillStyle = c.primary;
+          ctx.font = 'bold 12px system-ui, sans-serif';
+          ctx.fillText('Nu⁻ →', rcx - 46, rcy);
+          ctx.fillText('← Nu⁻', rcx + 46, rcy);
+          ctx.beginPath(); ctx.arc(rcx, rcy, 15, 0, Math.PI * 2);
+          ctx.fillStyle = c.danger; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui, sans-serif';
+          ctx.fillText('C⁺', rcx, rcy + 4);
+
+          ctx.fillStyle = c.accent;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.fillText('Rasemik Karışım (~50:50)', rcx, ry + rh - 24);
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.fillText('%50 (R) + %50 (S)', rcx, ry + rh - 9);
+        }
+
+        // Readouts & notlar
+        if (isSN2) {
+          out('mech').textContent = isSlow ? 'Sₙ2 (Yavaşlamış)' : 'Sₙ2 (Hızlı, Tek Basamak)';
+          out('rate').textContent = 'r = k [RX] [Nu⁻] (2. derece)';
+          out('stereo').textContent = 'Walden Tersinmesi (%100)';
+          out('inter').textContent = 'Yok (Eşzamanlı geçiş hâli)';
+          out('note').textContent = sol === 'aprotic'
+            ? 'Polar aprotik çözücü (DMSO, aseton) anyonik nükleofili hidrojen bağıyla kafeslemez; serbest kalan Nu⁻ arkadan hızla saldırır.'
+            : 'Polar protik çözücü (su, alkol) Nu⁻ etrafında hidrojen bağı kafesi kurar ve Sₙ2 hızını ciddi biçimde düşürür.';
+        } else {
+          out('mech').textContent = isSlow ? 'Sₙ1 (Çok Yavaş)' : 'Sₙ1 (Hızlı, 2 Basamak)';
+          out('rate').textContent = 'r = k [RX] (1. derece)';
+          out('stereo').textContent = 'Rasemizasyon (%50 R + %50 S)';
+          out('inter').textContent = `${sub}° Düzlemsel Karbokatyon (sp²)`;
+          out('note').textContent = sol === 'protic'
+            ? 'Polar protik çözücü hem oluşan karbokatyonu hem de ayrılan X⁻ iyonunu solvate ederek kararlı kılar; Sₙ1 mekanizması hızlanır!'
+            : '3° substrat sterik engel yüzünden Sₙ2 yapamaz; polar aprotik ortamda ise karbokatyon yeterince kararlılaşmadığından Sₙ1 yavaş ilerler.';
+        }
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.5); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-snsim')) customElements.define('ak-snsim', AkSnSim);
+</script>
+
+<style>
+  ak-snsim { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

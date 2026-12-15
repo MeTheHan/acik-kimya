@@ -1,0 +1,83 @@
+---
+// Hess Yasası: Tepkime Entalpisi Yoldan Bağımsızdır (ΔH_net = ΔH1 + ΔH2)
+---
+
+<ak-hess class="widget">
+  <div class="widget-header">🪜 Simülasyon: Hess Yasası Enerji Basamakları</div>
+  <div class="widget-body">
+    <canvas aria-label="İki basamaklı Hess entalpi döngüsü ve toplam ΔH hesabı"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>1. Basamak ΔH₁ <output data-for="h1" data-unit="kJ"></output></label>
+        <input type="range" name="h1" min="-300" max="200" step="10" value="-110" />
+      </div>
+      <div class="control">
+        <label>2. Basamak ΔH₂ <output data-for="h2" data-unit="kJ"></output></label>
+        <input type="range" name="h2" min="-300" max="200" step="10" value="-280" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">ΔH₁ = <b data-r="d1">−110</b> kJ</span>
+      <span class="readout">ΔH₂ = <b data-r="d2">−280</b> kJ</span>
+      <span class="readout">Net ΔH_top = ΔH₁ + ΔH₂ = <b data-r="dt">−390</b> kJ</span>
+    </div>
+    <p class="sim-note"><b>Hess Yasası:</b> Entalpi bir hâl fonksiyonudur! Karbondan CO₂'ye ister tek adımda git, ister önce CO yapıp sonra CO₂'ye geç — toplam enerji değişimi <b>daima ΔH₁ + ΔH₂</b> olur!</p>
+  </div>
+</ak-hess>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  class AkHess extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const h1In = bindRange(this, 'h1', () => draw(), 0);
+      const h2In = bindRange(this, 'h2', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const h1 = h1In(), h2 = h2In(), tot = h1 + h2;
+        const vals = [0, h1, tot];
+        const minV = Math.min(...vals) - 40, maxV = Math.max(...vals) + 40;
+        const Y = (v: number) => 22 + ((maxV - v) / (maxV - minV)) * (H - 44);
+
+        const drawLvl = (x1: number, x2: number, v: number, lbl: string, col: string) => {
+          const y = Y(v);
+          ctx.strokeStyle = col; ctx.lineWidth = 3.4;
+          ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+          ctx.fillStyle = c.text; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(lbl, (x1 + x2) / 2, y - 8);
+        };
+
+        drawLvl(24, W * 0.34, 0, 'Başlangıç (0 kJ)', '#1971c2');
+        drawLvl(W * 0.38, W * 0.66, h1, `Ara Ürün (${h1 > 0 ? '+' : ''}${h1})`, '#f08c00');
+        drawLvl(W * 0.7, W - 24, tot, `Son Ürün (${tot > 0 ? '+' : ''}${tot})`, '#0ca678');
+
+        // Bağlayıcı oklar
+        ctx.strokeStyle = c.muted; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(W * 0.34, Y(0)); ctx.lineTo(W * 0.38, Y(h1)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W * 0.66, Y(h1)); ctx.lineTo(W * 0.7, Y(tot)); ctx.stroke();
+        ctx.setLineDash([]);
+
+        out('d1').textContent = `${h1 > 0 ? '+' : ''}${h1}`;
+        out('d2').textContent = `${h2 > 0 ? '+' : ''}${h2}`;
+        out('dt').textContent = `${tot > 0 ? '+' : ''}${tot}`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-hess')) customElements.define('ak-hess', AkHess);
+</script>
+
+<style>
+  ak-hess { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

@@ -1,0 +1,140 @@
+---
+title: İdeal Gaz Yasası (PV = nRT)
+description: Bir balon sıcakta neden şişer, araba lastiğinin basıncı kışın neden düşer? Boyle, Charles, Avogadro ve PV = nRT.
+unit: gazlar-ve-haller
+order: 1
+duration: 15
+level: Temel
+objectives:
+  - Basınç ($P$), hacim ($V$), mol ($n$) ve mutlak sıcaklık ($T$) arasındaki ilişkileri açıklamak
+  - İdeal gaz denklemi ($PV = nRT$) ile sayısal problemler çözmek
+  - Birleştirilmiş gaz yasasıyla ($P_1 V_1 / T_1 = P_2 V_2 / T_2$) durum değişimlerini hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import GasLawSim from '../../../components/sims/GasLawSim.astro';
+
+## Gaz basıncı aslında nedir?
+
+Şişirilmiş bir balonun içinde gözle göremediğimiz milyarlarca gaz molekülü saniyede yüzlerce metre hızla rastgele uçuşur ve balonun iç duvarına durmaksızın çarpar. Tıpkı dolu yağan bir günde çatıya düşen tanelerin oluşturduğu itme kuvveti gibi, birim yüzeye yapılan bu mikroskobik çarpışmaların toplam etkisine **gaz basıncı ($P$)** deriz.
+
+Şimdi bu zihinsel resimle gazların dört davranışını hiç formül ezberlemeden kendin çıkarabilirsin:
+- **Şırınganın ucunu kapatıp pistonu itersen** (hacim $V$ küçülür): Moleküller daha dar bir alana sıkışır, duvarlara daha sık çarpar → **basınç artar!**
+- **Araba lastiği soğuk bir kış sabahında** neden biraz inik görünür? Sıcaklık ($T$) düşünce moleküller yavaşlar, duvara daha zayıf çarpar → **basınç düşer!**
+- **Balonu güneşin altında bırakırsan** (sıcaklık artar): Moleküller hızlanır, esnek duvarı dışarı iter → **hacim büyür!**
+- **Bisiklet pompasıyla lastiğe daha çok hava basarsan** (mol sayısı $n$ artar): İçeride çarpışan molekül sayısı çoğalır → **basınç veya hacim artar!**
+
+### Temel Gaz Yasaları Karşılaştırma Tablosu
+
+Tarihte farklı bilim insanları değişkenlerden ikisini sabit tutup diğer ikisi arasındaki ilişkiyi ayrı ayrı keşfetti. Bugün hepsinin tek bir büyük resmin parçaları olduğunu biliyoruz:
+
+| Yasa | Sabit Tutulanlar | İlişki | Formül | Günlük Hayat Örneği |
+| :--- | :---: | :--- | :---: | :--- |
+| **Boyle Yasası** | $n,\ T$ | Basınç ile hacim **ters** orantılı | $P_1 V_1 = P_2 V_2$ | Ucu kapalı şırıngayı sıkıştırmak; dalgıçların yüzeye çıkarken hava kabarcıklarının büyümesi |
+| **Charles Yasası** | $n,\ P$ | Hacim ile mutlak sıcaklık **doğru** orantılı | $\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}$ | Sıcak hava balonunun ısındıkça şişmesi; soğukta büzülen balon |
+| **Gay-Lussac Yasası** | $n,\ V$ | Basınç ile mutlak sıcaklık **doğru** orantılı | $\dfrac{P_1}{T_1} = \dfrac{P_2}{T_2}$ | Deodorant kutusunun ateşte patlama tehlikesi; kışın araba lastiğinin basıncının düşmesi |
+| **Avogadro Yasası** | $P,\ T$ | Hacim ile mol sayısı **doğru** orantılı | $\dfrac{V_1}{n_1} = \dfrac{V_2}{n_2}$ | Balona nefes üfledikçe (mol arttıkça) balonun şişmesi |
+
+İşte bu dört yasanın tamamı tek bir evrensel denklemde birleşir: **İdeal Gaz Yasası ($PV = nRT$)!**
+
+<Callout type="formul" title="İdeal Gaz Denklemi (Paran Varsa Ne Rahat!)">
+$$
+P \cdot V = n \cdot R \cdot T
+$$
+- **$P$:** Basınç ($\text{atm}$; $1\ \text{atm} = 760\ \text{mmHg} = 76\ \text{cmHg}$)
+- **$V$:** Hacim ($\text{L}$; $1\ \text{L} = 1000\ \text{mL}$)
+- **$n$:** Mol sayısı ($\text{mol}$)
+- **$T$:** **Mutlak sıcaklık — DAİMA KELVİN!** ($T(\text{K}) = T(^\circ\text{C}) + 273$)
+- **$R$:** Gaz sabiti $= 0{,}082\ \text{L}\cdot\text{atm/(mol}\cdot\text{K)} = \dfrac{22{,}4}{273}$
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: 27 °C'den 54 °C'ye çıkınca basınç 2 katına çıkar mı?">
+**ASLA!** Santigrat ölçeğinin sıfırı ($0^\circ\text{C}$) sadece suyun donma noktasıdır; moleküller $0^\circ\text{C}$'de durmaz! Gerçek hareketsizlik sıfırı **$-273^\circ\text{C} = 0\ \text{K}$**'dir. $27^\circ\text{C} = 300\ \text{K}$, $54^\circ\text{C} = 327\ \text{K}$'dir — yani basınç 2 kat değil, yalnızca $327/300 = 1{,}09$ kat artar! Basıncı tam $2$ katına çıkarmak için sıcaklığı $600\ \text{K} = 327^\circ\text{C}$'ye çıkarman gerekir!
+</Callout>
+
+### Gaz Problemlerinde 3 Adımlı Çözüm Stratejisi
+
+1. **Tek durum mu, durum değişimi mi?**
+   - Kap için tek bir an soruluyorsa (ör. "$2\ \text{mol}$ gazın basıncı kaç atm?") → doğrudan **$PV = nRT$** kullan.
+   - Bir gaz ısıtılıyor, sıkıştırılıyor veya kaba gaz ekleniyorsa (ilk durum → son durum) → **$\dfrac{P_1 V_1}{n_1 T_1} = \dfrac{P_2 V_2}{n_2 T_2}$** yaz ve değişmeyen (sabit) değişkenleri çizip sadeleştir!
+2. **Birimleri temizle:** $P$'yi $\text{atm}$, $V$'yi $\text{L}$, $T$'yi mutlaka **Kelvin** yap.
+3. **Akıllı $R$ seçimi yap:** Sıcaklık $273$'ün katıysa ($273\ \text{K}, 546\ \text{K}$) $R = \dfrac{22{,}4}{273}$ seç; $300\ \text{K}, 400\ \text{K}$ veya $8{,}2\ \text{L}$ gibi sayılar varsa $R = 0{,}082$ seç — sadeleştirme saniyeler sürer!
+
+## Simülasyonla keşfet: Gaz pistonunu sıkıştır ve ısıt!
+
+1. Başlangıçta ($n = 1\ \text{mol}, T = 300\ \text{K}, V = 12\ \text{L}$) basıncın **$2{,}05\ \text{atm}$** olduğunu gör.
+2. Sıcaklığı **$600\ \text{K}$**'ye (2 katına) çıkar: moleküllerin kırmızılaşıp hızlandığını ve basıncın tam **2 katına ($4{,}10\ \text{atm}$)** çıktığını izle!
+3. Şimdi hacmi **$6\ \text{L}$**'ye (yarıya) düşür: çarpışma sıklığının ikiye katlanmasıyla basıncın bir kez daha **2 katına ($8{,}20\ \text{atm}$)** fırladığını doğrula!
+
+<GasLawSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Basınç; mol sayısı ($n$) ve Kelvin sıcaklığı ($T$) ile **doğru**, hacim ($V$) ile **ters** orantılıdır. İki durum karşılaştırılırken dört ayrı yasa ezberlemene gerek yok: $\dfrac{P_1 V_1}{n_1 T_1} = \dfrac{P_2 V_2}{n_2 T_2}$ yazıp sabit kalanları silmen yeterli!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Gerçek Gazlar ve Van der Waals Denklemi">
+İdeal gaz modeli moleküllerin öz hacmini ve aralarındaki çekimi ihmal eder. **Yüksek basınç** ve **düşük sıcaklıkta** gerçek gazlar ideallikten sapar ve **Van der Waals denklemi** ile modellenir: $\left(P + \dfrac{a n^2}{V^2}\right)(V - nb) = nRT$. Burada $a$ moleküller arası çekimi, $b$ ise molekül öz hacmini düzeltir.
+</Callout>
+
+<Example title="Temel Örnek: Sabit hacimli tüpteki gazın basıncı">
+$V = 8{,}2\ \text{L}$ hacimli kapalı kapta $27^\circ\text{C}$ sıcaklıkta $n = 2\ \text{mol}$ ideal gaz bulunuyor. Gazın basıncı kaç atm'dir? ($R = 0{,}082$)
+
+<Fragment slot="cozum">
+Tek bir durum verildiği için $PV = nRT$ kullanıyoruz:
+1. **Kelvin dönüşümü:** $T = 27 + 273 = 300\ \text{K}$
+2. **$P$'yi yalnız bırak ($8{,}2$ ile $0{,}082$ güzel sadeleşir):**
+$$
+P = \frac{n R T}{V} = \frac{2 \times 0{,}082 \times 300}{8{,}2} = 2 \times 0{,}01 \times 300 = 6\ \text{atm}
+$$
+**Kontrol:** $P \cdot V = 6 \times 8{,}2 = 49{,}2$ ve $n R T = 2 \times 0{,}082 \times 300 = 49{,}2$ ✓
+</Fragment>
+</Example>
+
+<Example title="Sınav / Tuzaklı Örnek: Sıcaklık, hacim ve basınç aynı anda değişirse">
+Pistonlu bir kapta $27^\circ\text{C}$ sıcaklıkta, $P_1 = 2\ \text{atm}$ basınç altında $V_1 = 6\ \text{L}$ hacim kaplayan bir ideal gazın sıcaklığı **$127^\circ\text{C}$**'ye çıkarılıyor ve hacmi **$4\ \text{L}$**'ye sıkıştırılıyor. Gazın son basıncı kaç atm olur?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Hem sıcaklık hem hacim aynı anda değişiyor ve sıcaklıklar Santigrat verilmiş! Mol sayısı sabit ($n_1 = n_2$) olduğundan birleştirilmiş gaz yasasını kullanıyoruz:
+
+1. **Sıcaklıkları Kelvin'e çevir:**
+   - $T_1 = 27 + 273 = 300\ \text{K}$
+   - $T_2 = 127 + 273 = 400\ \text{K}$
+2. **Birleştirilmiş gaz yasasını uygula ($\dfrac{P_1 V_1}{T_1} = \dfrac{P_2 V_2}{T_2}$):**
+$$
+\frac{2 \times 6}{300} = \frac{P_2 \times 4}{400} \implies \frac{12}{300} = \frac{P_2}{100} \implies P_2 = 4\ \text{atm}
+$$
+**Kontrol:** Hacim $6/4 = 1{,}5$ kat küçüldü, Kelvin sıcaklığı $400/300 = 4/3$ kat arttı; $2 \times 1{,}5 \times \dfrac{4}{3} = 4\ \text{atm}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Sabit hacimli kapalı bir kapta bulunan ideal bir gazın sıcaklığı **$27^\circ\text{C}$'den $327^\circ\text{C}$'ye** çıkarılırsa gazın basıncı nasıl değişir?"
+  options={["Yarıya iner", "2 katına çıkar", "12 katına çıkar", "Değişmez"]}
+  answer={1}
+  explanation="$T_1 = 27 + 273 = 300\ \text{K}$, $T_2 = 327 + 273 = 600\ \text{K}$. Kelvin sıcaklığı tam $2$ katına çıktığı için basınç da $2$ katına çıkar."
+/>
+
+<NumericQuestion
+  question="$0^\circ\text{C}$ ($273\ \text{K}$) sıcaklıkta $V = 11{,}2\ \text{L}$ kapta $n = 2\ \text{mol}$ ideal gazın basıncı kaç atm'dir? ($R = 22{,}4 / 273$)"
+  answer={4}
+  unit="atm"
+  hint="$P = \dfrac{n \cdot (22{,}4/273) \cdot 273}{11{,}2}$"
+  explanation="$P = (2 \times 22{,}4) / 11{,}2 = 4\ \text{atm}$."
+/>
+
+<NumericQuestion
+  question="Sabit sıcaklıkta $P_1 = 3\ \text{atm}$ basınç ve $V_1 = 4\ \text{L}$ hacimdeki bir gaz, $V_2 = 6\ \text{L}$ hacme genişletilirse yeni basıncı kaç atm olur?"
+  answer={2}
+  unit="atm"
+  hint="Boyle Yasası: $P_1 V_1 = P_2 V_2$"
+  explanation="$3 \times 4 = P_2 \times 6 \implies P_2 = 2\ \text{atm}$."
+/>
+
+## Özet
+
+- İdeal Gaz Yasası $PV = nRT$, Boyle, Charles, Gay-Lussac ve Avogadro yasalarının tamamını tek denklemde birleştirir.
+- Tüm gaz hesaplamalarında sıcaklık mutlaka **Kelvin** ($T(\text{K}) = T(^\circ\text{C}) + 273$) olmalıdır.
+- Durum değişimi sorularında $\dfrac{P_1 V_1}{n_1 T_1} = \dfrac{P_2 V_2}{n_2 T_2}$ yazıp sabit kalanları sadeleştirmek en hızlı yoldur.

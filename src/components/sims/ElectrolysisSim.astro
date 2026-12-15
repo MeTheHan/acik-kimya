@@ -1,0 +1,84 @@
+---
+// Elektroliz ve Faraday Yasası: m = (I · t · M_A) / (z · 96500)
+---
+
+<ak-elec class="widget">
+  <div class="widget-header">⚡ Simülasyon: Elektroliz ve Faraday Yasası (Metal Kaplama)</div>
+  <div class="widget-body">
+    <canvas aria-label="Akım ve süreye göre katot elektrot üzerinde biriken metal kütlesi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Akım I <output data-for="I" data-unit="A"></output></label>
+        <input type="range" name="I" min="1" max="10" step="1" value="5" />
+      </div>
+      <div class="control">
+        <label>Süre t <output data-for="t" data-unit="s"></output></label>
+        <input type="range" name="t" min="965" max="9650" step="965" value="1930" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Toplam Yük Q = I·t = <b data-r="q">9650</b> C</span>
+      <span class="readout">Geçen e⁻ = <b data-r="mol">0,10</b> mol (Faraday)</span>
+      <span class="readout">Biriken Cu (M=64, z=2) = <b data-r="m">3,20</b> g</span>
+    </div>
+    <p class="sim-note"><b>1 Faraday (96 500 C) = 1 mol elektron!</b> Cu²⁺ iyonunun indirgenmesi için 2 mol elektron gerektiğinden her 1 Faraday yükte 64/2 = <b>32 g bakır</b> katotta kaplanır!</p>
+  </div>
+</ak-elec>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkElec extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const IIn = bindRange(this, 'I', () => draw(), 0);
+      const tIn = bindRange(this, 't', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.42);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const I = IIn(), t = tIn();
+        const Q = I * t;
+        const F = Q / 96500; // mol e-
+        const mCu = (F / 2) * 64;
+
+        const bx = W * 0.24, bw = W * 0.52, by = 30, bh = H - 50;
+        ctx.fillStyle = 'rgba(25, 113, 194, 0.16)';
+        ctx.fillRect(bx + 2, by + 18, bw - 4, bh - 20);
+        ctx.strokeStyle = c.text; ctx.lineWidth = 2.2;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        // Anot ve Katot (kaplama kalınlığı mCu ile büyür)
+        const thick = Math.min(28, 12 + mCu * 0.6);
+        ctx.fillStyle = '#495057';
+        ctx.fillRect(bx + bw * 0.25 - 8, by - 10, 16, bh * 0.72);
+        ctx.fillStyle = '#d9480f';
+        ctx.fillRect(bx + bw * 0.75 - thick / 2, by - 10, thick, bh * 0.72);
+
+        ctx.fillStyle = c.text; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('ANOT (+)', bx + bw * 0.25, by + bh + 16);
+        ctx.fillText(`KATOT (−): +${fmt(mCu, 2)} g Cu`, bx + bw * 0.75, by + bh + 16);
+        ctx.fillStyle = '#0ca678';
+        ctx.fillText(`DC Güç Kaynağı: I = ${I} A · Q = ${Q} C`, W / 2, 18);
+
+        out('q').textContent = String(Q);
+        out('mol').textContent = fmt(F, 2);
+        out('m').textContent = fmt(mCu, 2);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.42); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-elec')) customElements.define('ak-elec', AkElec);
+</script>
+
+<style>
+  ak-elec { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

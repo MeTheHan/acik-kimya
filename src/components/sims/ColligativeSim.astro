@@ -1,0 +1,97 @@
+---
+// Koligatif Özellikler: Kışın Yola Tuz Dökme — Donma Noktası Alçalması & Kaynama Yükselmesi
+---
+
+<ak-collig class="widget">
+  <div class="widget-header">❄️ Simülasyon: Donma Noktası Alçalması ve Kaynama Yükselmesi</div>
+  <div class="widget-body">
+    <canvas aria-label="Şeker, NaCl ve CaCl2 molalitesine göre suyun donma ve kaynama noktası değişimi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-i="1">Şeker (i = 1)</button>
+        <button type="button" class="btn-primary" data-i="2">NaCl (i = 2)</button>
+        <button type="button" class="btn-secondary" data-i="3">CaCl₂ (i = 3)</button>
+      </div>
+      <div class="control">
+        <label>Molalite m <output data-for="m" data-unit="mol/kg"></output></label>
+        <input type="range" name="m" min="0" max="4" step="0.5" value="2" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Donma Noktası: <b data-r="tf">−7,44</b> °C</span>
+      <span class="readout">Kaynama Noktası: <b data-r="tb">102,08</b> °C</span>
+      <span class="readout">Toplam İyon Molalitesi (i·m): <b data-r="im">4,0</b></span>
+    </div>
+    <p class="sim-note">Koligatif özellikler çözünenin <b>kimliğine değil, yalnızca toplam tanecik (iyon) derişimine (i·m)</b> bağlıdır! 1 mol CaCl₂ suda 3 iyon (Ca²⁺ + 2Cl⁻) verdiği için buzlanmayı şekerden 3 kat daha etkili eritir!</p>
+  </div>
+</ak-collig>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkCollig extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let vanthoff = 2;
+      const mIn = bindRange(this, 'm', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.38);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) => {
+        b.addEventListener('click', () => {
+          vanthoff = Number(b.dataset.i);
+          this.querySelectorAll('[data-i]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const m = mIn();
+        const dTf = 1.86 * m * vanthoff;
+        const dTb = 0.52 * m * vanthoff;
+        const tf = -dTf, tb = 100 + dTb;
+
+        const padL = 36, padR = 36, y = H * 0.52;
+        const X = (t: number) => padL + ((t + 30) / 145) * (W - padL - padR);
+
+        // Termometre çubuğu
+        ctx.fillStyle = c.border;
+        ctx.fillRect(padL, y - 8, W - padL - padR, 16);
+
+        // Saf su aralığı (0..100)
+        ctx.fillStyle = 'rgba(25, 113, 194, 0.35)';
+        ctx.fillRect(X(0), y - 8, X(100) - X(0), 16);
+
+        // Çözeltinin genişlemiş sıvı aralığı (tf..tb)
+        ctx.fillStyle = '#0ca678';
+        ctx.fillRect(X(tf), y - 5, X(tb) - X(tf), 10);
+
+        ctx.fillStyle = c.text; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(`Donma: ${fmt(tf, 2)} °C`, X(tf), y - 16);
+        ctx.fillText(`Kaynama: ${fmt(tb, 2)} °C`, X(tb), y - 16);
+        ctx.fillStyle = c.muted; ctx.font = '11px system-ui';
+        ctx.fillText('Saf su: 0 °C', X(0), y + 26);
+        ctx.fillText('Saf su: 100 °C', X(100), y + 26);
+
+        out('tf').textContent = fmt(tf, 2);
+        out('tb').textContent = fmt(tb, 2);
+        out('im').textContent = fmt(vanthoff * m, 1);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.38); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-collig')) customElements.define('ak-collig', AkCollig);
+</script>
+
+<style>
+  ak-collig { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

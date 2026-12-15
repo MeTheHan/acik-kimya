@@ -1,0 +1,158 @@
+---
+title: "Katalitik Döngüler ve Nobel Ödüllü Tepkimeler"
+description: Organometalik temel adımlar, oksidatif katılma ve indirgeyici ayrılma mekanizmaları, 2010 Nobel ödüllü Suzuki-Miyaura çapraz eşleşmesi ve 2005 Nobel ödüllü olefin metatezi.
+unit: organometalik-ilac-kimyasi
+order: 2
+duration: 18
+level: İleri
+objectives:
+  - Dört temel organometalik tepkime adımını (oksidatif katılma, göçlü yerleşme, transmetalasyon, indirgeyici ayrılma) yükseltgenme basamağı ve elektron sayısı değişimleriyle açıklamak
+  - 2010 Nobel Kimya Ödüllü Suzuki–Miyaura çapraz eşleşme döngüsünü adım adım izleyerek $\text{C}-\text{C}$ bağı oluşumunu yorumlamak
+  - 2005 Nobel Kimya Ödüllü Grubbs olefin metatezinin "eş değiştirme dansı" mekanizmasını ve endüstriyel önemini kavramak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import CatalyticCycleSim from '../../../components/sims/CatalyticCycleSim.astro';
+
+## Organik sentezin "moleküler kaynak makineleri"
+
+İki karbon atomu arasında yeni bir tekli $\text{C}-\text{C}$ bağı kurmak, modern ilaç ve malzeme sentezinin en zorlu ama en hayati işidir. Sıradan koşullarda iki aromatik halka (örneğin iki benzen türevi) birbirine bakıp durur; aralarındaki $\text{C}-\text{Br}$ veya $\text{C}-\text{H}$ bağlarını kırıp birleşmeye hiç niyetleri yoktur. İşte geçiş metali katalizörleri — özellikle **paladyum ($\text{Pd}$)** ve **rutenyum ($\text{Ru}$)** — bu noktada devreye girer ve tıpkı bir moleküler kaynak makinesi gibi iki karbon parçasını hassas biçimde birbirine kaynaklar!
+
+Bu alan o kadar dönüştürücü oldu ki, 21. yüzyılın ilk on yılında iki ayrı Nobel Kimya Ödülü'ne layık görüldü: **2005 yılında** Chauvin, Grubbs ve Schrock'a **olefin metatezi** için; **2010 yılında** ise Heck, Negishi ve Suzuki'ye **paladyum katalizli çapraz eşleşme** tepkimeleri için! Bugün eczaneden aldığın tansiyon ilaçlarından akıllı telefon ekranındaki OLED moleküllere kadar pek çok yapı bu katalitik döngülerin ürünüdür.
+
+### Organometalik Kimyanın Dört Temel Adımı
+
+Karmaşık görünen her katalitik döngü, aslında sadece dört temel dans figürünün belirli bir sırayla tekrarlanmasından oluşur. Her adımda dikkat edeceğin iki sayı vardır: metalin **yükseltgenme basamağı ($\Delta \text{YB}$)** ve **toplam değerlik elektron sayısı ($\Delta \text{e}^-$)**.
+
+| Temel Adım | Ne Olur? | $\Delta \text{YB}$ | $\Delta \text{e}^-$ | Örnek |
+| :--- | :--- | :---: | :---: | :--- |
+| **Oksidatif Katılma (OA)** | Metal, $\text{A}-\text{B}$ bağının arasına girer ($\text{M} + \text{A}-\text{B} \to \text{A}-\text{M}-\text{B}$) | $+2$ | $+2$ | $\text{Pd(0)} + \text{Ar}-\text{Br} \to \text{Ar}-\text{Pd(II)}-\text{Br}$ |
+| **Transmetalasyon (TM)** | İki metal/yarı-metal arasında organik grup takası olur | $0$ | $0$ | $\text{Ar}-\text{Pd}-\text{Br} + \text{Ar}'-\text{B} \to \text{Ar}-\text{Pd}-\text{Ar}'$ |
+| **Göçlü Yerleşme (MI)** | Metaldeki bir grup, komşu doymamış liganda (alken/$\text{CO}$) göç eder | $0$ | $-2$ | $\text{L}_n\text{M}(\text{H})(\text{C}_2\text{H}_4) \to \text{L}_n\text{M}-\text{CH}_2\text{CH}_3$ |
+| **İndirgeyici Ayrılma (RE)** | Metalde *cis* konumdaki iki grup bağ kurup ayrılır (OA'nın tersi!) | $-2$ | $-2$ | *cis*-$\text{L}_2\text{Pd}(\text{Ar})(\text{Ar}') \to \text{Ar}-\text{Ar}' + \text{Pd(0)L}_2$ |
+
+### 2010 Nobel: Suzuki–Miyaura Çapraz Eşleşmesi
+
+Akira Suzuki'nin geliştirdiği bu tepkime, bir aril halojenür ($\text{Ar}-\text{Br}$) ile bir organoboronik asidi ($\text{Ar}'-\text{B(OH)}_2$) baz eşliğinde ve çok az miktarda $\text{Pd(0)}$ katalizörüyle birleştirerek **biyaril ($\text{Ar}-\text{Ar}'$)** üretir. Bor bileşiklerinin toksik olmaması, suya dayanıklı olması ve yan ürünlerin kolayca yıkanabilmesi Suzuki tepkimesini ilaç endüstrisinin gözdesi yapmıştır.
+
+<Callout type="formul" title="Suzuki–Miyaura Genel Denklemi ve Döngü Dengesi">
+$$
+\text{Ar}-\text{Br} + \text{Ar}'-\text{B(OH)}_2 \xrightarrow[\text{Baz (ör. }\text{K}_2\text{CO}_3\text{)}]{\text{Pd(0)L}_2\text{ katalizör}} \text{Ar}-\text{Ar}' + \text{yan ürün}
+$$
+**Döngüde paladyumun elektron ve yükseltgenme turu:**
+$$
+\underbrace{\text{Pd(0)L}_2}_{14\ \text{e}^-} \xrightarrow[\text{OA}]{\text{+Ar}-\text{Br}} \underbrace{\text{trans-L}_2\text{Pd(II)(Ar)(Br)}}_{16\ \text{e}^-} \xrightarrow[\text{TM}]{\text{+Ar}'\text{B(OH)}_2,\ \text{Baz}} \underbrace{\text{cis-L}_2\text{Pd(II)(Ar)(Ar}')}_{16\ \text{e}^-} \xrightarrow[\text{RE}]{-\text{Ar}-\text{Ar}'} \underbrace{\text{Pd(0)L}_2}_{14\ \text{e}^-}
+$$
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: İndirgeyici ayrılma için 'cis' şartı ve bazın rolü!">
+İki klasik hata vardır: Birincisi, **indirgeyici ayrılmanın** gerçekleşebilmesi için birleşecek iki grubun ($\text{Ar}$ ve $\text{Ar}'$) metal etrafında birbirine **komşu (*cis*)** konumda olması şarttır; karşılıklı (*trans*) konumdan $\text{C}-\text{C}$ bağı kurulamaz! İkincisi, Suzuki tepkimesinde **baz** (örneğin $\text{NaOH}$ veya $\text{K}_2\text{CO}_3$) neden zorunludur? Çünkü nötr boronik asit $\text{Ar}'-\text{B(OH)}_2$ yeterince nükleofilik değildir; baz bora bağlanarak negatif yüklü $[\text{Ar}'-\text{B(OH)}_3]^-$ borat oluşturur ve **transmetalasyon** adımını hızlandırır!
+</Callout>
+
+### 2005 Nobel: Grubbs Olefin Metatezi (Eş Değiştirme Dansı)
+
+Bir de çift bağların ($\text{C}=\text{C}$) dansına bakalım! **Olefin metatezi** (Yunanca *meta-thesis*: yer değiştirme), iki alkenin karbon–karbon çift bağlarını kırıp uçlarını değiş tokuş etmesidir:
+
+$$
+\text{R}^1\text{CH}=\text{CHR}^1 + \text{R}^2\text{CH}=\text{CHR}^2 \xrightarrow{\text{Grubbs Ru}=\text{CHR}} 2\,\text{R}^1\text{CH}=\text{CHR}^2
+$$
+
+Nobel komitesi bunu çok güzel bir benzetmeyle anlatmıştı: Pistte dans eden iki çift düşünün; rutenyum karben ($\text{Ru}=\text{C}$) katalizörü devreye girer, dört üyeli bir **metalasiklobütan** halkası üzerinden eşleri takas eder ve yeni çiftler oluşur! Özellikle **halka kapatan metatez (RCM)**, büyük halkalı antibiyotik ve kanser ilaçlarının sentezinde devrim yaratmıştır.
+
+## Simülasyonla keşfet: Paladyum döngüsünü adım adım yürüt
+
+Aşağıdaki Suzuki–Miyaura simülasyonunda 4 adımı sırayla veya otomatik oynatarak 3 adımlı deneyi tamamla:
+
+1. **Oksidatif katılma ile başla:** **1. Oksidatif Katılma** adımındayken $\text{Pd(0)L}_2$ ($14\ \text{e}^-$) katalizörünün $\text{Ar}-\text{Br}$ bağını kırıp $\text{Pd(II)}$ ($16\ \text{e}^-$) ara ürününe dönüştüğünü gözlemle.
+2. **Transmetalasyon ve izomerizasyonu izle:** Sırasıyla **2. Transmetalasyon** ve **3. Cis–Trans İzomerizasyon** butonlarına tıkla. Her iki adımda da paladyumun yükseltgenme basamağının $\text{Pd(II)}$ ve elektron sayısının $16\ \text{e}^-$ olarak sabit kaldığına dikkat et.
+3. **Büyük finali gör:** **4. İndirgeyici Ayrılma** butonuna bas (veya **▶ Otomatik Oynat** ile döngüyü canlı izle). *Cis* konumdaki $\text{Ar}$ ve $\text{Ar}'$ gruplarının $\text{Ar}-\text{Ar}'$ biyaril ürününü oluşturup ayrıldığını ve $\text{Pd(0)L}_2$ katalizörünün döngünün başına tertemiz döndüğünü doğrula.
+
+<CatalyticCycleSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Katalitik döngü kapalı bir çemberdir: **Oksidatif katılma** paladyumu $\text{Pd(0)} \to \text{Pd(II)}$ yükseltger ($+2$), **indirgeyici ayrılma** ise tam tersini yaparak $\text{Pd(II)} \to \text{Pd(0)}$ indirger ($-2$). Böylece tek bir paladyum atomu tükenmeden binlerce biyaril molekülü üretebilir (yüksek çevrim sayısı, TON)!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Aril halojenür tepkime hızı sırası">
+Suzuki–Miyaura döngüsünde genellikle hız belirleyici adım **oksidatif katılmadır**. $\text{C}-\text{X}$ bağ enerjisi ne kadar düşükse oksidatif katılma o kadar hızlı gerçekleşir; bu nedenle aril halojenürlerin reaktiflik sırası $\text{Ar}-\text{I} > \text{Ar}-\text{Br} \gg \text{Ar}-\text{Cl}$ şeklindedir. Modern hacimli ve elektronca zengin fosfin ligandları (örneğin Buchwald ligandları), ucuz ama zor kırılan $\text{Ar}-\text{Cl}$ bağlarının bile oda sıcaklığında eşleşmesini mümkün kılmıştır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Temel adım tanıma ve elektron hesabı">
+Vaska kompleksi $[\text{Ir}^{\text{I}}\text{Cl}(\text{CO})(\text{PPh}_3)_2]$ ($16\ \text{e}^-$), hidrojen gazıyla ($\text{H}_2$) tepkimeye girerek oktahedral $[\text{Ir}^{\text{III}}\text{H}_2\text{Cl}(\text{CO})(\text{PPh}_3)_2]$ kompleksini oluşturmaktadır. Bu tepkime hangi temel organometalik adımdır ve ürünün toplam değerlik elektron sayısı kaçtır?
+
+<Fragment slot="cozum">
+**1. Adım — Yükseltgenme basamağı değişimini kontrol et:**
+İridyumun yükseltgenme basamağı $+1$'den ($\text{Ir}^{\text{I}}$) $+3$'e ($\text{Ir}^{\text{III}}$) çıkmıştır ($\Delta \text{YB} = +2$). Ayrıca $\text{H}-\text{H}$ bağı kopmuş ve iki yeni $\text{Ir}-\text{H}$ bağı oluşmuştur. Bu, ders kitabından çıkma bir **oksidatif katılma (OA)** tepkimesidir.
+
+**2. Adım — Ürünün toplam elektron sayısını hesapla:**
+Oksidatif katılma toplam elektron sayısını $2$ artırır:
+$$
+16\ \text{e}^- + 2\ \text{e}^- = 18\ \text{e}^-
+$$
+
+**3. Adım — Nötr yöntemle doğrula:**
+$\text{Ir}$ (Grup $9$) $= 9$, $2 \times \text{H} = 2$, $\text{Cl} = 1$, $\text{CO} = 2$, $2 \times \text{PPh}_3 = 4$:
+$$
+9 + 2 + 1 + 2 + 4 = 18\ \text{e}^- \text{ ✓}
+$$
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Suzuki eşleşmesi ile ürün ve katalizör analizi">
+4-bromotoluen ($\text{CH}_3\text{C}_6\text{H}_4\text{Br}$) ile fenilboronik asit ($\text{C}_6\text{H}_5\text{B(OH)}_2$), $\text{Pd(PPh}_3)_4$ katalizörü ve sulu $\text{K}_2\text{CO}_3$ varlığında ısıtılıyor.
+(a) Oluşan ana organik ürünün adı nedir?
+(b) $\text{Pd(PPh}_3)_4$ ($18\ \text{e}^-$) doğrudan oksidatif katılma yapabilir mi? Neden?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** (b) şıkkında çoğu öğrenci $\text{Pd(PPh}_3)_4$'ün doğrudan tepkimeye girdiğini sanır! Oysa $18\ \text{e}^-$'lu bir kompleks koordinatif olarak tamamen doludur; önce ligand ayrışması gerekir!
+
+**1. Adım — Ana organik ürünü belirle (a):**
+Suzuki–Miyaura çapraz eşleşmesi $\text{C}-\text{Br}$ karbonu ile $\text{C}-\text{B}$ karbonu arasında doğrudan yeni bir $\text{C}-\text{C}$ bağı kurar:
+$$
+\text{CH}_3\text{C}_6\text{H}_4-\text{Br} + \text{C}_6\text{H}_5-\text{B(OH)}_2 \longrightarrow \text{CH}_3\text{C}_6\text{H}_4-\text{C}_6\text{H}_5
+$$
+Ana ürün **4-metilbifenil**dir.
+
+**2. Adım — Aktif katalizör oluşumunu açıkla (b):**
+$\text{Pd(PPh}_3)_4$ kompleksinde $\text{Pd}$ (Grup $10$) $+ 4 \times 2 = 18\ \text{e}^-$ vardır. Oksidatif katılma $2\ \text{e}^-$ ekleyeceği için $20\ \text{e}^-$'lu kararsız bir yapı oluşamaz. Bu nedenle $\text{Pd(PPh}_3)_4$ çözeltide önce **iki $\text{PPh}_3$ ligandını bırakarak** koordinatif doymamış aktif tür olan **$\text{Pd(PPh}_3)_2$ ($14\ \text{e}^-$)** hâline geçer ve döngü böyle başlar! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Suzuki–Miyaura çapraz eşleşme döngüsünde yeni karbon–karbon ($\text{Ar}-\text{Ar}'$) bağının kurulduğu ve $\text{Pd(0)}$ katalizörünün yeniden oluştuğu adım hangisidir?"
+  options={[
+    "Oksidatif katılma",
+    "Transmetalasyon",
+    "Cis–trans izomerizasyon",
+    "İndirgeyici ayrılma"
+  ]}
+  answer={3}
+  explanation="İndirgeyici ayrılma adımında *cis* konumdaki $\text{Ar}$ ve $\text{Ar}'$ grupları $\text{C}-\text{C}$ bağı kurarak biyaril ($\text{Ar}-\text{Ar}'$) ürününü oluşturur; paladyum $\text{Pd(II)}$'den $\text{Pd(0)}$'a indirgenerek döngüye geri döner."
+/>
+
+<NumericQuestion
+  question="Bir organometalik oksidatif katılma adımında metalin yükseltgenme basamağı kaç birim artar?"
+  answer={2}
+  tolerance={0.05}
+  unit="birim"
+  hint="Örneğin $\text{Pd(0)} \to \text{Pd(II)}$ veya $\text{Ir(I)} \to \text{Ir(III)}$ dönüşümünü düşün."
+  explanation="Oksidatif katılmada metal, $\text{A}-\text{B}$ bağının arasına girerek iki yeni $\text{X}$-tipi ligand bağlar; yükseltgenme basamağı ve toplam değerlik elektron sayısı $+2$ artar."
+/>
+
+<NumericQuestion
+  question="Suzuki–Miyaura döngüsündeki aktif katalizör $\text{Pd(0)L}_2$ ($\text{Pd}$: Grup 10, $\text{L} = \text{PPh}_3$) kompleksinin toplam değerlik elektron sayısı kaçtır?"
+  answer={14}
+  tolerance={0.1}
+  unit="e⁻"
+  hint="Pd (Grup 10) = 10 e⁻, 2 × L (her biri 2 e⁻) = 4 e⁻."
+  explanation="$\text{Pd(0)L}_2$ için toplam değerlik elektron sayısı $10 + 2 \times 2 = 14\ \text{e}^-$'dir. Oksidatif katılma sonrası $16\ \text{e}^-$'lu $\text{Pd(II)}$ ara ürününe geçer."
+/>
+
+## Özet
+
+- Organometalik katalitik döngüler dört temel adımdan örülür: **oksidatif katılma** ($+2\ \text{YB}, +2\ \text{e}^-$), **transmetalasyon** ($0, 0$), **göçlü yerleşme** ($0, -2\ \text{e}^-$) ve **indirgeyici ayrılma** ($-2\ \text{YB}, -2\ \text{e}^-$).
+- **Suzuki–Miyaura çapraz eşleşmesi** (2010 Nobel), $\text{Pd(0)} \leftrightarrow \text{Pd(II)}$ döngüsü ve bazla aktive edilmiş boronik asitler sayesinde temiz $\text{C}-\text{C}$ bağları kurar.
+- **Grubbs olefin metatezi** (2005 Nobel), rutenyum karben ($\text{Ru}=\text{C}$) katalizörleriyle alken çift bağlarının uçlarını takas ederek karmaşık halka ve polimer sentezlerini mümkün kılar.

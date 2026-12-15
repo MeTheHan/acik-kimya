@@ -1,0 +1,174 @@
+---
+title: "Karboksilik Asitler, Fischer Esterleşmesi ve Sabunlaşma"
+description: Karboksilik asitlerin rezonans ve indüktif etkiye bağlı asitliği, oksijen-18 izotop kanıtıyla Fischer esterleşmesi, esterlerin meyve aromaları ve sabunlaşma (bazik hidroliz).
+unit: karbonil-aromatik
+order: 2
+duration: 17
+level: Orta
+objectives:
+  - Karboksilik asitlerin alkollerden milyarlarca kat daha asidik olmasını karboksilat rezonansıyla açıklamak
+  - Fischer esterleşmesinin mekanizmasını, oksijen-18 izotop kanıtını ve Le Chatelier ile verim artışını kavramak
+  - Esterlerin asidik hidrolizi ile tersinmez bazik hidrolizi (sabunlaşma) arasındaki farkı ayırt etmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import EsterificationSim from '../../../components/sims/EsterificationSim.astro';
+
+## Çürümüş tereyağının kokusu nasıl taze ananas aromasına dönüşür?
+
+Kulağa kimyasal bir sihir gibi gelse de laboratuvarda saniyeler içinde tanık olabileceğin bir gerçek var: **bütirik asit** ($\text{C}_3\text{H}_7\text{COOH}$), bozulmuş tereyağının ve terli spor ayakkabının o dayanılmaz keskin kokusunun sorumlusudur. Ama bu asidi birkaç damla sülfürik asit eşliğinde sıradan **etanol** ile ısıttığında odadaki koku bir anda baştan aşağı değişir — burnuna mis gibi **taze ananas** kokusu (**etil bütanoat**) dolmaya başlar!
+
+Bu dönüşümün kahramanları, karbonil ailesinin iki kuzenidir: **karboksilik asitler ($\text{R}-\text{COOH}$)** ve onların türevi olan **esterler ($\text{R}-\text{COOR}'$)**. Doğadaki hemen tüm meyve ve çiçek kokuları — olgun muzdan yeşil elmaya, yaseminden rom aromasına — farklı asit ve alkol ikililerinin oluşturduğu esterlerin eseridir.
+
+### Karboksilik Asitler Neden Bu Kadar Asidiktir?
+
+Hem etanol ($\text{CH}_3\text{CH}_2\text{OH}$, $\text{p}K_a \approx 16$) hem de asetik asit ($\text{CH}_3\text{COOH}$, $\text{p}K_a = 4{,}76$) bir $-\text{OH}$ grubu taşır. O hâlde asetik asit neden etanolden yaklaşık **$10^{11}$ (yüz milyar) kat** daha kuvvetli bir asittir?
+
+Cevap, proton ($\text{H}^+$) ayrıldıktan sonra geride kalan **eşlenik bazın** yükü nasıl taşıdığında gizlidir:
+- Etanolden proton koptuğunda oluşan etoksit iyonunda ($\text{CH}_3\text{CH}_2\text{O}^-$), negatif yük tek bir oksijen atomunun omzuna biner. Tek omuzda ağır yük taşımak zordur.
+- Asetik asitten proton koptuğunda ise oluşan **karboksilat iyonu ($\text{R}-\text{COO}^-$)** bu negatif yükü **rezonans** yoluyla iki özdeş oksijen atomu arasında yarı yarıya paylaşır! Yükü iki kişi ortak taşıyınca sistem çok daha kararlı hâle gelir; bu yüzden asit protonunu çok daha gönüllü bırakır.
+
+Üstelik karbonil yanındaki $\alpha$-karbona **elektron çekici gruplar** (örneğin $-\text{Cl}$ veya $-\text{F}$) bağlandığında **indüktif ($-I$) etki** ile negatif yük daha da yayılır ve asitlik katlanarak artar:
+
+| Karboksilik Asit | Formül | $\text{p}K_a$ ($25\ ^\circ\text{C}$) | Asitlik Kuvveti |
+| :--- | :---: | :---: | :---: |
+| **Asetik asit** | $\text{CH}_3\text{COOH}$ | $4{,}76$ | Zayıf organik asit (sirke) |
+| **Formik asit** | $\text{HCOOH}$ | $3{,}75$ | Asetikten $\sim 10\times$ kuvvetli |
+| **Kloroasetik asit** | $\text{ClCH}_2\text{COOH}$ | $2{,}86$ | $1$ adet $-\text{Cl}$ ($-I$ etkisi) |
+| **Dikloroasetik asit** | $\text{Cl}_2\text{CHCOOH}$ | $1{,}29$ | $2$ adet $-\text{Cl}$ (güçlü $-I$) |
+| **Trikloroasetik asit** | $\text{Cl}_3\text{CCOOH}$ | $0{,}65$ | Asetikten $> 10\,000\times$ kuvvetli! |
+
+Ayrıca karboksilik asitler iki molekül arasında **çift hidrojen bağı (dimer)** kurabildikleri için benzer mol kütleli alkol, aldehit ve ketonlardan belirgin biçimde daha yüksek kaynama noktasına sahiptir.
+
+### Fischer Esterleşmesi ve Oksijen-18 Dedektifliği
+
+Bir karboksilik asit ile bir alkol, asit katalizörü ($\text{H}_2\text{SO}_4$) varlığında ısıtıldığında **ester** ve **su** oluşturur (**Fischer esterleşmesi**). Bu tepkimede kimyacıların yıllarca merak ettiği kritik bir soru vardı: Açığa çıkan $\text{H}_2\text{O}$ molekülündeki oksijen atomu asitten mi, yoksa alkolden mi geliyordu?
+
+1938'de Roberts ve Urey, alkolü ağır oksijen izotopu (**$^{18}\text{O}$**) ile etiketleyerek ($\text{R}'-\!^{18}\text{OH}$) deneyi yaptı ve şaşırtıcı bir gerçeği kanıtladı: **$^{18}\text{O}$ izotopunun tamamı ester molekülünde bulundu, suda hiç yoktu!** Yani tepkime sırasında **karboksilik asit $-\text{OH}$ grubunu, alkol ise yalnızca $-\text{H}$ atomunu** kaybeder.
+
+Fischer esterleşmesi **tersinir bir denge** tepkimesidir ($K_c \approx 4$); eşmolar başlangıçta verim yaklaşık **$\%67$**'de kalır. Verimi $\%95$'in üzerine çıkarmak için **Le Chatelier ilkesi** devreye sokulur: ya ucuz olan alkolden aşırıda eklenir ya da oluşan **su** damıtma/Dean-Stark tuzağıyla ortamdan sürekli uzaklaştırılır.
+
+### Ester Hidrolizi ve Sabunlaşma
+
+Esterler asidik ortamda suyla tekrar karboksilik asit ve alkole parçalanır (esterleşmenin tam tersi, yine tersinir). Ancak esteri kuvvetli bir bazla ($\text{NaOH}$ veya $\text{KOH}$) ısıtırsan **sabunlaşma (bazik hidroliz)** gerçekleşir. Oluşan karboksilik asit bazik ortamda anında kararlı **karboksilat tuzuna ($\text{R}-\text{COO}^-\text{Na}^+$)** dönüştüğü için tepkime **tek yönlü (tersinmez)** olarak %100'e yakın tamamlanır! Bitkisel ve hayvansal yağların (trigliserit esterlerinin) $\text{NaOH}$ ile kaynatılarak katı sabun ve gliserine dönüştürülmesi tam olarak bu tepkimedir.
+
+<Callout type="formul" title="Fischer Esterleşmesi ve Sabunlaşma Denklemleri">
+**Fischer Esterleşmesi (tersinir, $^{18}\text{O}$ takibiyle):**
+$$
+\text{R}-\text{C}(=\text{O})-\color{#dc2626}{\text{OH}} + \color{#2563eb}{\text{H}}-\!^{18}\text{O}-\text{R}' \xrightleftharpoons[\text{Hidroliz}]{\text{H}_2\text{SO}_4,\ \Delta} \text{R}-\text{C}(=\text{O})-\!^{18}\text{O}-\text{R}' + \text{H}_2\text{O}
+$$
+**Sabunlaşma / Bazik Hidroliz (tersinmez):**
+$$
+\text{R}-\text{COOR}' + \text{NaOH} \xrightarrow{\Delta} \text{R}-\text{COO}^-\text{Na}^+ + \text{R}'-\text{OH}
+$$
+**Ester adlandırma kuralı:** Önce alkolden gelen alkil grubu ($\text{R}'$), sonra asidin kök adı + **-oat** (ör. $\text{CH}_3\text{COOC}_2\text{H}_5 \to$ **etil etanoat**).
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: Ester adını tersten okuma ve formik asidin Tollens sürprizi!">
+Öğrencilerin en sık yaptığı iki hata: Birincisi, $\text{HCOOCH}_3$ esterinde karbonile bağlı olan kısım **formik asit** ($\text{H}-\text{COO}-$), oksijene bağlı olan kısım **metanol** ($-\text{OCH}_3$) kökenlidir; adı "metil metanoat"tır — asla soldan sağa ezberleme, **$\text{C}=\text{O}$ karbonunun hangi tarafta olduğuna bak!** İkincisi, **formik asit ($\text{HCOOH}$)** yapısında gizli bir aldehit grubu ($-\text{CHO}$) barındırdığı için diğer karboksilik asitlerden farklı olarak **Tollens ve Fehling** testlerine pozitif yanıt verir!
+</Callout>
+
+## Simülasyonla keşfet: Ester aromaları ve Le Chatelier verimi
+
+Aşağıdaki esterleşme laboratuvarında 3 adımlı deneyi gerçekleştir:
+
+1. **Muz ve ananas sentezle:** Başlangıçta **Asetik Asit + İzopentanol** seçiliyken oluşan **izopentil etanoat** esterinin olgun muz aromasına sahip olduğunu gör. Ardından **Bütirik Asit + Etanol** ikilisini seçerek bozuk tereyağı kokulu asidin **ananas** aromalı **etil bütanoat**a dönüşümünü izle.
+2. **$^{18}\text{O}$ izotop yolunu takip et:** Şemada kırmızı kutulu $-\text{OH}$ grubunun asitten, mavi kutulu $-\text{H}$ atomunun alkolden koptuğunu ve alkolün yeşil işaretli $^{18}\text{O}$ atomunun ester köprüsünde kaldığını doğrula.
+3. **Le Chatelier anahtarını aç:** **💧 Suyu Uzaklaştır (%96)** butonuna tıkla. Denge okunun sağa doğru kalınlaştığını ve ester veriminin $\%67$'den **$\%96$'ya** fırladığını gözlemle.
+
+<EsterificationSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Fischer esterleşmesi tersinir bir denge olduğu için kapalı bir kapta verim $\%67$ civarında durur. Oluşan $\text{H}_2\text{O}$ ortamdan çekildiğinde Le Chatelier ilkesi gereği sistem eksilen suyu telafi etmek için ürünler yönüne kayar ve ester verimi $\%96$'ya çıkar.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Nükleofilik açil yer değiştirme ve reaktiflik sırası">
+Aldehit ve ketonlar nükleofilik **katılma** yaparken, karboksilik asit türevleri ($\text{R}-\text{CO}-\text{L}$) iyi bir ayrılan grup ($\text{L}$) taşıdıkları için **nükleofilik açil yer değiştirme (katılma-ayrılma)** mekanizmasıyla tepkime verir. Ayrılan grubun bazlığı azaldıkça (kararlılığı arttıkça) açil türevinin reaktifliği yükselir: **Açil klorür ($\text{RCOCl}$) $>$ Asit anhidrit $>$ Ester ($\text{RCOOR}'$) $>$ Amid ($\text{RCONH}_2$)**. Bu yüzden esterler doğrudan açil klorürden hızla sentezlenebilirken, amidler çok kararlıdır (proteinlerin peptit bağları bu sayede vücudumuzda kendiliğinden hidroliz olmaz!).
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Bir esteri parçalayıp asit ve alkolünü bulma">
+$\text{CH}_3\text{CH}_2\text{COOCH}_3$ esterinin IUPAC adını yazınız ve asidik hidrolizi sonucunda oluşan karboksilik asit ile alkolü belirleyiniz.
+
+<Fragment slot="cozum">
+**1. Adım — Ester köprüsünü ($\text{C}(=\text{O})-\text{O}$) ikiye ayır:**
+- Karbonil ($\text{C}=\text{O}$) tarafı: $\text{CH}_3\text{CH}_2\text{CO}-$ (3 karbonlu **propanoik asit** kökü).
+- Tek bağlı oksijen ($-\text{O}-$) tarafı: $-\text{OCH}_3$ (1 karbonlu **metanol** kökü).
+
+**2. Adım — IUPAC adını yaz:**
+Önce alkolden gelen alkil grubu (**Metil**), sonra asit kökü + *-oat* (**propanoat**):
+$$
+\text{IUPAC adı: } \textbf{Metil propanoat}
+$$
+
+**3. Adım — Hidroliz ürünlerini tamamla:**
+Karbonil tarafına $-\text{OH}$, alkoksi tarafına $-\text{H}$ eklenir:
+$$
+\text{CH}_3\text{CH}_2\text{COOCH}_3 + \text{H}_2\text{O} \xrightleftharpoons{\text{H}^+,\ \Delta} \text{CH}_3\text{CH}_2\text{COOH}\ (\text{Propanoik asit}) + \text{CH}_3\text{OH}\ (\text{Metanol})
+$$
+
+**Kontrol:** Toplam karbon sayısı $3 + 1 = 4$ (korundu). ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Eşmolar Fischer esterleşmesinde denge verimi">
+$1{,}0\ \text{mol}$ asetik asit ile $1{,}0\ \text{mol}$ etanol, katalitik $\text{H}_2\text{SO}_4$ varlığında belirli bir sıcaklıkta dengeye getiriliyor. Bu sıcaklıkta esterleşme denge sabiti $K_c = 4{,}0$ olduğuna göre dengede kaç mol etil etanoat oluşur ve tepkimenin yüzde verimi kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Fischer esterleşmesi tek yönlü değil, **denge** tepkimesidir! Ayrıca oluşan $\text{H}_2\text{O}$ homojen sıvı fazda tepkimenin ürünüdür ve $K_c$ ifadesinde **yer alır** (sulu çözeltideki gibi ihmal edilmez!).
+
+**1. Adım — Başlangıç–Değişim–Denge tablosu kur:**
+Dengede $x\ \text{mol}$ ester ve $x\ \text{mol}$ su oluşsun; geriye $(1 - x)\ \text{mol}$ asit ve $(1 - x)\ \text{mol}$ alkol kalır.
+
+**2. Adım — $K_c$ ifadesini çöz (hacim $V$ sadeleşir):**
+$$
+K_c = \frac{[\text{Ester}][\text{H}_2\text{O}]}{[\text{Asit}][\text{Alkol}]} = \frac{x \cdot x}{(1 - x)(1 - x)} = \left(\frac{x}{1 - x}\right)^2 = 4{,}0
+$$
+
+**3. Adım — Karekök al ve $x$'i bul:**
+$$
+\frac{x}{1 - x} = 2{,}0 \implies x = 2{,}0 - 2{,}0x \implies 3{,}0x = 2{,}0 \implies x = \frac{2}{3} \approx 0{,}67\ \text{mol}
+$$
+Yüzde verim: $\frac{0{,}67}{1{,}0} \times 100 = \mathbf{\%67}$.
+
+**Kontrol:** Simülasyondaki standart denge veriminin neden tam $\%67$ olduğunu matematiksel olarak kanıtlamış olduk! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Oksijen-18 izotopu ile etiketlenmiş etanol (CH₃CH₂¹⁸OH) ve normal asetik asit (CH₃COOH) arasındaki Fischer esterleşmesi sonunda ¹⁸O izotopu hangi üründe bulunur?"
+  options={[
+    "Yalnızca oluşan su (H₂O) molekülünde",
+    "Yalnızca oluşan etil etanoat esterinde",
+    "Hem esterde hem suda eşit oranda",
+    "Katalizör olan H₂SO₄ molekülünde"
+  ]}
+  answer={1}
+  explanation="Fischer esterleşmesinde karboksilik asidin C–OH bağı koparak –OH grubu ayrılır; alkol ise yalnızca –H atomunu kaybeder. Bu nedenle alkolün ¹⁸O atomu tamamen esterin –C(=O)–¹⁸O–R' köprüsünde kalır."
+/>
+
+<NumericQuestion
+  question="0,50 mol etil etanoat (CH₃COOC₂H₅) esterini tamamen sabunlaştırmak (bazik hidroliz) için en az kaç gram NaOH (M = 40 g/mol) gerekir?"
+  answer={20}
+  tolerance={0.2}
+  unit="g"
+  hint="Sabunlaşma 1:1 mol oranında gerçekleşir: 1 mol monoester + 1 mol NaOH."
+  explanation="1 mol ester için 1 mol NaOH gerekir: $n(\text{NaOH}) = 0{,}50\ \text{mol} \implies m = 0{,}50 \times 40 = 20\ \text{g}$."
+/>
+
+<NumericQuestion
+  question="Kapalı formülü C₄H₈O₂ olan düz zincirli ve dallanmamış kaç farklı karboksilik asit + ester yapı izomeri vardır? (Not: Sadece düz zincirli asit ve düz zincirli esterleri say: bütanoik asit, propil metanoat, etil etanoat, metil propanoat.)"
+  answer={4}
+  tolerance={0.05}
+  unit="izomer"
+  hint="1 düz zincirli asit (bütanoik asit) + karbon dağılımı (1+3), (2+2), (3+1) olan 3 düz zincirli ester."
+  explanation="Düz zincirli 4 izomer: bütanoik asit (C₃H₇COOH), metil propanoat (C₂H₅COOCH₃), etil etanoat (CH₃COOC₂H₅) ve propil metanoat (HCOOC₃H₇)."
+/>
+
+## Özet
+
+- **Karboksilik asitlerin** yüksek asitliği, eşlenik baz olan karboksilat iyonundaki ($\text{R}-\text{COO}^-$) **rezonans kararlılığından** kaynaklanır; elektron çekici gruplar ($-I$) asitliği daha da artırır.
+- **Fischer esterleşmesinde** asit $-\text{OH}$, alkol $-\text{H}$ kaybeder ($^{18}\text{O}$ kanıtı); tersinir dengede verim suyu uzaklaştırarak (Le Chatelier) $\%67$'den $\%95+$'e çıkarılır.
+- Esterlerin **bazik hidrolizi (sabunlaşma)**, kararlı karboksilat tuzu oluşturduğu için **tersinmez** yürür ve sabun üretiminin temelini oluşturur.

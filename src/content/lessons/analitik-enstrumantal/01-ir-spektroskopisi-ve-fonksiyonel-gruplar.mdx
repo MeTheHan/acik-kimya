@@ -1,0 +1,155 @@
+---
+title: "Kızılötesi (IR) Spektroskopisi ve Fonksiyonel Gruplar"
+description: Moleküler bağların yay gibi titreşmesi, Hooke yasasıyla dalga sayısı hesabı, karakteristik fonksiyonel grup pikleri (O–H, C=O, C≡C) ve parmak izi bölgesi.
+unit: analitik-enstrumantal
+order: 1
+duration: 16
+level: Orta
+objectives:
+  - Kızılötesi (IR) ışığın moleküler bağ titreşimleriyle nasıl etkileştiğini ve IR aktifliği için dipol momenti değişiminin neden şart olduğunu açıklamak
+  - Hooke yasasını (ν̃ ∝ √(k/μ)) kullanarak bağ kuvvetinin ve atom kütlelerinin soğurma dalga sayısını nasıl etkilediğini yorumlamak
+  - Bir IR spektrumunda O–H, N–H, C=O ve C≡C gibi karakteristik fonksiyonel grup piklerini ve parmak izi bölgesini hatasız okumak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import IrSpectrumSim from '../../../components/sims/IrSpectrumSim.astro';
+
+## Görünmez bir şişedeki sıvının kimliğini 30 saniyede nasıl anlarsın?
+
+Bir kimya laboratuvarında etiketi düşmüş renksiz bir sıvı şişesi bulduğunu düşün. Bu sıvı **etanol** mü, **aseton** mu, yoksa **asetik asit** mi? Tadına bakmak ya da koklamak elbette kesinlikle yasak! Modern kimyagerin elindeki en hızlı dedektif aracı **Kızılötesi (IR) Spektrometresi**'dir. Sıvıdan tek bir damla cihazın kristal penceresine damlatılır, içinden kızılötesi ışık geçirilir ve saniyeler içinde ekranda aşağı doğru sarkan sivri ve geniş vadilerle dolu bir grafik belirir.
+
+Peki bu grafik bize ne anlatıyor? Moleküllerin içindeki kovalent bağları taş gibi sabit çubuklar sanma — her kimyasal bağ aslında ucunda atomlar asılı olan **mikroskobik bir yay** gibi sürekli gerilip büzülür ve eğilir! Her yayın kendine özgü bir doğal titreşim frekansı vardır. Molekülün üzerine kızılötesi ışık gönderdiğinde, ışığın frekansı bir bağın doğal titreşim frekansıyla **tam eşleştiğinde (rezonans)**, molekül o ışığı soğurur ve geçirgenlik (`%T`) o dalga sayısında keskin biçimde aşağı düşer.
+
+### Hooke Yasası: Hangi Bağ Hangi Dalga Sayısında Titreşir?
+
+Kızılötesi spektroskopide yatay eksen geleneksel olarak soldan sağa **$4000\ \text{cm}^{-1}$'den $400\ \text{cm}^{-1}$'e** doğru azalan **dalga sayısı ($\tilde{\nu} = 1/\lambda$)** ile gösterilir. Bir bağın titreşim dalga sayısı klasik fizikteki **Hooke yasasıyla** şaşırtıcı derecede uyumludur:
+
+- **Bağ kuvvet sabiti ($k$) arttıkça $\tilde{\nu}$ artar:** Üçlü bağ ($\text{C}\equiv\text{C}$, $\sim 2150\ \text{cm}^{-1}$) çift bağdan ($\text{C}=\text{C}$, $\sim 1650\ \text{cm}^{-1}$), o da tekli bağdan ($\text{C}-\text{C}$, $\sim 1200\ \text{cm}^{-1}$) daha sert bir yaydır; bu yüzden daha yüksek dalga sayısında titreşir!
+- **İndirgenmiş kütle ($\mu$) küçüldükçe $\tilde{\nu}$ artar:** Hidrojen çok hafif bir atom olduğu için $\text{O}-\text{H}$, $\text{N}-\text{H}$ ve $\text{C}-\text{H}$ bağları spektrumun en solunda ($2850\text{–}3600\ \text{cm}^{-1}$) titreşir.
+
+<Callout type="formul" title="Hooke Yasası ve İndirgenmiş Kütle">
+$$
+\tilde{\nu} = \frac{1}{2\pi c}\sqrt{\frac{k}{\mu}} \qquad \text{ve} \qquad \mu = \frac{m_1 \cdot m_2}{m_1 + m_2}
+$$
+- **$\tilde{\nu}$:** Dalga sayısı ($\text{cm}^{-1}$), enerjiyle doğru orantılıdır ($E = hc\tilde{\nu}$).
+- **$k$:** Bağ kuvvet sabiti (tekli $<$ ikili $<$ üçlü bağ).
+- **$\mu$:** İki atomun indirgenmiş kütlesi (atomlar hafifledikçe $\mu$ küçülür, $\tilde{\nu}$ büyür).
+</Callout>
+
+### Fonksiyonel Grup Bölgesi ve Parmak İzi Bölgesi
+
+Bir IR spektrumunu iki ana mahalleye ayırarak okumak işini inanılmaz kolaylaştırır:
+
+1. **Fonksiyonel Grup Bölgesi ($4000\text{–}1500\ \text{cm}^{-1}$):** Molekülde hangi fonksiyonel grupların bulunduğunu doğrudan söyler. Pik sayısı azdır ve her biri net bir kimlik taşır.
+2. **Parmak İzi Bölgesi ($1500\text{–}400\ \text{cm}^{-1}$):** $\text{C}-\text{C}$, $\text{C}-\text{O}$ gerilmeleri ve karmaşık eğilme titreşimleriyle doludur. Tek tek pikleri yorumlamak zordur; ancak iki farklı bileşiğin parmak izi bölgesi asla birebir aynı olmaz — tıpkı insan parmak izi gibi bileşiğin kesin kimliğini doğrulamak için kütüphaneyle karşılaştırılır.
+
+| Bağ / Fonksiyonel Grup | Dalga Sayısı Aralığı ($\text{cm}^{-1}$) | Pik Şekli ve Şiddeti | Örnek Molekül |
+| :--- | :---: | :--- | :--- |
+| **$\text{O}-\text{H}$ (Alkol)** | $3200\text{–}3600$ | Çok **geniş**, yuvarlak, şiddetli (H-bağı) | Etanol |
+| **$\text{O}-\text{H}$ (Karboksilik asit)** | $2500\text{–}3300$ | Aşırı **geniş**, $\text{C}-\text{H}$ pikini örten dev bant | Asetik asit |
+| **$\text{N}-\text{H}$ (Amin / Amid)** | $3300\text{–}3500$ | Orta şiddetli (birincil aminlerde çift dişli) | Etilamin |
+| **$\equiv\text{C}-\text{H}$ (Uç alkin)** | $\sim 3300$ | Çok **keskin** ve şiddetli | 1-Hekzin |
+| **$\text{C}-\text{H}$ ($sp^3$ alkan)** | $2850\text{–}3000$ | Orta–şiddetli, $3000$'in hemen sağında | Hekzan, Etanol |
+| **$\text{C}\equiv\text{C}$ / $\text{C}\equiv\text{N}$** | $2100\text{–}2260$ | Keskin, zayıf–orta şiddetli | 1-Hekzin, Asetonitril |
+| **$\text{C}=\text{O}$ (Karbonil)** | $1680\text{–}1760$ | Çok **keskin** ve çok şiddetli ("kılıç gibi") | Aseton, Asetik asit |
+
+<Callout type="dikkat" title="İki klasik IR tuzağı: IR inaktif bağlar ve 3300 cm⁻¹ yanılgısı!">
+1. **Dipol momenti şartı:** Bir titreşimin IR ışığını soğurabilmesi için titreşim sırasında molekülün **dipol momentinin değişmesi** gerekir! Bu yüzden $\text{N}_2$, $\text{O}_2$, $\text{Cl}_2$ gibi simetrik iki atomlu gazlar ve tamamen simetrik bir iç alkinin ($\text{CH}_3\text{C}\equiv\text{CCH}_3$) $\text{C}\equiv\text{C}$ bağı **IR-inaktiftir** (pik vermez!).
+2. **$3300\ \text{cm}^{-1}$ şekil farkı:** Hem alkol $\text{O}-\text{H}$ hem de uç alkin $\equiv\text{C}-\text{H}$ bağı $3300\ \text{cm}^{-1}$ civarındadır; ancak alkol $\text{O}-\text{H}$ hidrojen bağları yüzünden **geniş ve yuvarlak**, uç alkin $\equiv\text{C}-\text{H}$ ise **jilet gibi keskin** olur!
+</Callout>
+
+## Simülasyonla keşfet: Dört molekülün IR imzasını karşılaştır
+
+Aşağıdaki IR Spektrometresinde 3 adımlı deneyi uygula:
+
+1. **Alkol vs Keton farkını gör:** Önce **Etanol ($-\text{OH}$)** spektrumunda $3330\ \text{cm}^{-1}$'deki geniş $\text{O}-\text{H}$ bandını incele. Ardından **Aseton ($\text{C}=\text{O}$)** butonuna tıkla ve prob sürgüsünü **$1715\ \text{cm}^{-1}$** değerine getir: $3300$ bölgesi tamamen boşalırken $1715\ \text{cm}^{-1}$'de keskin ve derin bir karbonil piki belirir!
+2. **Karboksilik asidin çift imzasını yakala:** **Asetik Asit ($-\text{OH} + \text{C}=\text{O}$)** butonuna geç. Hem $2500\text{–}3300\ \text{cm}^{-1}$ aralığını kaplayan dev dimerik $\text{O}-\text{H}$ bandını hem de $1710\ \text{cm}^{-1}$'deki keskin $\text{C}=\text{O}$ pikini aynı anda gözlemle.
+3. **$3300\ \text{cm}^{-1}$ tuzağını çöz:** **1-Hekzin ($\text{C}\equiv\text{C}$ & $\equiv\text{C}-\text{H}$)** seçeneğine tıkla. $3310\ \text{cm}^{-1}$'deki pik etanoldeki gibi geniş değil, iğne gibi sivridir; üstelik probu **$2120\ \text{cm}^{-1}$**'e kaydırdığında alkin üçlü bağ pikini de yakalarsın!
+
+<IrSpectrumSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+IR spektrumunu okurken yalnızca dalga sayısına değil, pikin **genişliğine ve şiddetine** de bakmalısın. $1715\ \text{cm}^{-1}$'deki keskin dev pik neredeyse kesin olarak bir karbonil ($\text{C}=\text{O}$) grubunu, $3300\ \text{cm}^{-1}$'deki geniş çanak ise hidrojen bağlı bir $\text{O}-\text{H}$ grubunu ele verir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Konjugasyon ve İzotop Kayması">
+Bir karbonil grubu $\text{C}=\text{C}$ çift bağıyla konjuge olursa (örneğin $\alpha,\beta$-doymamış ketonlar), rezonans sonucu $\text{C}=\text{O}$ bağı bir miktar tekli bağ karakteri kazanır; kuvvet sabiti $k$ azaldığından soğurma piki $1715\ \text{cm}^{-1}$'den yaklaşık $1680\ \text{cm}^{-1}$'e kayar. Ayrıca $\text{O}-\text{H}$ bağındaki hidrojen döteryum ($\text{D}$) ile değiştirilirse indirgenmiş kütle $\mu$ neredeyse $2$ katına çıkar ve Hooke yasası gereği $\text{O}-\text{D}$ piki $\sim 3300 / \sqrt{2} \approx 2400\ \text{cm}^{-1}$'e düşer!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): IR spektrumundan bilinmeyen bileşik tanıma">
+$\text{C}_3\text{H}_6\text{O}$ kapalı formülüne sahip bilinmeyen bir sıvının IR spektrumunda $3300\ \text{cm}^{-1}$ civarında hiçbir pik gözlenmezken, $1715\ \text{cm}^{-1}$'de çok şiddetli ve keskin bir soğurma piki bulunuyor. Bu bileşik allil alkol ($\text{CH}_2=\text{CH–CH}_2\text{OH}$) mü, yoksa aseton ($\text{CH}_3\text{COCH}_3$) mudur?
+
+<Fragment slot="cozum">
+**1. Adım — Olası iki yapının fonksiyonel gruplarını belirle:**
+- Allil alkol: $-\text{OH}$ ($3200\text{–}3600\ \text{cm}^{-1}$ geniş) ve $\text{C}=\text{C}$ ($\sim 1645\ \text{cm}^{-1}$) içerir; $\text{C}=\text{O}$ yoktur.
+- Aseton: $\text{C}=\text{O}$ ($\sim 1715\ \text{cm}^{-1}$ çok şiddetli) içerir; $-\text{OH}$ yoktur.
+
+**2. Adım — Spektrum verileriyle eşleştir:**
+$3300\ \text{cm}^{-1}$ bölgesinin boş olması $-\text{OH}$ grubunun bulunmadığını (allil alkol elendi), $1715\ \text{cm}^{-1}$'deki şiddetli pik ise keton karbonilini ($\text{C}=\text{O}$) kesin olarak kanıtlar.
+
+**3. Adım — Sonuç:**
+Bilinmeyen sıvı **aseton**dur. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Hooke yasasıyla C–H ve C–D kıyaslaması">
+Bir organik moleküldeki $\text{C}-\text{H}$ gerilme titreşimi $3000\ \text{cm}^{-1}$'de soğurma yapıyor. Bağ kuvvet sabiti ($k$) değişmeden hidrojen atomu ($m_{\text{H}} = 1\ \text{akb}$) yerine döteryum ($m_{\text{D}} = 2\ \text{akb}$) bağlanırsa ($\text{C}-\text{D}$, $m_{\text{C}} = 12\ \text{akb}$), yeni dalga sayısı yaklaşık kaç $\text{cm}^{-1}$ olur?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Kütle iki katına çıktı diye $\tilde{\nu}$ doğrudan $2$'ye bölünmez; hem **indirgenmiş kütle ($\mu$)** kullanılmalı hem de **karekök** alınmalıdır!
+
+**1. Adım — İki bağın indirgenmiş kütlelerini hesapla:**
+$$
+\mu_{\text{C-H}} = \frac{12 \times 1}{12 + 1} = \frac{12}{13} \approx 0{,}923\ \text{akb}
+$$
+$$
+\mu_{\text{C-D}} = \frac{12 \times 2}{12 + 2} = \frac{24}{14} \approx 1{,}714\ \text{akb}
+$$
+
+**2. Adım — Hooke yasası oranını kur ($k$ sabit):**
+$$
+\frac{\tilde{\nu}_{\text{C-D}}}{\tilde{\nu}_{\text{C-H}}} = \sqrt{\frac{\mu_{\text{C-H}}}{\mu_{\text{C-D}}}} = \sqrt{\frac{0{,}923}{1{,}714}} \approx \sqrt{0{,}539} \approx 0{,}734
+$$
+
+**3. Adım — Yeni dalga sayısını bul:**
+$$
+\tilde{\nu}_{\text{C-D}} \approx 3000 \times 0{,}734 \approx 2202\ \text{cm}^{-1}
+$$
+
+**Kontrol:** Atom ağırlaştığı için titreşim yavaşladı ve dalga sayısı $3000$'den $\sim 2200\ \text{cm}^{-1}$'e düştü. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki moleküllerden hangisi titreşim sırasında dipol momenti değişmediği için kızılötesi (IR) ışığını soğurmaz (IR-inaktiftir)?"
+  options={["HCl", "CO₂ (asimetrik gerilme)", "N₂", "H₂O"]}
+  answer={2}
+  explanation="$\text{N}_2$ homonükleer simetrik bir moleküldür; bağı ne kadar gerilirse gerilsin dipol momenti hep sıfır kalır, bu yüzden IR-inaktiftir."
+/>
+
+<NumericQuestion
+  question="Bir molekülün $\text{C}-\text{O}$ bağındaki karbon ($12\ \text{akb}$) ve oksijen ($16\ \text{akb}$) atomları için indirgenmiş kütle $\mu = \frac{m_1 m_2}{m_1 + m_2}$ kaç akb'dir? (İki ondalık basamak)"
+  answer={6.86}
+  tolerance={0.05}
+  unit="akb"
+  hint="(12 × 16) / (12 + 16) = 192 / 28 işlemini yap."
+  explanation="$\mu = \frac{12 \times 16}{12 + 16} = \frac{192}{28} \approx 6{,}86\ \text{akb}$."
+/>
+
+<NumericQuestion
+  question="Asetonun karakteristik $\text{C}=\text{O}$ karbonil piki $1715\ \text{cm}^{-1}$ dalga sayısındadır. Bu soğurmanın dalga boyu ($\lambda = 1/\tilde{\nu}$) mikrometre ($\mu\text{m}$) cinsinden kaçtır? ($1\ \text{cm} = 10^4\ \mu\text{m}$)"
+  answer={5.83}
+  tolerance={0.1}
+  unit="µm"
+  hint="λ (µm) = 10 000 / 1715 işlemini yap."
+  explanation="$\lambda = \frac{10\,000\ \mu\text{m}\cdot\text{cm}^{-1}}{1715\ \text{cm}^{-1}} \approx 5{,}83\ \mu\text{m}$."
+/>
+
+## Özet
+
+- **IR spektroskopisi**, moleküldeki bağların titreşim frekanslarını ölçerek fonksiyonel grupları belirler; bir titreşimin IR-aktif olması için **dipol momentinin değişmesi** şarttır.
+- **Hooke yasasına** göre ($\tilde{\nu} \propto \sqrt{k/\mu}$) bağ kuvvetlendikçe (tekli $\to$ üçlü) ve atomlar hafifledikçe soğurma dalga sayısı büyür.
+- **$4000\text{–}1500\ \text{cm}^{-1}$** aralığı fonksiyonel grup bölgesi ($\text{O}-\text{H}$ geniş $\sim 3300$, $\text{C}=\text{O}$ keskin $\sim 1715$, $\text{C}\equiv\text{C}$ $\sim 2150$), **$1500\text{–}400\ \text{cm}^{-1}$** aralığı ise moleküle özgü parmak izi bölgesidir.

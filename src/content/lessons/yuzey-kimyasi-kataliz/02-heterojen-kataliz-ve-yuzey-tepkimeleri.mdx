@@ -1,0 +1,159 @@
+---
+title: "Heterojen Kataliz ve Yüzey Tepkimeleri"
+description: Homojen ve heterojen kataliz farkı, dört adımlı yüzey kataliz mekanizması, Haber-Bosch ve katalitik konvertör, katalizör zehirlenmesi ve Sabatier ilkesi.
+unit: yuzey-kimyasi-kataliz
+order: 2
+duration: 18
+level: İleri
+objectives:
+  - Homojen ve heterojen kataliz arasındaki faz farkını ve endüstriyel avantajlarını açıklamak
+  - Platin yüzeyinde gerçekleşen 4 adımlı heterojen kataliz mekanizmasını (adsorpsiyon, bağ zayıflaması, tepkime, desorpsiyon) çözümlemek
+  - Katalizör zehirlenmesi (Pb/S) ile Sabatier ilkesinin (optimum bağlanma enerjisi) mantığını kavramak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import CatalysisSurfaceSim from '../../../components/sims/CatalysisSurfaceSim.astro';
+
+## Otomobilinin egzoz borusundaki sessiz kimya fabrikası
+
+Benzinli bir otomobilin motorunda yakıt yandığında yalnızca zararsız karbondioksit ve su buharı çıkmaz; eksik yanma yüzünden öldürücü **karbonmonoksit ($\text{CO}$)**, yanmamış hidrokarbonlar ve asit yağmuruna yol açan **azot oksitler ($\text{NO}_x$)** de oluşur. Eğer bu gazlar doğrudan atmosfere salınsaydı şehirler yaşanmaz hâle gelirdi. Oysa otomobilin altındaki egzoz hattında yer alan **katalitik konvertör**, bu zehirli gazları saniyenin binde biri kadar sürede zararsız $\text{CO}_2$, $\text{N}_2$ ve $\text{H}_2\text{O}$ gazlarına dönüştürür.
+
+Bu kutunun içinde petek şeklinde seramik bir gövde ve onun yüzeyine incecik kaplanmış değerli metaller (**platin $\text{Pt}$, paladyum $\text{Pd}$ ve rodyum $\text{Rh}$**) bulunur. Gazlar katı metal yüzeyine çarpar, orada bambaşka bir kimyasal yoldan tepkimeye girer ve temizlenmiş hâlde çıkar. Tepkimeye giren maddelerle (gaz/sıvı) katalizörün (katı) **farklı fazlarda** olduğu bu sisteme **heterojen kataliz** denir. Modern kimya endüstrisindeki ürünlerin (gübreler, plastikler, yakıtlar, ilaçlar) yaklaşık **%85'i** heterojen katalizörler sayesinde üretilir!
+
+### Homojen ve Heterojen Kataliz Karşılaştırması
+
+| Özellik | Homojen Kataliz | Heterojen Kataliz |
+| :--- | :--- | :--- |
+| **Faz Durumu** | Katalizör ve tepkenler **aynı fazda** (genellikle sıvı çözelti) | Katalizör ve tepkenler **farklı fazda** (katı yüzey + gaz/sıvı) |
+| **Ürünlerden Ayrılması** | Zor ve pahalı (damıtma/ekstraksiyon gerekir) | **Çok kolay** (süzme veya gazın akıp geçmesi yeterli) |
+| **Aktif Bölge Erişimi** | Her katalizör molekülü aktiftir (yüksek seçicilik) | Yalnızca katının **yüzey atomları** aktiftir (nanoparçacık gerekir) |
+| **Klasik Örnekler** | Esterleşmede $\text{H}_2\text{SO}_4$, ozon tabakasında $\text{Cl}\cdot$ radikali | Haber–Bosch ($\text{Fe}$), katalitik konvertör ($\text{Pt/Pd/Rh}$) |
+
+### Dört Adımlı Yüzey Kataliz Mekanizması
+
+Bir gaz tepkimesinin ($2\text{CO} + \text{O}_2 \to 2\text{CO}_2$) gaz fazında kendiliğinden yürümesi çok zordur; çünkü $\text{O}=\text{O}$ çift bağını kırmak için $498\ \text{kJ/mol}$ gibi dev bir enerji gerekir. Platin ($\text{Pt}$) yüzeyi ise tepkimeyi **$4$ düşük enerjili adıma** böler:
+
+1. **Adsorpsiyon:** Gaz fazındaki $\text{CO}$ ve $\text{O}_2$ molekülleri platinin boş aktif bölgelerine kemisorpsiyonla tutunur.
+2. **Bağ Zayıflaması / Aktivasyon:** Platinin $d$-orbitalleri $\text{O}_2$'nin bağ karşıtı orbitallerine elektron aktarır; güçlü $\text{O}=\text{O}$ bağı kopar ve yüzeyde son derece tepkimeye istekli **atomik $\text{O}^*$** türleri oluşur.
+3. **Yüzey Tepkimesi:** Yüzeyde yan yana gelen $\text{CO}^*$ ve $\text{O}^*$ türleri düşük bir aktivasyon enerjisiyle birleşerek $\text{CO}_2^*$ oluşturur.
+4. **Desorpsiyon:** Oluşan $\text{CO}_2$ molekülü yüzeye zayıf bağlandığı için hızla kopup gaz fazına geçer; böylece platin aktif bölgesi bir sonraki döngü için tertemiz kalır!
+
+Dünyanın yarısını doyuran **Haber–Bosch amonyak sentezi** ($\text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3$) de aynı ilkeyle çalışır: demir ($\text{Fe}$) katalizörü, doğadaki en güçlü bağlardan biri olan $\text{N}\equiv\text{N}$ üçlü bağını ($945\ \text{kJ/mol}$) yüzeyde zayıflatıp atomik azota ayırarak tepkimeyi mümkün kılar.
+
+<Callout type="formul" title="Katalizörün Hız Sabitine Etkisi (Arrhenius Bağıntısı)">
+Katalizör tepkimenin $\Delta H$ veya denge sabiti $K$'sini **asla değiştirmez**; yalnızca aktivasyon enerjisini $E_{a,\text{katsız}}$ değerinden $E_{a,\text{katlı}}$ değerine düşürür. Sabit $T$ sıcaklığında hızlanma oranı:
+$$
+\frac{k_{\text{katlı}}}{k_{\text{katsız}}} = \exp\!\left(\frac{E_{a,\text{katsız}} - E_{a,\text{katlı}}}{R T}\right) = \exp\!\left(\frac{\Delta E_a}{R T}\right)
+$$
+Aktivasyon enerjisindeki yalnızca $\Delta E_a = 50\ \text{kJ/mol}$'lük bir düşüş bile oda sıcaklığında ($298\ \text{K}$) tepkime hızını yaklaşık **$6 \times 10^8$ kat** artırır!
+</Callout>
+
+### Katalizör Zehirlenmesi ve Sabatier İlkesi
+
+Eski otomobillerde neden **"kurşunsuz benzin"** kullanmak zorunludur? Çünkü benzine vuruntu önleyici olarak eklenen tetraetil kurşun ($\text{Pb}$) veya yakıttaki kükürt ($\text{S}$) bileşikleri, platin aktif bölgelerine geri dönülmez biçimde yapışır. Bu yabancı atomlar aktif bölgeleri kalıcı olarak tıkadığı için tepkenler yüzeye ulaşamaz — bu olaya **katalizör zehirlenmesi** denir.
+
+İşte bu durum yüzey kimyasının altın kuralı olan **Sabatier İlkesi**'ni (Goldilocks / "ne çok az, ne çok fazla" kuralı) doğurur: İdeal bir katalizör, tepkenlere **ne çok zayıf** (yoksa adsorbe olup bağları zayıflayamaz) **ne de çok güçlü** (yoksa ürün yüzeyden ayrılamaz ve yüzey kendi kendini zehirler!) bağlanmalıdır. Katalitik aktivite bağlanma enerjisine karşı çizildiğinde ortada zirve yapan bir **volkan eğrisi** elde edilir; $\text{Pt}$, $\text{Pd}$ ve $\text{Fe}$ kendi tepkimelerinde tam bu volkanın zirvesinde otururlar.
+
+<Callout type="dikkat" title="Sınav tuzağı: Katalizör denge verimini artırır mı?">
+Katalizör hem ileri hem geri tepkimenin aktivasyon enerjisini **aynı miktarda** düşürür. Dolayısıyla denge sabitini ($K_c, K_p$) ve dengedeki ürün miktarını **değiştirmez**; yalnızca sistemin dengeye ulaşma **süresini kısaltır**! Haber–Bosch reaktöründe demir katalizörü amonyak denge yüzdesini yükseltmez, tepkimenin ekonomik hızda gerçekleşmesini sağlar.
+</Callout>
+
+## Simülasyonla keşfet: Pt yüzeyinde 4 adım ve Pb/S zehirlenmesi
+
+Aşağıdaki yüzey kataliz simülasyonunda 3 adımlı deneyi gerçekleştir:
+
+1. **4 adımlı kataliz döngüsünü izle:** Sırasıyla **1. Adsorpsiyon → 2. O=O Zayıflaması → 3. Yüzey Tepkimesi → 4. Desorpsiyon** butonlarına bas. 2. adımda oksijenin çift bağının platin yüzeyinde koparak atomik $\text{O}^*$'lara ayrıldığını, 4. adımda ise $\text{CO}_2$'nin uçup platinin tertemiz kaldığını gör.
+2. **Aktivasyon enerjisini not al:** Temiz platin yüzeyinde aktif bölge oranının %100 ve etkin aktivasyon enerjisinin $E_a = 55\ \text{kJ/mol}$ olduğunu kaydet.
+3. **Katalizörü zehirle:** **☠️ Katalizör Zehirlenmesi (Pb/S)** butonunu aç. Kurşun ve kükürt atomlarının aktif bölgelerin büyük kısmını tıkadığını, gelen $\text{CO}$ ve $\text{O}_2$ moleküllerinin geri sektiğini ve etkin $E_a$'nın yeniden $195\ \text{kJ/mol}$'e fırladığını gözlemle!
+
+<CatalysisSurfaceSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Heterojen kataliz yalnızca "yüzeyde oturma" değil, **adsorpsiyon → bağ kopması → yeni bağ oluşumu → desorpsiyon** şeklinde kesintisiz bir döngüdür. Aktif bölgeler $\text{Pb}$ veya $\text{S}$ gibi zehirlerle tıkandığında bu döngü kırılır ve katalizör işlevsizleşir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Langmuir–Hinshelwood vs Eley–Rideal mekanizması">
+İki molekülün ($A + B \to P$) katı bir yüzeyde tepkimeye girmesinde iki ana kinetik model vardır: **Langmuir–Hinshelwood (LH)** mekanizmasında hem $A$ hem $B$ önce yüzeye adsorbe olur ve yüzeyde göç ederek tepkimeye girer ($r = k\,\theta_A\,\theta_B$); $\text{Pt}$ üzerinde $\text{CO}$ oksidasyonu bu sınıftadır. **Eley–Rideal (ER)** mekanizmasında ise yalnızca biri ($A$) yüzeye adsorbe olur, diğer gaz molekülü ($B$) doğrudan gaz fazından gelip adsorbe $A^*$'ya çarparak tepkime verir ($r = k\,\theta_A\,P_B$). LH mekanizmasında tepkenlerden biri çok yüksek basınçta yüzeyi tamamen kaplarsa diğerine yer kalmadığı için hız düşer (**kendi kendini inhibisyon**)!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Katalitik yüzey alanı ve parçacık boyutu">
+Kütleleri eşit olan iki platin ($\text{Pt}$) örneğinden birincisi kenar uzunluğu $1\ \text{cm}$ olan tek bir küp, ikincisi ise aynı kütlenin kenar uzunluğu $1\ \text{mm}$ ($0{,}1\ \text{cm}$) olan $1000$ küçük küpçüğe bölünmüş hâlidir. İkinci örneğin toplam yüzey alanı birincisinin kaç katıdır ve bu durum heterojen kataliz hızını nasıl etkiler?
+
+<Fragment slot="cozum">
+**1. Adım — Büyük küpün yüzey alanını hesapla:**
+Bir küpün $6$ yüzü vardır:
+$$
+A_1 = 6 \times (1\ \text{cm})^2 = 6\ \text{cm}^2
+$$
+
+**2. Adım — $1000$ küçük küpün toplam yüzey alanını bul:**
+Her bir küçük küpün alanı $6 \times (0{,}1\ \text{cm})^2 = 0{,}06\ \text{cm}^2$'dir. $1000$ adet olduğundan:
+$$
+A_2 = 1000 \times 0{,}06\ \text{cm}^2 = 60\ \text{cm}^2
+$$
+
+**3. Adım — Oranı ve katalitik etkiyi yorumla:**
+$$
+\frac{A_2}{A_1} = \frac{60}{6} = 10\ \text{kat}
+$$
+Kütle hiç değişmeden yüzey alanı $10$ katına çıktı! Heterojen kataliz yalnızca yüzeyde gerçekleştiğinden, gerçek katalitik konvertörlerde platin **nanometre ($2$–$5\ \text{nm}$)** boyutunda parçacıklar hâlinde dağıtılarak yüzey alanı milyonlarca kat artırılır. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Katalizörün sağladığı hızlanma faktörü">
+$500\ \text{K}$ sıcaklıkta yürüyen bir gaz tepkimesinin katalizörsüz aktivasyon enerjisi $E_{a1} = 150\ \text{kJ/mol}$, platin katalizör eklendiğinde ise $E_{a2} = 100\ \text{kJ/mol}$ olmaktadır. Ön-üstel çarpan $A$'nın değişmediğini varsayarak katalizörün tepkime hızını kaç kat artırdığını ($k_2/k_1$) hesaplayınız. ($R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$, $e^{12{,}03} \approx 1{,}68 \times 10^5$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** $E_a$ değerleri **$\text{kJ/mol}$**, gaz sabiti $R$ ise **$\text{J/(mol}\cdot\text{K)}$** cinsindendir! Birimleri eşitlemeden ($1000$ ile çarpmadan) bölmek en yaygın sınav hatasıdır.
+
+**1. Adım — Aktivasyon enerjisi farkını $\text{J/mol}$ cinsinden yaz:**
+$$
+\Delta E_a = E_{a1} - E_{a2} = 150 - 100 = 50\ \text{kJ/mol} = 50\,000\ \text{J/mol}
+$$
+
+**2. Adım — Arrhenius oranında yerine koy:**
+$$
+\frac{k_2}{k_1} = \exp\!\left(\frac{\Delta E_a}{R T}\right) = \exp\!\left(\frac{50\,000}{8{,}314 \times 500}\right) = \exp\!\left(\frac{50\,000}{4157}\right) = e^{12{,}03}
+$$
+
+**3. Adım — Hızlanma faktörünü yaz:**
+$$
+\frac{k_2}{k_1} \approx 1{,}68 \times 10^5\ \text{kat}
+$$
+Yalnızca $50\ \text{kJ/mol}$'lük bir bariyer düşüşü tepkimeyi **$168\,000$ kat** hızlandırdı! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Sabatier ilkesine göre ideal bir heterojen katalizörün tepken moleküllerle yüzey etkileşimi nasıl olmalıdır?"
+  options={["Mümkün olan en güçlü kovalent bağla geri dönülmez bağlanmalıdır", "Yüzeye hiç tutunmamalı, yalnızca gaz fazında çarpışmalıdır", "Ne çok zayıf ne çok güçlü — orta (optimum) kuvvette bağlanmalıdır", "Sadece ürün molekülleri yüzeye sıkıca yapışmalıdır"]}
+  answer={2}
+  explanation="Sabatier ilkesine göre bağlanma çok zayıfsa tepken aktive olamaz; çok güçlüyse ürünler yüzeyden ayrılamaz (desorpsiyon durur) ve aktif bölgeler tıkanır. En yüksek hız orta (optimum) bağlanma enerjisinde elde edilir."
+/>
+
+<NumericQuestion
+  question="Kenar uzunluğu $2\ \text{cm}$ olan katı bir katalizör küpü, toplam kütlesi değişmeden kenar uzunluğu $0{,}2\ \text{cm}$ olan küçük küplere bölünüyor. Toplam yüzey alanı kaç katına çıkar?"
+  answer={10}
+  tolerance={0.1}
+  unit="kat"
+  hint="Kenar uzunluğu $n$ kat küçültüldüğünde ($2 / 0{,}2 = 10$), aynı hacim için toplam yüzey alanı da tam $n$ katına çıkar."
+  explanation="Küçük küp sayısı $10^3 = 1000$'dir; her birinin alanı $1/100$'e iner. Toplam alan $1000 / 100 = 10$ katına çıkar."
+/>
+
+<NumericQuestion
+  question="Katalizörsüz aktivasyon enerjisi $210\ \text{kJ/mol}$ olan bir tepkimede platin katalizör kullanıldığında aktivasyon enerjisi $55\ \text{kJ/mol}$'e düşüyor. Katalizör aktivasyon enerjisini kaç $\text{kJ/mol}$ azaltmıştır?"
+  answer={155}
+  tolerance={0.5}
+  unit="kJ/mol"
+  hint="$\Delta E_a = E_{a,\text{katsız}} - E_{a,\text{katlı}}$ farkını hesapla."
+  explanation="$\Delta E_a = 210 - 55 = 155\ \text{kJ/mol}$."
+/>
+
+## Özet
+
+- **Heterojen katalizde** katı katalizör ile akışkan tepkenler farklı fazdadır; bu da endüstride ürün ayrımını kolaylaştırır.
+- Yüzey katalizi **adsorpsiyon → bağ zayıflaması → yüzey tepkimesi → desorpsiyon** olmak üzere $4$ adımda ilerler; katalizör $E_a$'yı düşürür ama denge sabitini ($K$) değiştirmez.
+- **Pb ve S** gibi maddeler aktif bölgeleri kalıcı tıkayarak **katalizör zehirlenmesine** yol açar; **Sabatier ilkesi** ise en verimli katalizörün optimum bağlanma enerjisine sahip olduğunu söyler.

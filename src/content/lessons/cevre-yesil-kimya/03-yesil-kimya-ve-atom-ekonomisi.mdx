@@ -1,0 +1,166 @@
+---
+title: "Yeşil Kimya, Atom Ekonomisi ve E-Faktörü"
+description: Anastas ve Warner'ın Yeşil Kimya ilkeleri, Atom Ekonomisi ve Sheldon E-Faktörü hesapları, İbuprofen yeşil sentez başarı öyküsü ve süperkritik CO₂ çözücüleri.
+unit: cevre-yesil-kimya
+order: 3
+duration: 18
+level: İleri
+objectives:
+  - Anastas ve Warner'ın Yeşil Kimya yaklaşımını geleneksel "atık arıtma" yaklaşımından ayırmak
+  - Tepkimelerin Atom Ekonomisi (%AE) ve Sheldon E-Faktörü değerlerini hatasız hesaplayıp yorumlamak
+  - Katalitik katılma sentezlerinin, İbuprofen yeşil sentezinin ve süperkritik $\text{CO}_2$ çözücülerinin çevresel avantajlarını değerlendirmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import AtomEconomySim from '../../../components/sims/AtomEconomySim.astro';
+
+## Talaşı süpürmek yerine, talaş çıkarmayan tasarım yapmak
+
+Bir marangozun tek bir ahşap sandalye yapmak için koca bir çınar ağacını yontup geriye üç kamyon talaş bıraktığını düşün. Geleneksel çevre mühendisliği uzun yıllar boyunca şu soruya odaklandı: *"Bu üç kamyon talaşı nereye dökelim veya nasıl yakalım?"* 1990'larda Paul Anastas ve John Warner ise oyunun kuralını kökten değiştiren bambaşka bir soru sordu: **"Neden en başından hiç talaş çıkarmayan bir üretim yöntemi tasarlamıyoruz?"**
+
+İşte **Yeşil Kimya (Green Chemistry)**, kimyasal ürünler ve süreçler tasarlanırken tehlikeli maddelerin kullanımını ve atık oluşumunu **kaynağında önleyen** modern kimya felsefesidir. Anastas ve Warner'ın tanımladığı **12 Yeşil Kimya İlkesi**, "atığı sonradan arıtmak yerine hiç üretmemeyi", zehirli stokiyometrik reaktifler yerine **katalizörler** kullanmayı, petrol yerine **yenilenebilir hammaddelere** yönelmeyi ve tepkimeye giren her atomu mümkün olduğunca istenen ürüne dönüştürmeyi hedefler.
+
+### Atom Ekonomisi ve Sheldon E-Faktörü: Verimin Ötesindeki Gerçek
+
+Organik sentez derslerinde bir tepkimenin başarısı genellikle **yüzde verimle** ölçülür. Ancak yeşil kimya açısından %100 verimli bir tepkime bile çevre felaketi olabilir! Çünkü yüzde verim, yalnızca sınırlayıcı bileşenin ne kadarının ürüne dönüştüğüne bakar; yanında kaç ton istenmeyen yan ürün ve atık tuz çıktığını gizler.
+
+Bu kör noktayı kapatmak için iki güçlü yeşil kimya metriği kullanılır:
+1. **Atom Ekonomisi ($\text{AE}\%$, Barry Trost, 1991):** Giren maddelerin toplam mol kütlesinin yüzde kaçının istenen ürünün yapısına katıldığını ölçer. **Katılma** ve **yeniden düzenlenme** tepkimelerinde tüm atomlar ürüne geçtiği için teorik $\text{AE} = \%100$'dür; buna karşılık **yer değiştirme** ve **ayrılma** tepkimelerinde ayrılan gruplar atık oluşturduğundan AE düşer.
+2. **Sheldon E-Faktörü (Roger Sheldon, 1992):** Gerçek fabrika koşullarında, çözücüler ve yardımcı maddeler de dâhil olmak üzere **$1\ \text{kg}$ istenen ürün başına üretilen toplam atık kütlesidir** ($\text{kg atık / kg ürün}$). İdeal değer **$0$**'dır.
+
+| Kimya Sektörü | Yıllık Üretim Ölçeği | Tipik Sheldon E-Faktörü ($\text{kg atık / kg ürün}$) | Atığın Ana Kaynağı |
+| :--- | :---: | :---: | :--- |
+| **Petrol rafinasyonu** | $10^6\text{–}10^8\ \text{ton}$ | $< 0{,}1$ | Sürekli katalitik süreçler (çok verimli) |
+| **Temel (bulk) kimyasallar** | $10^4\text{–}10^6\ \text{ton}$ | $1\text{–}5$ | Yan ürünler ve enerji kayıpları |
+| **İnce (fine) kimyasallar** | $10^2\text{–}10^4\ \text{ton}$ | $5\text{–}50$ | Çok basamaklı sentez ve saflaştırma |
+| **İlaç (farmasötik) endüstrisi** | $10\text{–}10^3\ \text{ton}$ | **$25\text{–}100+$** | Organik çözücüler ve yüksek saflık gereksinimi |
+
+### İbuprofen Başarı Öyküsü ve Süperkritik $\text{CO}_2$ Çözücüleri
+
+Yeşil kimyanın endüstrideki en parlak zaferi, hepimizin bildiği ağrı kesici **İbuprofen** sentezidir. 1960'larda Boots şirketi tarafından geliştirilen eski yöntem **6 basamaklıydı**, stokiyometrik miktarda $\text{AlCl}_3$ tüketiyordu ve **Atom Ekonomisi yalnızca %40** idi — yani giren atomların %60'ı doğrudan atık tuzlara dönüşüyordu.
+
+1992'de BHC şirketi sentezi yalnızca **3 katalitik basamağa** indiren yeni bir yöntem geliştirdi. Katalizörler ($\text{HF}$, Raney Ni, Pd) geri kazanılıp tekrar kullanıldı ve Atom Ekonomisi **%77,4**'e sıçradı. Üstelik tek yan ürün olan asetik asit ($\text{CH}_3\text{COOH}$) de geri kazanılıp satıldığında toplam atom kullanımı **%99'un üzerine** çıktı! Bu buluş ABD Başkanlık Yeşil Kimya Ödülü'nü kazandı.
+
+Bir diğer devrim ise zehirli organik çözücülerin (diklorometan, kloroform, perkloroetilen) yerine **süperkritik karbondioksit ($\text{scCO}_2$)** kullanılmasıdır. $\text{CO}_2$, $31{,}1\ ^\circ\text{C}$ ve $72{,}8\ \text{atm}$ kritik noktasının üzerinde hem gaz gibi hızla yayılan hem sıvı gibi madde çözen bir **süperkritik akışkana** dönüşür. İşlem bitince basınç düşürülür, $\text{CO}_2$ gazlaşıp hiçbir kalıntı bırakmadan geri kazanılır. Bugün **kafeinsiz kahve** üretimi ve modern yeşil kuru temizleme büyük ölçüde $\text{scCO}_2$ ile yapılmaktadır.
+
+<Callout type="formul" title="Atom Ekonomisi (%AE) ve Sheldon E-Faktörü">
+$$
+\text{AE}\% = \frac{M_{\text{istenen ürün}}}{\sum M_{\text{tüm girenler}}} \times 100
+$$
+$$
+\text{E-Faktörü} = \frac{\text{Toplam Atık Kütlesi (kg)}}{\text{İstenen Ürün Kütlesi (kg)}}
+$$
+**Stokiyometrik alt sınır (çözücüler hariç, %100 verimde):**
+$$
+E_{\text{stok}} = \frac{100 - \text{AE}\%}{\text{AE}\%}
+$$
+*Not:* Tepkime denkleminde giren ve ürünlerin **stokiyometrik katsayıları** mutlaka mol kütlesiyle çarpılmalıdır!
+</Callout>
+
+<Callout type="dikkat" title="En klasik sınav tuzağı: %100 Verim ≠ %100 Atom Ekonomisi!">
+Bir tepkimenin laboratuvarda **%100 verimle** gerçekleşmesi, onun yeşil olduğu veya yüksek Atom Ekonomisine sahip olduğu anlamına **gelmez**! Örneğin eski klorohidrin yönteminde etilen oksit %100 verimle üretilse bile stokiyometrik olarak her $44\ \text{g}$ ürünün yanında $111\ \text{g}$ $\text{CaCl}_2$ ve $18\ \text{g}$ $\text{H}_2\text{O}$ atığı oluşur; yani Atom Ekonomisi hâlâ **%25,4**'te kalır.
+</Callout>
+
+## Simülasyonla keşfet: Endüstriyel sentezlerde ürün mü, atık mı kazanıyor?
+
+Aşağıdaki laboratuvar simülasyonunda 4 farklı endüstriyel sentezi karşılaştırarak 3 adımlı deneyi tamamla:
+
+1. **İdeal katılma tepkimesini gör:** **Etilen Oksit Katılma (%100)** seçiliyken yeşil ürün çubuğunun tamamı doldurduğunu, atığın %0 ve stokiyometrik E-Faktörünün $0{,}00$ olduğunu gözlemle.
+2. **Eski yöntemle kıyasla:** **Klorohidrin Eski Yöntem (%25)** butonuna tıkla. Aynı $44\ \text{g}$ etilen oksidi üretmek için kütlenin neredeyse dörtte üçünün kırmızı atık çubuğuna ($\text{CaCl}_2 + \text{H}_2\text{O}$) gittiğini ve E-Faktörünün $2{,}93$'e fırladığını gör.
+3. **İbuprofen devrimini incele:** **İbuprofen Eski Boots (%40)** ile **İbuprofen BHC Yeşil (%77)** arasında geçiş yap. Basamak sayısının $6$'dan $3$'e inmesiyle atık yükünün nasıl dramatik biçimde küçüldüğünü doğrula.
+
+<AtomEconomySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Aynı hedef molekülü (örneğin etilen oksit veya ibuprofen) üretmenin birden fazla kimyasal yolu vardır. **Katalitik katılma** yolları giren neredeyse tüm atomları ürüne dahil ederken, eski **stokiyometrik yer değiştirme** yolları her $1\ \text{kg}$ ürün için birkaç kilogram atık tuz üretir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Süreç Kütle Yoğunluğu (PMI) ve çözücü yükü">
+İlaç endüstrisinde bir sentezin Atom Ekonomisi %80 olsa bile, gerçek E-Faktörü $30$'un üzerine çıkabilir; çünkü fabrika girdilerinin **%70–85'ini tepkimeye girmeyen çözücüler** (ekstraksiyon, yıkama, kristallendirme) oluşturur. Bu nedenle Amerikan Kimya Derneği İlaç Yuvarlak Masası (ACS GCI PR), E-Faktörüyle doğrudan ilişkili **Süreç Kütle Yoğunluğu (PMI)** metriğini benimsemiştir: $\text{PMI} = \frac{\text{Toplam Girdi Kütlesi}}{\text{Ürün Kütlesi}} = E + 1$. Çözücü geri kazanımı, bir ilacın karbon ve atık ayak izini düşürmenin en etkili yoludur.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Etilen oksit üretiminde iki yöntemin Atom Ekonomisi">
+Plastik ve antifriz üretiminde kullanılan etilen oksit ($\text{C}_2\text{H}_4\text{O}$, $M = 44\ \text{g/mol}$) iki farklı yöntemle üretilebilir:
+- **Yöntem A (Katalitik katılma):** $\text{C}_2\text{H}_4 + \tfrac{1}{2}\text{O}_2 \xrightarrow{\text{Ag}} \text{C}_2\text{H}_4\text{O}$
+- **Yöntem B (Eski klorohidrin):** $\text{C}_2\text{H}_4 + \text{Cl}_2 + \text{Ca(OH)}_2 \longrightarrow \text{C}_2\text{H}_4\text{O} + \text{CaCl}_2 + \text{H}_2\text{O}$
+
+Her iki yöntemin Atom Ekonomisini ($\text{AE}\%$) hesaplayıp karşılaştırınız. *(Mol kütleleri: $\text{C}_2\text{H}_4 = 28$, $\text{O}_2 = 32$, $\text{Cl}_2 = 71$, $\text{Ca(OH)}_2 = 74\ \text{g/mol}$.)*
+
+<Fragment slot="cozum">
+**1. Adım — Yöntem A (Katalitik katılma) için $\text{AE}\%$:**
+Girenlerin toplam mol kütlesi: $28 + \tfrac{1}{2}(32) = 28 + 16 = 44\ \text{g/mol}$.
+$$
+\text{AE}_A\% = \frac{44}{44} \times 100 = \%100
+$$
+
+**2. Adım — Yöntem B (Eski klorohidrin) için $\text{AE}\%$:**
+Girenlerin toplam mol kütlesi: $28 + 71 + 74 = 173\ \text{g/mol}$.
+$$
+\text{AE}_B\% = \frac{44}{173} \times 100 \approx \%25{,}4
+$$
+
+**Kontrol:** Yöntem A'da tüm atomlar ürüne geçerken, Yöntem B'de kütlenin yaklaşık **%74,6'sı** $\text{CaCl}_2$ ve su olarak çöpe gider. Üstelik Yöntem B zehirli $\text{Cl}_2$ gazı kullanır; Yöntem A açık ara daha yeşildir! ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Çözücü geri kazanımlı ilaç üretiminde E-Faktörü">
+Bir ilaç fabrikasında $50\ \text{kg}$ saf etken madde üretmek için reaktöre ve saflaştırma birimlerine toplam $1\,550\ \text{kg}$ hammadde ve çözücü beslenmektedir. Süreç sonunda kullanılan çözücülerin $300\ \text{kg}$'ı damıtma ile geri kazanılarak tekrar kullanıma alınmakta, geriye kalan tüm yan ürünler ve çözücüler atığa gönderilmektedir. Bu üretim sürecinin **Sheldon E-Faktörü** kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** İki klasik hata yapılır: (1) Toplam girdiyi ($1\,550\ \text{kg}$) doğrudan atık sanıp ürün kütlesini ($50\ \text{kg}$) çıkarmayı unutmak, (2) Geri kazanılan $300\ \text{kg}$ çözücüyü atık gibi saymak!
+
+**1. Adım — Gerçek toplam atık kütlesini hesapla:**
+$$
+m_{\text{atık}} = m_{\text{toplam girdi}} - m_{\text{ürün}} - m_{\text{geri kazanılan}}
+$$
+$$
+m_{\text{atık}} = 1\,550 - 50 - 300 = 1\,200\ \text{kg atık}
+$$
+
+**2. Adım — Sheldon E-Faktörünü bul:**
+$$
+E = \frac{m_{\text{atık}}}{m_{\text{ürün}}} = \frac{1\,200\ \text{kg}}{50\ \text{kg}} = 24\ \text{kg atık / kg ürün}
+$$
+
+**Kontrol:** Çözücü geri kazanımı yapılmasaydı atık $1\,500\ \text{kg}$ ve $E = 30$ olacaktı; yalnızca $300\ \text{kg}$ çözücü geri kazanımıyla E-Faktörü $30$'dan **$24$'e** düşürülmüş oldu! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir kimyasal sentez laboratuvarda %100 tepkime verimiyle gerçekleştiği hâlde Atom Ekonomisi %40 çıkıyorsa, bunun temel nedeni nedir?"
+  options={[
+    "Tepkimenin çok yavaş gerçekleşmesi",
+    "Katalizör kullanıldığı için kütlenin kaybolması",
+    "Tepkime stokiyometrisinde yüksek kütleli istenmeyen yan ürünler oluşması",
+    "Kütlenin korunumu yasasının organik tepkimelerde geçerli olmaması"
+  ]}
+  answer={2}
+  explanation="Yüzde verim sınırlayıcı bileşenin dönüşümünü ölçer; Atom Ekonomisi ise giren atomların ne kadarının hedef ürüne girdiğini gösterir. Yüksek kütleli yan ürünler oluşuyorsa verim %100 olsa bile AE düşük kalır."
+/>
+
+<NumericQuestion
+  question="Kireçtaşından sönmemiş kireç eldesi ($\text{CaCO}_3 \to \text{CaO} + \text{CO}_2$) tepkimesinde istenen ürün yalnızca $\text{CaO}$ ($M = 56\ \text{g/mol}$) ve giren madde $\text{CaCO}_3$ ($M = 100\ \text{g/mol}$) ise, bu tepkimenin Atom Ekonomisi yüzde kaçtır?"
+  answer={56}
+  tolerance={0.1}
+  unit="%"
+  hint="$\text{AE}\% = (M_{\text{CaO}} / M_{\text{CaCO}_3}) \times 100$."
+  explanation="$\text{AE}\% = (56 / 100) \times 100 = \%56$. Kütlenin %44'ü $\text{CO}_2$ gazı olarak yan ürüne gider."
+/>
+
+<NumericQuestion
+  question="Bir kimyasal üretim tesisinde $20\ \text{kg}$ istenen ürün elde edilirken toplam $80\ \text{kg}$ atık oluşmaktadır. Bu sürecin Sheldon E-Faktörü kaçtır?"
+  answer={4}
+  tolerance={0.05}
+  unit="kg atık/kg ürün"
+  hint="$E = \text{Atık Kütlesi} / \text{Ürün Kütlesi}$."
+  explanation="$E = 80\ \text{kg} / 20\ \text{kg} = 4\ \text{kg atık / kg ürün}$."
+/>
+
+## Özet
+
+- **Yeşil Kimya**, kimyasal atığı oluştuktan sonra temizlemek yerine, akıllı moleküler tasarım ve katalizörlerle **baştan hiç üretmemeyi** amaçlar.
+- **Atom Ekonomisi ($\text{AE}\%$)** giren kütlenin ne kadarının hedef ürüne katıldığını, **Sheldon E-Faktörü** ise $1\ \text{kg}$ ürün başına oluşan gerçek atık kütlesini ölçer; **katılma tepkimeleri** ideal (%100) atom ekonomisine sahiptir.
+- **İbuprofen BHC yeşil sentezi** ($6 \to 3$ basamak, %40 $\to$ %77+ AE) ve **süperkritik $\text{CO}_2$** çözücüleri, yeşil kimyanın hem çevreyi hem ekonomiyi aynı anda iyileştirdiğinin kanıtıdır.

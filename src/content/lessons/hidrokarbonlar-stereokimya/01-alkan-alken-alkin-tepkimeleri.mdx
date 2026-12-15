@@ -1,0 +1,154 @@
+---
+title: "Alkan, Alken ve Alkin Tepkimeleri"
+description: Alkanların radikalik halojenlenmesi, alkenlere elektrofilik katılma ve Markovnikov kuralı, bromlu su testi ve alkinlerin çok basamaklı tepkimeleri.
+unit: hidrokarbonlar-stereokimya
+order: 1
+duration: 16
+level: Temel
+objectives:
+  - Doymuş alkanların yer değiştirme (sübstitüsyon) ile doymamış alken/alkinlerin katılma tepkimelerini bağ yapısıyla açıklamak
+  - Markovnikov kuralını karbokatyon kararlılığı ($3^\circ > 2^\circ > 1^\circ$) üzerinden mekanistik olarak uygulamak
+  - Bromlu su ayıracı ve katalitik hidrojenlenme ile hidrokarbon sınıflarını ayırt etmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import HydrocarbonReactionSim from '../../../components/sims/HydrocarbonReactionSim.astro';
+
+## Neden mutfak tüpündeki gaz sakin, olgunlaşan muzun gazı ise heyecanlıdır?
+
+Evindeki doğalgazın ana bileşeni olan metan ($\text{CH}_4$) ve kamp tüplerindeki propan ($\text{C}_3\text{H}_8$) birer **alkandır**. Bu molekülleri sıradan asitlerin, bazların hatta oda sıcaklığında karanlıkta bekleyen bromlu suyun içine koysan neredeyse hiçbir şey olmaz. Bu yüzden kimyacılar alkanlara Latince "ilgisiz, tepkisiz" anlamına gelen *parafin* adını vermişlerdir. Buna karşılık olgunlaşan bir muzun ya da elmanın havaya saldığı **eten** ($\text{C}_2\text{H}_4$, bir alken) son derece hareketlidir: bromlu suyu saniyeler içinde renksizleştirir, suyla alkole dönüşür ve uç uca eklenerek polietilen poşetlere dönüşebilir.
+
+Peki aynı karbon ve hidrojen atomlarından oluşan iki aile arasında bu kadar büyük bir kişilik farkı nereden gelir? Cevap tek bir bağ türünde saklıdır: **$\pi$ (pi) bağı**. Alkanlarda tüm bağlar güçlü ve iki atom eksenine sıkıca gömülü **$\sigma$ (sigma)** bağlarıdır; yeni bir atomun bağlanabilmesi için eski bir atomun kopup yerini bırakması gerekir (**yer değiştirme / sübstitüsyon**). Alkenlerdeki çift bağda ($1\,\sigma + 1\,\pi$) ve alkinlerdeki üçlü bağda ($1\,\sigma + 2\,\pi$) ise $\pi$ elektronları bağ ekseninin üstünde ve altında açıkta, adeta misafir bekleyen zengin bir elektron bulutu gibi durur. Bu nedenle alkenler ve alkinler, elektron arayan türlere (**elektrofillere**) karşı cömerttir ve zayıf $\pi$ bağlarını kırarak yeni atomları doğrudan bünyelerine alırlar (**katılma / adisyon tepkimesi**).
+
+### Hidrokarbon Sınıflarının Tepkime Karakteri
+
+Üç temel hidrokarbon sınıfının tepkime davranışını, ayıracını ve temel ürünlerini tek tabloda karşılaştıralım:
+
+| Hidrokarbon Sınıfı | Bağ Yapısı | Karakteristik Tepkime | Bromlu Su ($\text{Br}_2$, karanlık) | $1\ \text{mol}$ Tam Doyurma için $\text{H}_2$ |
+| :--- | :---: | :--- | :---: | :---: |
+| **Alkan** ($\text{C}_n\text{H}_{2n+2}$) | Yalnızca $\sigma$ ($sp^3$) | Radikalik yer değiştirme (UV ışığı ile) | Renk değişmez (tepkime yok) | $0\ \text{mol}$ (zaten doymuş) |
+| **Alken** ($\text{C}_n\text{H}_{2n}$) | $1\,\sigma + 1\,\pi$ ($sp^2$) | Elektrofilik katılma (Markovnikov) | Turuncu $\to$ Renksiz (hızlı) | $1\ \text{mol}$ |
+| **Alkin** ($\text{C}_n\text{H}_{2n-2}$) | $1\,\sigma + 2\,\pi$ ($sp$) | İki basamaklı katılma + uç alkin asitliği | Turuncu $\to$ Renksiz (2 mol $\text{Br}_2$) | $2\ \text{mol}$ |
+
+### Alkanların Radikalik Halojenlenmesi
+
+Alkanlar karanlıkta halojenlerle tepkime vermez; ancak **UV ışığı ($h\nu$)** veya yüksek sıcaklık ($> 300\ ^\circ\text{C}$) uygulandığında $\text{Cl}_2$ veya $\text{Br}_2$ bağı homolitik olarak kırılıp eşleşmemiş elektronlu **serbest radikaller** oluşturur. Metanın klorlanması üç zincir aşamasında ilerler: **başlama** ($\text{Cl}_2 \xrightarrow{h\nu} 2\,\text{Cl}\cdot$), **yayılma** ($\text{CH}_4 + \text{Cl}\cdot \to \cdot\text{CH}_3 + \text{HCl}$ ve $\cdot\text{CH}_3 + \text{Cl}_2 \to \text{CH}_3\text{Cl} + \text{Cl}\cdot$) ve **sonlanma** (radikallerin birleşmesi). Klorlama çok hızlı ve seçici değildir; buna karşılık bromlama daha yavaş ama çok daha seçicidir ve neredeyse her zaman en kararlı radikali ($3^\circ > 2^\circ > 1^\circ$) oluşturacak hidrojeni koparır.
+
+### Alkenlere Elektrofilik Katılma ve Markovnikov Kuralı
+
+Asimetrik bir alkene — örneğin propene ($\text{CH}_3\text{–CH=CH}_2$) — $\text{HBr}$, $\text{HCl}$ veya asit katalizli $\text{H}_2\text{O}$ kattığında iki olası ürün doğar: hidrojen uçtaki karbona mı yoksa ortadaki karbona mı gidecek? Rus kimyacı Vladimir Markovnikov 1869'da gözlemsel bir kural ortaya koydu: **Hidrojen atomu, çift bağlı karbonlardan zaten daha fazla hidrojen taşıyanına ("zengin daha zengin olur") katılır.**
+
+Ama bu bir ezber değil, doğrudan enerji fiziğidir! İlk basamakta alkenin $\pi$ elektronları $\text{H}^+$ protonunu yakalar ve bir **karbokatyon** (artı yüklü karbon ara ürünü) oluşur. Komşu alkil grupları elektron itici (indüktif etki) ve hiperkonjugasyon yoluyla karbonun üzerindeki pozitif yükü dağıtır. Bu yüzden **karbokatyon kararlılığı $3^\circ > 2^\circ > 1^\circ > \text{metil}$** sırasındadır. Propende $\text{H}^+$ uçtaki $\text{CH}_2$ karbonuna bağlandığında ortada kararlı bir **$2^\circ$ karbokatyon** oluşur; ardından $\text{Br}^-$ bu merkeze saldırarak ana ürün olan **2-bromopropanı** verir.
+
+<Callout type="formul" title="Markovnikov Kuralı ve Alkin Katılma Stokiyometrisi">
+$$
+\text{CH}_3\text{–CH=CH}_2 + \text{HBr} \longrightarrow \underbrace{\text{CH}_3\text{–CH(Br)–CH}_3}_{\text{Ana ürün (2° karbokatyon, \%90)}} + \underbrace{\text{CH}_3\text{–CH}_2\text{–CH}_2\text{Br}}_{\text{Yan ürün (1° karbokatyon, \%10)}}
+$$
+$$
+\text{Karbokatyon Kararlılığı:} \quad 3^\circ\ (\text{R}_3\text{C}^+) > 2^\circ\ (\text{R}_2\text{CH}^+) > 1^\circ\ (\text{RCH}_2^+) > \text{CH}_3^+
+$$
+**Hızlı kontrol:** Bir moleküldeki her $\pi$ bağı, tam doyurma sırasında **$1\ \text{mol}\ \text{H}_2$** veya **$1\ \text{mol}\ \text{Br}_2$** tüketir. Bir üçlü bağ ($2\,\pi$) tam doyurulduğunda $2\ \text{mol}\ \text{H}_2$ harcar; Lindlar katalizörü ($\text{Pd/CaCO}_3$, kinolin) ile durdurulursa yalnızca $1\ \text{mol}\ \text{H}_2$ katılarak **cis-alken** elde edilir.
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: Peroksit etkisi (Anti-Markovnikov) ve uç alkinler!">
+Okun üzerinde $\text{ROOR}$ veya $\text{H}_2\text{O}_2$ (peroksit) yazıyorsa ve reaktif **yalnızca $\text{HBr}$** ise mekanizma radikalik yola döner ve **Anti-Markovnikov** ürünü (brom uç karbona!) oluşur — dikkat et, bu etki $\text{HCl}$ veya $\text{HI}$ ile görülmez! İkinci tuzak ise alkinlerde su katılmasıdır: alkin + $\text{H}_2\text{O}$ ($\text{H}_2\text{SO}_4/\text{HgSO}_4$) önce kararsız bir **enol** verir, ardından hemen **keto-enol tautomerisi** ile etinden **asetaldehit**, diğer alkinlerden ise **keton** oluşur.
+</Callout>
+
+## Simülasyonla keşfet: Markovnikov katılması ve bromlu su ayıracı
+
+Aşağıdaki etkileşimli laboratuvarda 3 adımlı deneyi uygula:
+
+1. **Markovnikov mekanizmasını izle:** Varsayılan **Propen + HBr** seçeneğinde sürgüyü `%0`'dan `%100`'e yavaşça kaydır. Önce $\pi$ bağının kırılıp $\text{H}^+$ iyonunun uçtaki $\text{CH}_2$'ye gittiğini, ortada $2^\circ$ karbokatyonun belirdiğini ve ana ürünün %90 oranla **2-bromopropan** olduğunu gözlemle.
+2. **Bromlu su testini karşılaştır:** Önce **Propen + Br₂ (Bromlu Su)** butonuna tıkla ve sürgüyü `%100`'e çekerek deney tüpündeki turuncu rengin tamamen kayboluşunu gör. Ardından **Etan + Br₂ (Karanlık)** seçeneğine geç; $\pi$ bağı olmadığı için rengin sabit kaldığını doğrula.
+3. **Üçlü bağı kademeli doyur:** **Etin + 2 H₂ (Katalitik)** butonunu seç. Sürgüyü ilerlettikçe etinin ($sp$) önce $1\ \text{mol}\ \text{H}_2$ ile etene ($sp^2$), ardından $2.\ \text{mol}\ \text{H}_2$ ile etana ($sp^3$) dönüştüğünü takip et.
+
+<HydrocarbonReactionSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Tepkime hızını ve ürün seçiciliğini belirleyen ana unsur **$\pi$ bağının varlığı** ve oluşan **ara ürünün kararlılığıdır**. Alken ve alkinler $\pi$ bağları sayesinde oda sıcaklığında bile bromlu suyun rengini anında açarken, doymuş alkanlar UV ışığı olmadan tepkimeye girmez. Asimetrik katılmalarda ise sistem her zaman daha düşük enerjili karbokatyon yolunu seçer.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Karbokatyon düzenlenmesi ve anti-katılma">
+Elektrofilik katılmada oluşan $2^\circ$ karbokatyonun hemen yanında bir $3^\circ$ veya $4^\circ$ karbon varsa, komşu hidrojen (1,2-hidrür kayması) veya metil grubu (1,2-metil kayması) saniyenin trilyonda birinde göç ederek daha kararlı **$3^\circ$ karbokatyonu** oluşturabilir — bu nedenle örneğin 3-metil-1-bütene $\text{HCl}$ katıldığında beklenmedik şekilde 2-kloro-2-metilbütan ana ürün olur. Öte yandan alken + $\text{Br}_2$ tepkimesinde açık karbokatyon değil, üç üyeli **halkalı bromonyum iyonu** oluşur; bu yüzden ikinci $\text{Br}^-$ iyonu yalnızca ters taraftan saldırabilir (**anti-katılma**).
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Asimetrik alkene HCl katılması">
+2-Metilpropen ($\text{(CH}_3)_2\text{C=CH}_2$) bileşiğine $1\ \text{mol}\ \text{HCl}$ katıldığında oluşacak **ana ürünün** IUPAC adını ve oluşan karbokatyonun sınıfını belirleyiniz.
+
+<Fragment slot="cozum">
+**1. Adım — Çift bağlı karbonlardaki hidrojen sayılarını say:**
+- C1 karbonu ($\text{=CH}_2$): **$2$ hidrojen** taşır ($1^\circ$ karbon).
+- C2 karbonu ($\text{=C(CH}_3)_2$): **$0$ hidrojen** taşır ($3^\circ$ karbon).
+
+**2. Adım — Markovnikov kuralını ve karbokatyon kararlılığını uygula:**
+$\text{H}^+$ iyonu daha fazla hidrojen taşıyan C1 karbonuna bağlanır. Böylece C2 üzerinde son derece kararlı bir **$3^\circ$ karbokatyon** ($\text{(CH}_3)_3\text{C}^+$) oluşur. (Tersi olsaydı çok kararsız $1^\circ$ karbokatyon oluşurdu.)
+
+**3. Adım — Nükleofili bağla ve adlandır:**
+$\text{Cl}^-$ iyonu $3^\circ$ karbokatyon merkezine bağlanır:
+$$
+\text{(CH}_3)_2\text{C=CH}_2 + \text{HCl} \longrightarrow \text{(CH}_3)_3\text{C–Cl}
+$$
+**Ana ürün:** **2-kloro-2-metilpropan** (*tert*-bütil klorür), ara ürün: **$3^\circ$ karbokatyon**. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Hidrokarbon karışımında bromlu su ve H₂ hesabı">
+Etan ($\text{C}_2\text{H}_6$), eten ($\text{C}_2\text{H}_4$) ve etinden ($\text{C}_2\text{H}_2$) oluşan $1{,}0\ \text{mol}$'lük bir gaz karışımı karanlıkta aşırı bromlu sudan geçirildiğinde tam **$0{,}8\ \text{mol}\ \text{Br}_2$** harcanıyor. Karışımın içinde $0{,}3\ \text{mol}$ etin bulunduğu bilindiğine göre, karışımda kaç mol **etan** vardır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Öğrenciler sıkça etanın da bromla tepkimeye girdiğini veya etinin yalnızca $1\ \text{mol}\ \text{Br}_2$ harcadığını varsayar! Oysa karanlıkta etan hiç tepkime vermez, eten $1\ \text{mol}\ \text{Br}_2$, etin ise $2\ \text{mol}\ \text{Br}_2$ tüketir.
+
+**1. Adım — Etinin harcadığı $\text{Br}_2$ miktarını bul:**
+$1\ \text{mol}$ etin ($2\,\pi$ bağı) $\to 2\ \text{mol}\ \text{Br}_2$ harcar.
+$$
+n_{\text{Br}_2\ (\text{etin})} = 0{,}3\ \text{mol} \times 2 = 0{,}6\ \text{mol}\ \text{Br}_2
+$$
+
+**2. Adım — Kalan $\text{Br}_2$ miktarından etenin molünü hesapla:**
+$$
+n_{\text{Br}_2\ (\text{eten})} = 0{,}8 - 0{,}6 = 0{,}2\ \text{mol}\ \text{Br}_2
+$$
+$1\ \text{mol}$ eten $1\ \text{mol}\ \text{Br}_2$ harcadığından $n_{\text{eten}} = 0{,}2\ \text{mol}$ bulunur.
+
+**3. Adım — Toplam molden etan miktarını çıkar:**
+$$
+n_{\text{etan}} = 1{,}0 - (0{,}3 + 0{,}2) = 0{,}5\ \text{mol}
+$$
+
+**Kontrol:** $0{,}5\ (\text{etan}) + 0{,}2\ (\text{eten}) + 0{,}3\ (\text{etin}) = 1{,}0\ \text{mol}$ karışım; $\text{Br}_2$ tüketimi $0 + 0{,}2 + 0{,}6 = 0{,}8\ \text{mol}$. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Oda sıcaklığında ve karanlık ortamda bromlu suyun ($\text{Br}_2$) turuncu-kahverengi rengini giderebilen bir bileşik için aşağıdakilerden hangisi kesinlikle doğrudur?"
+  options={["Yalnızca σ bağları içeren doymuş bir alkandır", "Yapısında en az bir karbon-karbon π bağı (çift veya üçlü bağ) bulunur", "Sadece UV ışığı altında radikalik yer değiştirme yapar", "Suyla tepkimeye girmeden doğrudan karboksilik asit oluşturur"]}
+  answer={1}
+  explanation="Karanlıkta bromlu suyun rengini hızla gideren hidrokarbonlar, elektrofilik katılma verebilen π bağına sahip doymamış bileşiklerdir (alken veya alkin). Doymuş alkanlar karanlıkta bromla tepkime vermez."
+/>
+
+<NumericQuestion
+  question="Yapısında $2$ adet çift bağ ve $1$ adet üçlü bağ bulunduran $0{,}5\ \text{mol}$'lük açık zincirli bir hidrokarbonu tamamen alkana doyurmak için kaç mol $\text{H}_2$ gazı gerekir?"
+  answer={2}
+  tolerance={0.05}
+  unit="mol"
+  hint="Her çift bağ $1\,\pi$, her üçlü bağ $2\,\pi$ bağı içerir. Toplam $\pi$ bağı sayısını mol sayısıyla çarp."
+  explanation="$1\ \text{mol}$ molekülde $2 \times 1 + 1 \times 2 = 4\ \text{mol}\ \pi$ bağı vardır. $0{,}5\ \text{mol}$ bileşik için $0{,}5 \times 4 = 2\ \text{mol}\ \text{H}_2$ gerekir."
+/>
+
+<NumericQuestion
+  question="Tamamen $1\ \text{mol}$ propen ($\text{C}_3\text{H}_6$) ve $1\ \text{mol}$ propin ($\text{C}_3\text{H}_4$) içeren bir karışımı karanlıkta tamamen bromlamak için toplam kaç mol $\text{Br}_2$ harcanır?"
+  answer={3}
+  tolerance={0.05}
+  unit="mol"
+  hint="Propen $1\ \text{mol}$, propin $2\ \text{mol}\ \text{Br}_2$ ile katılma verir."
+  explanation="Propen ($1\,\pi$) $1\ \text{mol}\ \text{Br}_2$, propin ($2\,\pi$) $2\ \text{mol}\ \text{Br}_2$ tüketir; toplam $1 + 2 = 3\ \text{mol}\ \text{Br}_2$."
+/>
+
+## Özet
+
+- **Alkanlar** yalnızca $\sigma$ bağı içerdiğinden karanlıkta tepkisizdir ve UV ışığı altında **radikalik yer değiştirme** verirler.
+- **Alken ve alkinler** elektronca zengin $\pi$ bağları sayesinde **elektrofilik katılma** tepkimeleri verir ve karanlıkta bromlu suyun rengini giderirler.
+- **Markovnikov kuralı**, $\text{H}^+$ katılmasının her zaman daha kararlı karbokatyonu ($3^\circ > 2^\circ > 1^\circ$) oluşturacak şekilde gerçekleşmesinin doğal sonucudur.

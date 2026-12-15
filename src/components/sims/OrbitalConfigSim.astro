@@ -1,0 +1,110 @@
+---
+// Aufbau, Pauli ve Hund Kurallarıyla Canlı Orbital ve Elektron Dizilimi (Z = 1..20)
+---
+
+<ak-orbital class="widget">
+  <div class="widget-header">🧬 Simülasyon: Orbital Kutuları ve Elektron Dizilimi (Aufbau + Hund)</div>
+  <div class="widget-body">
+    <canvas aria-label="1s den 4s ye kadar elektron spin oklarıyla orbital kutuları"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Atom Numarası Z <output data-for="z" data-unit=""></output></label>
+        <input type="range" name="z" min="1" max="20" step="1" value="8" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Element: <b data-r="el">₈O</b></span>
+      <span class="readout">Dizilim: <b data-r="cfg">1s² 2s² 2p⁴</b></span>
+      <span class="readout">Eşleşmemiş e⁻: <b data-r="unp">2</b></span>
+    </div>
+    <p class="sim-note"><b>Hund Kuralı:</b> Eş enerjili p orbitallerine elektronlar önce aynı spinle (↑) tek tek yerleşir, sonra ikinciler ters spinle (↓) eşleşir! Oksijen (Z = 8) için 2p'de 2 eşleşmemiş elektron olduğunu gör.</p>
+  </div>
+</ak-orbital>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  const SYMS = ['H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca'];
+  const SUBS = [
+    { name: '1s', boxes: 1 }, { name: '2s', boxes: 1 }, { name: '2p', boxes: 3 },
+    { name: '3s', boxes: 1 }, { name: '3p', boxes: 3 }, { name: '4s', boxes: 1 },
+  ];
+  const SUP = (n: number) => String(n).replace(/[0-9]/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]);
+
+  class AkOrbital extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const zIn = bindRange(this, 'z', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        let rem = Math.round(zIn());
+        const z = rem;
+        let unpaired = 0;
+        const parts: string[] = [];
+
+        const boxW = Math.min(34, (W - 90) / 11);
+        const gap = 14;
+        let curX = 22;
+        const y = H * 0.44;
+
+        for (const sub of SUBS) {
+          const cap = sub.boxes * 2;
+          const cnt = Math.min(rem, cap);
+          rem -= cnt;
+          if (cnt > 0) parts.push(`${sub.name}${SUP(cnt)}`);
+
+          const up = Math.min(cnt, sub.boxes);
+          const dn = Math.max(0, cnt - sub.boxes);
+          unpaired += up - dn;
+
+          for (let b = 0; b < sub.boxes; b++) {
+            const x = curX + b * (boxW + 3);
+            ctx.fillStyle = cnt > 0 ? c.surface : 'transparent';
+            ctx.strokeStyle = cnt > 0 ? c.primary : c.border;
+            ctx.lineWidth = 1.8;
+            ctx.strokeRect(x, y - boxW / 2, boxW, boxW);
+
+            ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+            if (b < up) {
+              ctx.fillStyle = '#0ca678';
+              ctx.fillText('↑', x + boxW * 0.34, y + 6);
+            }
+            if (b < dn) {
+              ctx.fillStyle = '#e8590c';
+              ctx.fillText('↓', x + boxW * 0.68, y + 6);
+            }
+          }
+
+          ctx.fillStyle = cnt > 0 ? c.text : c.muted;
+          ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(sub.name, curX + (sub.boxes * (boxW + 3) - 3) / 2, y + boxW / 2 + 18);
+
+          curX += sub.boxes * (boxW + 3) + gap;
+        }
+
+        ctx.fillStyle = c.muted; ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+        ctx.fillText('Enerji artış yönü (Aufbau: 1s → 2s → 2p → 3s → 3p → 4s) →', 22, 22);
+
+        out('el').textContent = `${z}${SYMS[z - 1]}`;
+        out('cfg').textContent = parts.join(' ');
+        out('unp').textContent = String(unpaired);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-orbital')) customElements.define('ak-orbital', AkOrbital);
+</script>
+
+<style>
+  ak-orbital { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

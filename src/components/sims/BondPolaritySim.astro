@@ -1,0 +1,94 @@
+---
+// Kimyasal Bağ Polaritesi: Elektronegatiflik Farkına (ΔEN) Göre Elektron Bulutu Kayması
+---
+
+<ak-bond class="widget">
+  <div class="widget-header">🧲 Simülasyon: Bağ Polaritesi ve İyonik–Kovalent Geçişi</div>
+  <div class="widget-body">
+    <canvas aria-label="İki atom arasındaki elektron bulutunun elektronegatiflik farkına göre kayması"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Atom A elektronegatifliği <output data-for="ena" data-unit=""></output></label>
+        <input type="range" name="ena" min="0.7" max="4.0" step="0.1" value="2.1" />
+      </div>
+      <div class="control">
+        <label>Atom B elektronegatifliği <output data-for="enb" data-unit=""></output></label>
+        <input type="range" name="enb" min="0.7" max="4.0" step="0.1" value="3.5" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">|ΔEN| = <b data-r="den">1,4</b></span>
+      <span class="readout">Bağ Türü: <b data-r="kind">Polar Kovalent</b></span>
+      <span class="readout">Kısmi Yükler: <b data-r="chg">A(δ⁺) — B(δ⁻)</b></span>
+    </div>
+    <p class="sim-note">İyonik ve kovalent bağ arasında keskin bir duvar değil, <b>elektronegatiflik farkına (ΔEN)</b> bağlı sürekli bir geçiş vardır: ΔEN = 0 ise apolar kovalent, 0 &lt; ΔEN &lt; 1,7 polar kovalent, ΔEN ≥ 1,7 baskın iyoniktir.</p>
+  </div>
+</ak-bond>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkBond extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const aIn = bindRange(this, 'ena', () => draw(), 1);
+      const bIn = bindRange(this, 'enb', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const ena = aIn(), enb = bIn();
+        const diff = enb - ena;
+        const absD = Math.abs(diff);
+        const ax = W * 0.34, bx = W * 0.66, cy = H * 0.52;
+
+        // Elektron bulutu
+        const shift = (diff / 3.3) * (W * 0.14);
+        const grad = ctx.createRadialGradient(W / 2 + shift, cy, 8, W / 2 + shift, cy, W * 0.28);
+        grad.addColorStop(0, absD >= 1.7 ? 'rgba(224, 49, 49, 0.45)' : 'rgba(12, 166, 120, 0.42)');
+        grad.addColorStop(1, 'rgba(12, 166, 120, 0.02)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.ellipse(W / 2 + shift * 0.6, cy, W * 0.28, H * 0.32, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Bağ çizgisi
+        ctx.strokeStyle = c.muted; ctx.lineWidth = absD >= 1.7 ? 1.5 : 4;
+        if (absD >= 1.7) ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.moveTo(ax, cy); ctx.lineTo(bx, cy); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Atomlar
+        const drawAtom = (x: number, lbl: string, sub: string, col: string) => {
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(x, cy, 24, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(lbl, x, cy + 5);
+          ctx.fillStyle = c.text; ctx.font = 'bold 13px system-ui';
+          ctx.fillText(sub, x, cy - 34);
+        };
+
+        const aTag = absD < 0.05 ? 'Nötr' : absD >= 1.7 ? (diff > 0 ? 'A⁺ (katyon)' : 'A⁻ (anyon)') : (diff > 0 ? 'δ⁺' : 'δ⁻');
+        const bTag = absD < 0.05 ? 'Nötr' : absD >= 1.7 ? (diff > 0 ? 'B⁻ (anyon)' : 'B⁺ (katyon)') : (diff > 0 ? 'δ⁻' : 'δ⁺');
+        drawAtom(ax, 'A', aTag, '#1971c2');
+        drawAtom(bx, 'B', bTag, '#e8590c');
+
+        out('den').textContent = fmt(absD, 1);
+        out('kind').textContent = absD < 0.4 ? 'Apolar Kovalent' : absD < 1.7 ? 'Polar Kovalent' : 'İyonik Bağ';
+        out('chg').textContent = absD < 0.05 ? 'Simetrik (Apolar)' : `${aTag} — ${bTag}`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-bond')) customElements.define('ak-bond', AkBond);
+</script>
+
+<style>
+  ak-bond { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

@@ -1,0 +1,90 @@
+---
+// Beer–Lambert Yasası (UV-Vis Spektrofotometre): A = ε · b · c ve Geçirgenlik T = 10^(-A)
+---
+
+<ak-beer class="widget">
+  <div class="widget-header">🔦 Simülasyon: UV-Vis Spektrofotometre ve Beer–Lambert Yasası (A = εbc)</div>
+  <div class="widget-body">
+    <canvas aria-label="Kuvetteki çözeltinin derişimine göre lazer ışığının soğurulması ve geçirgenliği"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Derişim c <output data-for="c" data-unit="mmol/L"></output></label>
+        <input type="range" name="c" min="0" max="10" step="0.5" value="4" />
+      </div>
+      <div class="control">
+        <label>Küvet yolu b <output data-for="b" data-unit="cm"></output></label>
+        <input type="range" name="b" min="0.5" max="2.0" step="0.5" value="1.0" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Absorbans A = εbc = <b data-r="a">0,40</b></span>
+      <span class="readout">Geçirgenlik %T = <b data-r="t">%39,8</b></span>
+    </div>
+    <p class="sim-note">Derişimi (c) veya küvet genişliğini (b) artırdıkça ışık çözeltide daha çok soğurulur (<b>A = εbc</b> doğrusal artar) ve dedektöre ulaşan ışık şiddeti üstel olarak azalır (<b>T = 10⁻ᴬ</b>)!</p>
+  </div>
+</ak-beer>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkBeer extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const cIn = bindRange(this, 'c', () => draw(), 1);
+      const bIn = bindRange(this, 'b', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.4);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const col = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const conc = cIn(), b = bIn();
+        const eps = 0.1; // L / (mmol·cm)
+        const A = eps * b * conc;
+        const T = Math.pow(10, -A);
+
+        const cy = H * 0.52;
+        const cw = 48 + b * 36, cx = W / 2 - cw / 2;
+
+        // Gelen ışık (I0)
+        ctx.fillStyle = 'rgba(25, 113, 194, 0.85)';
+        ctx.fillRect(36, cy - 8, cx - 36, 16);
+
+        // Küvet
+        ctx.fillStyle = `rgba(112, 72, 232, ${Math.min(0.88, 0.08 + conc * 0.08)})`;
+        ctx.fillRect(cx, cy - 42, cw, 84);
+        ctx.strokeStyle = col.text; ctx.lineWidth = 2.4;
+        ctx.strokeRect(cx, cy - 42, cw, 84);
+
+        // Çıkan ışık (I = I0 * T)
+        ctx.fillStyle = `rgba(25, 113, 194, ${Math.max(0.06, T * 0.85)})`;
+        ctx.fillRect(cx + cw, cy - 8, W - 36 - (cx + cw), 16);
+
+        // Dedektör
+        ctx.fillStyle = '#0ca678';
+        ctx.fillRect(W - 36, cy - 22, 18, 44);
+
+        ctx.fillStyle = col.text; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('I₀ (%100)', (36 + cx) / 2, cy - 16);
+        ctx.fillText(`I (%${fmt(T * 100, 1)})`, (cx + cw + W - 36) / 2, cy - 16);
+        ctx.fillStyle = col.muted;
+        ctx.fillText(`b = ${fmt(b, 1)} cm`, W / 2, cy + 56);
+
+        out('a').textContent = fmt(A, 2);
+        out('t').textContent = `%${fmt(T * 100, 1)}`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.4); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-beer')) customElements.define('ak-beer', AkBeer);
+</script>
+
+<style>
+  ak-beer { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

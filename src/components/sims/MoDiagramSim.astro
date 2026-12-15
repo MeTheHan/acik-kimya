@@ -1,0 +1,96 @@
+---
+// Moleküler Orbital (MO) Teorisi: Bağ Derecesi = (Bağlayıcı − Karşıt-Bağlayıcı) / 2
+---
+
+<ak-mo class="widget">
+  <div class="widget-header">🧬 Simülasyon: Moleküler Orbital (MO) ve Bağ Derecesi</div>
+  <div class="widget-body">
+    <canvas aria-label="H2, He2, N2 ve O2 moleküllerinin bağlayıcı ve karşıt bağlayıcı elektronları ile bağ derecesi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-m="H2">H₂ (BD=1)</button>
+        <button type="button" class="btn-secondary" data-m="He2">He₂ (BD=0!)</button>
+        <button type="button" class="btn-secondary" data-m="N2">N₂ (BD=3)</button>
+        <button type="button" class="btn-primary" data-m="O2">O₂ (Paramanyetik!)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Bağlayıcı (N_b) / Karşıt (N_a): <b data-r="nb">10 / 6</b></span>
+      <span class="readout">Bağ Derecesi: <b data-r="bd">2,0</b></span>
+      <span class="readout">Manyetizma: <b data-r="mag">Paramanyetik (2 eşleşmemiş e⁻)</b></span>
+    </div>
+    <p class="sim-note">Lewis yapısı O₂'yi tüm elektronları eşleşmiş (diyamanyetik) gösterir ama <b>sıvı O₂ mıknatısa yapışır!</b> Moleküler Orbital (MO) teorisi π* karşıt-bağlayıcı orbitallerinde <b>2 eşleşmemiş elektron</b> olduğunu göstererek bu gizemi çözer!</p>
+  </div>
+</ak-mo>
+
+<script>
+  import { fitCanvas, fmt, themeColors } from '../../scripts/canvas';
+
+  const MOS: Record<string, { nb: number; na: number; unp: number; note: string }> = {
+    H2: { nb: 2, na: 0, unp: 0, note: 'Diyamanyetik · Kararlı tekli bağ' },
+    He2: { nb: 2, na: 2, unp: 0, note: 'BD = 0 → He₂ molekülü OLUŞMAZ!' },
+    N2: { nb: 10, na: 4, unp: 0, note: 'Diyamanyetik · Aşırı güçlü üçlü bağ!' },
+    O2: { nb: 10, na: 6, unp: 2, note: 'Paramanyetik (π*’da 2 tek e⁻!)' },
+  };
+
+  class AkMo extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cur = 'O2';
+      let cv = fitCanvas(canvas, 0.42);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-m]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = b.dataset.m!;
+          this.querySelectorAll('[data-m]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const m = MOS[cur];
+        const bd = (m.nb - m.na) / 2;
+
+        const bars = [
+          { lbl: 'Bağlayıcı e⁻ (σ, π)', val: m.nb, col: '#0ca678' },
+          { lbl: 'Karşıt-Bağlayıcı (σ*, π*)', val: m.na, col: '#e03131' },
+          { lbl: 'Eşleşmemiş e⁻', val: m.unp, col: '#f08c00' },
+        ];
+
+        const padX = 34, bot = H - 34, top = 26;
+        const cw = (W - 2 * padX) / 3;
+        bars.forEach((b, i) => {
+          const x = padX + i * cw + cw * 0.2;
+          const bw = cw * 0.6;
+          const bh = (b.val / 10) * (bot - top);
+          ctx.fillStyle = b.col;
+          ctx.beginPath(); ctx.roundRect(x, bot - bh, bw, Math.max(3, bh), [6, 6, 0, 0]); ctx.fill();
+          ctx.fillStyle = c.text; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(String(b.val), x + bw / 2, bot - bh - 7);
+          ctx.fillStyle = c.muted; ctx.font = 'bold 11px system-ui';
+          ctx.fillText(b.lbl, x + bw / 2, bot + 18);
+        });
+
+        out('nb').textContent = `${m.nb} / ${m.na}`;
+        out('bd').textContent = fmt(bd, 1);
+        out('mag').textContent = m.note;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.42); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-mo')) customElements.define('ak-mo', AkMo);
+</script>
+
+<style>
+  ak-mo { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

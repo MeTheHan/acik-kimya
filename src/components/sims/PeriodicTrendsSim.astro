@@ -1,0 +1,118 @@
+---
+// Periyodik Tablo Eğilimleri Isı Haritası: Atom Yarıçapı, İyonlaşma Enerjisi, Elektronegatiflik
+---
+
+<ak-ptrend class="widget">
+  <div class="widget-header">🗺️ Simülasyon: Periyodik Özellikler Isı Haritası (İlk 18 Element)</div>
+  <div class="widget-body">
+    <canvas aria-label="İlk 18 element için atom yarıçapı, iyonlaşma enerjisi ve elektronegatiflik ısı haritası"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-primary" data-m="rad">📏 Atom Yarıçapı</button>
+        <button type="button" class="btn-secondary" data-m="ie">⚡ İyonlaşma Enerjisi</button>
+        <button type="button" class="btn-secondary" data-m="en">🧲 Elektronegatiflik</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Seçili Özellik: <b data-r="mode">Atom Yarıçapı (pm)</b></span>
+      <span class="readout">Artış Yönü: <b data-r="dir">← Sola ve ↓ Aşağı</b></span>
+    </div>
+    <p class="sim-note"><b>Kardan Adam Kuralı:</b> Aynı periyotta sağa gidildikçe çekirdek çekimi arttığı için atom <b>küçülür</b>, iyonlaşma enerjisi ve elektronegatiflik <b>artar</b> (Flor en elektronegatif elementtir: 3,98!).</p>
+  </div>
+</ak-ptrend>
+
+<script>
+  import { fitCanvas, themeColors } from '../../scripts/canvas';
+
+  const DATA = [
+    { s: 'H', g: 0, p: 0, rad: 53, ie: 1312, en: 2.2 },
+    { s: 'He', g: 7, p: 0, rad: 31, ie: 2372, en: 0 },
+    { s: 'Li', g: 0, p: 1, rad: 167, ie: 520, en: 0.98 },
+    { s: 'Be', g: 1, p: 1, rad: 112, ie: 900, en: 1.57 },
+    { s: 'B', g: 2, p: 1, rad: 87, ie: 801, en: 2.04 },
+    { s: 'C', g: 3, p: 1, rad: 67, ie: 1086, en: 2.55 },
+    { s: 'N', g: 4, p: 1, rad: 56, ie: 1402, en: 3.04 },
+    { s: 'O', g: 5, p: 1, rad: 48, ie: 1314, en: 3.44 },
+    { s: 'F', g: 6, p: 1, rad: 42, ie: 1681, en: 3.98 },
+    { s: 'Ne', g: 7, p: 1, rad: 38, ie: 2081, en: 0 },
+    { s: 'Na', g: 0, p: 2, rad: 190, ie: 496, en: 0.93 },
+    { s: 'Mg', g: 1, p: 2, rad: 145, ie: 738, en: 1.31 },
+    { s: 'Al', g: 2, p: 2, rad: 118, ie: 578, en: 1.61 },
+    { s: 'Si', g: 3, p: 2, rad: 111, ie: 787, en: 1.9 },
+    { s: 'P', g: 4, p: 2, rad: 98, ie: 1012, en: 2.19 },
+    { s: 'S', g: 5, p: 2, rad: 88, ie: 1000, en: 2.58 },
+    { s: 'Cl', g: 6, p: 2, rad: 79, ie: 1251, en: 3.16 },
+    { s: 'Ar', g: 7, p: 2, rad: 71, ie: 1521, en: 0 },
+  ];
+
+  class AkPTrend extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let mode: 'rad' | 'ie' | 'en' = 'rad';
+      let cv = fitCanvas(canvas, 0.48);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-m]').forEach((b) => {
+        b.addEventListener('click', () => {
+          mode = b.dataset.m as 'rad' | 'ie' | 'en';
+          this.querySelectorAll('[data-m]').forEach((x) => {
+            x.className = x === b ? 'btn-primary' : 'btn-secondary';
+          });
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const padX = 20, padY = 26;
+        const cw = (W - 2 * padX) / 8;
+        const ch = (H - padY - 14) / 3;
+        const maxV = mode === 'rad' ? 190 : mode === 'ie' ? 2372 : 3.98;
+
+        const groups = ['1A', '2A', '3A', '4A', '5A', '6A', '7A', '8A'];
+        ctx.fillStyle = c.muted; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+        groups.forEach((g, i) => ctx.fillText(g, padX + i * cw + cw / 2, 16));
+
+        for (const el of DATA) {
+          const x = padX + el.g * cw + 3;
+          const y = padY + el.p * ch + 3;
+          const w = cw - 6, h = ch - 6;
+          const v = el[mode];
+          const ratio = v / maxV;
+
+          ctx.fillStyle = v === 0
+            ? c.surface
+            : mode === 'rad'
+              ? `rgba(12, 166, 120, ${0.14 + ratio * 0.72})`
+              : mode === 'ie'
+                ? `rgba(240, 140, 0, ${0.14 + ratio * 0.72})`
+                : `rgba(224, 49, 49, ${0.14 + ratio * 0.72})`;
+          ctx.strokeStyle = c.border; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = c.text; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(el.s, x + w / 2, y + h * 0.48);
+          ctx.fillStyle = c.muted; ctx.font = '11px system-ui';
+          ctx.fillText(v === 0 ? '—' : String(v).replace('.', ','), x + w / 2, y + h * 0.8);
+        }
+
+        out('mode').textContent = mode === 'rad' ? 'Atom Yarıçapı (pm)' : mode === 'ie' ? '1. İyonlaşma Enerjisi (kJ/mol)' : 'Elektronegatiflik (Pauling)';
+        out('dir').textContent = mode === 'rad' ? '← Sola ve ↓ Aşağı' : '→ Sağa ve ↑ Yukarı';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-ptrend')) customElements.define('ak-ptrend', AkPTrend);
+</script>
+
+<style>
+  ak-ptrend { display: block; }
+  .btn-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

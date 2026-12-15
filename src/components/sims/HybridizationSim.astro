@@ -1,0 +1,109 @@
+---
+// Karbon Hibritleşmesi: sp³ (Alkan), sp² (Alken) ve sp (Alkin) — σ ve π Bağları
+---
+
+<ak-hyb class="widget">
+  <div class="widget-header">🌿 Simülasyon: Karbon Hibritleşmesi (sp³, sp², sp) ve σ / π Bağları</div>
+  <div class="widget-body">
+    <canvas aria-label="Etan (sp3), Eten (sp2) ve Etin (sp) moleküllerinin bağ açıları ve sigma/pi bağları"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-primary" data-h="sp3">Etan C₂H₆ (sp³)</button>
+        <button type="button" class="btn-secondary" data-h="sp2">Eten C₂H₄ (sp²)</button>
+        <button type="button" class="btn-secondary" data-h="sp">Etin C₂H₂ (sp)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Hibritleşme: <b data-r="hyb">sp³</b></span>
+      <span class="readout">Bağ Açısı: <b data-r="ang">109,5°</b></span>
+      <span class="readout">C–C Bağı: <b data-r="cc">1 σ, 0 π (154 pm)</b></span>
+    </div>
+    <p class="sim-note">Karbon atomları arasındaki bağ sayısı arttıkça (tek → çift → üçlü) <b>π bağları eklenir</b>, bağ kısalır ve güçlenir; geometri düzgün dörtyüzlüden (109,5°) üçgen düzleme (120°) ve doğruya (180°) açılır!</p>
+  </div>
+</ak-hyb>
+
+<script>
+  import { fitCanvas, themeColors } from '../../scripts/canvas';
+
+  const MODES: Record<string, { hyb: string; ang: string; cc: string; bonds: number; len: number; hs: number[] }> = {
+    sp3: { hyb: 'sp³ (Dörtyüzlü)', ang: '109,5°', cc: '1 σ, 0 π (154 pm)', bonds: 1, len: 108, hs: [-60, 60, 180] },
+    sp2: { hyb: 'sp² (Üçgen Düzlem)', ang: '120°', cc: '1 σ, 1 π (134 pm)', bonds: 2, len: 92, hs: [-120, 120] },
+    sp: { hyb: 'sp (Doğrusal)', ang: '180°', cc: '1 σ, 2 π (120 pm)', bonds: 3, len: 76, hs: [180] },
+  };
+
+  class AkHyb extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cur = 'sp3';
+      let cv = fitCanvas(canvas, 0.42);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-h]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = b.dataset.h!;
+          this.querySelectorAll('[data-h]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const m = MODES[cur];
+        const cy = H * 0.5, x1 = W / 2 - m.len / 2, x2 = W / 2 + m.len / 2;
+
+        // C-C sigma & pi bağları
+        ctx.strokeStyle = c.text; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2, cy); ctx.stroke();
+        if (m.bonds >= 2) {
+          ctx.strokeStyle = '#f08c00'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(x1, cy - 10); ctx.lineTo(x2, cy - 10); ctx.stroke();
+        }
+        if (m.bonds === 3) {
+          ctx.strokeStyle = '#e03131'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(x1, cy + 10); ctx.lineTo(x2, cy + 10); ctx.stroke();
+        }
+
+        // H atomları
+        const drawHs = (cx: number, flip: number) => {
+          for (const deg of m.hs) {
+            const rad = ((flip < 0 ? 180 - deg : deg) * Math.PI) / 180;
+            const hx = cx + Math.cos(rad) * 56, hy = cy + Math.sin(rad) * 48;
+            ctx.strokeStyle = c.muted; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(hx, hy); ctx.stroke();
+            ctx.fillStyle = '#1971c2';
+            ctx.beginPath(); ctx.arc(hx, hy, 12, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('H', hx, hy + 4);
+          }
+        };
+        drawHs(x1, 1); drawHs(x2, -1);
+
+        // C atomları
+        for (const x of [x1, x2]) {
+          ctx.fillStyle = '#0ca678';
+          ctx.beginPath(); ctx.arc(x, cy, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('C', x, cy + 6);
+        }
+
+        out('hyb').textContent = m.hyb;
+        out('ang').textContent = m.ang;
+        out('cc').textContent = m.cc;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.42); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-hyb')) customElements.define('ak-hyb', AkHyb);
+</script>
+
+<style>
+  ak-hyb { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

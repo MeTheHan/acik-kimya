@@ -1,0 +1,158 @@
+---
+title: Dinamik Kimyasal Denge ve Denge Sabiti (K_c, K_p)
+description: Tepkime dengeye ulaştığında durur mu? İleri ve geri hızların eşitlenmesi, K_c ve K_p ilişkisi.
+unit: kimyasal-denge
+order: 1
+duration: 15
+level: Temel
+objectives:
+  - Dinamik dengede ileri ve geri tepkime hızlarının eşit, derişimlerin sabit olduğunu açıklamak
+  - $K_c$ (derişim) ve $K_p$ (kısmi basınç) denge ifadelerini yazmak (katı/sıvılar hariç!)
+  - $K_p = K_c (RT)^{\Delta n}$ bağıntısını kullanmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import EquilibriumSim from '../../../components/sims/EquilibriumSim.astro';
+
+## Denge anında tepkime durur mu?
+
+Bir alışveriş merkezinin giriş kapısını izlediğini düşün. İçeriye dakikada tam $50$ kişi giriyor, aynı anda dışarıya da dakikada tam $50$ kişi çıkıyor. Dışarıdan bakıldığında içerideki toplam insan sayısı hiç değişmez — ama kapıda hareket bir saniye bile durmaz! Kapalı bir şişedeki suyun buharlaşma hızı ile su buharının yoğunlaşma hızı eşitlendiğinde de su seviyesi sabit kalır, fakat yüzeyde moleküller sürekli sıvı ve gaz fazı arasında gidip gelir.
+
+Tersinir ($A \rightleftharpoons B$) bir kimyasal tepkimede **dinamik denge** tam olarak budur. Başlangıçta kapta sadece girenler varken ileri tepkime hızlıdır, geri tepkime sıfırdır. Girenler azaldıkça ileri hız yavaşlar; ürünler oluştukça geri hız artar. Sonunda iki hız tam olarak buluşur:
+
+- **İleri hız = Geri hız** ($r_{\text{ileri}} = r_{\text{geri}}$).
+- **Makroskobik özellikler sabitlenir:** Tüm maddelerin derişimleri, kabın basıncı ve karışımın rengi artık değişmez (ama derişimler birbirine eşit olmak zorunda değildir!).
+- **Mikroskobik olaylar sürer:** Moleküller ürünlere ve girenlere dönüşmeye eşit hızla devam eder; tepkime kapalı sistemde ve sabit sıcaklıkta sürer.
+
+## Denge sabiti $K_c$ nereden gelir?
+
+Tek basamaklı $aA + bB \rightleftharpoons cC + dD$ tepkimesinde ileri hız $r_i = k_i[A]^a[B]^b$ ve geri hız $r_g = k_g[C]^c[D]^d$ olur. Denge anında $r_i = r_g$ eşitliğini düzenlediğimizde:
+$$
+\frac{k_i}{k_g} = \frac{[C]^c [D]^d}{[A]^a [B]^b} = K_c
+$$
+İşte bu yüzden $K_c$, iki hız sabitinin oranıdır! Hız sabitleri derişimden bağımsız olup sıcaklığa bağlı olduğu için, **denge sabiti $K_c$ de yalnızca sıcaklıkla değişir**.
+
+Peki saf katılar $(k)$ ve saf sıvılar $(s)$ neden denge ifadesine yazılmaz? Çünkü saf bir katının ya da sıvının kendi içindeki molar derişimi (yoğunluğu) miktarından bağımsız olarak sabittir ve bu sabit değer zaten $K_c$'nin içine gömülmüştür. Örneğin $\text{CaCO}_3(k) \rightleftharpoons \text{CaO}(k) + \text{CO}_2(g)$ tepkimesi için $K_c = [\text{CO}_2]$ ve $K_p = P_{\text{CO}_2}$ yazılır.
+
+<Callout type="formul" title="Denge Sabiti K_c ve K_p">
+$aA(g) + bB(g) \rightleftharpoons cC(g) + dD(g)$ tepkimesi için:
+$$
+K_c = \frac{[C]^c [D]^d}{[A]^a [B]^b} \qquad\qquad K_p = \frac{P_C^c \, P_D^d}{P_A^a \, P_B^b} \qquad\qquad K_p = K_c (R T)^{\Delta n}
+$$
+- $\Delta n = (c + d) - (a + b)$ (yalnızca **gaz** fazındaki ürün ve girenlerin katsayıları farkı!).
+- $R = 0{,}082\ \text{L}\cdot\text{atm/(mol}\cdot\text{K)}$ ve $T$ mutlaka **Kelvin** cinsindendir.
+- Saf **katılar $(k)$** ve saf **sıvılar $(s)$** denge ifadesine **YAZILMAZ!**
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Dengede [Giren] = [Ürün] olmak zorunda mı?">
+**Hayır!** Dengede eşit olan şey derişimler değil, **ileri ve geri hızlardır**! $K_c \gg 1$ (örneğin $K_c = 100$) ise dengede ürünler girenlere göre çok daha fazladır; $K_c \ll 1$ (örneğin $K_c = 0{,}01$) ise girenler baskın kalır. Ayrıca tepkime ters çevrilirse $K_c \to 1/K_c$, $n$ ile çarpılırsa $K_c \to K_c^n$ olur.
+</Callout>
+
+## Sistem dengede değilse ne yöne gider? ($Q_c$ ile $K_c$ karşılaştırması)
+
+Bir tepkimenin herhangi bir anındaki derişimleri denge ifadesine koyduğunda elde ettiğin sayıya **tepkime kesri ($Q_c$)** denir. $Q_c$'yi $K_c$ ile kıyaslayarak tepkimenin hangi yöne akacağını anında öngörebilirsin:
+
+| Karşılaştırma | Sistemin Durumu | Tepkimenin Yürüyeceği Yön | Dengeye Kadar Değişim |
+| --- | --- | --- | --- |
+| $Q_c < K_c$ | Ürünler olması gerekenden az | **Ürünlere ($\to$, ileri)** | Girenler azalır, ürünler artar |
+| $Q_c = K_c$ | Sistem tam dengede | **Net kayma yok** | Tüm derişimler sabit kalır |
+| $Q_c > K_c$ | Ürünler olması gerekenden fazla | **Girenlere ($\leftarrow$, geri)** | Ürünler azalır, girenler artar |
+
+## Simülasyonla keşfet: $K_c$'yi değiştir, dengeyi izle!
+
+Aşağıdaki simülasyonda $A \rightleftharpoons B$ tepkimesinin zamanla nasıl dengeye oturduğunu adım adım gözlemle:
+
+1. **Ürün baskın denge ($K_c = 2{,}0$):** Başlangıçta $[A] = 1{,}0\ \text{M}$ ve $[B] = 0$ iken $[A]$'nın $0{,}33\ \text{M}$'ye düştüğünü, $[B]$'nin $0{,}67\ \text{M}$'ye yükseldiğini ve oranın tam $[B]/[A] = 2{,}0 = K_c$ olduğunu gör.
+2. **Giren baskın denge ($K_c = 0{,}2$):** Sürgüyü $K_c = 0{,}2$'ye getir. Artık giren $[A]$'nın ($0{,}83\ \text{M}$) üründen ($0{,}17\ \text{M}$) çok daha baskın kaldığını ve tepkimenin fazla ilerlemeden dengelendiğini incele!
+3. **Eşit paylaşım ($K_c = 1{,}0$):** $K_c = 1{,}0$ değerini dene; ancak bu özel durumda $[A] = [B] = 0{,}50\ \text{M}$ eşitliğinin sağlandığını, dolayısıyla derişim eşitliğinin genel bir kural olmadığını doğrula.
+
+<EquilibriumSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$K_c$'nin sayısal büyüklüğü tepkimenin ne kadar "ileri gittiğinin" pusulasıdır: $K_c \gg 1$ ise tepkime neredeyse tamamen ürünlere gitmiştir; $K_c \ll 1$ ise tepkime neredeyse hiç ilerlememiş, girenler baskın kalmıştır!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Tepkime Kesri ($Q$) ile Yön Tayini">
+Termodinamikte tepkime yönü Gibbs serbest enerjisi $\Delta G = \Delta G^\circ + RT \ln Q$ ile belirlenir. Denge anında $\Delta G = 0$ ve $Q = K$ olduğundan $\Delta G^\circ = -RT \ln K$ elde edilir; buradan $\Delta G = RT \ln(Q/K)$ çıkar:
+- $Q_c < K_c \implies \Delta G < 0$: Sistem kendiliğinden **ürünlere ($\to$)** yürür.
+- $Q_c > K_c \implies \Delta G > 0$: Sistem kendiliğinden **girenlere ($\leftarrow$)** yürür.
+- $Q_c = K_c \implies \Delta G = 0$: Sistem **dengededir**.
+</Callout>
+
+## Problem çözme stratejisi
+
+Denge sabiti sorularında hata yapmamak için şu 3 adımı alışkanlık hâline getir:
+
+1. **Fazları ele:** Denklemi yazarken saf katı $(k)$ ve saf sıvıların $(s)$ üstünü çiz; yalnızca $(g)$ ve $(\text{suda})$ türlerini $K_c$ ifadesine (ve yalnızca $(g)$ türlerini $K_p$ ile $\Delta n$ hesabına) dahil et.
+2. **Molü molariteye çevir:** Soruda mol sayısı ve kap hacmi ($V$) verildiyse, $K_c$ denklemine koymadan önce her maddeyi mutlaka $V$'ye bölerek molarite ($M = n/V$) bul.
+3. **$\Delta n$ işaretine dikkat et:** $\Delta n = n_{\text{ürün(gaz)}} - n_{\text{giren(gaz)}}$ işlemini yap; $\Delta n = 0$ ise hiç hesap yapmadan $K_p = K_c$ yaz!
+
+<Example title="Çözümlü Örnek 1 (Temel): K_c hesaplama">
+$\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)$ tepkimesi dengedeyken $[\text{H}_2] = 0{,}2\ \text{M}$, $[\text{I}_2] = 0{,}5\ \text{M}$ ve $[\text{HI}] = 2{,}0\ \text{M}$ ölçülüyor. Tepkimenin $K_c$ değeri kaçtır?
+
+<Fragment slot="cozum">
+1. Tüm maddeler gaz fazında olduğu için hepsi $K_c$ ifadesinde yer alır; katsayılar üs olarak yazılır:
+$$
+K_c = \frac{[\text{HI}]^2}{[\text{H}_2][\text{I}_2]}
+$$
+2. Verilen denge derişimlerini yerine koyalım:
+$$
+K_c = \frac{(2{,}0)^2}{(0{,}2)(0{,}5)} = \frac{4{,}0}{0{,}10} = 40
+$$
+$K_c = 40 > 1$ olduğu için bu sıcaklıkta dengede ürünler baskındır.
+
+**Kontrol:** Pay $(2{,}0)^2 = 4$, payda $0{,}2 \times 0{,}5 = 0{,}1 \implies 4 / 0{,}1 = 40$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Heterojen dengede Δn ve K_p hesabı">
+$273^\circ\text{C}$'de $\text{C}(k) + \text{CO}_2(g) \rightleftharpoons 2\text{CO}(g)$ tepkimesinin derişimler cinsinden denge sabiti $K_c = 0{,}5$'tir. Aynı sıcaklıkta $K_p$ kaçtır? ($R = \dfrac{22{,}4}{273}\ \text{L}\cdot\text{atm/(mol}\cdot\text{K)}$ alınız.)
+
+<Fragment slot="cozum">
+1. **Tuzak kontrolü ($\Delta n$):** $\text{C}(k)$ saf katıdır, gaz mol sayısına **katılmaz**!
+   - Ürün gaz molü $= 2\ (\text{CO})$
+   - Giren gaz molü $= 1\ (\text{CO}_2)$
+   $$\Delta n = 2 - 1 = +1$$
+   *(Eğer katıyı yanlışlıkla saysaydın $\Delta n = 2 - 2 = 0$ bulup hataya düşerdin!)*
+2. **Sıcaklığı Kelvin'e çevirelim:**
+   $$T = 273 + 273 = 546\ \text{K}$$
+3. **$K_p = K_c (RT)^{\Delta n}$ bağıntısını uygulayalım:**
+$$
+K_p = 0{,}5 \times \left(\frac{22{,}4}{273} \times 546\right)^{1} = 0{,}5 \times (22{,}4 \times 2) = 0{,}5 \times 44{,}8 = 22{,}4
+$$
+
+**Kontrol:** $RT = 44{,}8$, $\Delta n = +1$, $0{,}5 \times 44{,}8 = 22{,}4$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Tersinir bir tepkime kimyasal dengeye ulaştığında aşağıdakilerden hangisi **kesinlikle doğrudur**?"
+  options={["İleri ve geri tepkimeler tamamen durur", "Girenlerin derişimi ürünlerin derişimine eşittir", "İleri tepkime hızı geri tepkime hızına eşittir ve derişimler sabittir", "K_c her zaman 1'e eşittir"]}
+  answer={2}
+  explanation="Dinamik dengede tepkime durmaz; $r_{\text{ileri}} = r_{\text{geri}}$ olur ve makroskobik derişimler sabitlenir."
+/>
+
+<NumericQuestion
+  question="$A(g) \rightleftharpoons 2B(g)$ tepkimesi dengedeyken $[A] = 0{,}5\ \text{M}$ ve $[B] = 2\ \text{M}$ ise $K_c$ kaçtır?"
+  answer={8}
+  unit=""
+  hint="$K_c = [B]^2 / [A] = 2^2 / 0{,}5$"
+  explanation="$K_c = 4 / 0{,}5 = 8$."
+/>
+
+<NumericQuestion
+  question="$\text{H}_2(g) + \text{Cl}_2(g) \rightleftharpoons 2\text{HCl}(g)$ tepkimesi için $K_c = 25$ ise aynı sıcaklıkta $K_p$ kaçtır? ($\Delta n = 2 - 2 = 0$)"
+  answer={25}
+  unit=""
+  hint="$K_p = K_c (RT)^0 = K_c$"
+  explanation="$\Delta n = 0$ olduğundan $(RT)^0 = 1 \implies K_p = K_c = 25$."
+/>
+
+## Özet
+
+- Dinamik dengede tepkime durmaz; $r_{\text{ileri}} = r_{\text{geri}}$ olur ve tüm derişimler sabitlenir.
+- $K_c = \text{Ürünler} / \text{Girenler}$ ifadesine saf katılar ve saf sıvılar yazılmaz; $K_p = K_c (RT)^{\Delta n}$ bağıntısında yalnızca gaz molleri sayılır.
+- Dengede olmayan sistemin yönü $Q_c$ ile $K_c$ karşılaştırılarak bulunur ($Q_c < K_c \to$ ürünlere, $Q_c > K_c \to$ girenlere).

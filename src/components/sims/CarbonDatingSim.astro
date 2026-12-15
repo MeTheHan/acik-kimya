@@ -1,0 +1,184 @@
+---
+// Yarı Ömür ve Karbon-14 Radyokarbon Tarihleme Simülasyonu (t1/2 = 5730 yıl)
+---
+
+<ak-c14 class="widget">
+  <div class="widget-header">⏳ Simülasyon: Karbon-14 (¹⁴C) Bozunma Eğrisi ve Arkeolojik Tarihleme</div>
+  <div class="widget-body">
+    <canvas aria-label="Karbon-14 üstel bozunma eğrisi, yarı ömür çizgileri ve kalan yüzde göstergesi"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Örnek Yaşı t <output data-for="age" data-unit="yıl"></output></label>
+        <input type="range" name="age" min="0" max="34380" step="100" value="5730" />
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-age="4500">📜 Mısır Papirüsü (~4500 y)</button>
+        <button type="button" class="btn-secondary" data-age="5300">🧊 Ötzi Buz Adamı (~5300 y)</button>
+        <button type="button" class="btn-secondary" data-age="22920">🦣 Mamut Fosili (4·t₁/₂)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Geçen Yarı Ömür (n): <b data-r="n">1,00</b></span>
+      <span class="readout">Kalan ¹⁴C: <b data-r="pct">%50,0</b></span>
+      <span class="readout">N / N₀: <b data-r="ratio">0,500</b></span>
+      <span class="readout">Dönüşen ¹⁴N: <b data-r="n14">%50,0</b></span>
+    </div>
+    <p class="sim-note">Karbon-14'ün yarı ömrü <b>t₁/₂ = 5730 yıldır</b>. Her 5730 yılda bir kalan ¹⁴C miktarı yarıya iner: %100 → %50 → %25 → %12,5 → %6,25...</p>
+  </div>
+</ak-c14>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  const T_HALF = 5730;
+  const T_MAX = 34380; // 6 yarı ömür
+
+  class AkC14 extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const slider = this.querySelector<HTMLInputElement>('input[name="age"]')!;
+      let cv = fitCanvas(canvas, 0.46);
+
+      const ageIn = bindRange(this, 'age', () => draw(), 0);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-age]').forEach((b) => {
+        b.addEventListener('click', () => {
+          slider.value = b.dataset.age!;
+          slider.dispatchEvent(new Event('input'));
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const age = ageIn();
+        const nHalf = age / T_HALF;
+        const frac = Math.pow(0.5, nHalf);
+        const pct = frac * 100;
+
+        // Grafik kutusu
+        const gx = 52, gy = 24, gw = W - 76, gh = H - 72;
+
+        // Arka plan ve çerçeve
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.fillRect(gx, gy, gw, gh);
+        ctx.strokeRect(gx, gy, gw, gh);
+
+        const xOf = (t: number) => gx + (t / T_MAX) * gw;
+        const yOf = (f: number) => gy + gh - f * gh;
+
+        // Yarı ömür dikey kılavuz çizgileri (1..6)
+        ctx.save();
+        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = c.border;
+        ctx.fillStyle = c.muted;
+        ctx.font = '10.5px system-ui';
+        ctx.textAlign = 'center';
+        for (let k = 1; k <= 6; k++) {
+          const tk = k * T_HALF;
+          const xk = xOf(tk);
+          ctx.beginPath(); ctx.moveTo(xk, gy); ctx.lineTo(xk, gy + gh); ctx.stroke();
+          ctx.fillText(`${k}t₁/₂`, xk, gy + gh + 15);
+          ctx.fillText(`${(tk / 1000).toFixed(1)}k`, xk, gy + gh + 28);
+        }
+        ctx.restore();
+
+        // Yatay yüzde çizgileri (%100, %50, %25, %0)
+        ctx.fillStyle = c.muted;
+        ctx.font = '10.5px system-ui';
+        ctx.textAlign = 'right';
+        [0, 0.25, 0.5, 1].forEach((f) => {
+          const yf = yOf(f);
+          ctx.fillText(`%${Math.round(f * 100)}`, gx - 6, yf + 4);
+        });
+
+        // Geçen süre altındaki alan dolgusu
+        ctx.beginPath();
+        ctx.moveTo(gx, yOf(0));
+        for (let i = 0; i <= 80; i++) {
+          const t = (i / 80) * age;
+          ctx.lineTo(xOf(t), yOf(Math.pow(0.5, t / T_HALF)));
+        }
+        ctx.lineTo(xOf(age), yOf(0));
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.14)';
+        ctx.fill();
+
+        // Üstel bozunma eğrisi
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const t = (i / 140) * T_MAX;
+          const px = xOf(t);
+          const py = yOf(Math.pow(0.5, t / T_HALF));
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Mevcut yaş noktası ve kılavuz çizgileri
+        const cx = xOf(age), cy = yOf(frac);
+        ctx.save();
+        ctx.strokeStyle = c.danger;
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx, gy + gh); ctx.lineTo(cx, cy); ctx.lineTo(gx, cy);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = c.danger;
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Sağ üstte mini ¹⁴C / ¹⁴N oranı çubuğu
+        const bw = Math.min(165, gw * 0.38);
+        const bx = gx + gw - bw - 12;
+        const by = gy + 12;
+        ctx.fillStyle = c.bg;
+        ctx.strokeStyle = c.border;
+        ctx.fillRect(bx - 6, by - 4, bw + 12, 46);
+        ctx.strokeRect(bx - 6, by - 4, bw + 12, 46);
+
+        ctx.fillStyle = c.primary;
+        ctx.fillRect(bx, by + 16, bw * frac, 14);
+        ctx.fillStyle = c.muted;
+        ctx.fillRect(bx + bw * frac, by + 16, bw * (1 - frac), 14);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 10.5px system-ui';
+        ctx.textAlign = 'left';
+        ctx.fillText(`¹⁴C: %${fmt(pct, 1)}`, bx, by + 10);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = c.muted;
+        ctx.fillText(`¹⁴N: %${fmt(100 - pct, 1)}`, bx + bw, by + 10);
+
+        out('n').textContent = fmt(nHalf, 2);
+        out('pct').textContent = `%${fmt(pct, 1)}`;
+        out('ratio').textContent = fmt(frac, 3);
+        out('n14').textContent = `%${fmt(100 - pct, 1)}`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.46); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-c14')) customElements.define('ak-c14', AkC14);
+</script>
+
+<style>
+  ak-c14 { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

@@ -1,0 +1,192 @@
+---
+// Alkollerin Seçici Yükseltgenmesi (PCC vs KMnO4/K2Cr2O7) ve Dikromat Renk Testi
+---
+
+<ak-alcox class="widget">
+  <div class="widget-header">🧪 Simülasyon: Alkol Yükseltgenme Laboratuvarı (PCC vs K₂Cr₂O₇)</div>
+  <div class="widget-body">
+    <canvas aria-label="1., 2. ve 3. derece alkollerin zayıf ve kuvvetli yükseltgenlerle dönüşümü ve dikromat renk değişimi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-alc="1">1° Alkol (Etanol)</button>
+        <button type="button" class="btn-secondary" data-alc="2">2° Alkol (İzopropanol)</button>
+        <button type="button" class="btn-secondary" data-alc="3">3° Alkol (t-Bütanol)</button>
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-ox="pcc">Zayıf Yükseltgen (PCC / CH₂Cl₂)</button>
+        <button type="button" class="btn-secondary" data-ox="strong">Kuvvetli Yükseltgen (K₂Cr₂O₇ / H⁺ veya KMnO₄)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Başlangıç: <b data-r="start">Etanol (1°, α-H = 2)</b></span>
+      <span class="readout">Son Ürün: <b data-r="prod">Asetaldehit (Aldehit)</b></span>
+      <span class="readout">Dikromat Testi: <b data-r="color">Turuncu → Yeşil (Cr³⁺)</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Susuz ortamda çalışan PCC, 1° alkolü aldehit aşamasında durdurur. Sulu K₂Cr₂O₇/H⁺ veya KMnO₄ ise aldehiti bir adım daha yükseltgeyerek karboksilik aside çevirir.</p>
+  </div>
+</ak-alcox>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  type AlcType = '1' | '2' | '3';
+  type OxType = 'pcc' | 'strong';
+
+  class AkAlcOx extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const alcBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-alc]'));
+      const oxBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-ox]'));
+
+      let alc: AlcType = '1';
+      let ox: OxType = 'pcc';
+      let cv = fitCanvas(canvas, 0.48);
+      void bindRange; void fmt;
+
+      alcBtns.forEach((b) => b.addEventListener('click', () => {
+        alcBtns.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        alc = b.dataset.alc as AlcType;
+        draw();
+      }));
+      oxBtns.forEach((b) => b.addEventListener('click', () => {
+        oxBtns.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        ox = b.dataset.ox as OxType;
+        draw();
+      }));
+
+      const drawBox = (
+        ctx: CanvasRenderingContext2D,
+        x: number,
+        y: number,
+        w: number,
+        h: number,
+        title: string,
+        formula: string,
+        sub: string,
+        borderCol: string,
+        c: ReturnType<typeof themeColors>,
+      ) => {
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = borderCol;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(title, x + w / 2, y + 20);
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText(formula, x + w / 2, y + 46);
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '10px system-ui, sans-serif';
+        ctx.fillText(sub, x + w / 2, y + 66);
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const cy = H * 0.48;
+        const bw = W * 0.23, bh = 80;
+
+        // Kutu 1: Başlangıç Alkolü
+        const startInfo = alc === '1'
+          ? { t: '1° Alkol (α-H: 2)', f: 'CH₃–CH₂–OH', s: 'Etanol' }
+          : alc === '2'
+          ? { t: '2° Alkol (α-H: 1)', f: '(CH₃)₂CH–OH', s: 'İzopropanol' }
+          : { t: '3° Alkol (α-H: 0)', f: '(CH₃)₃C–OH', s: 'tert-Bütanol' };
+
+        drawBox(ctx, 18, cy - bh / 2, bw, bh, startInfo.t, startInfo.f, startInfo.s, c.primary, c);
+
+        // Ok 1
+        const a1x = 18 + bw + 8, a1x2 = a1x + W * 0.08;
+        ctx.strokeStyle = alc === '3' ? c.danger : c.text;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(a1x, cy); ctx.lineTo(a1x2, cy); ctx.stroke();
+        ctx.fillStyle = alc === '3' ? c.danger : c.text;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(alc === '3' ? '✗' : '[O]', (a1x + a1x2) / 2, cy - 10);
+
+        // Kutu 2: 1. Yükseltgenme Ürünü
+        const b2x = a1x2 + 8;
+        if (alc === '1') {
+          drawBox(ctx, b2x, cy - bh / 2, bw, bh, 'Aldehit', 'CH₃–CHO', ox === 'pcc' ? 'DURUR (PCC)' : 'Ara ürün', ox === 'pcc' ? c.success : c.accent, c);
+        } else if (alc === '2') {
+          drawBox(ctx, b2x, cy - bh / 2, bw, bh, 'Keton', 'CH₃–CO–CH₃', 'Aseton (Durur)', c.success, c);
+        } else {
+          drawBox(ctx, b2x, cy - bh / 2, bw, bh, 'TEPKİME YOK', '—', 'α-Hidrojen yok!', c.danger, c);
+        }
+
+        // Kutu 3 (yalnızca 1° + kuvvetli yükseltgen için)
+        if (alc === '1' && ox === 'strong') {
+          const a2x = b2x + bw + 6, a2x2 = a2x + W * 0.06;
+          ctx.strokeStyle = c.success;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(a2x, cy); ctx.lineTo(a2x2, cy); ctx.stroke();
+          ctx.fillStyle = c.success;
+          ctx.font = 'bold 10px system-ui, sans-serif';
+          ctx.fillText('[O]', (a2x + a2x2) / 2, cy - 10);
+          drawBox(ctx, a2x2 + 6, cy - bh / 2, bw, bh, 'Karboksilik Asit', 'CH₃–COOH', 'Asetik asit (Son)', c.success, c);
+        }
+
+        // En sağda Dikromat Test Tüpü (Cr6+ turuncu -> Cr3+ yeşil)
+        const reacts = alc !== '3';
+        const tx = W - 64, ty = 34, tw = 44, th = H - 78;
+        const tubeCol = reacts ? '#2b9348' : '#e8590c';
+        ctx.fillStyle = tubeCol;
+        ctx.beginPath();
+        ctx.roundRect(tx, ty + th * 0.28, tw, th * 0.72, [0, 0, tw / 2, tw / 2]);
+        ctx.fill();
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, tw, th, [4, 4, tw / 2, tw / 2]);
+        ctx.stroke();
+
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(reacts ? 'Cr³⁺ (Yeşil)' : 'Cr⁶⁺ (Turuncu)', tx + tw / 2, ty + th + 14);
+        ctx.fillText('Test Tüpü', tx + tw / 2, ty - 8);
+
+        // Readouts
+        out('start').textContent = `${startInfo.s} (${startInfo.t})`;
+        if (alc === '1') {
+          out('prod').textContent = ox === 'pcc' ? 'Asetaldehit (Aldehit)' : 'Asetik Asit (Karboksilik Asit)';
+          out('color').textContent = 'Turuncu Cr⁶⁺ → Yeşil Cr³⁺ (Pozitif ✓)';
+          out('note').textContent = ox === 'pcc'
+            ? 'Susuz CH₂Cl₂ içinde PCC, 1° alkolü aldehit basamağında durdurur; çünkü ileri yükseltgenme için gereken aldehit hidratı su olmadan oluşmaz.'
+            : 'Sulu K₂Cr₂O₇/H⁺ veya KMnO₄ ortamında 1° alkol önce aldehite, hemen ardından karboksilik aside kadar yükseltgenir.';
+        } else if (alc === '2') {
+          out('prod').textContent = 'Aseton (Keton)';
+          out('color').textContent = 'Turuncu Cr⁶⁺ → Yeşil Cr³⁺ (Pozitif ✓)';
+          out('note').textContent = '2° alkoller hem PCC hem de kuvvetli yükseltgenlerle ketona dönüşür. Ketonun karbonil karbonunda C–H bağı kalmadığından tepkime burada durur.';
+        } else {
+          out('prod').textContent = 'Tepkime Yok (Yükseltgenmez)';
+          out('color').textContent = 'Turuncu Cr⁶⁺ Sabit Kalır (Negatif ✗)';
+          out('note').textContent = '3° alkollerin –OH taşıyan karbonunda hiç α-hidrojen yoktur. Güçlü bir C–C bağı koparmadan yükseltgenemedikleri için standart koşullarda tepkime vermezler.';
+        }
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-alcox')) customElements.define('ak-alcox', AkAlcOx);
+</script>
+
+<style>
+  ak-alcox { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

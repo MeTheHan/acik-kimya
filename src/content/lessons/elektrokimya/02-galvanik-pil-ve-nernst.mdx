@@ -1,0 +1,164 @@
+---
+title: "Galvanik Piller, Standart Potansiyel ve Nernst Eşitliği"
+description: Kendiliğinden yürüyen redoks tepkimelerinden elektrik üretmek, anot-katot, tuz köprüsü, E°pil hesabı ve derişime bağlı Nernst eşitliği.
+unit: elektrokimya
+order: 2
+duration: 18
+level: Orta
+objectives:
+  - Galvanik bir pilde anot, katot, elektron akış yönü ve tuz köprüsünün işlevini belirlemek
+  - Standart indirgenme potansiyellerini ($E^\circ$) kullanarak pil potansiyelini ($E^\circ_{\text{pil}}$) hesaplamak
+  - Standart dışı derişimlerde Nernst eşitliği ile pil geriliminin nasıl değiştiğini hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import GalvanicCellSim from '../../../components/sims/GalvanicCellSim.astro';
+
+## Kimyasal tepkimeden nasıl elektrik prizi üretiriz?
+
+Bir önceki derste çinko çubuğu $\text{Cu}^{2+}$ çözeltisine daldırdığımızda çinkodan bakıra kendiliğinden $2$ elektron aktığını görmüştük. Ama bu iki madde aynı beherde temas hâlindeyken elektronlar doğrudan zıplar ve açığa çıkan tüm enerji sadece **ısı** olarak suya karışır — bir ampulü yakamazsın!
+
+Peki ya bir baraj kurar gibi iki yarı tepkimeyi **iki ayrı behere** ayırıp aralarına bir iletken tel koyarsak? İşte o zaman çinkonun vermek istediği elektronlar bakır iyonlarına ulaşmak için **dış telden geçmek zorunda kalır** ve telden geçen bu elektron nehri elektrik akımı üretir! Bu düzeneğe **galvanik pil (voltaik hücre)** denir. Ancak küçük bir pürüz vardır: elektronlar soldan sağa aktıkça sol kap artı yükle, sağ kap eksi yükle dolar ve akım saniyeler içinde durur. İki kabı birbirine bağlayan **tuz köprüsü**, kaplara zıt yüklü iyonlar göndererek elektriksel nötrlüğü korur ve pilin çalışmasını sürdürür.
+
+### Galvanik Pilin Anatomisi: Tek Bakışta KİMYA Kuralı
+
+Pillerde kimyasal yönü asla karıştırmamak için akılda kalıcı **KİMYA** kuralını kullan: **K**atotta **İ**ndirgenme, **A**notta **Y**ükseltgenme olur!
+
+| Pil Bileşeni | Galvanik Pildeki Rolü | İşaret / Yön | Gözlenen Değişim |
+| :--- | :--- | :---: | :--- |
+| **Anot** | **Yükseltgenme** gerçekleşir (daha aktif metal, $E^\circ_{\text{ind}}$ küçük) | **$(-)$ kutup** | Elektrot zamanla aşınır (kütlesi azalır), katyon derişimi artar |
+| **Katot** | **İndirgenme** gerçekleşir (daha soy metal, $E^\circ_{\text{ind}}$ büyük) | **$(+)$ kutup** | Elektrot üzerinde metal birikir (kütlesi artar), katyon derişimi azalır |
+| **Dış Devre (Tel)** | Elektronları taşır | **Anot $\to$ Katot** | Voltmetre $E_{\text{pil}} > 0$ okur |
+| **Tuz Köprüsü** | Kaplardaki yük dengesini sağlar | **Anyonlar $\to$ Anot**, **Katyonlar $\to$ Katot** | Devreyi tamamlar; çıkarılırsa pil gerilimi sıfırlanır |
+
+### Standart Potansiyel ($E^\circ$) ve Nernst Eşitliği
+
+Her yarı hücrenin elektron çekme gücü, referans kabul edilen **Standart Hidrojen Elektrodu**'na ($\text{SHE}$, $E^\circ = 0{,}00\ \text{V}$, $25\ ^\circ\text{C}$, $1\ \text{M}$, $1\ \text{atm}$) göre ölçülür. İki yarı hücre birleştirildiğinde **indirgenme potansiyeli ($E^\circ_{\text{ind}}$) daha büyük olan katot**, küçük olan ise anot olur.
+
+Peki çözelti derişimleri $1\ \text{M}$'den farklıysa ne olur? Pil çalıştıkça tepkimeye giren iyonlar azalır, ürünler artar; tıpkı barajdaki su seviyesi düştükçe basıncın azalması gibi pil gerilimi de düşer. Bu değişimi **Nernst eşitliği** verir.
+
+<Callout type="formul" title="Standart Pil Potansiyeli ve Nernst Eşitliği (25 °C)">
+**Standart koşullarda ($1\ \text{M}$, $1\ \text{atm}$, $25\ ^\circ\text{C}$):**
+$$
+E^\circ_{\text{pil}} = E^\circ_{\text{katot (ind)}} - E^\circ_{\text{anot (ind)}} = E^\circ_{\text{ind}} + E^\circ_{\text{yüks}}
+$$
+*(Kendiliğinden çalışan bir galvanik pilde daima $E^\circ_{\text{pil}} > 0$ olmalıdır.)*
+
+**Standart dışı derişimlerde (Nernst Eşitliği, $25\ ^\circ\text{C}$):**
+$$
+E_{\text{pil}} = E^\circ_{\text{pil}} - \frac{0{,}0592}{n}\log Q \qquad \left(\text{sınavlarda sıkça } \frac{0{,}06}{n}\log Q\right)
+$$
+Burada $n$ aktarılan elektron mol sayısı, $Q = \dfrac{[\text{Ürünler}]}{[\text{Girenler}]}$ (sadece sulu iyonlar ve gazlar, saf katılar alınmaz!) tepkime kesridir.
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Yarı tepkimeyi çarparken E° değerini ÇARPMA!">
+Elektronları eşitlemek için bir yarı tepkimeyi $2$ veya $3$ ile çarptığında (örneğin $3\,\text{Ag}^+ + 3e^- \to 3\,\text{Ag}$), **$E^\circ$ potansiyelini ASLA $3$ ile çarpma!** Çünkü potansiyel (Volt = Joule/Coulomb) birim yük başına enerjidir; tıpkı yoğunluk veya sıcaklık gibi madde miktarından bağımsız **yoğun bir özelliktir**. Yalnızca tepkimeyi ters çevirdiğinde $E^\circ$'ın işareti değişir!
+</Callout>
+
+## Simülasyonla keşfet: Metal çiftleri ve pil gerilimi
+
+Aşağıdaki galvanik pil düzeneklerinde 3 farklı metal çiftini karşılaştır:
+
+1. **Daniell pilini incele (`Zn | Cu`):** Başlangıçta Anot **Zn ($-0{,}76\ \text{V}$)**, Katot **Cu ($+0{,}34\ \text{V}$)** seçilidir. Voltmetrede $+1{,}10\ \text{V}$ okunduğunu ve elektronların dış telden anottan katoda aktığını gör.
+2. **Aktifliği artır (`Mg | Cu`):** **`Mg | Cu (+2,71 V)`** butonuna tıkla. Magnezyumun indirgenme potansiyeli çok daha negatif ($-2{,}37\ \text{V}$) olduğu için iki elektrot arasındaki potansiyel farkının **$+2{,}71\ \text{V}$**'a fırladığını fark et!
+3. **Bakırın rol değiştirmesini izle (`Cu | Ag`):** **`Cu | Ag (+0,46 V)`** butonuna tıkla. Az önce katot olan **bakır ($\text{Cu}$)**, kendisinden daha soy olan gümüş ($\text{Ag}$, $+0{,}80\ \text{V}$) karşısında bu kez **Anot** görevini üstlenir!
+
+<GalvanicCellSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Bir metalin "mutlak anot" ya da "mutlak katot" olması diye bir şey yoktur — her şey **karşısındaki partnerine** bağlıdır! İndirgenme potansiyeli daha küçük (yükseltgenme isteği daha büyük) olan metal anot olur; iki yarı hücrenin $E^\circ$ değerleri birbirinden ne kadar uzaksa pil gerilimi o kadar büyür.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Termodinamik köprü ($\Delta G^\circ$ ve $K$)">
+Elektrokimya ile termodinamik doğrudan birbirine bağlıdır: $\Delta G^\circ = -n F E^\circ_{\text{pil}}$ ($F = 96\,485\ \text{C/mol}\ e^-$). Pozitif bir pil potansiyeli ($E^\circ > 0$), negatif serbest enerji ($\Delta G^\circ < 0$, kendiliğinden tepkime) demektir. Pil zamanla çalıştıkça $Q$ artar ve $Q = K$ denge noktasına ulaştığında $E_{\text{pil}} = 0$ olur (pil "biter")! Bu noktadan $E^\circ_{\text{pil}} = \dfrac{0{,}0592}{n}\log K$ bağıntısı türetilir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Alüminyum–Gümüş pilinin standart potansiyeli">
+Standart indirgenme potansiyelleri:
+- $\text{Al}^{3+}(suda) + 3e^- \to \text{Al}(k) \quad E^\circ = -1{,}66\ \text{V}$
+- $\text{Ag}^+(suda) + e^- \to \text{Ag}(k) \quad E^\circ = +0{,}80\ \text{V}$
+
+Bu iki yarı hücreden kurulan standart galvanik pilin anot ve katotunu, net tepkimesini ve $E^\circ_{\text{pil}}$ değerini bulunuz.
+
+<Fragment slot="cozum">
+**1. Adım — Anot ve katotu belirle:**
+İndirgenme potansiyeli büyük olan ($+0{,}80 > -1{,}66$) **katot** ($\text{Ag}$), küçük olan **anot** ($\text{Al}$) olur.
+
+**2. Adım — Yarı tepkimeleri yaz ve elektronları eşitle:**
+- Anot (ters çevir → işaret değişir): $\text{Al}(k) \to \text{Al}^{3+}(suda) + 3e^- \quad E^\circ_{\text{yüks}} = +1{,}66\ \text{V}$
+- Katot ($3$ ile çarp, **$E^\circ$'ı ÇARPMA!**): $3\,\text{Ag}^+(suda) + 3e^- \to 3\,\text{Ag}(k) \quad E^\circ_{\text{ind}} = +0{,}80\ \text{V}$
+
+**3. Adım — Net tepkimeyi ve $E^\circ_{\text{pil}}$'i topla:**
+$$
+\text{Al}(k) + 3\,\text{Ag}^+(suda) \to \text{Al}^{3+}(suda) + 3\,\text{Ag}(k)
+$$
+$$
+E^\circ_{\text{pil}} = E^\circ_{\text{yüks}} + E^\circ_{\text{ind}} = (+1{,}66) + (+0{,}80) = +2{,}46\ \text{V}
+$$
+
+**Kontrol:** $E^\circ_{\text{pil}} = E^\circ_{\text{katot}} - E^\circ_{\text{anot}} = 0{,}80 - (-1{,}66) = +2{,}46\ \text{V} > 0$. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Derişim değişince Nernst ile pil potansiyeli">
+Standart Daniell pilinin ($\text{Zn}(k) + \text{Cu}^{2+}(suda) \to \text{Zn}^{2+}(suda) + \text{Cu}(k)$) $25\ ^\circ\text{C}$'taki standart potansiyeli $E^\circ_{\text{pil}} = +1{,}10\ \text{V}$'tur. Anot kabında $[\text{Zn}^{2+}] = 1{,}0\ \text{M}$, katot kabında $[\text{Cu}^{2+}] = 0{,}01\ \text{M}$ yapılırsa pil gerilimi kaç Volt olur? ($0{,}0592 \approx 0{,}06$ alınız.)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** $Q$ kesrini yazarken hangi iyonun payda, hangisinin paydada olduğunu karıştırmak! Net tepkimede ürün tarafında **anot iyonu ($\text{Zn}^{2+}$)**, giren tarafında **katot iyonu ($\text{Cu}^{2+}$)** vardır; saf katılar ($\text{Zn}, \text{Cu}$) $Q$'ya yazılmaz.
+
+**1. Adım — $n$ ve $Q$ değerlerini belirle:**
+Aktarılan elektron sayısı $n = 2$.
+$$
+Q = \frac{[\text{Zn}^{2+}]}{[\text{Cu}^{2+}]} = \frac{1{,}0}{0{,}01} = 100 = 10^2
+$$
+
+**2. Adım — Nernst eşitliğini uygula:**
+$$
+E_{\text{pil}} = E^\circ_{\text{pil}} - \frac{0{,}06}{n}\log Q = 1{,}10 - \frac{0{,}06}{2}\log(10^2)
+$$
+$$
+E_{\text{pil}} = 1{,}10 - (0{,}03 \times 2) = 1{,}10 - 0{,}06 = 1{,}04\ \text{V}
+$$
+
+**Kontrol:** Giren olan $[\text{Cu}^{2+}]$ azaltıldı ($1\ \text{M} \to 0{,}01\ \text{M}$). Le Chatelier ilkesine göre denge girenlere kayar, yani pil potansiyeli standart $1{,}10\ \text{V}$ değerinin **altına** inmelidir ($1{,}04 < 1{,}10$). ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Çalışan bir $\text{Zn}|\text{Cu}$ galvanik pilinde (Anot: $\text{Zn}$, Katot: $\text{Cu}$) tuz köprüsündeki iyonların hareket yönü için hangisi doğrudur?"
+  options={[
+    "Anyonlar katot kabına, katyonlar anot kabına geçer.",
+    "Anyonlar anot kabına, katyonlar katot kabına geçer.",
+    "Yalnızca elektronlar tuz köprüsünden geçerek devreyi tamamlar.",
+    "Tuz köprüsündeki iyonlar hareket etmez, yalnızca ısıyı dengeler."
+  ]}
+  answer={1}
+  explanation="Anot kabında $\text{Zn}^{2+}$ iyonları oluştuğu için artı yük fazlalığı doğar; bunu dengelemek için tuz köprüsündeki **anyonlar anoda** geçer. Katot kabında ise $\text{Cu}^{2+}$ tükendiği için **katyonlar katoda** geçer."
+/>
+
+<NumericQuestion
+  question="Standart indirgenme potansiyelleri $E^\circ(\text{Ni}^{2+}/\text{Ni}) = -0{,}25\ \text{V}$ ve $E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0{,}34\ \text{V}$ ise standart $\text{Ni}|\text{Cu}$ galvanik pilinin potansiyeli kaç V'tur?"
+  answer={0.59}
+  tolerance={0.01}
+  unit="V"
+  hint="$E^\circ_{\text{pil}} = E^\circ_{\text{katot}} - E^\circ_{\text{anot}} = 0{,}34 - (-0{,}25)$."
+  explanation="$\text{Cu}$ katot, $\text{Ni}$ anottur: $E^\circ_{\text{pil}} = 0{,}34 - (-0{,}25) = +0{,}59\ \text{V}$."
+/>
+
+<NumericQuestion
+  question="$E^\circ_{\text{pil}} = 1{,}10\ \text{V}$ ve $n = 2$ olan bir pilde $25\ ^\circ\text{C}$'ta ($0{,}0592 \approx 0{,}06$) tepkime kesri $Q = 10$ iken pil potansiyeli kaç V olur?"
+  answer={1.07}
+  tolerance={0.01}
+  unit="V"
+  hint="$E_{\text{pil}} = 1{,}10 - (0{,}06 / 2)\log(10)$."
+  explanation="$\log(10) = 1$ olduğundan $E_{\text{pil}} = 1{,}10 - 0{,}03 \times 1 = 1{,}07\ \text{V}$."
+/>
+
+## Özet
+
+- **Galvanik pil**, kendiliğinden yürüyen ($E^\circ_{\text{pil}} > 0$) bir redoks tepkimesinden elektrik enerjisi üretir.
+- **KİMYA kuralı:** **K**atotta **İ**ndirgenme, **A**notta **Y**ükseltgenme olur; elektronlar dış telde anottan katoda, tuz köprüsünde anyonlar anoda ve katyonlar katoda gider.
+- **Nernst eşitliği** ($E = E^\circ - \frac{0{,}0592}{n}\log Q$), standart dışı derişimlerde pil gerilimini hesaplar; yarı tepkime çarpılsa bile $E^\circ$ asla çarpılmaz.

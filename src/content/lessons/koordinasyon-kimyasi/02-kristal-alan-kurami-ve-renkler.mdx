@@ -1,0 +1,171 @@
+---
+title: "Kristal Alan Kuramı, Spin Durumları ve Kompleks Renkleri"
+description: Oktahedral kristal alanda d-orbitallerinin t2g ve eg seviyelerine yarılması, spektrokimyasal seri, yüksek-düşük spin geçişleri ve tamamlayıcı renkler.
+unit: koordinasyon-kimyasi
+order: 2
+duration: 18
+level: İleri
+objectives:
+  - Oktahedral ligand yaklaşımının 5 eş enerjili d-orbitalini neden t2g ve eg gruplarına ayırdığını açıklamak
+  - Spektrokimyasal seriyi ve eşleşme enerjisini (P) kullanarak d⁴–d⁷ komplekslerinde yüksek spin ile düşük spin ayrımını ve CFSE hesabını yapmak
+  - Kristal alan yarılma enerjisi (Δ₀) ile soğurulan ışığın dalga boyu ve gözlenen tamamlayıcı renk arasındaki ilişkiyi kurmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import CrystalFieldSim from '../../../components/sims/CrystalFieldSim.astro';
+
+## Zümrüt neden yeşil, yakut neden kırmızıdır?
+
+Doğadaki en değerli iki mücevheri, **yakut** ile **zümrüdü** düşün. Şaşırtıcı bir kimya gerçeğiyle başlayalım: İkisinin de o göz alıcı rengini veren atom tıpatıp aynıdır — kristal örgüsünün içine çok az miktarda karışmış **$\text{Cr}^{3+}$ (krom-III) iyonu**! Peki tamamen aynı iyon, alüminyum oksit ($\text{Al}_2\text{O}_3$) kristalindeyken koyu kırmızı yakutu, beril mineralindeyken ise parlak yeşil zümrüdü nasıl oluşturabiliyor?
+
+Cevap, geçiş metalinin çevresindeki ligandların uyguladığı **elektrostatik itmenin şiddetinde** gizli. Normalde sofra tuzu ($\text{NaCl}$) veya çinko sülfat ($\text{ZnSO}_4$) gibi ana grup bileşikleri renksiz beyaz kristallerdir. Oysa geçiş metali komplekslerinin neredeyse tamamı rengârenktir: $\text{Cu}^{2+}$ sulu çözeltisi gök mavisi, $\text{Ni}^{2+}$ yeşil, $\text{MnO}_4^-$ koyu menekşedir. Bu renk cümbüşünü ve komplekslerin manyetik özelliklerini en yalın biçimde açıklayan model **Kristal Alan Kuramı (CFT)**'dır.
+
+### Oktahedral Yarılma: $t_{2g}$ ve $e_g$ Orbitalleri
+
+Uzayda tek başına duran bir geçiş metali iyonunda beş adet $d$-orbitali ($d_{xy}, d_{xz}, d_{yz}, d_{x^2-y^2}, d_{z^2}$) tamamen **eş enerjilidir (dejenere)**. Şimdi bu metalin etrafına $x$, $y$ ve $z$ eksenleri boyunca **altı adet ligand** yaklaştığını hayal et (oktahedral geometri). Ligandların elektron bulutları negatif yüklüdür ve metalin $d$-orbitallerindeki elektronları iter. Ancak bu itme beş orbitalin hepsine eşit vurmaz!
+
+- **$e_g$ grubu ($d_{x^2-y^2}$ ve $d_{z^2}$):** Bu iki orbitalin lobları doğrudan $x, y, z$ eksenlerinin **üzerindedir** — yani gelen ligandlarla kafa kafaya çarpışırlar! Şiddetli itme nedeniyle enerjileri ortalama enerjinin (barycenter) **$+0{,}6\,\Delta_o$** kadar üzerine çıkar.
+- **$t_{2g}$ grubu ($d_{xy}, d_{xz}, d_{yz}$):** Bu üç orbitalin lobları eksenlerin **arasında** yer alır; ligandlardan kaçtıkları için daha az itilirler ve enerjileri ortalamanın **$-0{,}4\,\Delta_o$** kadar altına iner.
+
+İki seviye arasındaki enerji farkına **oktahedral kristal alan yarılma enerjisi ($\Delta_o$)** denir. $\Delta_o$ ne kadar büyükse, bir elektronu $t_{2g}$'den $e_g$'ye zıplatmak için o kadar yüksek enerjili (kısa dalga boylu) bir foton gerekir.
+
+### Spektrokimyasal Seri, Yüksek Spin ve Düşük Spin
+
+$\Delta_o$'nun büyüklüğü, metale bağlı ligandın cinsine göre dramatik biçimde değişir. Deneysel olarak belirlenen bu sıralamaya **spektrokimyasal seri** denir:
+
+$$
+\text{I}^- < \text{Br}^- < \text{Cl}^- < \text{F}^- < \text{OH}^- < \text{H}_2\text{O} < \text{NH}_3 < \text{en} < \text{NO}_2^- < \text{CN}^- < \text{CO}
+$$
+$$
+\text{(Zayıf alan: küçük }\Delta_o\text{)} \qquad \longrightarrow \qquad \text{(Kuvvetli alan: büyük }\Delta_o\text{)}
+$$
+
+Peki $d$-orbitallerine elektron yerleştirirken (özellikle $d^4, d^5, d^6, d^7$ iyonlarında) dördüncü elektron nereye gider? Önünde iki seçenek vardır: Ya üstteki $e_g$ katına çıkmak için $\Delta_o$ kadar enerji ödeyecek, ya da alttaki dolu bir $t_{2g}$ orbitaline sıkışmak için **elektron eşleşme enerjisi ($P$)** ödeyecektir. Tıpkı apartmanda üst kata merdiven çıkma yorgunluğuyla aynı odayı paylaşma rahatsızlığı arasında karar vermek gibi!
+
+- **$\Delta_o < P$ (Zayıf alan ligandı):** Üst kata çıkmak daha ucuzdur. Elektronlar önce tüm orbitallere tek tek dağılır (**Yüksek Spin** — çok sayıda eşleşmemiş elektron, güçlü paramanyetizma).
+- **$\Delta_o > P$ (Kuvvetli alan ligandı):** Üst kat çok pahalıdır. Elektronlar önce alttaki $t_{2g}$ orbitallerinde çiftleşir (**Düşük Spin** — az veya sıfır eşleşmemiş elektron).
+
+### Kompleksler Neden Renklidir? Tamamlayıcı Renk Çarkı
+
+Bir kompleks çözeltisi üzerine beyaz ışık düştüğünde, enerjisi tam olarak $\Delta_o$'ya eşit olan dalga boyundaki fotonlar ($E = hc/\lambda = \Delta_o$) bir elektronu $t_{2g}$'den $e_g$'ye uyarmak için **soğurulur**. Gözümüz ise soğurulan rengi değil, beyaz ışıktan geriye kalan **tamamlayıcı rengi** görür!
+
+| Soğurulan Işık Dalga Boyu ($\lambda$) | Soğurulan Renk | Gözlenen (Tamamlayıcı) Renk | Tipik $\Delta_o$ Bölgesi |
+| :---: | :--- | :--- | :--- |
+| $650\text{–}750\ \text{nm}$ | Kırmızı | Yeşil / Mavi-Yeşil | Küçük $\Delta_o$ ($\text{I}^-, \text{Cl}^-$) |
+| $560\text{–}590\ \text{nm}$ | Sarı-Yeşil | Mor / Menekşe | Orta $\Delta_o$ ($\text{H}_2\text{O}$) |
+| $440\text{–}480\ \text{nm}$ | Mavi | Turuncu | Büyük $\Delta_o$ ($\text{NH}_3$) |
+| $380\text{–}430\ \text{nm}$ | Mor | Sarı | Çok büyük $\Delta_o$ ($\text{CN}^-$) |
+
+<Callout type="formul" title="CFSE (Kristal Alan Kararlılık Enerjisi) ve Foton Enerjisi">
+$$
+\text{CFSE} = \left(-0{,}4\,n_{t_{2g}} + 0{,}6\,n_{e_g}\right)\Delta_o
+$$
+$$
+\Delta_o = \frac{h c}{\lambda_{\text{soğurulan}}} \qquad \left(E \propto \frac{1}{\lambda}\right)
+$$
+**Önemli kural:** $\Delta_o$ büyüdükçe soğurulan dalga boyu **$\lambda$ küçülür** (kırmızıdan mora doğru kayar)!
+</Callout>
+
+<Callout type="dikkat" title="Renksiz geçiş metali tuzağı: d⁰ ve d¹⁰!">
+Her geçiş metali bileşiği renkli değildir! $\text{Sc}^{3+}$ veya $\text{Ti}^{4+}$ gibi **$d^0$** iyonlarında uyarılacak hiç $d$-elektronu yoktur. $\text{Zn}^{2+}$ veya $\text{Cu}^+$ gibi **$d^{10}$** iyonlarında ise hem $t_{2g}$ hem de $e_g$ tamamen doludur, elektronun zıplayabileceği boş bir üst kat kalmamıştır. Bu yüzden $d^0$ ve $d^{10}$ kompleksleri $d\text{–}d$ geçişi yapamaz ve **renksiz (beyaz)** görünür!
+</Callout>
+
+## Simülasyonla keşfet: Ligand değiştir, spin çevir, rengi izle!
+
+Aşağıdaki Kristal Alan simülasyonunda 3 adımlı deneyi uygula:
+
+1. **Aynı metalde spin geçişini yakala:** Elektron sayısını **$d^6$** olarak bırak. Ligand **$\text{H}_2\text{O}$** iken $t_{2g}^4 e_g^2$ dizilimiyle $4$ eşleşmemiş elektron (Yüksek Spin, paramanyetik) olduğunu gör. Şimdi **$\text{CN}^-$ (Çok Kuvvetli)** butonuna tıkla: $\Delta_o$ enerji aralığı büyür, tüm elektronlar $t_{2g}^6$ içinde çiftleşir ve kompleks bir anda **diyamanyetik** ($0$ eşleşmemiş $e^-$) olur!
+2. **Spektrokimyasal seri boyunca renk kaymasını izle:** Ligandları soldan sağa sırayla $\text{I}^- \to \text{Cl}^- \to \text{H}_2\text{O} \to \text{NH}_3 \to \text{CN}^-$ şeklinde değiştir. $\Delta_o$ arttıkça soğurulan $\lambda$'nın $740\ \text{nm}$'den $385\ \text{nm}$'ye düştüğünü ve çözelti renginin yeşilden mora, turuncuya ve sarıya döndüğünü gözlemle.
+3. **$d^5$ yarı dolu durumunu test et:** **$d^5$** seçip $\text{Cl}^-$ ile $\text{CN}^-$'ü karşılaştır. Yüksek spin $d^5$'te CFSE'nin tam olarak **$0{,}0\,\Delta_o$** çıktığını doğrula!
+
+<CrystalFieldSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Ligand kuvveti arttıkça $\Delta_o$ büyür, soğurulan ışığın dalga boyu kısalır ve çözeltinin rengi spektrum boyunca kayar. Aynı $d^6$ iyonu (örneğin $\text{Fe}^{2+}$), suyla çevriliyken $4$ eşleşmemiş elektronlu paramanyetik bir kompleks verirken, siyanürle çevriliyken ($[\text{Fe(CN)}_6]^{4-}$) tüm elektronlarını eşleştirerek diyamanyetik hale gelir!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Tetrahedral Yarılma ve Jahn-Teller Bozunması">
+Tetrahedral komplekslerde ligandlar eksenlerin arasından yaklaştığı için enerji sırası tersine döner ($e$ altta, $t_2$ üstte) ve yarılma çok daha küçüktür: $\Delta_t \approx \frac{4}{9}\Delta_o$. Bu nedenle tetrahedral komplekslerin neredeyse tamamı **yüksek spinlidir**. Ayrıca $d^9$ ($\text{Cu}^{2+}$ gibi) veya yüksek spin $d^4$ oktahedral komplekslerde $e_g$ seviyesi asimetrik dolduğu için kompleks $z$-ekseni boyunca uzayarak simetriyi kırar; buna **Jahn-Teller etkisi** denir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Yüksek ve düşük spin d⁶ kompleksinde CFSE">
+Bir $\text{Co}^{3+}$ ($d^6$) oktahedral kompleksi kuvvetli alan ligandı $\text{CN}^-$ ile $[\text{Co(CN)}_6]^{3-}$ oluşturuyor. Kompleksin elektron dağılımını, eşleşmemiş elektron sayısını ve CFSE değerini ($\Delta_o$ cinsinden) bulunuz.
+
+<Fragment slot="cozum">
+**1. Adım — Spin durumunu belirle:**
+$\text{CN}^-$ spektrokimyasal serinin en üstündeki çok kuvvetli alan ligandıdır ($\Delta_o > P$). Bu nedenle kompleks **düşük spinlidir**.
+
+**2. Adım — 6 elektronu yerleştir:**
+Düşük spinli olduğundan elektronların tamamı önce alttaki $3$ adet $t_{2g}$ orbitaline çiftleşerek yerleşir:
+$$
+t_{2g}^6\,e_g^0
+$$
+Tüm elektronlar eşleştiğinden eşleşmemiş elektron sayısı **$0$**'dır (diyamanyetik).
+
+**3. Adım — CFSE değerini hesapla:**
+$$
+\text{CFSE} = (-0{,}4)(6)\Delta_o + (0{,}6)(0)\Delta_o = -2{,}4\,\Delta_o
+$$
+
+**Kontrol:** Düşük spin $d^6$, tüm oktahedral dizilimler içinde en büyük kararlılık kazancını ($-2{,}4\,\Delta_o$) sağlar; bu yüzden $\text{Co}^{3+}$ düşük spin kompleksleri olağanüstü kararlıdır! ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Soğurulan dalga boyundan ligand tahmini">
+Aynı geçiş metali iyonunun oluşturduğu X ve Y oktahedral komplekslerinden X çözeltisi **turuncu**, Y çözeltisi ise **yeşil** görünmektedir. Ligandlardan biri $\text{Cl}^-$, diğeri $\text{NH}_3$ olduğuna göre hangisi hangi komplekse aittir?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Gözlenen renk ile soğurulan rengi karıştırmak en yaygın sınav hatasıdır! Önce tamamlayıcı renkten **soğurulan ışığı** bulmalıyız.
+
+**1. Adım — Gözlenen renkten soğurulan ışığa geç:**
+- **X (Turuncu görünür):** Tamamlayıcısı **mavi** ($\lambda \approx 450\ \text{nm}$) ışığı soğurur.
+- **Y (Yeşil görünür):** Tamamlayıcısı **kırmızı** ($\lambda \approx 680\ \text{nm}$) ışığı soğurur.
+
+**2. Adım — Enerji ($\Delta_o$) kıyaslaması yap:**
+$E = hc/\lambda$ olduğundan kısa dalga boylu mavi ışık, uzun dalga boylu kırmızı ışıktan daha yüksek enerjilidir:
+$$
+\Delta_o(\text{X}) > \Delta_o(\text{Y})
+$$
+
+**3. Adım — Spektrokimyasal seri ile eşleştir:**
+Spektrokimyasal seride $\text{NH}_3 > \text{Cl}^-$ olduğundan:
+- **X kompleksi:** $\text{NH}_3$ ligandlıdır.
+- **Y kompleksi:** $\text{Cl}^-$ ligandlıdır.
+
+**Kontrol:** Kuvvetli ligand ($\text{NH}_3$) $\implies$ büyük $\Delta_o$ $\implies$ kısa $\lambda$ soğurulur (mavi) $\implies$ turuncu görünür. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki oktahedral iyonlardan hangisinin sulu çözeltisinin d–d geçişi yapamadığı için renksiz olması beklenir?"
+  options={["[Ti(H₂O)₆]³⁺ (d¹)", "[Fe(H₂O)₆]²⁺ (d⁶)", "[Zn(H₂O)₆]²⁺ (d¹⁰)", "[Cu(H₂O)₆]²⁺ (d⁹)"]}
+  answer={2}
+  explanation="$\text{Zn}^{2+}$ iyonu $d^{10}$ dizilimine sahiptir; hem $t_{2g}$ hem de $e_g$ orbitalleri tamamen dolu olduğu için $d\text{–}d$ elektron geçişi gerçekleşemez ve kompleks renksizdir."
+/>
+
+<NumericQuestion
+  question="Yüksek spinli bir $d^5$ oktahedral kompleksinde ($t_{2g}^3 e_g^2$) eşleşmemiş elektron sayısı kaçtır?"
+  answer={5}
+  tolerance={0.05}
+  unit="elektron"
+  hint="Yüksek spinde 5 elektronun her biri 5 ayrı d-orbitaline tek tek yerleşir."
+  explanation="Hund kuralına göre $t_{2g}$'de $3$, $e_g$'de $2$ olmak üzere toplam $5$ eşleşmemiş elektron bulunur (ve $\text{CFSE} = 0$)."
+/>
+
+<NumericQuestion
+  question="Yüksek spinli bir $d^7$ oktahedral kompleksinin ($t_{2g}^5 e_g^2$) CFSE değeri kaç $\Delta_o$'dur? (İşaretiyle birlikte yaz, örn. -0.8)"
+  answer={-0.8}
+  tolerance={0.05}
+  unit="Δ₀"
+  hint="CFSE = (-0,4 × 5) + (0,6 × 2) işlemini yap."
+  explanation="$\text{CFSE} = (-0{,}4 \times 5) + (0{,}6 \times 2) = -2{,}0 + 1{,}2 = -0{,}8\,\Delta_o$."
+/>
+
+## Özet
+
+- **Oktahedral kristal alanda** beş $d$-orbitali, eksenler arası **$t_{2g}$** ($-0{,}4\,\Delta_o$) ve eksen üstü **$e_g$** ($+0{,}6\,\Delta_o$) seviyelerine yarılır.
+- **Spektrokimyasal seri** ($\text{I}^- < \text{Cl}^- < \text{H}_2\text{O} < \text{NH}_3 < \text{CN}^-$) $\Delta_o$ büyüklüğünü belirler; $\Delta_o < P$ ise **yüksek spin**, $\Delta_o > P$ ise **düşük spin** oluşur.
+- Geçiş metali kompleksleri $\Delta_o = hc/\lambda$ enerjili görünür ışığı soğurup **tamamlayıcı rengini** yansıtır; $d^0$ ve $d^{10}$ iyonları $d\text{–}d$ geçişi yapamadığından renksizdir.

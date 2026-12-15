@@ -1,0 +1,172 @@
+---
+title: "Aldehit ve Ketonlar: Karbonil Polaritesi ve Tepkimeleri"
+description: Karbonil grubunun (C=O) polaritesi, aldehit ve ketonların sterik-elektronik reaktiflik farkı, nükleofilik katılma (NaBH₄, Grignard) ile Tollens ve Fehling testleri.
+unit: karbonil-aromatik
+order: 1
+duration: 16
+level: Temel
+objectives:
+  - Karbonil grubunun ($\text{C}=\text{O}$) polaritesini ve karbon atomunun neden elektrofilik hedef olduğunu açıklamak
+  - Aldehitlerin ketonlardan neden daha reaktif olduğunu sterik ve elektronik etkilerle gerekçelendirmek
+  - Nükleofilik katılma ($\text{NaBH}_4$, Grignard) ile Tollens gümüş aynası ve Fehling ayırma testlerini uygulamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import CarbonylAdditionSim from '../../../components/sims/CarbonylAdditionSim.astro';
+
+## Tarçının sıcak kokusu ile oje çıkarıcının ortak imzası nedir?
+
+Kış akşamında sıcak bir salep içerken burnuna gelen tarçın kokusunu (**sinnamaldehit**), vanilyalı dondurmanın o tatlı aromasını (**vanilin**) ve tırnaktan oje silerken odada hızla yayılan keskin **aseton** kokusunu düşün. İlk bakışta bambaşka dünyalara ait gibi duran bu moleküllerin kalbinde aynı iki atomlu motor çalışır: **karbonil grubu ($\text{C}=\text{O}$)**.
+
+Karbonil grubunu organik kimyanın **mıknatıs kapısı** gibi düşünebilirsin. Oksijen atomu ($\chi = 3{,}44$), karbon atomundan ($\chi = 2{,}55$) çok daha elektronegatiftir. Bu yüzden aralarındaki çift bağın elektron bulutu — özellikle gevşek tutulan $\pi$ elektronları — sürekli oksijene doğru çekilir. Sonuçta oksijen belirgin bir kısmi negatif yük ($\delta^-$), karbon ise belirgin bir kısmi pozitif yük ($\delta^+$) kazanır. Düzlemsel ($sp^2$, bağ açısı $\approx 120^\circ$) geometriye sahip bu karbon atomu, elektronca zengin **nükleofiller ($\text{Nu}^-$)** için adeta açık bir hedef tahtasıdır.
+
+### Aldehit mi, Keton mu? Tek Bir Hidrojen Her Şeyi Değiştirir
+
+Karbonil grubunun iki boş koluna ne bağlandığı molekülün kimliğini belirler:
+- **Aldehitler ($\text{R}-\text{CHO}$):** Karbonil karbonuna en az bir **hidrojen ($\text{H}$)** atomu bağlıdır. Bu yüzden karbonil grubu daima zincirin **ucunda** (1. karbonda) yer alır ve IUPAC adları **-al** ekiyle biter (*metanal, etanal, propanal*).
+- **Ketonlar ($\text{R}-\text{CO}-\text{R}'$):** Karbonil karbonunun iki kolunda da karbon grupları ($\text{R}, \text{R}'$) bulunur. Yani karbonil grubu daima zincirin **içindedir**; en küçük üyesi 3 karbonlu **propanon (aseton)** olup IUPAC adları **-on** ekiyle biter.
+
+Peki aldehitler nükleofilik katılma tepkimelerinde ketonlardan neden **yüzlerce kat daha hızlı** tepkime verir? Bunun arkasında birbirini güçlendiren iki fiziksel neden vardır:
+1. **Sterik (uzaysal) engel:** Aldehitte karbonilin bir tarafında minik bir $\text{H}$ atomu vardır; nükleofil kapıdan kolayca içeri süzülür. Ketonda ise iki tarafta da hacimli alkil grupları ($-\text{CH}_3, -\text{C}_2\text{H}_5$) adeta iki kalabalık güvenlik görevlisi gibi karbonil karbonunu perdeler.
+2. **Elektronik (indüktif $+I$) etki:** Alkil grupları elektron iticidir. Ketonda iki alkil grubu karbonil karbonuna elektron pompalayarak onun $\delta^+$ yükünü hafifletir; aldehitte ise elektron açığı çok daha keskindir.
+
+| Özellik / Tepkime | Aldehit ($\text{R}-\text{CHO}$) | Keton ($\text{R}-\text{CO}-\text{R}'$) |
+| :--- | :---: | :---: |
+| **Karbonil konumu** | Zincir ucu (1. karbon) | Zincir içi (en az 3 C) |
+| **Nükleofilik katılma hızı** | Çok hızlı ($\text{HCHO} > \text{RCHO}$) | Daha yavaş (sterik + $+I$ etki) |
+| **$\text{NaBH}_4$ ile indirgeme** | Birincil ($1^\circ$) alkol (metanal $\to$ metanol) | İkincil ($2^\circ$) alkol |
+| **Grignard ($\text{R}'\text{MgBr}$) katılması** | $2^\circ$ alkol (formaldehit ile $1^\circ$ alkol) | Üçüncül ($3^\circ$) alkol |
+| **Tollens ($[\text{Ag(NH}_3)_2]^+$) testi** | **Pozitif** (Gümüş aynası, $\text{Ag}(k)$) | **Negatif** (Tepkime vermez) |
+| **Fehling ($\text{Cu}^{2+}$) testi** | **Pozitif** (Kiremit kırmızısı $\text{Cu}_2\text{O}$ çökeleği) | **Negatif** (Tepkime vermez) |
+
+### Nükleofilik Katılma ve Ayırıcı Yükseltgenme Testleri
+
+Alkenler $\pi$ bağlarına elektrofil katarken, karbonil bileşikleri **nükleofilik katılma** yapar: nükleofil önce $\delta^+$ karbona saldırır, $\text{C}=\text{O}$ $\pi$ bağı açılarak elektronlar oksijene geçer ve düzlemsel $sp^2$ karbon, dört yüzlü ($sp^3$) bir alkoksit ara ürününe dönüşür; ardından protonlanarak ürün tamamlanır.
+
+Örneğin **sodyum borhidrür ($\text{NaBH}_4$)** bir hidrür ($\text{H}^-$) kaynağıdır: aldehitleri **$1^\circ$ alkole**, ketonları **$2^\circ$ alkole** indirger. **Grignard reaktifleri ($\text{R}'\text{MgBr}$)** ise karbon-karbon bağı kurar: formaldehitten $1^\circ$ alkol, diğer aldehitlerden $2^\circ$ alkol, ketonlardan ise $3^\circ$ alkol sentezlenir.
+
+Yükseltgenmede ise dramatik bir ayrım ortaya çıkar: Aldehitlerin karbonil karbonunda kopmaya hazır bir $\text{C}-\text{H}$ bağı bulunduğu için **Tollens** ve **Fehling** gibi zayıf yükseltgenlerle bile karboksilik asit tuzuna yükseltgenirler. Ketonlarda bu $\text{C}-\text{H}$ bağı yoktur; bu yüzden Tollens ve Fehling'e tepkisiz kalırlar!
+
+<Callout type="formul" title="Karbonil Tepkime Özetleri">
+$$
+\text{R}-\text{CHO} + 2\,[\text{Ag(NH}_3)_2]^+ + 3\,\text{OH}^- \xrightarrow{\Delta} \text{R}-\text{COO}^- + 2\,\text{Ag}(k)\!\downarrow + 4\,\text{NH}_3 + 2\,\text{H}_2\text{O}
+$$
+$$
+\text{R}-\text{CHO} + 2\,\text{Cu}^{2+} + 5\,\text{OH}^- \xrightarrow{\Delta} \text{R}-\text{COO}^- + \text{Cu}_2\text{O}(k)\!\downarrow + 3\,\text{H}_2\text{O}
+$$
+$$
+\text{R}-\text{CO}-\text{R}' \xrightarrow[\text{2. H}_2\text{O}]{\text{1. NaBH}_4} \text{R}-\text{CH(OH)}-\text{R}' \quad (2^\circ\text{ alkol})
+$$
+**Kritik stokiyometri:** $1\ \text{mol}$ tek karbonilli aldehit, Tollens testinde tam **$2\ \text{mol}\ \text{Ag}(k)$** çöktürür; Fehling testinde ise **$1\ \text{mol}\ \text{Cu}_2\text{O}(k)$** oluşturur.
+</Callout>
+
+<Callout type="dikkat" title="Sınavların iki büyük tuzağı: Formaldehit ve ketozlar!">
+Birincisi, **formaldehit ($\text{HCHO}$)** karbonil karbonuna bağlı **iki** hidrojen taşır; bu yüzden aşırıda Tollens ile iki kez yükseltgenip karbonata ($\text{CO}_3^{2-}$) kadar gidebilir ve $1\ \text{mol}$ formaldehitten $4\ \text{mol}\ \text{Ag}$ elde edilebilir! İkincisi, sıradan ketonlar Tollens vermezken **$\alpha$-hidroksiketonlar** (örneğin bir ketoz olan **fruktoz**) bazik Tollens ortamında enediol ara ürünü üzerinden aldoza (glikoza) tautomerleştiği için **pozitif** sonuç verir.
+</Callout>
+
+## Simülasyonla keşfet: Sterik engel, gümüş aynası ve indirgeme
+
+Aşağıdaki laboratuvar simülasyonunda bileşikleri ve reaktifleri değiştirerek 3 adımlı deneyi uygula:
+
+1. **Reaktiflik sırasını gözlemle:** Reaktif **Tollens** seçiliyken sırayla **Formaldehit**, **Asetaldehit** ve **Aseton** butonlarına tıkla. $-\text{CH}_3$ grupları eklendikçe sterik bulutun nasıl büyüdüğünü, karbon üzerindeki $\delta^+$ halesinin nasıl küçüldüğünü ve bağıl reaktifliğin $1000\times \to 100\times \to 1\times$ şeklinde düştüğünü incele.
+2. **Gümüş aynasını test et:** Formaldehit ve asetaldehitte tüp duvarında parlak gümüş aynası oluşurken, **Aseton** seçildiğinde çözeltinin neden berrak kaldığını doğrula.
+3. **$\text{NaBH}_4$ indirgemesine geç:** Reaktifi **NaBH₄ (İndirgeme)** yap ve asetaldehit ile asetonu karşılaştır. Asetaldehitten $1^\circ$ alkol (etanol), asetondan ise $2^\circ$ alkol (2-propanol) oluştuğunu gör.
+
+<CarbonylAdditionSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Karbonil karbonuna bağlı her alkil grubu iki yönden fren etkisi yapar: hem uzaysal olarak yolu daraltır hem de elektron vererek $\delta^+$ çekiciliğini zayıflatır. Ayrıca Tollens testi, karbonil karbonunda doğrudan bağlı bir $\text{H}$ atomu aradığı için aldehitleri ketonlardan tek bir deney tüpünde ayırır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Bürgi–Dunitz saldırı açısı ve hemiasetal dengesi">
+Nükleofil, düzlemsel karbonil grubuna $90^\circ$ dik açıyla değil, oksijenin elektron bulutundan kaçınarak ve $\text{C}=\text{O}$'nun $\pi^*$ karşıt-bağ orbitaliyle en iyi örtüşmeyi sağlayacak biçimde yaklaşık **$107^\circ$**'lik açıyla (**Bürgi–Dunitz açısı**) yaklaşır. Ayrıca karbonil bileşikleri asit katalizli alkollerle tersinir olarak **hemiasetal** ve **asetal** oluşturur; sentez kimyasında asetaller, Grignard veya $\text{LiAlH}_4$ gibi bazik reaktiflere karşı karbonil grubunu koruyan en yaygın **koruyucu gruplardır**.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): İndirgeme ürününü ve ayırma testini belirleme">
+$\text{C}_3\text{H}_6\text{O}$ kapalı formülüne sahip X ve Y bileşikleri birbirinin fonksiyonel grup izomeridir. X bileşiği Tollens ayıracıyla gümüş aynası oluşturmakta, Y bileşiği ise tepkime vermemektedir. X ve Y'nin adlarını ve $\text{NaBH}_4$ ile indirgeme ürünlerini bulunuz.
+
+<Fragment slot="cozum">
+**1. Adım — Fonksiyonel grupları ayır:**
+$\text{C}_n\text{H}_{2n}\text{O}$ genel formülü 3 karbonlu bir aldehit veya ketona aittir. Tollens ile gümüş aynası veren **X** bir **aldehit** (**propanal**, $\text{CH}_3\text{CH}_2\text{CHO}$), tepkime vermeyen **Y** ise bir **keton** (**propanon / aseton**, $\text{CH}_3\text{COCH}_3$) olmalıdır.
+
+**2. Adım — $\text{NaBH}_4$ indirgeme ürünlerini yaz:**
+- Aldehit indirgenirse $1^\circ$ alkol verir:
+$$
+\text{CH}_3\text{CH}_2\text{CHO} \xrightarrow{\text{NaBH}_4 / \text{H}_2\text{O}} \text{CH}_3\text{CH}_2\text{CH}_2\text{OH} \quad (\text{1-Propanol})
+$$
+- Keton indirgenirse $2^\circ$ alkol verir:
+$$
+\text{CH}_3\text{COCH}_3 \xrightarrow{\text{NaBH}_4 / \text{H}_2\text{O}} \text{CH}_3\text{CH(OH)}\text{CH}_3 \quad (\text{2-Propanol})
+$$
+
+**Kontrol:** Her iki ürün de $\text{C}_3\text{H}_8\text{O}$ formülüne sahiptir ve konum izomeridir. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Tollens gümüş aynası stokiyometrisi">
+Asetaldehit ($\text{CH}_3\text{CHO}$, $M = 44\ \text{g/mol}$) ve aseton ($\text{CH}_3\text{COCH}_3$) karışımının $10{,}0\ \text{g}$'ı yeterli miktarda Tollens ayıracı ile ısıtıldığında tüp çeperinde $21{,}6\ \text{g}$ metalik gümüş ($\text{Ag}$, $M = 108\ \text{g/mol}$) birikiyor. Karışımdaki asetaldehitin kütlece yüzdesi kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Karışımdaki aseton Tollens ile **hiç tepkime vermez**; çöken gümüşün tamamı asetaldehitten gelir. Ayrıca $1\ \text{mol}$ asetaldehit başına $1\ \text{mol}$ değil **$2\ \text{mol}\ \text{Ag}$** çöker!
+
+**1. Adım — Çöken gümüşün mol sayısını hesapla:**
+$$
+n(\text{Ag}) = \frac{21{,}6\ \text{g}}{108\ \text{g/mol}} = 0{,}20\ \text{mol}
+$$
+
+**2. Adım — Tepkime stokiyometrisinden asetaldehitin molünü bul:**
+$1\ \text{mol}\ \text{CH}_3\text{CHO} \to 2\ \text{mol}\ \text{Ag}$ olduğundan:
+$$
+n(\text{CH}_3\text{CHO}) = \frac{0{,}20}{2} = 0{,}10\ \text{mol}
+$$
+
+**3. Adım — Asetaldehit kütlesini ve yüzdesini hesapla:**
+$$
+m(\text{CH}_3\text{CHO}) = 0{,}10\ \text{mol} \times 44\ \text{g/mol} = 4{,}4\ \text{g}
+$$
+$$
+\%\text{ kütle} = \frac{4{,}4}{10{,}0} \times 100 = \%44
+$$
+
+**Kontrol:** $4{,}4\ \text{g} < 10{,}0\ \text{g}$ (geri kalan $5{,}6\ \text{g}$ asetondur). Katsayı $2$'yi unutmasaydık sonuç $8{,}8\ \text{g}$ çıkardı; doğru stokiyometriyle $\%44$ bulunur. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki karbonil bileşiklerinin nükleofilik katılma tepkimelerindeki reaktiflik sırası (en hızlıdan en yavaşa) hangisidir?"
+  options={[
+    "Aseton > Asetaldehit > Formaldehit",
+    "Formaldehit > Asetaldehit > Aseton",
+    "Asetaldehit > Formaldehit > Aseton",
+    "Üçü de aynı hızda tepkime verir"
+  ]}
+  answer={1}
+  explanation="Karbonil karbonuna bağlı alkil grupları arttıkça hem sterik engel büyür hem de +I indüktif etkiyle δ⁺ yükü azalır. Bu nedenle reaktiflik sırası Formaldehit > Asetaldehit > Aseton şeklindedir."
+/>
+
+<NumericQuestion
+  question="0,25 mol propanal (CH₃CH₂CHO) yeterli Tollens ayıracı ile tam tepkimeye girdiğinde kaç gram metalik gümüş (Ag, M = 108 g/mol) çöker?"
+  answer={54}
+  tolerance={0.5}
+  unit="g"
+  hint="1 mol aldehit Tollens testinde 2 mol Ag(k) oluşturur."
+  explanation="$n(\text{Ag}) = 2 \times 0{,}25 = 0{,}50\ \text{mol} \implies m(\text{Ag}) = 0{,}50 \times 108 = 54\ \text{g}$."
+/>
+
+<NumericQuestion
+  question="Bütanon (CH₃COCH₂CH₃) molekülüne etilmagnezyum bromür (CH₃CH₂MgBr) katılıp ardından su ile hidroliz edildiğinde oluşan 3° alkolün molekülünde toplam kaç karbon atomu bulunur?"
+  answer={6}
+  tolerance={0.05}
+  unit="karbon"
+  hint="Bütanon 4 karbonludur; Grignard reaktifi 2 karbonlu etil grubu ekler."
+  explanation="Grignard katılması yeni bir C–C bağı kurar: 4 karbonlu bütanon + 2 karbonlu etil grubu = 6 karbonlu 3-metil-3-pentanol."
+/>
+
+## Özet
+
+- **Karbonil grubu ($\text{C}=\text{O}$)** güçlü biçimde polardır; oksijen $\delta^-$, düzlemsel $sp^2$ karbon ise nükleofillerin saldırdığı $\delta^+$ merkezdir.
+- **Aldehitler**, daha az sterik engel ve daha yüksek $\delta^+$ yükü nedeniyle ketonlardan çok daha reaktiftir ($\text{HCHO} > \text{RCHO} > \text{R}_2\text{CO}$).
+- **$\text{NaBH}_4$** aldehitleri $1^\circ$ alkole, ketonları $2^\circ$ alkole indirger; **Tollens** ($2\ \text{mol}\ \text{Ag}$) ve **Fehling** ($\text{Cu}_2\text{O}$) testleri ise aldehitleri ketonlardan kesin olarak ayırır.

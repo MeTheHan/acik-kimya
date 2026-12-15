@@ -1,0 +1,154 @@
+---
+title: Atomun Yapısı, İzotoplar ve İyonlar
+description: Bir elementin kimliğini ne belirler? Proton, nötron, elektron, kütle numarası, izotop ve katyon/anyon kavramları.
+unit: atom-ve-periyodik-sistem
+order: 1
+duration: 14
+level: Temel
+objectives:
+  - Atom numarası ($Z$), kütle numarası ($A$) ve nötron sayısı ($N$) arasındaki ilişkiyi kurmak
+  - İzotop, izoton ve izobar kavramlarını ayırt etmek
+  - Elektron alışverişiyle katyon ($+$) ve anyon ($-$) yüklerini hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import AtomBuilderSim from '../../../components/sims/AtomBuilderSim.astro';
+
+## Altını kurşundan ayıran tek sayı nedir?
+
+Orta Çağ simyacıları yüzyıllarca ucuz kurşunu altına çevirecek gizli bir iksir aradı. Bugün bunun neden sıradan bir kimyasal tepkimeyle mümkün olmadığını biliyoruz: kurşun ($Z = 82$) ile altın ($Z = 79$) arasındaki tek temel fark, çekirdeklerindeki **3 protondur**. Kurşunun çekirdeğinden 3 proton koparabilsen gerçekten saf altına dönüşür! Çünkü evrendeki bir atomun hangi element olduğunu belirleyen tek ve değişmez kimlik numarası **proton sayısı ($Z$)**dır.
+
+Bunu gözünde canlandırmak için devasa bir futbol stadyumu hayal et. Stadyumun tam orta noktasına küçücük bir bezelye tanesi koyalım. İşte atomun **çekirdeği** o bezelye tanesi kadardır; atomun geri kalan tüm hacmi neredeyse tamamen boşluktur ve bu dev boşlukta **elektronlar** hızla hareket eder. Ama işin şaşırtıcı yanı şudur: atomun kütlesinin yaklaşık $\%99{,}95$'i o minicik çekirdekte toplanmıştır. Elektronlar o kadar hafiftir ki, bir protonun yanında bir tüyün bir filin yanındaki kütlesi gibi kalırlar (yaklaşık $1/1836$ oranında).
+
+## Atomun üç yapı taşı: Kimlik, ağırlık ve davranış
+
+Her atom üç temel parçacığın birleşimidir ve her birinin bambaşka bir görevi vardır:
+
+| Parçacık | Sembol | Bulunduğu Yer | Bağıl Yük | Bağıl Kütle (akb) | Atomdaki Görevi |
+| :--- | :---: | :--- | :---: | :---: | :--- |
+| **Proton** | $p^+$ | Çekirdek | $+1$ | $\approx 1$ | **Kimliği** belirler (elementin adı) |
+| **Nötron** | $n^0$ | Çekirdek | $0$ | $\approx 1$ | Çekirdeği dengeler, **kütleyi** artırır |
+| **Elektron** | $e^-$ | Katmanlar | $-1$ | $\approx 0$ ($1/1836$) | **Kimyasal bağları** ve **iyon yükünü** belirler |
+
+Bu tabloya bakarak harika bir zihinsel model kurabilirsin:
+- **Protonlar** senin TC kimlik numaran gibidir; değişirse artık bambaşka bir kişi (bambaşka bir element) olursun.
+- **Nötronlar** çekirdekteki protonlar birbirini itip dağılmasın diye araya giren "yapıştırıcı" gibidir. Sayıları değiştiğinde elementin adı değişmez, sadece biraz daha ağır ya da hafif olur.
+- **Elektronlar** ise cüzdanındaki harçlık ya da giydiğin kıyafetler gibidir. Kimyasal tepkimelerde kolayca alınıp verilirler; seni sen olmaktan çıkarmazlar ama dış dünyayla nasıl etkileşeceğini (yükünü) belirlerler.
+
+## Bir atomun sembolünü nasıl okuruz?
+
+Kimyacılar bir atomun tüm özet bilgilerini sembolün dört köşesine sıkıştırır: $^{A}_{Z}\text{X}^{q}$. Sol altta proton sayısı ($Z$), sol üstte kütle numarası ($A$), sağ üstte ise iyon yükü ($q$) yazar. Nötr bir atomda artı ve eksi yükler tam dengededir ($Z = e^-$), bu yüzden sağ üst köşe boş bırakılır.
+
+<Callout type="formul" title="Atomun Temel Eşitlikleri">
+$$
+A = Z + N \qquad\qquad \text{İyon Yükü } (q) = Z - e^-
+$$
+- **$Z$ (Atom Numarası):** Proton sayısı (elementin TC kimlik numarası).
+- **$A$ (Kütle Numarası / Nükleon Sayısı):** Çekirdekteki toplam parçacık sayısı (Proton + Nötron).
+- **$q$ (İyon Yükü):** Proton ile elektron sayısı arasındaki fark. $q > 0$ ise **katyon**, $q < 0$ ise **anyon** oluşur.
+</Callout>
+
+## İzotop, izoton ve izobar: İkiz atomları ayırt etmek
+
+Doğada aynı elementin tüm atomları aynı ağırlıkta değildir. Örneğin nefes aldığımız havadaki karbonun çoğu 6 nötronlu **Karbon-12** iken, arkeolojide fosil yaşı bulmak için kullanılan **Karbon-14** atomunun 8 nötronu vardır. Bu tür akraba atomları tek bir kuraldan kolayca ayırt edebilirsin — kelimelerin son harflerine bak!
+
+| Kavram | Hatırlama İpucu | Aynı Olan | Farklı Olan | Örnek | Kimyasal Özellik |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **İzotop** | son harf **p** → **p**roton | Proton ($Z$) | Nötron ($N$) ve $A$ | $^{12}_{6}\text{C}$ ve $^{14}_{6}\text{C}$ | Nötrse aynı (fiziksel farklı) |
+| **İzoton** | son harf **n** → **n**ötron | Nötron ($N$) | Proton ($Z$) | $^{23}_{11}\text{Na}$ ve $^{24}_{12}\text{Mg}$ ($N=12$) | Farklı (farklı elementler) |
+| **İzobar** | **bar** → ağırlık (kütle) | Kütle no ($A$) | Proton ($Z$) ve $N$ | $^{14}_{6}\text{C}$ ve $^{14}_{7}\text{N}$ ($A=14$) | Farklı (farklı elementler) |
+
+<Callout type="dikkat" title="Sık yapılan hata: Katyon elektron ALIR mı, VERİR mi?">
+Artı işareti ($+$) görünce öğrencilerin çoğu "bir şey kazanmış, yani elektron almış" sanır — oysa tam tersi! Elektron **negatif ($-$)** yüklüdür. Bunu hayatındaki olumsuz alışkanlıklardan kurtulmak gibi düşün: bir atom eksi yüklü elektronu **verdiğinde** eksilerden kurtulur ve artı yüklü **katyon** olur ($\text{Na} \to \text{Na}^+ + e^-$). Elektron **aldığında** ise eksileri artar ve eksi yüklü **anyon** olur ($\text{Cl} + e^- \to \text{Cl}^-$).
+</Callout>
+
+## Simülasyonla keşfet: Kendi atomunu kur!
+
+1. Başlangıçtaki Karbon-12 atomunda ($p = 6, n = 6, e = 6$) **nötron sayısını $8$** yap: elementin adının hâlâ **Karbon** kaldığını, ancak kütle numarasının $14$'e çıkıp **Karbon-14 izotopu** oluştuğunu gör.
+2. Şimdi **elektron sayısını $4$**'e düşür: element adı ve kütle numarası hiç kıpırdamadan net yükün **$+2$ (Katyon)** olduğunu incele; ardından elektronu $8$'e çıkarıp **$-2$ (Anyon)** durumunu gözlemle.
+3. Son olarak **proton sayısını $7$** yap: tek bir proton ekler eklemez atomun artık Karbon olmaktan çıkıp **Azot ($\text{N}$)** elementine dönüştüğünü doğrula!
+
+<AtomBuilderSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Proton değişince **elementin adı değişir**, nötron değişince **izotop (kütle)** değişir, elektron değişince **iyon yükü** değişir! Kimyasal tepkimelerde yalnızca elektronlar yer değiştirir; çekirdek (proton ve nötronlar) hiçbir kimyasal olayda değişmez.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Ortalama Atom Kütlesi ve Kütle Spektrometrisi">
+Periyodik tabloda Klor'un atom kütlesinin tam sayı değil **$35{,}45\ \text{akb}$** olmasının nedeni doğada $\%75{,}8$ oranında $^{35}\text{Cl}$ ve $\%24{,}2$ oranında $^{37}\text{Cl}$ izotoplarının karışımı olarak bulunmasıdır: $M_{\text{ort}} = \sum f_i m_i = (0{,}758)(35) + (0{,}242)(37) \approx 35{,}48\ \text{akb}$. İzotop bollukları laboratuvarda manyetik alanda $m/q$ oranına göre sapma temelli **kütle spektrometresi** ile hassas biçimde ölçülür.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): İyonun elektron ve nötron sayısı">
+$^{27}_{13}\text{Al}^{3+}$ iyonunun proton, nötron ve elektron sayılarını bul.
+
+<Fragment slot="cozum">
+Sembolün köşelerini tek tek okuyalım:
+- Sol alt köşe proton sayısını verir: $Z = 13$
+- Sol üst köşe kütle numarasıdır ($A = 27$). Nötron sayısı:
+$$
+N = A - Z = 27 - 13 = 14
+$$
+- Sağ üst köşe yükü $+3$'tür; yani nötr alüminyum $3$ elektron **vermiştir**:
+$$
+q = Z - e^- \implies +3 = 13 - e^- \implies e^- = 10
+$$
+
+**Kontrol:** $p^+ + n^0 = 13 + 14 = 27 = A$ ve $13 - 10 = +3$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İzotop ve izoelektronik iyon tuzağı">
+$\text{X}^{2-}$ iyonu ile $^{23}_{11}\text{Na}^+$ iyonunun elektron sayıları eşittir (**izoelektronik**). Ayrıca $\text{X}$ atomu, $^{17}_{9}\text{F}$ atomu ile **izoton** olduğuna göre $\text{X}$ atomunun kütle numarası ($A$) kaçtır?
+
+<Fragment slot="cozum">
+Bu tip sorularda adım adım ilerlemek tuzakları önler:
+1. **Önce $\text{Na}^+$ iyonunun elektron sayısını bulalım:**
+$$
+e^-(\text{Na}^+) = Z - q = 11 - (+1) = 10
+$$
+2. **$\text{X}^{2-}$ iyonunda da $10$ elektron vardır; buradan $\text{X}$'in proton sayısını ($Z_X$) çekelim:**
+$$
+q = Z_X - e^- \implies -2 = Z_X - 10 \implies Z_X = 8 \quad (\text{Dikkat: } 10 + 2 = 12 \text{ yazma!})
+$$
+3. **İzoton bilgisiyle nötron sayısını bulalım:** $^{17}_{9}\text{F}$ atomunun nötron sayısı $N = 17 - 9 = 8$'dir. İzoton oldukları için $\text{X}$'in de nötron sayısı $N_X = 8$'dir.
+4. **Kütle numarasını hesaplayalım:**
+$$
+A_X = Z_X + N_X = 8 + 8 = 16
+$$
+(Yani $\text{X}$ atomu bildiğimiz $^{16}_{8}\text{O}$ oksijen atomudur!)
+
+**Kontrol:** $\text{O}^{2-}$ için $8 - 10 = -2$, $N = 16 - 8 = 8 = N_{\text{F}}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Nötr bir X atomu $2$ elektron vererek $\text{X}^{2+}$ iyonuna dönüştüğünde aşağıdakilerden hangisi DEĞİŞMEZ?"
+  options={["Elektron sayısı", "Toplam elektrik yükü", "Çekirdekteki proton ve nötron sayısı", "Tanecik çapı"]}
+  answer={2}
+  explanation="Elektron alışverişi çekirdeği etkilemez; proton ($Z$) ve nötron ($N$) sayısı tamamen sabit kalır."
+/>
+
+<NumericQuestion
+  question="$^{32}_{16}\text{S}^{2-}$ iyonunun toplam elektron sayısı kaçtır?"
+  answer={18}
+  unit="elektron"
+  hint="$q = Z - e^- \implies -2 = 16 - e^-$"
+  explanation="$e^- = 16 - (-2) = 18$ elektron."
+/>
+
+<NumericQuestion
+  question="Kütle numarası $A = 56$ ve atom numarası $Z = 26$ olan Demir ($^{56}_{26}\text{Fe}$) atomunun kaç nötronu vardır?"
+  answer={30}
+  unit="nötron"
+  hint="$N = A - Z$"
+  explanation="$N = 56 - 26 = 30$ nötron."
+/>
+
+## Özet
+
+- Elementin kimliğini **proton sayısı ($Z$)**, kütlesini **$A = Z + N$**, elektrik yükünü ise **$q = Z - e^-$** belirler.
+- Elektron vermek **katyon ($+$)**, elektron almak **anyon ($-$)** oluşturur; çekirdek kimyasal tepkimelerde hiç değişmez.
+- İzotopların protonu, izotonların nötronu, izobarların ise kütle numarası aynıdır.

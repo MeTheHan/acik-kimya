@@ -1,0 +1,94 @@
+---
+// Le Chatelier İlkesi: Haber Amonyak Sentezinde (N2 + 3H2 ⇌ 2NH3 + Isı) Denge Kayması
+---
+
+<ak-lechat class="widget">
+  <div class="widget-header">🔄 Simülasyon: Le Chatelier İlkesi (N₂ + 3H₂ ⇌ 2NH₃ + Isı)</div>
+  <div class="widget-body">
+    <canvas aria-label="Derişim, basınç ve sıcaklık etkisine göre Haber tepkimesinin denge kayması"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-primary" data-act="eq">⚖️ Başlangıç Dengesi</button>
+        <button type="button" class="btn-secondary" data-act="addN2">➕ N₂ Ekle</button>
+        <button type="button" class="btn-secondary" data-act="press">⬇️ Basıncı Artır</button>
+        <button type="button" class="btn-secondary" data-act="heat">🔥 Isıt (T ↑)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Denge Yönü: <b data-r="dir">Dengede (⇌)</b></span>
+      <span class="readout">NH₃ Verimi: <b data-r="nh3">%50</b></span>
+      <span class="readout">K_c Değişimi: <b data-r="kc">Sabit</b></span>
+    </div>
+    <p class="sim-note"><b>Le Chatelier İlkesi:</b> Dengedeki sisteme dışarıdan bir etki yapıldığında sistem bu etkiyi <b>azaltacak yöne</b> kayar! Unutma: <b>K_c değerini yalnızca SICAKLIK değiştirir!</b></p>
+  </div>
+</ak-lechat>
+
+<script>
+  import { fitCanvas, themeColors } from '../../scripts/canvas';
+
+  const STATES: Record<string, { n2: number; h2: number; nh3: number; dir: string; kc: string }> = {
+    eq: { n2: 40, h2: 60, nh3: 50, dir: 'Dengede (⇌)', kc: 'Sabit' },
+    addN2: { n2: 52, h2: 44, nh3: 68, dir: 'Ürünlere Kayar (→)', kc: 'Sabit (T değişmedi)' },
+    press: { n2: 28, h2: 40, nh3: 78, dir: 'Az Mola / Ürünlere (4→2 mol, →)', kc: 'Sabit (T değişmedi)' },
+    heat: { n2: 56, h2: 78, nh3: 30, dir: 'Girenlere Kayar (←)', kc: 'Azalır! (Ekzotermik)' },
+  };
+
+  class AkLeChat extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cur = 'eq';
+      let cv = fitCanvas(canvas, 0.42);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = b.dataset.act!;
+          this.querySelectorAll('[data-act]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const s = STATES[cur];
+        const bars = [
+          { lbl: 'N₂ (Giren)', val: s.n2, col: '#1971c2' },
+          { lbl: 'H₂ (Giren)', val: s.h2, col: '#7048e8' },
+          { lbl: 'NH₃ (Ürün)', val: s.nh3, col: '#0ca678' },
+        ];
+
+        const padX = 34, bot = H - 32, top = 26;
+        const cw = (W - 2 * padX) / 3;
+        bars.forEach((b, i) => {
+          const x = padX + i * cw + cw * 0.2;
+          const bw = cw * 0.6;
+          const bh = (b.val / 100) * (bot - top);
+          ctx.fillStyle = b.col;
+          ctx.beginPath(); ctx.roundRect(x, bot - bh, bw, bh, [6, 6, 0, 0]); ctx.fill();
+          ctx.fillStyle = c.text; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(`%${b.val}`, x + bw / 2, bot - bh - 7);
+          ctx.fillStyle = c.muted; ctx.font = 'bold 12px system-ui';
+          ctx.fillText(b.lbl, x + bw / 2, bot + 18);
+        });
+
+        out('dir').textContent = s.dir;
+        out('nh3').textContent = `%${s.nh3}`;
+        out('kc').textContent = s.kc;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.42); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-lechat')) customElements.define('ak-lechat', AkLeChat);
+</script>
+
+<style>
+  ak-lechat { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

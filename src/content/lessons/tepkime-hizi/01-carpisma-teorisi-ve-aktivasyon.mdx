@@ -1,0 +1,153 @@
+---
+title: Çarpışma Teorisi, Aktifleşme Enerjisi ve Katalizör
+description: Elmas termodinamik olarak grafite dönüşmeye istekliyse neden elmas yüzükler durup dururken kömüre dönüşmez? E_a ve katalizör.
+unit: tepkime-hizi
+order: 1
+duration: 14
+level: Temel
+objectives:
+  - Etkin çarpışma için gereken iki koşulu (uygun geometri ve yeterli kinetik enerji) açıklamak
+  - İleri ($E_{ai}$) ve geri ($E_{ag}$) aktifleşme enerjilerinden $\Delta H = E_{ai} - E_{ag}$ hesaplamak
+  - Katalizörün $E_a$'yı düşürüp tepkimeyi hızlandırırken $\Delta H$'yi değiştirmediğini göstermek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ActivationSim from '../../../components/sims/ActivationSim.astro';
+
+## Kağıt oda sıcaklığında oksijenle çevrili olduğu hâlde neden kendi kendine tutuşmaz?
+
+Şu an önünde duran bir defter sayfasını düşün. Çevresi tamamen oksijen gazıyla sarılı ve kağıdın yanması termodinamik olarak son derece elverişli (güçlü ekzotermik, $\Delta H \ll 0$) bir tepkime. Aynı şekilde bir elmas yüzük de kuramsal olarak kömüre (grafite) dönüşmeye isteklidir. Peki neden defterin durup dururken alev almıyor ya da elmaslar gece yarısı kurşun kalem ucuna dönüşmüyor?
+
+Cevap, **termodinamik** (tepkime ne kadar istekli?) ile **kinetik** (tepkime ne kadar hızlı?) arasındaki farkta gizlidir. Bir topun daha alçak bir vadiye yuvarlanabilmesi için önce iki vadi arasındaki tepeyi aşması gerekir. Moleküller de yeni bağlar kurmadan önce mevcut bağlarını gevşetmek zorundadır; bu yüzden her tepkimenin önünde aşılması gereken bir **enerji tepesi** bulunur.
+
+**Çarpışma Teorisi**ne göre iki taneciğin çarpışması tek başına tepkime başlatmaya yetmez. Bir çarpışmanın ürünle sonuçlanan **etkin çarpışma** olabilmesi için iki koşul aynı anda sağlanmalıdır:
+
+1. **Uygun geometri (doğru açıdan çarpışma):** İki kişinin el sıkışabilmesi için yüz yüze ve doğru hizada buluşması gerekir; sırt sırta çarpışmak el sıkışmayı sağlamaz. Moleküllerde de kopacak ve oluşacak bağların doğru açıyla karşılaşması şarttır.
+2. **Yeterli kinetik enerji ($E \ge E_a$):** Doğru açıyla çarpışsalar bile moleküller yavaş hareket ediyorsa birbirinden sekip uzaklaşırlar. Çarpışma enerjisi en az **Aktifleşme Enerjisi ($E_a$)** kadar olmalıdır.
+
+İki koşul birden sağlandığında, moleküller enerji tepesinin tam zirvesinde çok kısa ömürlü, yüksek enerjili ve kararsız bir ara yapı oluşturur: **aktifleşmiş kompleks (geçiş hâli)**. Bu zirve noktası geçildiği anda eski bağlar tamamen kopar, yeni bağlar oluşur ve sistem ürünlere doğru yuvarlanır.
+
+## Potansiyel enerji grafiğini nasıl okuruz?
+
+Bir tepkimenin enerji yolculuğunu **potansiyel enerji – tepkime koordinatı** grafiğinde tek bakışta görebilirsin. Solda girenlerin enerjisi, ortada aktifleşmiş kompleks tepesi, sağda ürünlerin enerjisi yer alır:
+
+- Girenlerden zirveye kadar tırmanman gereken yükseklik **ileri aktifleşme enerjisi ($E_{a,\text{ileri}}$ veya $E_{ai}$)** olur.
+- Ürünlerden geriye dönüp aynı zirveye tırmanman gereken yükseklik ise **geri aktifleşme enerjisi ($E_{a,\text{geri}}$ veya $E_{ag}$)** olur.
+- İki vadinin yükseklik farkı ise doğrudan tepkime entalpisini ($\Delta H$) verir!
+
+<Callout type="formul" title="Aktifleşme Enerjisi ve ΔH Bağıntısı">
+$$
+\Delta H = E_{a,\text{ileri}} - E_{a,\text{geri}} = H_{\text{ürün}} - H_{\text{giren}}
+$$
+- **$E_{a,\text{ileri}}$ ve $E_{a,\text{geri}}$** birer tepe yüksekliği olduğu için **her zaman pozitiftir ($> 0$)**.
+- **$E_{a,\text{ileri}}$ ne kadar küçükse**, tepeyi aşabilen molekül sayısı o kadar fazladır ve tepkime o kadar **hızlı** yürür!
+- $E_{ai} < E_{ag}$ ise $\Delta H < 0$ (**ekzotermik**); $E_{ai} > E_{ag}$ ise $\Delta H > 0$ (**endotermik**).
+</Callout>
+
+## Katalizör: Dağı yıkmadan içinden tünel açmak
+
+Yüksek bir dağ geçidini aşmak saatler sürüyorsa iki seçeneğin vardır: Ya araçlara daha güçlü motor takarsın (sıcaklığı artırmak) ya da dağın altından daha alçak bir **tünel** açarsın! İşte **katalizör** tam olarak bu tüneldir. Tepkimeye girer, daha düşük enerjili alternatif bir yol (mekanizma) kurar ve tepkime sonunda kimyasal yapısı değişmeden dışarı çıkar.
+
+Katalizörün neleri değiştirip neleri değiştirmediği sınavların en sevilen sorusudur. Aşağıdaki tabloyu zihninde netleştir:
+
+| Büyüklük / Özellik | Katalizör Etkisi | Neden? |
+| --- | --- | --- |
+| İleri ve geri aktifleşme enerjisi ($E_{ai}, E_{ag}$) | **Azalır (eşit miktarda)** | Daha alçak tepeli yeni bir yol açılır |
+| Aktifleşmiş kompleksin enerjisi ve yapısı | **Değişir (düşer)** | Farklı, daha kararlı bir geçiş hâli oluşur |
+| Tepkime hızı ($r$) ve hız sabiti ($k$) | **Artar** | Eşiği aşabilen etkin çarpışma sayısı büyür |
+| Tepkime entalpisi ($\Delta H$) | **Değişmez** | $E_{ai}$ ve $E_{ag}$ aynı miktar azaldığı için fark sabit kalır |
+| Girenlerin ve ürünlerin potansiyel enerjisi | **Değişmez** | Başlangıç ve bitiş vadilerinin yeri aynıdır |
+| Oluşan toplam ürün miktarı (verim) | **Değişmez** | Yalnızca aynı ürüne daha kısa sürede ulaşılır |
+
+<Callout type="dikkat" title="Sık yapılan hata: Katalizör tepkimenin ΔH'sini veya ürün miktarını değiştirir mi?">
+**ASLA!** Katalizör tepkimeye daha düşük tepeli **alternatif bir mekanizma** açarak $E_{ai}$ ve $E_{ag}$'yi **aynı miktarda** düşürür. Dolayısıyla $\Delta H = E_{ai} - E_{ag}$ ve toplam ürün miktarı **değişmez** — yalnızca aynı sonuca çok daha **hızlı** ulaşılır! Ayrıca başlamayacak (termodinamik olarak imkânsız) bir tepkimeyi katalizör başlatamaz.
+</Callout>
+
+## Simülasyonla keşfet: Katalizör tüneli
+
+Aşağıdaki potansiyel enerji grafiğinde katalizörün tepeyi nasıl alçalttığını kendi ellerinle test et:
+
+1. **Katalizörsüz hâli incele:** Katalizör düşüşünü **$0\ \text{kJ}$** yap. Yeşil ve kırmızı eğrilerin tam üst üste ($E_{ai} = 80\ \text{kJ}$) oturduğunu, girenlerin $50\ \text{kJ}$ ve ürünlerin $20\ \text{kJ}$ seviyesinde durduğunu gör.
+2. **Tüneli aç:** Katalizör etkisini **$40\ \text{kJ}$**'ye çıkar. Aktifleşme tepesinin $80 \to 40\ \text{kJ}$'ye alçaldığını, buna karşılık başlangıç ($50\ \text{kJ}$) ve bitiş ($20\ \text{kJ}$) çizgilerinin yani **$\Delta H = -30\ \text{kJ}$**'nin milim oynamadığını izle!
+3. **Geri tepeyi karşılaştır:** Katalizörsüz durumda geri tepe $130 - 20 = 110\ \text{kJ}$ iken, katalizörlü durumda $90 - 20 = 70\ \text{kJ}$ olur; yani hem $E_{ai}$ hem $E_{ag}$ tam **$40\ \text{kJ}$** azalmıştır!
+
+<ActivationSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Vücudumuzdaki **enzimler** doğanın en mükemmel biyolojik katalizörleridir! Enzimler olmasaydı $37^\circ\text{C}$'de sindirim ve hücre solunumu milyonlarca kat yavaşlar, yaşam dururdu. Otomobil egzozlarındaki platin–rodyum katalitik konvertörler de zehirli $\text{CO}$ ve $\text{NO}_x$ gazlarını aynı ilkeyle hızla zararsız gazlara dönüştürür.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Geçiş Hâli (Eyring) Kuramı">
+Potansiyel enerji yüzeyinin tam tepe noktasındaki kısa ömürlü, bağların yarı kopmuş yarı oluşmuş yapısına **aktifleşmiş kompleks (geçiş hâli, $\ddagger$)** denir. Eyring denklemine göre hız sabiti $k = \dfrac{k_B T}{h} e^{-\Delta G^\ddagger / RT}$ ile geçiş hâlinin Gibbs serbest enerjisine ($\Delta G^\ddagger = \Delta H^\ddagger - T\Delta S^\ddagger$) üstel olarak bağlıdır.
+</Callout>
+
+## Problem çözme stratejisi
+
+Aktifleşme enerjisi ve grafik sorularında hata yapmamak için şu 3 adımı izle:
+
+1. **Üç seviyeyi belirle:** Girenler ($H_g$), tepe noktası ($H_{\text{tepe}}$) ve ürünler ($H_{\text{ü}}$) değerlerini kenara yaz.
+2. **Yükseklikleri çıkar:** $E_{ai} = H_{\text{tepe}} - H_g$ ve $E_{ag} = H_{\text{tepe}} - H_{\text{ü}}$ (ikisi de mutlaka pozitif çıkmalı!).
+3. **İşareti kontrol et:** $\Delta H = E_{ai} - E_{ag}$ formülünü uygula; katalizör eklendiyse tepeyi aşağı çek ama $H_g$, $H_{\text{ü}}$ ve $\Delta H$'ye dokunma.
+
+<Example title="Çözümlü Örnek 1 (Temel): İleri ve geri aktifleşme enerjisinden ΔH">
+Bir tepkimenin ileri aktifleşme enerjisi $E_{ai} = 75\ \text{kJ}$, geri aktifleşme enerjisi $E_{ag} = 115\ \text{kJ}$'dir. Tepkimenin $\Delta H$'si kaç kJ'dir ve tepkime endotermik midir ekzotermik midir?
+
+<Fragment slot="cozum">
+1. Verilenleri yazalım: $E_{ai} = 75\ \text{kJ}$, $E_{ag} = 115\ \text{kJ}$.
+2. Entalpi bağıntısını uygulayalım:
+$$
+\Delta H = E_{ai} - E_{ag} = 75 - 115 = -40\ \text{kJ}
+$$
+3. $\Delta H < 0$ olduğundan tepkime dışarıya ısı veren (**ekzotermik**) bir tepkimedir.
+
+**Kontrol:** Geri tepe ($115\ \text{kJ}$) ileri tepeden ($75\ \text{kJ}$) $40\ \text{kJ}$ daha yüksek olduğuna göre ürünler girenlerden $40\ \text{kJ}$ daha aşağıdadır ($\Delta H = -40\ \text{kJ}$) ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Katalizörlü grafikte enerji değerleri">
+Girenlerinin potansiyel enerjisi $40\ \text{kJ}$, aktifleşmiş kompleksinin enerjisi $150\ \text{kJ}$ ve $\Delta H = +25\ \text{kJ}$ olan bir tepkimeye uygun bir katalizör ekleniyor. Katalizör aktifleşmiş kompleksin enerjisini $120\ \text{kJ}$'ye düşürdüğüne göre, katalizörlü tepkimenin **yeni geri aktifleşme enerjisi ($E_{ag}'$)** ve **yeni $\Delta H$'si** kaç kJ olur?
+
+<Fragment slot="cozum">
+1. **Ürünlerin enerjisini bulalım:** $\Delta H = H_{\text{ürün}} - H_{\text{giren}} \implies +25 = H_{\text{ürün}} - 40 \implies H_{\text{ürün}} = 65\ \text{kJ}$.
+2. **Tuzak kontrolü:** Katalizör girenlerin ($40\ \text{kJ}$) ve ürünlerin ($65\ \text{kJ}$) enerjisini değiştirmez; yalnızca tepeyi $150 \to 120\ \text{kJ}$'ye ($30\ \text{kJ}$ aşağı) çeker.
+3. **Yeni $E_{ag}'$ ve yeni $\Delta H$:**
+$$
+E_{ag}' = H_{\text{tepe}}' - H_{\text{ürün}} = 120 - 65 = 55\ \text{kJ}
+$$
+Katalizör $\Delta H$'yi değiştirmediği için $\Delta H' = +25\ \text{kJ}$ olarak kalır.
+
+**Kontrol:** Yeni $E_{ai}' = 120 - 40 = 80\ \text{kJ}$; farkı alalım: $\Delta H' = E_{ai}' - E_{ag}' = 80 - 55 = +25\ \text{kJ}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir kimyasal tepkimeye uygun bir **katalizör** eklendiğinde aşağıdakilerden hangisi **DEĞİŞİR**?"
+  options={["Tepkime entalpisi (ΔH)", "İleri ve geri aktifleşme enerjisi (E_a)", "Girenlerin potansiyel enerjisi", "Oluşan toplam ürün miktarı"]}
+  answer={1}
+  explanation="Katalizör hem ileri hem geri aktifleşme enerjisini aynı miktarda düşürerek tepkimeyi hızlandırır; $\Delta H$ ve ürün miktarı değişmez."
+/>
+
+<NumericQuestion
+  question="İleri aktifleşme enerjisi $E_{ai} = 90\ \text{kJ}$ ve geri aktifleşme enerjisi $E_{ag} = 60\ \text{kJ}$ olan bir tepkimenin $\Delta H$ değeri kaç kJ'dir?"
+  answer={30}
+  unit="kJ"
+  hint="$\Delta H = E_{ai} - E_{ag} = 90 - 60$"
+  explanation="$\Delta H = 90 - 60 = +30\ \text{kJ}$ (endotermik)."
+/>
+
+<NumericQuestion
+  question="Katalizörsüz aktifleşme enerjisi $E_a = 100\ \text{kJ}$ olan tepkimeye eklenen katalizör tepeyi $35\ \text{kJ}$ alçaltıyor. Yeni $E_a$ kaç kJ olur?"
+  answer={65}
+  unit="kJ"
+  hint="$100 - 35$"
+  explanation="$E_{a,\text{yeni}} = 100 - 35 = 65\ \text{kJ}$."
+/>
+
+## Özet
+
+- Etkin çarpışma için **uygun geometri** ve **$E \ge E_a$** şartları birlikte sağlanmalıdır.
+- Potansiyel enerji grafiğinde $\Delta H = E_{ai} - E_{ag}$ bağıntısı geçerlidir; $E_{ai}$ küçüldükçe tepkime hızlanır.
+- Katalizör alternatif yol açarak $E_{ai}$ ve $E_{ag}$'yi eşit miktarda düşürür, hızı artırır; ancak $\Delta H$'yi ve toplam ürün miktarını asla değiştirmez.

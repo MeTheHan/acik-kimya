@@ -1,0 +1,399 @@
+---
+// Koordinasyon Kompleksleri: Geometri, Koordinasyon Sayısı (KS) ve İzomeri Görüntüleyici
+---
+
+<ak-complex class="widget">
+  <div class="widget-header">🔬 Simülasyon: Koordinasyon Kompleksleri, Geometri ve İzomeri</div>
+  <div class="widget-body">
+    <canvas aria-label="Koordinasyon komplekslerinin merkez metal, ligand ve 3B geometri görselleştirmesi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-c="ag">[Ag(NH₃)₂]⁺</button>
+        <button type="button" class="btn-secondary" data-c="cis">cis-[Pt(NH₃)₂Cl₂]</button>
+        <button type="button" class="btn-secondary" data-c="trans">trans-[Pt(NH₃)₂Cl₂]</button>
+        <button type="button" class="btn-secondary" data-c="fe">[Fe(CN)₆]³⁻</button>
+        <button type="button" class="btn-secondary" data-c="co">[Co(en)₃]³⁺</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Merkez Metal: <b data-r="metal">Ag⁺ (+1)</b></span>
+      <span class="readout">Koordinasyon Sayısı (KS): <b data-r="ks">2</b></span>
+      <span class="readout">Geometri: <b data-r="geo">Doğrusal (180°)</b></span>
+      <span class="readout">Ligand Tipi: <b data-r="lig">2 × NH₃ (Tek dişli)</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Tollens reaktifindeki gümüş kompleksi; iki amonyak ligandı 180° açıyla zıt uçlarda konumlanır.</p>
+  </div>
+</ak-complex>
+
+<script>
+  import { fitCanvas, themeColors } from '../../scripts/canvas';
+
+  interface ComplexDef {
+    formula: string;
+    charge: string;
+    metal: string;
+    metalInfo: string;
+    metalColor: string;
+    ks: number;
+    geo: string;
+    ligInfo: string;
+    note: string;
+    type: 'linear' | 'cis' | 'trans' | 'octa' | 'chelate';
+  }
+
+  const COMPLEXES: Record<string, ComplexDef> = {
+    ag: {
+      formula: '[Ag(NH₃)₂]⁺',
+      charge: '+',
+      metal: 'Ag⁺',
+      metalInfo: 'Ag⁺ (+1)',
+      metalColor: '#868e96',
+      ks: 2,
+      geo: 'Doğrusal (180°)',
+      ligInfo: '2 × NH₃ (Tek dişli)',
+      note: 'Tollens reaktifindeki gümüş kompleksi; iki amonyak ligandı elektron itmesini en aza indirmek için 180° açıyla dizilir.',
+      type: 'linear',
+    },
+    cis: {
+      formula: 'cis-[Pt(NH₃)₂Cl₂]',
+      charge: '0',
+      metal: 'Pt²⁺',
+      metalInfo: 'Pt²⁺ (+2)',
+      metalColor: '#4c6ef5',
+      ks: 4,
+      geo: 'Kare Düzlem (90°)',
+      ligInfo: '2 × NH₃, 2 × Cl⁻ (Tek dişli)',
+      note: 'Cisplatin: İki Cl⁻ ligandı yan yana (90°). Kanser hücrelerinin DNA sarmalına çapraz bağlanarak bölünmeyi durdurur!',
+      type: 'cis',
+    },
+    trans: {
+      formula: 'trans-[Pt(NH₃)₂Cl₂]',
+      charge: '0',
+      metal: 'Pt²⁺',
+      metalInfo: 'Pt²⁺ (+2)',
+      metalColor: '#4c6ef5',
+      ks: 4,
+      geo: 'Kare Düzlem (180°)',
+      ligInfo: '2 × NH₃, 2 × Cl⁻ (Tek dişli)',
+      note: 'Transplatin: Cisplatin ile aynı formüle sahiptir ama Cl⁻ ligandları karşılıklı (180°) olduğu için antikanser aktivite göstermez.',
+      type: 'trans',
+    },
+    fe: {
+      formula: '[Fe(CN)₆]³⁻',
+      charge: '3−',
+      metal: 'Fe³⁺',
+      metalInfo: 'Fe³⁺ (+3)',
+      metalColor: '#e67700',
+      ks: 6,
+      geo: 'Oktahedral (90°)',
+      ligInfo: '6 × CN⁻ (Tek dişli)',
+      note: 'Hekzasiyanoferrat(III): 6 siyanür ligandı merkezdeki Fe³⁺ iyonunu düzgün sekizyüzlü (oktahedral) simetriyle sarar.',
+      type: 'octa',
+    },
+    co: {
+      formula: '[Co(en)₃]³⁺',
+      charge: '3+',
+      metal: 'Co³⁺',
+      metalInfo: 'Co³⁺ (+3)',
+      metalColor: '#ae3ec9',
+      ks: 6,
+      geo: 'Oktahedral Şelat (90°)',
+      ligInfo: '3 × en (İki dişli şelat)',
+      note: 'Her etilendiamin (en) ligandı iki azot atomuyla bağlanır: yalnızca 3 ligandla KS = 6 elde edilir ve 3 kararlı şelat halkası oluşur.',
+      type: 'chelate',
+    },
+  };
+
+  class AkComplex extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let currentKey = 'ag';
+      let cv = fitCanvas(canvas, 0.5);
+
+      const buttons = this.querySelectorAll<HTMLButtonElement>('[data-c]');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentKey = btn.dataset.c!;
+          draw();
+        });
+      });
+
+      const drawAtom = (
+        ctx: CanvasRenderingContext2D,
+        x: number,
+        y: number,
+        r: number,
+        fill: string,
+        label: string,
+        textColor = '#fff',
+      ) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = textColor;
+        ctx.font = `bold ${r > 22 ? 13 : 11}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y);
+        ctx.restore();
+      };
+
+      const drawBond = (
+        ctx: CanvasRenderingContext2D,
+        x1: number,
+        y1: number,
+        x2: number,
+        y2: number,
+        color: string,
+        dashed = false,
+      ) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const def = COMPLEXES[currentKey];
+        ctx.clearRect(0, 0, W, H);
+
+        const cx = W * 0.5;
+        const cy = H * 0.52;
+        const R = Math.min(W, H) * 0.3;
+
+        // Köşeli parantez (kompleks iyon gösterimi)
+        const bx = Math.min(W * 0.36, R * 1.55);
+        const by = Math.min(H * 0.39, R * 1.32);
+        ctx.save();
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 2.5;
+        // Sol parantez
+        ctx.beginPath();
+        ctx.moveTo(cx - bx + 12, cy - by);
+        ctx.lineTo(cx - bx, cy - by);
+        ctx.lineTo(cx - bx, cy + by);
+        ctx.lineTo(cx - bx + 12, cy + by);
+        ctx.stroke();
+        // Sağ parantez
+        ctx.beginPath();
+        ctx.moveTo(cx + bx - 12, cy - by);
+        ctx.lineTo(cx + bx, cy - by);
+        ctx.lineTo(cx + bx, cy + by);
+        ctx.lineTo(cx + bx - 12, cy + by);
+        ctx.stroke();
+        // Yük etiketi
+        if (def.charge !== '0') {
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 16px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(def.charge, cx + bx + 6, cy - by + 6);
+        }
+        ctx.restore();
+
+        // Başlık etiketi (üst sol)
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(def.formula, 16, 22);
+
+        if (def.type === 'linear') {
+          const lx1 = cx - R * 1.05;
+          const lx2 = cx + R * 1.05;
+          drawBond(ctx, cx, cy, lx1, cy, c.muted);
+          drawBond(ctx, cx, cy, lx2, cy, c.muted);
+          // 180° açı yayı
+          ctx.save();
+          ctx.strokeStyle = c.accent;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 40, Math.PI, 0, false);
+          ctx.stroke();
+          ctx.fillStyle = c.accent;
+          ctx.font = 'bold 11px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText('180°', cx, cy - 46);
+          ctx.restore();
+          drawAtom(ctx, lx1, cy, 20, '#228be6', 'NH₃');
+          drawAtom(ctx, lx2, cy, 20, '#228be6', 'NH₃');
+          drawAtom(ctx, cx, cy, 26, def.metalColor, def.metal);
+        } else if (def.type === 'cis' || def.type === 'trans') {
+          const d = R * 0.78;
+          const pts = [
+            { x: cx - d, y: cy - d }, // üst-sol
+            { x: cx + d, y: cy - d }, // üst-sağ
+            { x: cx + d, y: cy + d }, // alt-sağ
+            { x: cx - d, y: cy + d }, // alt-sol
+          ];
+          // Düzlem karesi (hafif arka plan)
+          ctx.save();
+          ctx.fillStyle = 'rgba(76, 110, 245, 0.08)';
+          ctx.strokeStyle = c.border;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          pts.forEach((p) => drawBond(ctx, cx, cy, p.x, p.y, c.muted));
+
+          // Cis/Trans açı vurgusu
+          ctx.save();
+          ctx.strokeStyle = def.type === 'cis' ? '#2b8a3e' : '#e03131';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (def.type === 'cis') {
+            ctx.arc(cx, cy, 36, -Math.PI * 0.75, -Math.PI * 0.25);
+            ctx.stroke();
+            ctx.fillStyle = '#2b8a3e';
+            ctx.font = 'bold 11px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText('90° (cis)', cx, cy - 44);
+          } else {
+            ctx.arc(cx, cy, 36, -Math.PI * 0.75, Math.PI * 0.25);
+            ctx.stroke();
+            ctx.fillStyle = '#e03131';
+            ctx.font = 'bold 11px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText('180° (trans)', cx + 44, cy - 36);
+          }
+          ctx.restore();
+
+          const ligs =
+            def.type === 'cis'
+              ? [
+                  { l: 'Cl⁻', col: '#2f9e44' },
+                  { l: 'Cl⁻', col: '#2f9e44' },
+                  { l: 'NH₃', col: '#228be6' },
+                  { l: 'NH₃', col: '#228be6' },
+                ]
+              : [
+                  { l: 'Cl⁻', col: '#2f9e44' },
+                  { l: 'NH₃', col: '#228be6' },
+                  { l: 'Cl⁻', col: '#2f9e44' },
+                  { l: 'NH₃', col: '#228be6' },
+                ];
+          pts.forEach((p, i) => drawAtom(ctx, p.x, p.y, 19, ligs[i].col, ligs[i].l));
+          drawAtom(ctx, cx, cy, 25, def.metalColor, def.metal);
+        } else {
+          // Oktahedral koordinatlar (perspektif projeksiyonu)
+          const pts = {
+            top: { x: cx, y: cy - R * 0.98 },
+            bot: { x: cx, y: cy + R * 0.98 },
+            fl: { x: cx - R * 0.78, y: cy + R * 0.28 },
+            fr: { x: cx + R * 0.78, y: cy + R * 0.28 },
+            bl: { x: cx - R * 0.56, y: cy - R * 0.28 },
+            br: { x: cx + R * 0.56, y: cy - R * 0.28 },
+          };
+
+          // Ekvator düzlemi paralelkenarı
+          ctx.save();
+          ctx.fillStyle = 'rgba(230, 119, 0, 0.08)';
+          ctx.strokeStyle = c.border;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(pts.fl.x, pts.fl.y);
+          ctx.lineTo(pts.fr.x, pts.fr.y);
+          ctx.lineTo(pts.br.x, pts.br.y);
+          ctx.lineTo(pts.bl.x, pts.bl.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // Arka bağlar (kesikli)
+          drawBond(ctx, cx, cy, pts.bl.x, pts.bl.y, c.muted, true);
+          drawBond(ctx, cx, cy, pts.br.x, pts.br.y, c.muted, true);
+          // Dikey ve ön bağlar
+          drawBond(ctx, cx, cy, pts.top.x, pts.top.y, c.muted);
+          drawBond(ctx, cx, cy, pts.bot.x, pts.bot.y, c.muted);
+          drawBond(ctx, cx, cy, pts.fl.x, pts.fl.y, c.muted);
+          drawBond(ctx, cx, cy, pts.fr.x, pts.fr.y, c.muted);
+
+          if (def.type === 'chelate') {
+            // 3 adet 'en' köprü yayı (top-bl, fr-br, bot-fl)
+            const drawBridge = (
+              p1: { x: number; y: number },
+              p2: { x: number; y: number },
+              cpx: number,
+              cpy: number,
+              col: string,
+            ) => {
+              ctx.save();
+              ctx.strokeStyle = col;
+              ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
+              ctx.stroke();
+              ctx.fillStyle = col;
+              ctx.font = 'bold 11px system-ui';
+              ctx.textAlign = 'center';
+              ctx.fillText('en', cpx, cpy);
+              ctx.restore();
+            };
+            drawBridge(pts.top, pts.bl, cx - R * 0.78, cy - R * 0.85, '#12b886');
+            drawBridge(pts.fr, pts.br, cx + R * 1.15, cy, '#12b886');
+            drawBridge(pts.bot, pts.fl, cx - R * 0.82, cy + R * 0.88, '#12b886');
+
+            // Arka N atomları
+            drawAtom(ctx, pts.bl.x, pts.bl.y, 15, '#1971c2', 'N');
+            drawAtom(ctx, pts.br.x, pts.br.y, 15, '#1971c2', 'N');
+            // Merkez Co3+
+            drawAtom(ctx, cx, cy, 24, def.metalColor, def.metal);
+            // Ön/dikey N atomları
+            drawAtom(ctx, pts.top.x, pts.top.y, 16, '#228be6', 'N');
+            drawAtom(ctx, pts.bot.x, pts.bot.y, 16, '#228be6', 'N');
+            drawAtom(ctx, pts.fl.x, pts.fl.y, 16, '#228be6', 'N');
+            drawAtom(ctx, pts.fr.x, pts.fr.y, 16, '#228be6', 'N');
+          } else {
+            // [Fe(CN)6]3-
+            drawAtom(ctx, pts.bl.x, pts.bl.y, 16, '#c92a2a', 'CN⁻');
+            drawAtom(ctx, pts.br.x, pts.br.y, 16, '#c92a2a', 'CN⁻');
+            drawAtom(ctx, cx, cy, 24, def.metalColor, def.metal);
+            drawAtom(ctx, pts.top.x, pts.top.y, 17, '#e03131', 'CN⁻');
+            drawAtom(ctx, pts.bot.x, pts.bot.y, 17, '#e03131', 'CN⁻');
+            drawAtom(ctx, pts.fl.x, pts.fl.y, 17, '#e03131', 'CN⁻');
+            drawAtom(ctx, pts.fr.x, pts.fr.y, 17, '#e03131', 'CN⁻');
+          }
+        }
+
+        out('metal').textContent = def.metalInfo;
+        out('ks').textContent = String(def.ks);
+        out('geo').textContent = def.geo;
+        out('lig').textContent = def.ligInfo;
+        out('note').textContent = def.note;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.5); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-complex')) customElements.define('ak-complex', AkComplex);
+</script>
+
+<style>
+  ak-complex { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

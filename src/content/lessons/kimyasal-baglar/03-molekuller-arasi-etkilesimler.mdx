@@ -1,0 +1,124 @@
+---
+title: Moleküller Arası Etkileşimler ve Kaynama Noktası
+description: Su oda sıcaklığında neden sıvı, metan neden gazdır? Hidrojen bağı, dipol–dipol ve London dağılım kuvvetleri.
+unit: kimyasal-baglar
+order: 3
+duration: 14
+level: Temel
+objectives:
+  - Güçlü (molekül içi) ve zayıf (moleküller arası) etkileşimleri ayırt etmek
+  - Hidrojen bağı (F, O, N), dipol–dipol ve London kuvvetlerini güç sırasına koymak
+  - Moleküller arası çekim kuvveti ile kaynama noktası ve çözünürlük ("benzer benzeri çözer") ilişkisini kurmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import IntermolSim from '../../../components/sims/IntermolSim.astro';
+
+## Su kaynarken $\text{H}-\text{O}$ bağları mı kopar?
+
+Çaydanlıkta su kaynarken buhar yükseldiğini gördüğümüzde bazen moleküllerin parçalanıp hidrojen ve oksijen gazına dönüştüğünü sanırız. **Kesinlikle hayır!** Eğer öyle olsaydı her çay demlediğimizde mutfağımız yanıcı hidrojen gazıyla dolardı! Su kaynadığında hâlâ $\text{H}_2\text{O}$'dur; kopan şey molekülün *içindeki* güçlü kovalent bağlar değil, bir su molekülünü komşu su molekülüne yapıştıran **moleküller arası zayıf etkileşimlerdir**.
+
+Bunu kalabalık bir konser salonunda el ele tutuşmuş ikili arkadaş gruplarına benzetebilirsin: her ikilinin kendi arasındaki sıkı tutuşu **molekül içi güçlü bağ** (kovalent/iyonik), farklı grupların kalabalıkta omuz omuza durması ise **moleküller arası zayıf etkileşimdir**. Salona enerji (ısı) verdiğinde insanlar dağılır (hal değişimi: sıvı → gaz), ama kimse kendi kolunu koparmaz!
+
+## Üç temel zayıf etkileşim nasıl çalışır?
+
+Maddelerin erime ve kaynama noktalarını, hatta suda çözünüp çözünmeyeceğini belirleyen üç temel moleküller arası kuvvet vardır:
+
+1. **Hidrojen Bağı (Süper Dipol — En Güçlü Zayıf Etkileşim):** Hidrojen atomu çok elektronegatif olan **F, O veya N** ("FON" kuralı!) atomlarından birine doğrudan bağlı olduğunda, elektronu neredeyse tamamen kaptırır ve çıplak bir artı kutba ($\delta^+$) dönüşür. Bu aşırı güçlü $\delta^+$ uç, komşu moleküldeki F, O veya N'nin ortaklanmamış elektron çiftini mıknatıs gibi çeker ($\text{H}_2\text{O}, \text{NH}_3, \text{HF}$, alkoller).
+2. **Dipol–Dipol Etkileşimi:** Kalıcı kutuplara sahip polar moleküllerin ($\text{HCl}, \text{H}_2\text{S}$) $\delta^+$ ucunun komşunun $\delta^-$ ucunu çekmesidir. Hidrojen bağı kadar güçlü değildir ama apolar etkileşimlerden güçlüdür.
+3. **London Dağılım Kuvvetleri:** Elektron bulutu sürekli titreşir; bir anlık rastgele kaymayla apolar bir molekülde bile geçici bir kutup (anlık dipol) doğar ve komşusunu etkiler. **Tüm moleküllerde** vardır ama **apolar** moleküllerde ($\text{CH}_4, \text{O}_2, \text{I}_2$) ve soygazlarda **tek** çekim kuvvetidir. Elektron sayısı (mol kütlesi) ve molekülün temas yüzeyi arttıkça güçlenir!
+
+| Etkileşim Türü | Kimler Arasında Oluşur? | Yaklaşık Enerji | Güçlü Yapan Etken | Örnekler |
+| :--- | :--- | :---: | :--- | :--- |
+| **Hidrojen Bağı** | $\text{H}$'nin **F, O, N**'ye bağlı olduğu moleküller | $15\text{–}40\ \text{kJ/mol}$ | Molekül başına H-bağı sayısı | $\text{H}_2\text{O}, \text{NH}_3, \text{HF}, \text{C}_2\text{H}_5\text{OH}$ |
+| **Dipol–Dipol** | Kalıcı **polar** moleküller | $5\text{–}20\ \text{kJ/mol}$ | Dipol momenti büyüklüğü | $\text{HCl}, \text{H}_2\text{S}, \text{SO}_2$ |
+| **London Kuvveti** | **Tüm** moleküller (apolarlarda tek!) | $0{,}5\text{–}10\ \text{kJ/mol}$ | Toplam elektron sayısı ($M_A$) ve yüzey alanı | $\text{CH}_4, \text{He}, \text{Br}_2, \text{I}_2$ |
+
+<Callout type="formul" title="Zayıf Etkileşimlerin Güç Sırası ve Kaynama Noktası">
+$$
+\text{Hidrojen Bağı} \ > \ \text{Dipol–Dipol} \ > \ \text{London (benzer mol kütlelerinde)}
+$$
+- **Kaynama Noktası Kuralı:** Moleküller arası çekim ne kadar güçlüyse, molekülleri birbirinden ayırıp gaza geçirmek o kadar zorlaşır → **Kaynama noktası yükselir!**
+- **Çözünürlük Kuralı ("Benzer benzeri çözer"):** Polar maddeler polar çözücülerde (ör. su–alkol, su–tuz), apolar maddeler apolar çözücülerde (ör. yağ–hekzan) iyi çözünür.
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Hidrojen içeren her molekülde H-bağı var mıdır?">
+**Hayır!** $\text{CH}_4$ ve $\text{HCl}$ bolca hidrojen içerir ama kendi molekülleri arasında hidrojen bağı **yapmazlar**! Hidrojen bağı için $\text{H}$ atomunun doğrudan çok elektronegatif olan **F, O veya N** atomlarından birine bağlı olması şarttır. Örneğin dimetil eterde ($\text{CH}_3\text{–O–CH}_3$) oksijen ve hidrojen vardır ama hidrojenler karbona bağlı olduğundan kendi aralarında H-bağı kuramaz!
+</Callout>
+
+## Simülasyonla keşfet: Sıcaklığı değiştir, fazları izle!
+
+1. Sıcaklığı **$25^\circ\text{C}$** (oda sıcaklığı) yap: neredeyse aynı mol kütlesine sahip 5 molekülden yalnızca **$\text{H}_2\text{O}$**'nun sıvı kaldığını, diğer dördünün çoktan gaz hâline geçtiğini gör!
+2. Sıcaklığı **$-100^\circ\text{C}$**'ye indir: hidrojen bağlı ve dipol–dipol etkileşimli moleküllerin yoğunlaştığını, yalnızca en zayıf London kuvvetli **$\text{CH}_4$**'ün hâlâ gaz kaldığını gözlemle!
+3. Sıcaklığı **$110^\circ\text{C}$**'ye çıkar: artık suyun güçlü hidrojen bağları da ısı enerjisine yenik düşer ve tüm maddeler gaza geçer.
+
+<IntermolSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$\text{CH}_4$ ($16\ \text{g/mol}$) ve $\text{H}_2\text{O}$ ($18\ \text{g/mol}$) neredeyse aynı ağırlıktadır; ama su molekülü başına **4 hidrojen bağı** kurabildiği için kaynama noktası $-161^\circ\text{C}$'den $+100^\circ\text{C}$'ye fırlar! Hidrojen bağı olmasaydı Dünya'daki okyanuslar buharlaşır ve yaşam var olamazdı.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: DNA Çift Sarmalı ve Buzun Yoğunluğu">
+Hidrojen bağları ($15\text{–}40\ \text{kJ/mol}$) kovalent bağlardan ($\sim 400\ \text{kJ/mol}$) yaklaşık 10 kat zayıftır — ama bu "tam kıvamında" güç sayesinde DNA'nın iki zinciri bir arada tutulur ve hücre bölünürken enzimlerce fermuar gibi kolayca açılabilir. Ayrıca buz donarken 4'lü hidrojen bağı ağı boşluklu altıgen kafes oluşturduğu için **buz sudan hafiftir ve yüzer**; bu da göllerin alttan değil üstten donmasını sağlayarak su canlılarını korur!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Halojenlerin kaynama noktası sıralaması">
+$\text{F}_2$ ($M_A = 38$), $\text{Cl}_2$ ($M_A = 71$) ve $\text{Br}_2$ ($M_A = 160$) apolar moleküllerinin aynı basınçtaki kaynama noktalarını büyükten küçüğe sırala.
+
+<Fragment slot="cozum">
+1. Üç molekül de aynı atomlardan oluştuğu için **apolardır**; dolayısıyla aralarında yalnızca **London dağılım kuvvetleri** etkindir.
+2. Toplam elektron sayısı (ve mol kütlesi) büyüdükçe elektron bulutu daha gevşek ve kolay kutuplanabilir hâle gelir; bu da London çekimini belirgin biçimde artırır.
+3. Sıralama:
+$$
+\text{Br}_2\ (\text{oda sıcaklığında sıvı}) \ > \ \text{Cl}_2\ (\text{gaz}) \ > \ \text{F}_2\ (\text{gaz})
+$$
+
+**Kontrol:** Mol kütlesi sırası $160 > 71 > 38$ → Kaynama noktası sırası birebir aynı ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): H₂O, HF ve NH₃ neden bu sırayla kaynar?">
+Üçü de hidrojen bağı yapan $\text{H}_2\text{O}$ ($100^\circ\text{C}$), $\text{HF}$ ($19{,}5^\circ\text{C}$) ve $\text{NH}_3$ ($-33^\circ\text{C}$) moleküllerinden **Flor** en elektronegatif atom olmasına rağmen, neden $\text{H}_2\text{O}$'nun kaynama noktası $\text{HF}$'ninkinden çok daha yüksektir?
+
+<Fragment slot="cozum">
+Öğrencilerin sık düştüğü tuzak şudur: "$\text{F}$ en elektronegatif, o hâlde en yüksek kaynama noktası $\text{HF}$'dedir!" — **YANLIŞ!**
+- Tek bir $\text{H}\cdots\text{F}$ bağı, tek bir $\text{H}\cdots\text{O}$ bağından gerçekten biraz daha güçlüdür.
+- Ancak **bağ sayısına** bakalım: $\text{HF}$ molekülünde yalnızca $1$ hidrojen atomu vardır; bu yüzden zincir şeklinde molekül başına ortalama **2 hidrojen bağı** kurabilir.
+- $\text{H}_2\text{O}$ molekülünde ise hem **$2$ hidrojen** hem de oksijende **$2$ ortaklanmamış çift** mükemmel bir $2:2$ dengesindedir! Böylece her su molekülü 3 boyutlu ağda tam **4 hidrojen bağı** kurar.
+- $\text{NH}_3$'te ise $3$ hidrojen ama yalnızca $1$ ortaklanmamış çift vardır (ayrıca $\text{N}$ daha az elektronegatiftir) → ortalama 2 zayıf H-bağı.
+
+Sonuç: **$\text{H}_2\text{O}\ (+100^\circ\text{C}) > \text{HF}\ (+19{,}5^\circ\text{C}) > \text{NH}_3\ (-33^\circ\text{C})$** ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki saf maddelerden hangisinin kendi molekülleri arasında **hidrojen bağı** oluşur?"
+  options={["CH₄ (Metan)", "HCl (Hidrojen klorür)", "NH₃ (Amonyak)", "CO₂ (Karbondioksit)"]}
+  answer={2}
+  explanation="Amonyakta ($\text{NH}_3$) hidrojen doğrudan yüksek elektronegatiflikli **Azot (N)** atomuna bağlıdır; bu nedenle güçlü hidrojen bağları kurar."
+/>
+
+<NumericQuestion
+  question="1 atmosfer basınçta $\text{H}_2\text{O}$ ($+100^\circ\text{C}$) ile $\text{CH}_4$ ($-161^\circ\text{C}$) arasındaki kaynama noktası farkı kaç $^\circ\text{C}$'dir?"
+  answer={261}
+  unit="°C"
+  hint="$100 - (-161)$"
+  explanation="$100 - (-161) = 261^\circ\text{C}$ devasa fark hidrojen bağının eseridir!"
+/>
+
+<NumericQuestion
+  question="Bir su ($\text{H}_2\text{O}$) molekülü, $2$ hidrojen atomu ve oksijendeki $2$ ortaklanmamış elektron çifti sayesinde komşularıyla en fazla kaç adet hidrojen bağı kurabilir?"
+  answer={4}
+  unit="bağ"
+  hint="2 verici ($\text{H}$) + 2 alıcı (oksijenin 2 çifti)."
+  explanation="Her $\text{H}_2\text{O}$ molekülü 3 boyutlu ağda en fazla $4$ hidrojen bağı kurar."
+/>
+
+## Özet
+
+- Hal değişimlerinde molekül içi güçlü bağlar değil, moleküller arası zayıf etkileşimler yenilir.
+- Benzer kütlelerde güç sırası: **Hidrojen bağı (F, O, N) > Dipol–Dipol > London**; apolar moleküllerde mol kütlesi arttıkça London kuvveti büyür.
+- "Benzer benzeri çözer": Polar maddeler polar çözücülerde (su), apolar maddeler apolar çözücülerde (yağ/hekzan) çözünür.

@@ -1,0 +1,86 @@
+---
+// Dinamik Kimyasal Denge: A ⇌ B İleri ve Geri Hızların Eşitlenmesi (Kc = [B]/[A])
+---
+
+<ak-equil class="widget">
+  <div class="widget-header">⚖️ Simülasyon: Dinamik Kimyasal Denge (A ⇌ B)</div>
+  <div class="widget-body">
+    <canvas aria-label="A ⇌ B tepkimesinde derişimlerin dengeye oturma eğrileri"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Denge Sabiti K_c <output data-for="kc" data-unit=""></output></label>
+        <input type="range" name="kc" min="0.2" max="5.0" step="0.2" value="2.0" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Dengede [A] = <b data-r="a">0,33</b> M</span>
+      <span class="readout">Dengede [B] = <b data-r="b">0,67</b> M</span>
+      <span class="readout">Oran [B]/[A] = <b data-r="k">2,0</b> = K_c</span>
+    </div>
+    <p class="sim-note">Denge anında tepkime <b>durmaz</b>; ileri hız (A → B) ile geri hız (B → A) birbirine <b>eşitlenir</b> ve derişimler sabit kalır! K_c &gt; 1 ise denge ürünlere, K_c &lt; 1 ise girenlere yakındır.</p>
+  </div>
+</ak-equil>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkEquil extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const kcIn = bindRange(this, 'kc', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.44);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const kc = kcIn();
+        const kf = 0.5 * (kc / (1 + kc)) * 2;
+        const kr = kf / kc;
+        const aEq = 1 / (1 + kc), bEq = kc / (1 + kc);
+
+        const padL = 42, padR = 16, padT = 18, padB = 26;
+        const X = (t: number) => padL + (t / 8) * (W - padL - padR);
+        const Y = (v: number) => padT + (1 - v) * (H - padT - padB);
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+        const plotCurve = (fn: (t: number) => number, col: string) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const t = (i / 60) * 8;
+            i === 0 ? ctx.moveTo(X(t), Y(fn(t))) : ctx.lineTo(X(t), Y(fn(t)));
+          }
+          ctx.stroke();
+        };
+
+        const rate = kf + kr;
+        plotCurve((t) => aEq + (1 - aEq) * Math.exp(-rate * t), '#1971c2');
+        plotCurve((t) => bEq * (1 - Math.exp(-rate * t)), '#0ca678');
+
+        ctx.fillStyle = '#1971c2'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'right';
+        ctx.fillText(`[A] = ${fmt(aEq, 2)} M`, W - padR - 4, Y(aEq) - 6);
+        ctx.fillStyle = '#0ca678';
+        ctx.fillText(`[B] = ${fmt(bEq, 2)} M`, W - padR - 4, Y(bEq) - 6);
+
+        out('a').textContent = fmt(aEq, 2);
+        out('b').textContent = fmt(bEq, 2);
+        out('k').textContent = fmt(kc, 1);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-equil')) customElements.define('ak-equil', AkEquil);
+</script>
+
+<style>
+  ak-equil { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

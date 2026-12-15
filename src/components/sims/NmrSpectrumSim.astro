@@ -1,0 +1,252 @@
+---
+// 1H NMR Spektrometresi: Kimyasal Kayma (12 -> 0 ppm), n+1 Yarılma Kuralı ve İntegrasyon
+---
+
+<ak-nmr class="widget">
+  <div class="widget-header">🧲 Simülasyon: ¹H NMR Spektroskopisi, (n + 1) Yarılması ve İntegrasyon</div>
+  <div class="widget-body">
+    <canvas aria-label="12 ile 0 ppm arası 1H NMR spektrumu, yarılma çoklukları ve integrasyon"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Molekül Seçimi</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary active" data-mol="etanol">Etanol (CH₃CH₂OH)</button>
+          <button type="button" class="btn-secondary" data-mol="etilasetat">Etil Asetat (CH₃COOCH₂CH₃)</button>
+          <button type="button" class="btn-secondary" data-mol="izopropanol">İzopropanol ((CH₃)₂CHOH)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>Kimyasal Kayma Probu <output data-for="ppm" data-unit="ppm"></output></label>
+        <input type="range" name="ppm" min="0" max="12" step="0.1" value="3.7" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Sinyal Sayısı: <b data-r="cnt">3 farklı H ortamı</b></span>
+      <span class="readout">Seçili/Yakın Pik: <b data-r="sig">–CH₂– (3,68 ppm)</b></span>
+      <span class="readout">Yarılma (n + 1): <b data-r="mult">Quartet (n = 3 komşu)</b></span>
+      <span class="readout">İntegrasyon: <b data-r="int">2H</b></span>
+    </div>
+    <p class="sim-note" data-r="note">Etanolde –CH₂– protonları oksijene komşu olduğu için aşağı alana (3,68 ppm) kayar ve 3 komşu CH₃ protonu tarafından quartet'e (3+1=4) yarılır.</p>
+  </div>
+</ak-nmr>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  interface NmrSignal {
+    ppm: number;
+    group: string;
+    multName: string;
+    ratios: number[];
+    neighbors: number;
+    integration: number;
+    color: string;
+  }
+
+  interface NmrMol {
+    name: string;
+    formula: string;
+    signals: NmrSignal[];
+    note: string;
+  }
+
+  const MOLS: Record<string, NmrMol> = {
+    etanol: {
+      name: 'Etanol',
+      formula: 'CH₃–CH₂–OH',
+      signals: [
+        { ppm: 1.20, group: '–CH₃', multName: 'Triplet', ratios: [1, 2, 1], neighbors: 2, integration: 3, color: '#228be6' },
+        { ppm: 3.68, group: '–CH₂–', multName: 'Quartet', ratios: [1, 3, 3, 1], neighbors: 3, integration: 2, color: '#ae3ec9' },
+        { ppm: 4.85, group: '–OH', multName: 'Singlet', ratios: [1], neighbors: 0, integration: 1, color: '#e67700' },
+      ],
+      note: 'Etanolde –CH₂– protonları oksijenin elektron çekmesiyle aşağı alana (3,68 ppm) kayar ve komşu 3 proton nedeniyle quartet (3+1=4) verir.',
+    },
+    etilasetat: {
+      name: 'Etil Asetat',
+      formula: 'CH₃–C(=O)–O–CH₂–CH₃',
+      signals: [
+        { ppm: 1.26, group: '–CH₃ (etil)', multName: 'Triplet', ratios: [1, 2, 1], neighbors: 2, integration: 3, color: '#228be6' },
+        { ppm: 2.05, group: 'CH₃–C=O', multName: 'Singlet', ratios: [1], neighbors: 0, integration: 3, color: '#12b886' },
+        { ppm: 4.12, group: '–O–CH₂–', multName: 'Quartet', ratios: [1, 3, 3, 1], neighbors: 3, integration: 2, color: '#ae3ec9' },
+      ],
+      note: 'Etil asetatın klasik imzası: etil grubunun triplet (3H) + quartet (2H) ikilisine eşlik eden 2,05 ppm\'deki komşusuz singlet (3H)!',
+    },
+    izopropanol: {
+      name: 'İzopropanol',
+      formula: '(CH₃)₂CH–OH',
+      signals: [
+        { ppm: 1.18, group: '2 × –CH₃', multName: 'Doublet', ratios: [1, 1], neighbors: 1, integration: 6, color: '#228be6' },
+        { ppm: 2.45, group: '–OH', multName: 'Singlet', ratios: [1], neighbors: 0, integration: 1, color: '#e67700' },
+        { ppm: 4.02, group: '–CH–', multName: 'Septet', ratios: [1, 6, 15, 20, 15, 6, 1], neighbors: 6, integration: 1, color: '#e03131' },
+      ],
+      note: 'İzopropanolde iki özdeş CH₃ grubu (6H) tek bir komşu CH yüzünden doublet verir; ortadaki CH (1H) ise 6 komşu yüzünden septet\'e (6+1=7) yarılır!',
+    },
+  };
+
+  class AkNmr extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let molKey = 'etanol';
+      const ppmIn = bindRange(this, 'ppm', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.5);
+
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-mol]');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          molKey = b.dataset.mol!;
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const mol = MOLS[molKey];
+        const probePpm = ppmIn();
+
+        ctx.clearRect(0, 0, W, H);
+
+        const padL = 24;
+        const padR = 24;
+        const padT = 32;
+        const padB = 42;
+        const pw = W - padL - padR;
+        const ph = H - padT - padB;
+        const baseY = padT + ph;
+
+        // 12 solda (aşağı alan / deshielded) -> 0 sağda (yukarı alan / TMS)
+        const xOf = (ppm: number) => padL + ((12 - ppm) / 12) * pw;
+
+        // Eksen ve TMS referansı
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, baseY);
+        ctx.lineTo(padL + pw, baseY);
+        ctx.stroke();
+
+        // TMS piki (0 ppm)
+        ctx.save();
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(xOf(0), baseY);
+        ctx.lineTo(xOf(0), baseY - 22);
+        ctx.stroke();
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 9px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('TMS', xOf(0), baseY - 26);
+        ctx.restore();
+
+        // X ekseni işaretleri
+        ctx.fillStyle = c.muted;
+        ctx.font = '10px system-ui';
+        ctx.textAlign = 'center';
+        for (let p = 12; p >= 0; p -= 1) {
+          const x = xOf(p);
+          ctx.beginPath();
+          ctx.moveTo(x, baseY);
+          ctx.lineTo(x, baseY + 5);
+          ctx.stroke();
+          ctx.fillText(String(p), x, baseY + 17);
+        }
+        ctx.font = 'bold 10px system-ui';
+        ctx.textAlign = 'left';
+        ctx.fillText('← Aşağı alan (elektron çekilmiş)', padL, H - 6);
+        ctx.textAlign = 'center';
+        ctx.fillText('Kimyasal Kayma, δ (ppm)', padL + pw / 2, H - 6);
+        ctx.textAlign = 'right';
+        ctx.fillText('Yukarı alan (perdelenmiş) →', padL + pw, H - 6);
+
+        // Başlık
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${mol.name}: ${mol.formula}`, padL, 18);
+
+        // Sinyalleri çiz (integrasyon alanı orantılı yükseklik + Pascal yarılması)
+        const maxInt = Math.max(...mol.signals.map((s) => s.integration));
+        mol.signals.forEach((sig) => {
+          const cx = xOf(sig.ppm);
+          const nLines = sig.ratios.length;
+          const maxR = Math.max(...sig.ratios);
+          const maxH = ph * (0.34 + 0.48 * (sig.integration / maxInt));
+          const spacing = nLines > 4 ? 3.5 : 5.5;
+
+          ctx.save();
+          ctx.strokeStyle = sig.color;
+          ctx.lineWidth = 2.2;
+          sig.ratios.forEach((r, idx) => {
+            const lx = cx + (idx - (nLines - 1) / 2) * spacing;
+            const lh = (r / maxR) * maxH;
+            ctx.beginPath();
+            ctx.moveTo(lx, baseY);
+            ctx.lineTo(lx, baseY - lh);
+            ctx.stroke();
+          });
+
+          // Etiket kutusu
+          ctx.fillStyle = sig.color;
+          ctx.font = 'bold 11px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${sig.group} (${sig.integration}H)`, cx, baseY - maxH - 22);
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui';
+          ctx.fillText(`${sig.multName}`, cx, baseY - maxH - 9);
+          ctx.restore();
+        });
+
+        // Prob dikey çizgisi
+        const px = xOf(probePpm);
+        ctx.save();
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, baseY);
+        ctx.stroke();
+        ctx.restore();
+
+        // En yakın sinyali bul
+        let nearest = mol.signals[0];
+        let minD = Infinity;
+        for (const s of mol.signals) {
+          const d = Math.abs(probePpm - s.ppm);
+          if (d < minD) {
+            minD = d;
+            nearest = s;
+          }
+        }
+
+        out('cnt').textContent = `${mol.signals.length} farklı H ortamı`;
+        if (minD <= 0.8) {
+          out('sig').textContent = `${nearest.group} (${fmt(nearest.ppm, 2)} ppm)`;
+          out('mult').textContent = `${nearest.multName} (n = ${nearest.neighbors} komşu)`;
+          out('int').textContent = `${nearest.integration}H`;
+        } else {
+          out('sig').textContent = `Boş bölge (${fmt(probePpm, 1)} ppm)`;
+          out('mult').textContent = '—';
+          out('int').textContent = '0H';
+        }
+        out('note').textContent = mol.note;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.5); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-nmr')) customElements.define('ak-nmr', AkNmr);
+</script>
+
+<style>
+  ak-nmr { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

@@ -1,0 +1,159 @@
+---
+title: Molarite, Derişim ve Seyreltme
+description: Bir çözeltinin ne kadar derişik olduğunu nasıl ölçeriz? Molarite (M = n/V), seyreltme (M₁V₁ = M₂V₂) ve çözeltilerin karıştırılması.
+unit: cozeltiler
+order: 1
+duration: 14
+level: Temel
+objectives:
+  - Molarite ($M = n/V$) tanımını kullanarak çözelti derişimi hesaplamak
+  - Seyreltme ve deriştirme işlemlerinde $M_1 V_1 = M_2 V_2$ bağıntısını uygulamak
+  - Aynı maddenin farklı çözeltileri karıştırıldığında son molariteyi bulmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import MolaritySim from '../../../components/sims/MolaritySim.astro';
+
+## Bir bardak çaya 1 şekerle 1 sürahiye 1 şeker aynı tat mıdır?
+
+Sabah kahvaltıda ince belli bir çay bardağına $1$ küp şeker attığını düşün. Bir de aynı $1$ küp şekeri kocaman bir sürahi suyun içine attığını hayal et. İki kapta da çözünen şeker miktarı birebir aynıdır; ama bardaktaki çay tatlı gelirken sürahideki suyun tadı neredeyse hiç değişmez. Peki neden?
+
+Çünkü bir çözeltinin "ne kadar yoğun" ya da "ne kadar tatlı" olduğunu belirleyen şey, sadece içine attığın madde miktarı değil, **o maddenin ne kadarlık bir hacme yayıldığıdır**. Aynı mantığı günlük hayatta sürekli kullanırız: küçük bir odada $10$ kişi varsa oda tıklım tıklım görünür; ama aynı $10$ kişi bir spor salonuna dağılırsa salon bomboş kalır. Kimyada bu "kalabalıklık" ölçüsüne **derişim (konsantrasyon)** diyoruz.
+
+Laboratuvarda çözeltileri genellikle hacim ölçen cam kaplarla (balon joje, pipet, büret) hazırladığımız için en sık kullandığımız derişim birimi **Molarite ($M$)** olur. Molarite bize şu basit sorunun cevabını verir: *"Elimdeki çözeltiden tam $1\ \text{litre}$ alsaydım, içinde kaç mol çözünen madde bulunurdu?"*
+
+### Derişim Türleri: Hangisini Ne Zaman Kullanırız?
+
+Kimyada tek bir derişim birimi yoktur; bazen kütleyle, bazen hacimle çalışmak daha pratiktir. Aşağıdaki tablo en sık karşılaşacağın derişim türlerini tek bakışta özetler:
+
+| Derişim Türü | Sembol | Formül | Payda Neye Göre? | Sıcaklıktan Etkilenir mi? | Başlıca Kullanım Alanı |
+| :--- | :---: | :---: | :--- | :---: | :--- |
+| **Molarite** | $M$ | $\dfrac{n_{\text{çözünen}}}{V_{\text{çözelti (L)}}}$ | Toplam çözelti hacmi ($\text{L}$) | Evet (hacim genleşir) | Titrasyon, tepkime stokiyometrisi |
+| **Molalite** | $m$ | $\dfrac{n_{\text{çözünen}}}{m_{\text{çözücü (kg)}}}$ | Sadece çözücü kütlesi ($\text{kg}$) | Hayır | Koligatif özellikler ($\Delta T_k, \Delta T_d$) |
+| **Kütlece Yüzde** | $\%(\text{m/m})$ | $\dfrac{m_{\text{çözünen}}}{m_{\text{çözelti}}} \times 100$ | Toplam çözelti kütlesi ($\text{g}$) | Hayır | Günlük etiketler (sirke, serum) |
+| **Mol Kesri** | $X_i$ | $\dfrac{n_i}{n_{\text{toplam}}}$ | Toplam mol sayısı | Hayır | Gaz karışımları ve buhar basıncı |
+
+### Seyreltme ve Karıştırma Mantığı: Madde Kaybolmaz!
+
+Bir bardak çok koyu limonatayı hafifletmek için üzerine su eklediğinde bardaktaki limon suyu miktarı değişmez; sadece daha büyük bir hacme yayılır. Kimyada **seyreltme** tam olarak budur: kaba yalnızca saf çözücü (su) eklenir, dolayısıyla içindeki çözünenin mol sayısı ($n$) baştan sona sabit kalır!
+
+$M = \dfrac{n}{V}$ tanımından $n = M \cdot V$ olduğunu biliyoruz. Başlangıçtaki mol sayısı ($n_1 = M_1 V_1$) ile son durumdaki mol sayısı ($n_2 = M_2 V_2$) eşit olmak zorunda olduğundan, meşhur seyreltme bağıntısı kendiliğinden ortaya çıkar. Aynı şekilde, aynı maddenin iki farklı çözeltisini tek bir kapta birleştirdiğinde toplam mol iki kaptaki mollerin toplamına, toplam hacim de iki hacmin toplamına eşit olur.
+
+<Callout type="formul" title="Molarite, Seyreltme ve Karıştırma">
+$$
+M = \frac{n}{V_{\text{çözelti (L)}}} \qquad\qquad M_1 V_1 = M_2 V_2
+$$
+Aynı maddenin iki çözeltisi karıştırıldığında (hacimlerin toplanabilir olduğu varsayımıyla):
+$$
+M_{\text{son}} = \frac{n_1 + n_2}{V_1 + V_2} = \frac{M_1 V_1 + M_2 V_2}{V_1 + V_2}
+$$
+**Adım adım çözüm stratejisi:**
+1. Soruda ne sorulduğunu belirle: tek çözelti derişimi mi ($M = n/V$), su ekleme/buharlaştırma mı ($M_1 V_1 = M_2 V_2$), yoksa iki çözeltiyi karıştırma mı?
+2. Gram verildiyse önce $n = m / M_A$ ile mole çevir; $\text{mL}$ verildiyse $1000$'e bölerek $\text{L}$'ye çevir.
+3. "Kaç $\text{mL}$ su eklenmeli?" soruluyorsa $V_2$'yi bulduktan sonra mutlaka $V_{\text{eklenen}} = V_2 - V_1$ işlemini yap!
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Hacmi mL bırakmak veya çözücü hacmini almak!">
+$M = n/V$ formülünde $V$ daima **LİTRE** ve **toplam çözeltinin hacmi**dir ($500\ \text{mL} = 0{,}5\ \text{L}$). Örneğin $1\ \text{mol}$ tuzu tam $1\ \text{L}$ saf suya atarsan, tuzun kendi hacmi nedeniyle son hacim $1\ \text{L}$'yi biraz aşar ve çözelti tam $1\ \text{M}$ olmaz; laboratuvarda bu yüzden önce tuz az suda çözülür, sonra çizgiye kadar $1\ \text{L}$'ye tamamlanır. Öte yandan $M_1 V_1 = M_2 V_2$ oranlamasında her iki taraf da $\text{mL}$ (veya ikisi de $\text{L}$) olursa birimler birbirini götürür!
+</Callout>
+
+## Simülasyonla keşfet: Renk koyuluğu ve seyreltme
+
+Aşağıdaki etkileşimli beherde çözünen mol sayısını ($n$) ve çözelti hacmini ($V$) değiştirerek molaritenin ve çözelti renginin nasıl tepki verdiğini 3 adımda incele:
+
+1. **Başlangıç durumunu oku:** $n = 0{,}6\ \text{mol}$ ve $V = 0{,}5\ \text{L}$ iken molaritenin **$1{,}20\ \text{M}$** olduğunu ve çözeltinin oldukça koyu renkte göründüğünü fark et.
+2. **Seyreltme deneyi yap:** Çözünen molünü ($0{,}6\ \text{mol}$) hiç değiştirmeden hacmi **$1{,}0\ \text{L}$**'ye (tam $2$ katına) çıkar. Çözelti renginin açıldığını ve molaritenin tam yarıya (**$0{,}60\ \text{M}$**) düştüğünü izle.
+3. **Sabit hacimde deriştirme yap:** Şimdi hacmi $1{,}0\ \text{L}$'de sabit tutup çözünen molünü artır; molaritenin mol sayısıyla nasıl birebir doğru orantılı yükseldiğini ve rengin tekrar koyulaştığını gözlemle!
+
+<MolaritySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Seyreltme sırasında kaba sadece saf su eklenir; içerideki çözünen maddenin molü ($n = M \cdot V$) **değişmez**! Hacim kaç katına çıkarsa molarite tam o kadar kat azalır (ters orantı). Renk koyuluğu da derişimle doğrudan ilgilidir — laboratuvarda spektrofotometre cihazları tam bu ilkeden yararlanarak derişim ölçer.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Molarite ($M$) vs. Molalite ($m$)">
+Molarite ($M = n/V_{\text{çözelti}}$) hacme bağlı olduğu için sıcaklık değiştikçe sıvı genleşir ve $M$ az da olsa değişir. **Molalite** ($m = n_{\text{çözünen}} / m_{\text{çözücü (kg)}}$) ise yalnızca kütleye bağlıdır ve **sıcaklıktan tamamen bağımsızdır** — bu yüzden sıcaklığın sürekli değiştiği kaynama/donma noktası (koligatif özellik) hesaplarında molarite yerine molalite kullanılır!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): 2 M çözeltiyi seyreltmek">
+$2\ \text{M}$ derişimli $100\ \text{mL}$ $\text{NaCl}$ çözeltisine kaç $\text{mL}$ saf su eklenirse derişim $0{,}5\ \text{M}$ olur?
+
+<Fragment slot="cozum">
+**1. Adım — Verilenleri yaz:**
+$M_1 = 2\ \text{M}$, $V_1 = 100\ \text{mL}$, $M_2 = 0{,}5\ \text{M}$.
+
+**2. Adım — Son hacmi ($V_2$) bul:**
+Seyreltmede çözünen molü korunduğundan $M_1 V_1 = M_2 V_2$ yazılır:
+$$
+2 \cdot 100 = 0{,}5 \cdot V_2 \implies V_2 = \frac{200}{0{,}5} = 400\ \text{mL}
+$$
+
+**3. Adım — Eklenen su miktarını hesapla:**
+Başlangıçta zaten $100\ \text{mL}$ çözeltimiz vardı. Son hacmin $400\ \text{mL}$ olması için eklenmesi gereken saf su:
+$$
+V_{\text{su}} = V_2 - V_1 = 400 - 100 = 300\ \text{mL}
+$$
+
+**Kontrol:** Derişim $2\ \text{M}$'den $0{,}5\ \text{M}$'ye ($4$'te $1$'ine) düştü; hacim de $100\ \text{mL}$'den $400\ \text{mL}$'ye ($4$ katına) çıktı. $0{,}5 \times 400 = 200 = 2 \times 100$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İki çözeltiyi karıştırıp üzerine su eklemek">
+$0{,}4\ \text{M}$ derişimli $200\ \text{mL}$ $\text{KNO}_3$ çözeltisi ile $1{,}2\ \text{M}$ derişimli $300\ \text{mL}$ $\text{KNO}_3$ çözeltisi aynı kapta karıştırılıyor ve üzerine **$500\ \text{mL}$ saf su** ekleniyor. Son çözeltinin molaritesi kaç $\text{M}$ olur?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Öğrenciler sıkça $M_1 V_1 + M_2 V_2$ paydasına sadece $200 + 300 = 500\ \text{mL}$ yazıp sonradan eklenen $500\ \text{mL}$ saf suyu unutuyor! Saf suyun molaritesi $0\ \text{M}$'dir: mole katkı yapmaz ama **toplam hacmi artırır**.
+
+**1. Adım — Her çözeltiden gelen mol sayısını bul (litreye çevirerek):**
+- $n_1 = M_1 V_1 = 0{,}4\ \text{M} \times 0{,}2\ \text{L} = 0{,}08\ \text{mol}$
+- $n_2 = M_2 V_2 = 1{,}2\ \text{M} \times 0{,}3\ \text{L} = 0{,}36\ \text{mol}$
+- Saf sudan gelen çözünen molü: $n_{\text{su}} = 0\ \text{mol}$
+- Toplam mol: $n_{\text{toplam}} = 0{,}08 + 0{,}36 = 0{,}44\ \text{mol}$
+
+**2. Adım — Toplam hacmi bul:**
+$$
+V_{\text{toplam}} = 200 + 300 + 500 = 1000\ \text{mL} = 1{,}0\ \text{L}
+$$
+
+**3. Adım — Son molariteyi hesapla:**
+$$
+M_{\text{son}} = \frac{n_{\text{toplam}}}{V_{\text{toplam}}} = \frac{0{,}44\ \text{mol}}{1{,}0\ \text{L}} = 0{,}44\ \text{M}
+$$
+
+**Kontrol:** Su eklemeden önce karışım $(0{,}44\ \text{mol}) / (0{,}5\ \text{L}) = 0{,}88\ \text{M}$ olurdu (ki bu değer $0{,}4$ ile $1{,}2$ arasındadır). Eşit hacimde saf su eklenince derişim tam yarıya ($0{,}44\ \text{M}$) indi! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="$4\ \text{M}$ derişimli $200\ \text{mL}$ şeker çözeltisine $600\ \text{mL}$ saf su eklenirse yeni molarite kaç $\text{M}$ olur?"
+  options={["2 M", "1,33 M", "1 M", "0,5 M"]}
+  answer={2}
+  explanation="Toplam hacim $V_2 = 200 + 600 = 800\ \text{mL}$. $M_2 = (4 \times 200) / 800 = 1\ \text{M}$."
+/>
+
+<NumericQuestion
+  question="$500\ \text{mL}$ ($0{,}5\ \text{L}$) sulu çözeltide $0{,}4\ \text{mol}$ $\text{NaOH}$ çözünmüştür. Çözeltinin molaritesi kaç M'dir?"
+  answer={0.8}
+  tolerance={0.02}
+  unit="M"
+  hint="$M = n / V = 0{,}4 / 0{,}5$"
+  explanation="$M = 0{,}4 / 0{,}5 = 0{,}8\ \text{M}$."
+/>
+
+<NumericQuestion
+  question="$2\ \text{M}$ derişimli $3\ \text{L}$ çözelti ile $4\ \text{M}$ derişimli $1\ \text{L}$ aynı cins çözelti karıştırılırsa son molarite kaç M olur?"
+  answer={2.5}
+  tolerance={0.02}
+  unit="M"
+  hint="$M_{\text{son}} = (2\cdot 3 + 4\cdot 1) / (3 + 1)$"
+  explanation="$M_{\text{son}} = (6 + 4) / 4 = 2{,}5\ \text{M}$."
+/>
+
+## Özet
+
+- **Molarite**, $1\ \text{L}$ çözeltide çözünmüş maddenin mol sayısıdır: $M = n / V_{\text{L}}$.
+- **Seyreltmede** çözünen molü sabit kalır: $M_1 V_1 = M_2 V_2$; eklenen su miktarı $V_2 - V_1$'dir.
+- **Karıştırmada** toplam mol toplam hacme bölünür: $M_{\text{son}} = (M_1 V_1 + M_2 V_2) / V_{\text{toplam}}$.

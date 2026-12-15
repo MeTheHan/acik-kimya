@@ -1,0 +1,143 @@
+---
+title: "Atom Spektrumları ve Bohr Modeli: Işığın Kuantumlu Dili"
+description: Elementler neden yalnızca belirli renklerde parlar? Foton enerjisi, Bohr enerji düzeyleri, Rydberg denklemi ve hidrojenin çizgi spektrumu.
+unit: kuantum-kimyasi
+order: 1
+duration: 18
+level: İleri
+objectives:
+  - Işığın dalga boyu ($\lambda$), frekans ($\nu$) ve foton enerjisi ($E = h\nu = hc/\lambda$) arasındaki ilişkileri kullanmak
+  - Bohr modelinde enerji düzeylerinin neden kuantumlu olduğunu ve emisyon ile soğurma (absorpsiyon) farkını açıklamak
+  - Hidrojen atomu geçişlerinde $\Delta E$ ve dalga boyunu ($E_n = -13{,}6/n^2\ \text{eV}$ ve Rydberg formülü ile) hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import EmissionSpecSim from '../../../components/sims/EmissionSpecSim.astro';
+
+## Gökbilimciler 100 milyon ışık yılı ötedeki yıldızın içinde ne olduğunu nasıl biliyor?
+
+Hiçbir uzay aracı Güneş'ten ya da uzak bir galaksiden numune alıp laboratuvara getirmedi. Yine de astronomlar o yıldızda tam olarak ne kadar hidrojen, helyum ve demir bulunduğunu kesinlikle biliyor. Peki nasıl? Cevap, her elementin ısıtıldığında yaydığı ışıkta gizli olan **spektral parmak izinde** yatar!
+
+Bir prizmadan güneş ışığını geçirirsen kesintisiz bir gökkuşağı (sürekli spektrum) görürsün. Ama içinde yalnızca hidrojen gazı bulunan bir cam tüpe elektrik verip yayılan ışığı prizmadan geçirirsen bambaşka bir manzarayla karşılaşırsın: karanlık bir fon üzerinde sadece **dört keskin renkli çizgi** (kırmızı, turkuaz, mavi, mor)! 19. yüzyıl klasik fiziği bunu asla açıklayamamıştı. Klasik fizik derdi ki: çekirdek etrafında dönen elektron sürekli enerji kaybedip her renkte ışık yaymalı ve saniyenin milyarda birinde çekirdeğe çakılmalı!
+
+## Kuantumlu merdiven: Bohr'un cesur devrimi
+
+1913'te Danimarkalı fizikçi **Niels Bohr**, klasik fiziğin kurallarını yıkan bir fikir attı ortaya: elektronlar çekirdek etrafında istedikleri her uzaklıkta değil, yalnızca **belirli kuantumlu enerji basamaklarında** ($n = 1, 2, 3, \dots$) bulunabilir!
+
+Bunu bir rampa yerine **basamaklı bir merdivene** benzetebilirsin. Bir rampada istediğin herhangi bir yükseklikte durabilirsin ama merdivende sadece $1.$, $2.$, $3.$ basamağa basabilirsin — $1{,}5.$ basamak diye bir yer yoktur!
+- Elektron **alt basamaktan üst basamağa** çıkmak için aradaki enerji farkına tam eşit bir **foton soğurur (absorpsiyon)**.
+- Üst basamaktaki uyarılmış elektron **alt basamağa inerken** aradaki enerji farkını tek bir ışık paketi (foton) olarak dışarı **yayar (emisyon)**.
+
+Basamaklar arası fark sabit ve kesikli olduğu için, atomdan çıkan ışık da gökkuşağı değil, keskin renkli **çizgi spektrumu** olur!
+
+| Hidrojen Spektrum Serisi | İniş Basamağı ($n_{\text{son}}$) | Başlangıç ($n_{\text{ilk}}$) | Elektromanyetik Bölge | Gözle Görülür mü? |
+| :--- | :---: | :---: | :--- | :---: |
+| **Lyman Serisi** | $n = 1$ | $2, 3, 4, \dots$ | Morötesi (UV) | Hayır (yüksek enerji) |
+| **Balmer Serisi** | $n = 2$ | $3, 4, 5, \dots$ | Görünür ışık (ve yakın UV) | **Evet** ($n=3,4,5,6 \to 2$) |
+| **Paschen Serisi** | $n = 3$ | $4, 5, 6, \dots$ | Kızılötesi (IR) | Hayır (düşük enerji) |
+| **Brackett Serisi** | $n = 4$ | $5, 6, 7, \dots$ | Kızılötesi (IR) | Hayır (düşük enerji) |
+
+<Callout type="formul" title="Planck–Einstein, Bohr Enerji Düzeyleri ve Rydberg Denklemi">
+$$
+E_{\text{foton}} = h\nu = \frac{hc}{\lambda} \qquad\qquad E_n = -\frac{13{,}6}{n^2}\ \text{eV} = -\frac{2{,}18 \times 10^{-18}}{n^2}\ \text{J}
+$$
+$$
+|\Delta E| = |E_{\text{son}} - E_{\text{ilk}}| = 13{,}6\left|\frac{1}{n_{\text{son}}^2} - \frac{1}{n_{\text{ilk}}^2}\right|\ \text{eV} \qquad\qquad \frac{1}{\lambda} = R_H\left(\frac{1}{n_{\text{son}}^2} - \frac{1}{n_{\text{ilk}}^2}\right)
+$$
+- $h = 6{,}626 \times 10^{-34}\ \text{J}\cdot\text{s}$ (Planck sabiti), $c = 3{,}00 \times 10^8\ \text{m/s}$, $R_H = 1{,}097 \times 10^7\ \text{m}^{-1}$.
+- Pratik dönüşüm (sınav dostu!): $hc \approx 1240\ \text{eV}\cdot\text{nm}$ olduğundan $\lambda\,(\text{nm}) \approx \dfrac{1240}{\Delta E\,(\text{eV})}$.
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Enerji neden eksi (–) işaretli ve dalga boyu nasıl ters orantılı?">
+İki klasik tuzağa dikkat! Birincisi, $E_n = -13{,}6/n^2$ formülündeki eksi işareti elektronun çekirdeğe **bağlı** olduğunu gösterir: $n = \infty$ (serbest elektron) $0\ \text{eV}$ kabul edilir; $n$ büyüdükçe enerji $0$'a yaklaşır yani **artar** ($-3{,}40 > -13{,}6$). İkincisi, $E = hc/\lambda$ olduğu için **enerji büyüdükçe dalga boyu küçülür**! Kırmızı ışık ($656\ \text{nm}$) düşük enerjili, mor ışık ($410\ \text{nm}$) ise yüksek enerjilidir.
+</Callout>
+
+## Simülasyonla keşfet: Hidrojenin Balmer parmak izi
+
+1. Başlangıçta seçili olan **$n = 3 \to 2$** geçişine bak: geçiş enerjisinin **$\Delta E = 1{,}89\ \text{eV}$** ve yayılan fotonun **kırmızı ($656\ \text{nm}$)** olduğunu not et.
+2. Sırasıyla **$n = 4 \to 2$ (Turkuaz, $486\ \text{nm}$)**, **$n = 5 \to 2$ (Mavi, $434\ \text{nm}$)** ve **$n = 6 \to 2$ (Mor, $410\ \text{nm}$)** düğmelerine tıkla: $n_{\text{ilk}}$ büyüdükçe $\Delta E$'nin nasıl arttığını ve dalga boyunun sola (kısa dalga boyuna) nasıl kaydığını izle.
+3. Çizgiler arasındaki aralıklara dikkat et: $656 \to 486\ \text{nm}$ arası **$170\ \text{nm}$** iken $434 \to 410\ \text{nm}$ arası yalnızca **$24\ \text{nm}$**! Neden yüksek $n$ değerlerinde çizgiler birbirine iyice sıkışıyor?
+
+<EmissionSpecSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$E_n \propto -1/n^2$ olduğu için Bohr merdiveninin basamakları yukarı çıktıkça **daralır**! $n=1$ ile $n=2$ arası devasa bir uçurum ($10{,}2\ \text{eV}$) iken, $n=5$ ile $n=6$ arası küçücük bir adımdır ($0{,}16\ \text{eV}$). Bu yüzden yüksek enerjili spektrum çizgileri birbirine yaklaşarak seri limitine yığılır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Bohr Modelinin Sınırları ve Schrödinger Dalga Mekaniği">
+Bohr modeli hidrojen ($\text{H}$) ve tek elektronlu iyonların ($\text{He}^+$, $\text{Li}^{2+}$, $E_n = -13{,}6\,Z^2/n^2\ \text{eV}$) spektrumlarını mucizevi bir doğrulukla verir. Ancak **çok elektronlu atomlarda** ($e^-$–$e^-$ itmesi yüzünden) ve **Zeeman etkisinde** (manyetik alanda çizgi yarılması) çöker. 1926'da **de Broglie**'nin madde dalgaları ($\lambda = h/p$) ve **Heisenberg Belirsizlik İlkesi** ($\Delta x \cdot \Delta p \ge \hbar/2$) üzerine kurulan **Schrödinger denklemi** ($\hat{H}\psi = E\psi$), elektronu yörünge yerine 3 boyutlu olasılık bulutu (**orbital**, $|\psi|^2$) olarak tanımlayarak modern kuantum kimyasını başlattı.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Balmer geçişinin enerjisi ve dalga boyu">
+Hidrojen atomunda $n = 4$ düzeyinden $n = 2$ düzeyine inen bir elektronun yaydığı fotonun enerjisini ($\text{eV}$) ve yaklaşık dalga boyunu ($\text{nm}$) hesapla.
+
+<Fragment slot="cozum">
+1. Başlangıç ve bitiş enerjilerini bulalım:
+$$
+E_4 = -\frac{13{,}6}{4^2} = -\frac{13{,}6}{16} = -0{,}85\ \text{eV}
+$$
+$$
+E_2 = -\frac{13{,}6}{2^2} = -\frac{13{,}6}{4} = -3{,}40\ \text{eV}
+$$
+2. Yayılan fotonun enerjisi:
+$$
+\Delta E = E_4 - E_2 = -0{,}85 - (-3{,}40) = 2{,}55\ \text{eV}
+$$
+3. Dalga boyunu pratik $hc \approx 1240\ \text{eV}\cdot\text{nm}$ ilişkisiyle bulalım:
+$$
+\lambda = \frac{1240}{2{,}55} \approx 486\ \text{nm} \quad (\text{Turkuaz çizgi!})
+$$
+
+**Kontrol:** Simülasyondaki $n = 4 \to 2$ değeri tam olarak $\Delta E = 2{,}55\ \text{eV}$ ve $\lambda = 486\ \text{nm}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İyonlaşma enerjisi ve $n=3 \to 1$ geçişi">
+Temel hâldeki ($n = 1$) bir hidrojen atomunu **iyonlaştırmak** (elektronu tamamen koparmak, $n = \infty$) için en az kaç $\text{eV}$ enerji gerekir? Peki $n = 3$ düzeyine uyarılmış bir hidrojen atomundan temel hâle inerken kaç farklı dalga boyunda foton yayılabilir?
+
+<Fragment slot="cozum">
+1. **İyonlaşma enerjisi ($n = 1 \to \infty$):**
+$$
+\Delta E_{\text{iyon}} = E_\infty - E_1 = 0 - (-13{,}6) = 13{,}6\ \text{eV}
+$$
+2. **Yayılabilen farklı foton sayısı (Klasik sınav tuzağı!):** Birçok öğrenci sadece $3 \to 1$ geçişini düşünüp "$1$ tane" der; oysa elektron $n = 3$'ten doğrudan $1$'e inebileceği gibi, önce $2$'ye sonra $1$'e de inebilir!
+   - $n = 3 \to 1$ (Lyman, UV)
+   - $n = 3 \to 2$ (Balmer, kırmızı görünür ışık)
+   - $n = 2 \to 1$ (Lyman, UV)
+   Genel formül: $N = \dfrac{n(n-1)}{2} = \dfrac{3 \times 2}{2} = \mathbf{3}$ farklı dalga boyu!
+
+**Kontrol:** $n = 3$ için tam $3$ geçiş vardır; bunlardan yalnızca $1$ tanesi ($3 \to 2$) görünür bölgededir ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Hidrojen atomundaki aşağıdaki elektron geçişlerinden hangisi **en kısa dalga boylu** fotonu yayar?"
+  options={["n = 3 → n = 2", "n = 6 → n = 2", "n = 2 → n = 1", "n = 4 → n = 3"]}
+  answer={2}
+  explanation="En kısa dalga boyu en büyük enerji farkına (ΔE) karşılık gelir. n = 2 → 1 geçişinde ΔE = 13,6 − 3,4 = 10,2 eV olup diğer tüm seçeneklerden (n=6→2 için 3,02 eV) çok daha büyüktür!"
+/>
+
+<NumericQuestion
+  question="Hidrojen atomunda $n = 2$ enerji düzeyinin mutlak değeri ($|E_2|$) kaç $\text{eV}$'dir?"
+  answer={3.4}
+  unit="eV"
+  hint="$E_n = -13{,}6 / n^2$ formülünde $n = 2$ yaz."
+  explanation="$|E_2| = 13{,}6 / 2^2 = 13{,}6 / 4 = 3{,}4\ \text{eV}$."
+/>
+
+<NumericQuestion
+  question="Hidrojen atomunda $n = 4$ düzeyine uyarılmış elektronlar temel hâle ($n = 1$) dönerken toplam kaç farklı spektral çizgi (farklı dalga boylu foton) oluşabilir?"
+  answer={6}
+  unit="çizgi"
+  hint="Farklı geçiş sayısı $N = n(n-1)/2$ formülüyle bulunur."
+  explanation="$N = 4 \times 3 / 2 = 6$ farklı geçiş ($4\to 3, 4\to 2, 4\to 1, 3\to 2, 3\to 1, 2\to 1$)."
+/>
+
+## Özet
+
+- Atomların kesikli çizgi spektrumları, elektronların yalnızca belirli **kuantumlu enerji düzeylerinde** ($E_n = -13{,}6/n^2\ \text{eV}$) bulunabildiğini kanıtlar.
+- Üst düzeyden alt düzeye inişte **emisyon** (foton yayımı), alt düzeyden üst düzeye çıkışta **absorpsiyon** (foton soğurma) gerçekleşir; foton enerjisi $E = h\nu = hc/\lambda$ ile dalga boyuna ters orantılıdır.
+- Hidrojenin görünür bölgedeki çizgileri **Balmer serisi** ($n \to 2$), morötesi çizgileri **Lyman serisi** ($n \to 1$) ve kızılötesi çizgileri **Paschen serisi** ($n \to 3$) olarak adlandırılır.

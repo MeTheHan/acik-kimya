@@ -1,0 +1,189 @@
+---
+// Nükleer Bağlanma Enerjisi Eğrisi, Kütle Defekti, Fisyon ve Füzyon Simülasyonu
+---
+
+<ak-binding class="widget">
+  <div class="widget-header">☀️ Simülasyon: Nükleon Başına Bağlanma Enerjisi (E_B/A) ve ΔE = Δm·931,5 MeV</div>
+  <div class="widget-body">
+    <canvas aria-label="Kütle numarasına göre nükleon başına bağlanma enerjisi eğrisi, demir-56 zirvesi, füzyon ve fisyon bölgeleri"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-nuc="h2">²H (Döteryum)</button>
+        <button type="button" class="btn-secondary" data-nuc="he4">⁴He (Helyum)</button>
+        <button type="button" class="btn-secondary" data-nuc="c12">¹²C (Karbon)</button>
+        <button type="button" class="btn-secondary active" data-nuc="fe56">⁵⁶Fe (Zirve)</button>
+        <button type="button" class="btn-secondary" data-nuc="u235">²³⁵U (Uranyum)</button>
+      </div>
+      <div class="control">
+        <label>Kütle Defekti Δm (Hesaplayıcı) <output data-for="dm" data-unit="akb"></output></label>
+        <input type="range" name="dm" min="0.002" max="2.00" step="0.005" value="0.528" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Seçili Çekirdek: <b data-r="nuc">⁵⁶Fe</b></span>
+      <span class="readout">E_B / A: <b data-r="eba">8,79 MeV</b></span>
+      <span class="readout">ΔE = Δm·931,5: <b data-r="de">491,8 MeV</b></span>
+      <span class="readout">Bölge: <b data-r="zone">En Kararlı Zirve 🏆</b></span>
+    </div>
+    <p class="sim-note"><b>Demir-56 (⁵⁶Fe)</b> nükleon başına ~8,79 MeV ile en kararlı çekirdektir. Hafif çekirdekler <b>füzyonla</b> (birleşerek), ağır çekirdekler ise <b>fisyonla</b> (bölünerek) bu zirveye tırmanır ve devasa enerji açığa çıkarır!</p>
+  </div>
+</ak-binding>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  type NucKey = 'h2' | 'he4' | 'c12' | 'fe56' | 'u235';
+
+  interface NucInfo {
+    name: string;
+    A: number;
+    eba: number; // MeV / nucleon
+    dm: number;  // akb
+    zone: string;
+  }
+
+  const NUCLEI: Record<NucKey, NucInfo> = {
+    h2: { name: '²H (Döteryum)', A: 2, eba: 1.11, dm: 0.0024, zone: 'Füzyon Bölgesi (Birleşir ☀️)' },
+    he4: { name: '⁴He (Helyum-4)', A: 4, eba: 7.07, dm: 0.0304, zone: 'Füzyon Bölgesi (Çok Kararlı)' },
+    c12: { name: '¹²C (Karbon-12)', A: 12, eba: 7.68, dm: 0.0989, zone: 'Füzyon Bölgesi' },
+    fe56: { name: '⁵⁶Fe (Demir-56)', A: 56, eba: 8.79, dm: 0.5285, zone: 'En Kararlı Zirve 🏆' },
+    u235: { name: '²³⁵U (Uranyum-235)', A: 235, eba: 7.59, dm: 1.915, zone: 'Fisyon Bölgesi (Bölünür ⚛️)' },
+  };
+
+  // Gerçekçi bağlanma enerjisi eğrisi kontrol noktaları (A, E_B/A)
+  const CURVE_PTS: [number, number][] = [
+    [2, 1.11], [3, 2.83], [4, 7.07], [6, 5.33], [12, 7.68], [16, 7.98],
+    [28, 8.45], [40, 8.55], [56, 8.79], [62, 8.79], [90, 8.71],
+    [120, 8.51], [150, 8.26], [180, 8.02], [208, 7.87], [235, 7.59], [238, 7.57],
+  ];
+
+  class AkBinding extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-nuc]');
+      const dmSlider = this.querySelector<HTMLInputElement>('input[name="dm"]')!;
+      let activeNuc: NucKey = 'fe56';
+      let cv = fitCanvas(canvas, 0.48);
+
+      const dmIn = bindRange(this, 'dm', () => draw(), 3);
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          activeNuc = b.dataset.nuc as NucKey;
+          dmSlider.value = String(NUCLEI[activeNuc].dm);
+          dmSlider.dispatchEvent(new Event('input'));
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const info = NUCLEI[activeNuc];
+        const dm = dmIn();
+        const dE = dm * 931.5;
+
+        const gx = 52, gy = 22, gw = W - 72, gh = H - 62;
+        const xOf = (A: number) => gx + (A / 245) * gw;
+        const yOf = (e: number) => gy + gh - (e / 9.5) * gh;
+
+        // Arka plan bölgeleri (Füzyon | Zirve | Fisyon)
+        const xFe = xOf(56);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.10)';
+        ctx.fillRect(gx, gy, xFe - gx, gh);
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.08)';
+        ctx.fillRect(xFe, gy, gx + gw - xFe, gh);
+
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(gx, gy, gw, gh);
+
+        // Bölge etiketleri
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ea580c';
+        ctx.fillText('← FÜZYON', gx + (xFe - gx) * 0.52, gy + 18);
+        ctx.fillStyle = c.primary;
+        ctx.fillText('FİSYON →', xFe + (gx + gw - xFe) * 0.5, gy + 18);
+
+        // Demir-56 zirve çizgisi
+        ctx.save();
+        ctx.strokeStyle = c.success;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(xFe, gy); ctx.lineTo(xFe, gy + gh); ctx.stroke();
+        ctx.restore();
+
+        // Eksen etiketleri
+        ctx.fillStyle = c.muted;
+        ctx.font = '10.5px system-ui';
+        ctx.textAlign = 'right';
+        [0, 3, 6, 9].forEach((e) => {
+          ctx.fillText(`${e}`, gx - 6, yOf(e) + 4);
+        });
+        ctx.textAlign = 'center';
+        [0, 56, 120, 180, 235].forEach((a) => {
+          ctx.fillText(String(a), xOf(a), gy + gh + 16);
+        });
+        ctx.fillText('Kütle Numarası (A)', gx + gw / 2, gy + gh + 32);
+
+        ctx.save();
+        ctx.translate(16, gy + gh / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('E_B / A (MeV)', 0, 0);
+        ctx.restore();
+
+        // Bağlanma enerjisi eğrisini çiz
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        CURVE_PTS.forEach(([A, e], idx) => {
+          const px = xOf(A), py = yOf(e);
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        // Önemli çekirdek noktaları
+        (Object.keys(NUCLEI) as NucKey[]).forEach((k) => {
+          const n = NUCLEI[k];
+          const px = xOf(n.A), py = yOf(n.eba);
+          const isSel = k === activeNuc;
+          ctx.beginPath();
+          ctx.arc(px, py, isSel ? 7 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = isSel ? c.danger : c.primary;
+          ctx.fill();
+          if (isSel) {
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = c.danger;
+            ctx.font = 'bold 11.5px system-ui';
+            ctx.textAlign = n.A > 180 ? 'right' : 'left';
+            ctx.fillText(`${n.name} (${fmt(n.eba, 2)} MeV)`, px + (n.A > 180 ? -10 : 10), py + (n.A === 56 ? -10 : 14));
+          }
+        });
+
+        out('nuc').textContent = info.name;
+        out('eba').textContent = `${fmt(info.eba, 2)} MeV/nükleon`;
+        out('de').textContent = `${fmt(dE, 1)} MeV`;
+        out('zone').textContent = info.zone;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-binding')) customElements.define('ak-binding', AkBinding);
+</script>
+
+<style>
+  ak-binding { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

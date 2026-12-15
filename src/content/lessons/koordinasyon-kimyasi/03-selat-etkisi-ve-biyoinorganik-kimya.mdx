@@ -1,0 +1,163 @@
+---
+title: "Şelat Etkisi ve Biyoinorganik Kimya"
+description: Çok dişli ligandların entropi artışı (ΔS > 0) ile sağladığı şelat kararlılığı, EDTA ile ağır metal tedavisi ve su sertliği analizi, hemoglobin ve klorofil kompleksleri.
+unit: koordinasyon-kimyasi
+order: 3
+duration: 15
+level: Orta
+objectives:
+  - Şelat etkisinin temel termodinamik itici gücünün entalpi değil entropi artışı (ΔS > 0) olduğunu tepkime denklemleriyle açıklamak
+  - Altı dişli EDTA⁴⁻ ligandının ağır metal zehirlenmesi tedavisinde ve kompleksometrik su sertliği titrasyonlarında nasıl kullanıldığını kavramak
+  - Hemoglobin (Fe²⁺), klorofil (Mg²⁺) ve B12 vitamini (Co) gibi hayati biyoinorganik koordinasyon komplekslerinin yapısını ve görevini tanımlamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ChelateSim from '../../../components/sims/ChelateSim.astro';
+
+## Yengeç kıskacıyla ağır metal avlamak ve nefes almanın kimyası
+
+Acil servise kurşun ($\text{Pb}^{2+}$) zehirlenmesiyle gelen bir hastayı doktorlar nasıl kurtarır? Kurşun iyonları kanda serbest dolaşıp enzimlere yapışır ve sinir sistemine ağır hasar verir. Çözüm, kimyanın en zarif silahlarından biridir: Damardan **$\text{EDTA}$** çözeltisi verilir. Yunancada "yengeç kıskacı" anlamına gelen *chele* sözcüğünden türeyen **şelat** yapısıyla tek bir $\text{EDTA}^{4-}$ molekülü, kurşun iyonunu altı farklı koluyla sıkıca kavrar. Artık etkisiz ve suda çözünür bir kafese hapsolan kurşun, böbreklerden güvenle atılır.
+
+Üstelik şelat kimyası sadece hastanelerde değil, şu an bu cümleyi okurken senin damarlarında ve pencerenin dışındaki yapraklarda da iş başında! Kanına kırmızı rengini verip akciğerlerinden dokularına oksijen taşıyan **hemoglobin** bir demir ($\text{Fe}^{2+}$) şelatıdır; bitkilere yeşil rengini verip güneş ışığını yakalayan **klorofil** ise bir magnezyum ($\text{Mg}^{2+}$) şelatıdır.
+
+### Şelat Etkisi: Neden Çok Dişli Ligandlar Milyarlarca Kat Daha Kararlı?
+
+Sulu çözeltideki $[\text{Ni(H}_2\text{O)}_6]^{2+}$ iyonuna iki farklı deneyde aynı türden $6$ azot donör atomu bağlayalım: İlk deneyde $6$ adet tek dişli amonyak ($\text{NH}_3$), ikinci deneyde ise $3$ adet iki dişli etilendiamin ($\text{en}$) kullanalım:
+
+$$
+[\text{Ni(H}_2\text{O)}_6]^{2+} + 6\,\text{NH}_3 \rightleftharpoons [\text{Ni(NH}_3)_6]^{2+} + 6\,\text{H}_2\text{O} \qquad (\log K_f = 8{,}6)
+$$
+$$
+[\text{Ni(H}_2\text{O)}_6]^{2+} + 3\,\text{en} \rightleftharpoons [\text{Ni(en)}_3]^{2+} + 6\,\text{H}_2\text{O} \qquad (\log K_f = 18{,}3)
+$$
+
+Her iki üründe de merkezde $\text{Ni}^{2+}$ ve çevresinde tam $6$ adet $\text{Ni–N}$ bağı vardır; yani bağ enerjileri ($\Delta H^\circ$) neredeyse eşittir! Peki $[\text{Ni(en)}_3]^{2+}$ kompleksi neden $[\text{Ni(NH}_3)_6]^{2+}$'dan yaklaşık **$10^{9{,}7}$ (beş milyar!) kat** daha kararlıdır?
+
+Sır, **parçacık sayısındaki artışta**, yani **entropide ($\Delta S > 0$)** saklıdır! Birinci tepkimede $7$ tanecik girer, $7$ tanecik çıkar ($\Delta n = 0$). Oysa ikinci tepkimede yalnızca **$4$ tanecik** ($1$ kompleks + $3\,\text{en}$) tepkimeye girer, ama tam **$7$ tanecik** ($1$ kompleks + $6\,\text{H}_2\text{O}$) serbest kalır ($\Delta n = +3$). Altı dişli $\text{EDTA}^{4-}$ kullanıldığında ise $2$ tanecikten $7$ tanecik doğar ($\Delta n = +5$)! Serbest kalan su molekülleri çözeltide özgürce hareket ederek düzensizliği muazzam biçimde artırır; Gibbs serbest enerjisi $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$ çok daha negatif hale gelir. İşte çok dişli ligandların yarattığı bu ekstra termodinamik kararlılığa **şelat etkisi** denir.
+
+<Callout type="formul" title="Şelat Etkisinin Termodinamiği">
+$$
+\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ = -RT\ln K_f
+$$
+- $\Delta n_{\text{molekül}} = n_{\text{ürün}} - n_{\text{giren}} > 0 \implies \Delta S^\circ \gg 0$
+- $-T\Delta S^\circ$ terimi büyük ve negatif olduğundan $\Delta G^\circ$ çok küçülür ve oluşum sabiti **$K_f$ üstel olarak fırlar**!
+</Callout>
+
+### EDTA ile Su Sertliği Tayini ve Biyoinorganik Kompleksler
+
+Analitik kimya laboratuvarlarında içme suyunun sertliğini (içerdiği $\text{Ca}^{2+}$ ve $\text{Mg}^{2+}$ derişimini) ölçmek için **EDTA ile kompleksometrik titrasyon** yapılır. $\text{EDTA}^{4-}$ her metal iyonuyla — yükü $+2$, $+3$ ya da $+4$ olsun fark etmeksizin — her zaman tam **$1:1$ mol oranında** kompleks kurar! Bu sayede hesaplamalar son derece temiz ve hatasızdır.
+
+Canlılık ise milyonlarca yıllık evrimle **porfirin** ve **korrin** adı verilen dört dişli makrosiklik şelat halkalarını mükemmelleştirmiştir:
+
+| Biyoinorganik Molekül | Merkez Metal | Şelat Halkası | Temel Biyolojik Görev |
+| :--- | :---: | :--- | :--- |
+| **Hemoglobin / Miyoglobin** | $\text{Fe}^{2+}$ | Hem (Porfirin) | Kanda ve kaslarda $\text{O}_2$ taşınması ve depolanması |
+| **Klorofil a / b** | $\text{Mg}^{2+}$ | Klorin (Porfirin türevi) | Fotosentezde güneş ışığının soğurulması |
+| **B12 Vitamini (Kobalamin)** | $\text{Co}^{3+}/\text{Co}^{+}$ | Korrin halkası | DNA sentezi, sinir hücresi miyelin kılıfı ve kan yapımı |
+| **Karbonik Anhidraz** | $\text{Zn}^{2+}$ | $3$ Histidin yan zinciri | Kanda $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{HCO}_3^- + \text{H}^+$ dönüşümünü hızlandırma |
+
+Hemoglobin molekülündeki $\text{Fe}^{2+}$ iyonu, düzlemsel porfirin halkasının $4$ azot atomuna ve alttan bir protein histidin azotuna bağlıdır ($5$ koordinasyon bağı). Altıncı boş kol ise **$\text{O}_2$ molekülünü tersinir olarak** yakalar! Ancak ortama **karbonmonoksit ($\text{CO}$)** karışırsa felaket yaşanır: $\text{CO}$, spektrokimyasal serinin zirvesinde yer alan çok kuvvetli bir liganddır ve $\text{Fe}^{2+}$'ye oksijenden yaklaşık **$200$ kat daha sıkı** bağlanarak oksijen taşınmasını bloke eder (soba/şofben zehirlenmesi).
+
+<Callout type="dikkat" title="Sınav tuzağı: Şelat etkisi neden olur?">
+Test sorularında şelat etkisinin nedeni sorulduğunda çeldirici şık genellikle *"Çok dişli ligandların bağları çok daha güçlüdür ($\Delta H$ çok negatiftir)"* olur. Hayır! Aynı donör atomlar ($\text{NH}_3$ vs $\text{en}$) kullanıldığında bağ kuvvetleri benzerdir; şelat etkisinin asıl motoru serbest kalan su molekülleri sayesinde oluşan **büyük pozitif entropi değişimidir ($\Delta S^\circ > 0$)**!
+</Callout>
+
+## Simülasyonla keşfet: Su molekülleri özgürlüğüne kavuşuyor
+
+Aşağıdaki Şelat Etkisi simülatöründe 3 adımlı deneyi uygula:
+
+1. **Tek dişli referansı gör:** **6 $\text{NH}_3$ (Tek dişli)** butonuna tıkla ve tepkime sürgüsünü $\%0$'dan $\%100$'e çek. $6$ su dışarı çıkarken $6$ amonyak içeri girer; net parçacık artışı $\Delta n = 0$ ve $\log K_f = 8{,}6$'dır.
+2. **İki dişli etilendiamin ile sıçramayı izle:** **3 en (İki dişli)** butonuna geç. Yalnızca $3$ ligandın $6$ suyu nasıl kovduğunu, yeşil şelat halkalarının oluştuğunu ve $\log K_f$ çubuğunun $8{,}6$'dan **$18{,}3$'e** fırladığını gör!
+3. **Altı dişli EDTA pençesini dene:** **1 $\text{EDTA}^{4-}$ (Altı dişli)** butonuna tıkla. Tek bir molekülün $\text{Ni}^{2+}$'yi $5$ şelat halkasıyla sarmalayarak $\Delta n = +5$ ve $\Delta S^\circ = +210\ \text{J/(mol}\cdot\text{K)}$ değerine ulaştığını doğrula.
+
+<ChelateSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Ligandın diş sayısı arttıkça, aynı $6$ su molekülünü yerinden etmek için daha az sayıda gelen ligand gerekir. Böylece $\Delta n$ ve $\Delta S^\circ$ büyür; şelat halkaları kompleksin dağılmasını hem entropik hem de kinetik olarak zorlaştırır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Makrosiklik Etki ve pH'a Bağlı Şartlı Kararlılık">
+Hemoglobin ve klorofildeki porfirin gibi önceden halka şeklinde kapatılmış (pre-organize) ligandlar, açık zincirli şelat ligandlarından bile daha kararlı kompleksler oluşturur; buna **makrosiklik etki** denir. Öte yandan $\text{EDTA}$ altı protonlu bir asit-baz sistemidir ($\text{H}_4\text{Y}$); tam deprotone $\text{Y}^{4-}$ formu yalnızca yüksek pH'ta baskın olduğundan, analitik titrasyonlarda pH tamponlanarak **şartlı oluşum sabiti** ($K_f' = \alpha_{\text{Y}^{4-}} K_f$) kontrol edilir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Tepkimede Δn ve entropi işareti">
+$[\text{Cu(H}_2\text{O)}_6]^{2+} + 2\,\text{en} \rightleftharpoons [\text{Cu(en)}_2(\text{H}_2\text{O)}_2]^{2+} + 4\,\text{H}_2\text{O}$ tepkimesinde net tanecik değişimini ($\Delta n$) hesaplayınız ve $\Delta S^\circ$'ın işaretini yorumlayınız.
+
+<Fragment slot="cozum">
+**1. Adım — Girenlerdeki toplam tanecik (mol) sayısını say:**
+$1\ \text{mol}\ [\text{Cu(H}_2\text{O)}_6]^{2+} + 2\ \text{mol}\ \text{en} = 3\ \text{mol}$ tanecik.
+
+**2. Adım — Ürünlerdeki toplam tanecik (mol) sayısını say:**
+$1\ \text{mol}\ [\text{Cu(en)}_2(\text{H}_2\text{O)}_2]^{2+} + 4\ \text{mol}\ \text{H}_2\text{O} = 5\ \text{mol}$ tanecik.
+
+**3. Adım — $\Delta n$ ve $\Delta S^\circ$'ı yorumla:**
+$$
+\Delta n = 5 - 3 = +2\ \text{mol}
+$$
+Çözeltideki bağımsız hareket edebilen molekül sayısı arttığı için düzensizlik artar: **$\Delta S^\circ > 0$**. Bu da şelat kompleksinin oluşumunu termodinamik olarak destekler.
+
+**Kontrol:** Her iki dişli $\text{en}$ molekülü $2$ su molekülünü serbest bıraktı ($2 \times 2 - 2 = +2$). ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): EDTA ile su sertliği titrasyonu">
+$50{,}0\ \text{mL}$ sert su örneğindeki tüm $\text{Ca}^{2+}$ iyonlarını kompleksleştirmek için $0{,}010\ \text{M}$ derişimli $\text{EDTA}$ çözeltisinden $15{,}0\ \text{mL}$ harcanıyor. Su örneğindeki $\text{Ca}^{2+}$ derişimi kaç $\text{M}$'dir?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Öğrenciler bazen $\text{Ca}^{2+}$'nın $+2$ yüküne bakıp $1:2$ oranı kurma hatasına düşer! Oysa $\text{EDTA}^{4-}$ altı dişli bir şelat ligandıdır ve her metal iyonuyla daima **$1:1$ mol oranında** tepkimeye girer:
+$$
+\text{Ca}^{2+} + \text{EDTA}^{4-} \longrightarrow [\text{Ca(EDTA)}]^{2-}
+$$
+
+**1. Adım — Harcanan EDTA'nın mol sayısını bul:**
+$$
+n_{\text{EDTA}} = M \cdot V = 0{,}010\ \text{M} \times 0{,}0150\ \text{L} = 1{,}5 \times 10^{-4}\ \text{mol}
+$$
+
+**2. Adım — $1:1$ stokiyometriden $\text{Ca}^{2+}$ molünü yaz:**
+$$
+n_{\text{Ca}^{2+}} = n_{\text{EDTA}} = 1{,}5 \times 10^{-4}\ \text{mol}
+$$
+
+**3. Adım — Su örneğindeki $\text{Ca}^{2+}$ molaritesini hesapla:**
+$$
+[\text{Ca}^{2+}] = \frac{1{,}5 \times 10^{-4}\ \text{mol}}{0{,}0500\ \text{L}} = 3{,}0 \times 10^{-3}\ \text{M} = 0{,}003\ \text{M}
+$$
+
+**Kontrol:** $M_1 V_1 = M_2 V_2 \implies 0{,}003 \times 50 = 0{,}010 \times 15 = 0{,}15\ \text{mmol}$. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aynı donör atomlara sahip çok dişli bir şelat ligandının tek dişli ligandlara kıyasla çok daha kararlı kompleksler oluşturmasının (şelat etkisi) temel termodinamik nedeni nedir?"
+  options={["Tepkimenin çok yüksek ekzotermik entalpiye sahip olması", "Serbest kalan çözücü moleküllerinin entropiyi (ΔS) büyük ölçüde artırması", "Kompleksin koordinasyon sayısının sıfıra düşmesi", "Merkez metalin yükseltgenme basamağının azalması"]}
+  answer={1}
+  explanation="Tek bir çok dişli ligand birden fazla su molekülünü yerinden ettiği için çözeltideki toplam parçacık sayısı artar ($\Delta n > 0 \implies \Delta S^\circ > 0$), bu da $\Delta G^\circ$'ı çok daha negatif yapar."
+/>
+
+<NumericQuestion
+  question="$[\text{Fe(H}_2\text{O)}_6]^{3+} + \text{EDTA}^{4-} \rightleftharpoons [\text{Fe(EDTA)}]^- + 6\,\text{H}_2\text{O}$ tepkimesinde net serbest tanecik artışı ($\Delta n$) kaç moleküldür?"
+  answer={5}
+  tolerance={0.05}
+  unit="molekül"
+  hint="Ürünlerde 1 + 6 = 7 tanecik, girenlerde 1 + 1 = 2 tanecik var."
+  explanation="$\Delta n = (1 + 6) - (1 + 1) = +5$ molekül."
+/>
+
+<NumericQuestion
+  question="$100\ \text{mL}$ bir su örneğindeki $\text{Mg}^{2+}$ iyonlarını titre etmek için $0{,}020\ \text{M}$ $\text{EDTA}$ çözeltisinden $25\ \text{mL}$ harcandığına göre sudaki $[\text{Mg}^{2+}]$ derişimi kaç $\text{mM}$ (milimolar) değerindedir?"
+  answer={5}
+  tolerance={0.1}
+  unit="mM"
+  hint="EDTA tüm metallerle 1:1 tepkimeye girer: M_Mg × 100 mL = 0,020 M × 25 mL. Bulduğun M değerini 1000 ile çarpıp mM'ye çevir."
+  explanation="$[\text{Mg}^{2+}] = (0{,}020 \times 25) / 100 = 0{,}005\ \text{M} = 5\ \text{mM}$."
+/>
+
+## Özet
+
+- **Şelat etkisi**, çok dişli ligandların ($\text{en}, \text{EDTA}^{4-}$) tek dişli ligandların yerini alırken çözeltiye fazladan su molekülleri salarak **entropiyi ($\Delta S^\circ > 0$)** büyük ölçüde artırmasından kaynaklanır.
+- **$\text{EDTA}^{4-}$** altı dişli bir şelat ajanıdır; her metal katyonuyla $1:1$ mol oranında son derece kararlı kompleksler kurarak ağır metal tedavisinde ve su sertliği analizinde kullanılır.
+- **Hemoglobin ($\text{Fe}^{2+}$)**, **klorofil ($\text{Mg}^{2+}$)** ve **B12 vitamini ($\text{Co}$)** yaşamın devamını sağlayan makrosiklik biyoinorganik şelat kompleksleridir.

@@ -1,0 +1,89 @@
+---
+// Hidrojen Atomu Balmer Serisi: Kuantum Enerji Geçişi ve Çizgi Spektrumu
+---
+
+<ak-espec class="widget">
+  <div class="widget-header">🌈 Simülasyon: Hidrojen Balmer Çizgi Spektrumu (n → 2)</div>
+  <div class="widget-body">
+    <canvas aria-label="Hidrojen atomunda üst enerji seviyesinden n=2 seviyesine geçişte yayılan renkli foton çizgileri"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-primary" data-n="3">n=3 → 2 (Kırmızı 656 nm)</button>
+        <button type="button" class="btn-secondary" data-n="4">n=4 → 2 (Turkuaz 486 nm)</button>
+        <button type="button" class="btn-secondary" data-n="5">n=5 → 2 (Mavi 434 nm)</button>
+        <button type="button" class="btn-secondary" data-n="6">n=6 → 2 (Mor 410 nm)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Geçiş Enerjisi ΔE = <b data-r="de">1,89</b> eV</span>
+      <span class="readout">Dalga Boyu λ = <b data-r="lam">656</b> nm</span>
+    </div>
+    <p class="sim-note">Atomların yaydığı ışık gökkuşağı gibi sürekli değil, yalnızca belirli <b>kesikli renk çizgilerinden</b> oluşur! Her elementin kendine özgü bu "spektral parmak izi", elektronların <b>kuantumlu enerji düzeylerinde</b> yaşadığının kesin kanıtıdır.</p>
+  </div>
+</ak-espec>
+
+<script>
+  import { fitCanvas, fmt } from '../../scripts/canvas';
+
+  const LINES: Record<number, { lam: number; de: number; col: string }> = {
+    3: { lam: 656, de: 1.89, col: '#ff4d4f' },
+    4: { lam: 486, de: 2.55, col: '#22d3ee' },
+    5: { lam: 434, de: 2.86, col: '#4c6ef5' },
+    6: { lam: 410, de: 3.02, col: '#9775fa' },
+  };
+
+  class AkESpec extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cur = 3;
+      let cv = fitCanvas(canvas, 0.38);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-n]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = Number(b.dataset.n);
+          this.querySelectorAll('[data-n]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, W, H);
+
+        const pad = 28, X = (lam: number) => pad + ((lam - 380) / 320) * (W - 2 * pad);
+        for (const [k, v] of Object.entries(LINES)) {
+          const x = X(v.lam);
+          const sel = Number(k) === cur;
+          ctx.strokeStyle = v.col;
+          ctx.lineWidth = sel ? 6 : 2.5;
+          ctx.globalAlpha = sel ? 1 : 0.45;
+          ctx.beginPath(); ctx.moveTo(x, 26); ctx.lineTo(x, H - 34); ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = sel ? '#fff' : '#94a3b8';
+          ctx.font = sel ? 'bold 12px system-ui' : '11px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${v.lam} nm`, x, H - 14);
+        }
+
+        const selL = LINES[cur];
+        ctx.fillStyle = selL.col; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'left';
+        ctx.fillText(`Seçili Geçiş: n = ${cur} → n = 2   (ΔE = ${fmt(selL.de, 2)} eV)`, pad, 18);
+
+        out('de').textContent = fmt(selL.de, 2);
+        out('lam').textContent = String(selL.lam);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.38); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-espec')) customElements.define('ak-espec', AkESpec);
+</script>
+
+<style>
+  ak-espec { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

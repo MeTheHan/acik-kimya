@@ -1,0 +1,125 @@
+---
+title: Faz Diyagramları, Üçlü Nokta ve Kritik Nokta
+description: Su 0 °C'de aynı anda hem buz hem sıvı hem buhar olabilir mi? P–T faz diyagramları, süblimleşme ve süperkritik akışkanlar.
+unit: gazlar-ve-haller
+order: 3
+duration: 14
+level: Orta
+objectives:
+  - $P$–$T$ faz diyagramında katı, sıvı, gaz ve süperkritik akışkan bölgelerini okumak
+  - Üçlü nokta ve kritik nokta kavramlarını tanımlamak
+  - Suyun erime eğrisinin neden negatif eğimli olduğunu (buzun yoğunluğu) açıklamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import PhaseDiagramSim from '../../../components/sims/PhaseDiagramSim.astro';
+
+## Kuru buz ($\text{CO}_2$) masada neden hiç ıslanmadan buharlaşır?
+
+Dondurma arabalarından veya sahne efektlerinden tanıdığımız **kuru buz** (katı $\text{CO}_2$) masanın üzerine konulduğunda hiç su birikintisi bırakmaz; katı hâlden doğrudan yoğun bir beyaz buhar bulutuna dönüşüp uçar (**süblimleşme**). Oysa normal su buzu önce eriyip sıvı suya döner, sonra buharlaşır. İkisi de katı olduğuna göre neden bu kadar farklı davranırlar?
+
+Bunun sırrı, bir maddenin hangi fiziksel hâlde (fazda) olacağını belirleyen iki zıt kuvvet arasındaki sürekli çekişmede gizlidir:
+- **Sıcaklık ($T$):** Moleküllere hareket enerjisi verip onları birbirinden koparmaya (gaz yapmaya) çalışır.
+- **Basınç ($P$):** Molekülleri dışarıdan bastırıp birbirine yaklaştırmaya (sıvı veya katı yapmaya) çalışır.
+
+İşte bu yüzden bir maddenin katı mı, sıvı mı, yoksa gaz mı olacağını **tek başına sıcaklık değil, $(T, P)$ ikilisi birlikte** belirler! Bu iki değişkenin tüm olası kombinasyonlarını gösteren yol haritasına **$P$–$T$ Faz Diyagramı** denir.
+
+### Su ($\text{H}_2\text{O}$) ve Karbondioksit ($\text{CO}_2$) Faz Diyagramı Karşılaştırması
+
+Sınavlarda ve kimya derslerinde en çok sorulan iki madde su ve karbondioksittir. Aralarındaki farkları yan yana görmek bütün konuyu kristal gibi netleştirir:
+
+| Özellik | Su ($\text{H}_2\text{O}$) | Karbondioksit ($\text{CO}_2$) | Neden Önemli? |
+| :--- | :---: | :---: | :--- |
+| **Üçlü Nokta ($T, P$)** | $0{,}01^\circ\text{C},\ 0{,}006\ \text{atm}$ | $-56{,}6^\circ\text{C},\ 5{,}1\ \text{atm}$ | $1\ \text{atm}$ suyun üçlü noktasının **üstünde**, $\text{CO}_2$'nin **altındadır**. |
+| **$1\ \text{atm}$'de Isıtılınca** | Katı $\to$ Sıvı $\to$ Gaz | Katı $\to$ Doğrudan Gaz (**Süblimleşme**) | Kuru buz $1\ \text{atm}$'de asla sıvılaşmaz! |
+| **Erime Eğrisi Eğimi** | **Negatif (Sola eğik)** | **Pozitif (Sağa eğik)** | Basınç artınca buzun erime noktası **düşer**, $\text{CO}_2$'ninki **yükselir**. |
+| **Katı vs Sıvı Yoğunluğu** | $d_{\text{buz}} < d_{\text{su}}$ (Buz yüzer!) | $d_{\text{katı}} > d_{\text{sıvı}}$ (Katı batar) | Hidrojen bağları buzda geniş kristal kafes oluşturur. |
+| **Kritik Nokta ($T_k, P_k$)** | $374^\circ\text{C},\ 218\ \text{atm}$ | $31{,}1^\circ\text{C},\ 72{,}8\ \text{atm}$ | $\text{CO}_2$ oda sıcaklığının hemen üstünde süperkritik akışkan olur (kahve kafeinsizleştirme!). |
+
+<Callout type="formul" title="Faz Diyagramındaki 2 Özel Nokta">
+- **Üçlü Nokta (Triple Point):** Katı, sıvı ve gaz fazlarının **aynı anda dengede** bulunabildiği tek $(T, P)$ noktası! (Su için $0{,}01^\circ\text{C}$ ve $0{,}006\ \text{atm}$; $\text{CO}_2$ için $-56{,}6^\circ\text{C}$ ve $5{,}1\ \text{atm}$.)
+- **Kritik Nokta ($T_k, P_k$):** Bu sıcaklığın üzerinde gaz ne kadar sıkıştırılırsa sıkıştırılsın **sıvılaştırılamaz**; sıvı–gaz sınırı tamamen ortadan kalkar ve madde **süperkritik akışkan** (gaz gibi yayılan, sıvı gibi çözen hibrit faz) hâline geçer!
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Basınç artınca her katının erime noktası yükselir mi?">
+Çoğu maddede ($\text{CO}_2$ gibi) evet, erime eğrisi sağa (pozitif) eğimlidir: basıncı artırdığında moleküller sıkışıp katı hâli tercih eder, erime noktası yükselir. **Ama su ($\text{H}_2\text{O}$) istisnadır!** Buz sudan daha geniş hacimli (düşük yoğunluklu) olduğu için suyun erime eğrisi **sola (negatif)** eğimlidir — yani basıncı artırdığında buz daha küçük hacimli olan sıvı suya geçmeyi tercih eder ve $0^\circ\text{C}$'nin **altında** bile erir!
+</Callout>
+
+### Herhangi Bir Faz Diyagramını 3 Adımda Okuma Stratejisi
+
+1. **Üç bölgeyi yerleştir:** Sol (düşük $T$, yüksek $P$) = **Katı**; orta-üst = **Sıvı**; alt-sağ (yüksek $T$, düşük $P$) = **Gaz/Buhar**.
+2. **Sabit basınçta ısıtma için yatay çizgi çiz:** Örneğin $P = 1\ \text{atm}$ hizasından sağa doğru yürü. Çizginin erime eğrisini kestiği yer **normal erime noktası**, buharlaşma eğrisini kestiği yer **normal kaynama noktası**dır. Eğer yatay çizgi üçlü noktanın altından geçiyorsa madde sıvı olmadan süblimleşir!
+3. **Sabit sıcaklıkta sıkıştırma için dikey çizgi çiz:** Yukarı doğru yürü. Eğer sıcaklık $T_k$'nin (kritik sıcaklığın) sağındaysa ne kadar yukarı çıkarsan çık (ne kadar basınç uygularsan uygula) sıvı bölgeye giremezsin!
+
+## Simülasyonla keşfet: Suyun P–T haritasında gez!
+
+1. Başlangıçta ($T = 50^\circ\text{C}, P = 20\ \text{atm}$) turuncu noktanın **Sıvı (Su)** bölgesinde olduğunu gör.
+2. Sıcaklığı **$400^\circ\text{C}$** ve basıncı **$230\ \text{atm}$** yap: kritik noktanın ($374^\circ\text{C}, 218\ \text{atm}$) ötesine geçip **Süperkritik Akışkan** bölgesine girdiğini izle!
+3. Şimdi basıncı en düşüğe ($P = 0{,}1\ \text{atm}$) indir ve sıcaklığı $-30^\circ\text{C}$'den $+30^\circ\text{C}$'ye kaydır: düşük basınçta kaynama noktasının dramatik biçimde düştüğünü ve sıvı aralığının ne kadar daraldığını gözlemle!
+
+<PhaseDiagramSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Yüksek dağ zirvelerinde atmosfer basıncı düştüğü için kaynama eğrisi üzerinde sola kayarız ve su $100^\circ\text{C}$'nin altında (ör. Everest'te $\sim 70^\circ\text{C}$'de) kaynar — bu yüzden yumurta haşlamak çok uzun sürer! Düdüklü tencere ise kapağı kilitleyip basıncı artırarak sağa kayar ve suyu $\sim 120^\circ\text{C}$'de kaynatıp yemeği hızla pişirir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Gibbs Faz Kuralı ($F = C - P + 2$)">
+Dengedeki bir sistemin bağımsız serbestlik derecesi $F = C - P + 2$ ile verilir ($C$: bileşen sayısı, $P$: faz sayısı). Tek bileşenli saf suda ($C = 1$): tek faz bölgesinde $F = 2$ ($T$ ve $P$ serbest), faz sınır çizgisinde $F = 1$ ($T$ seçilince $P$ sabitlenir), üçlü noktada ($P = 3$) ise **$F = 0$** (hiçbir değişken oynatılamaz, sabit tek nokta!).
+</Callout>
+
+<Example title="Temel Örnek: Kuru buzun (CO₂) 1 atm'deki davranışı">
+$\text{CO}_2$'nin üçlü noktası $P = 5{,}1\ \text{atm},\ T = -56{,}6^\circ\text{C}$'dedir. $1\ \text{atm}$ oda basıncında katı $\text{CO}_2$ ısıtıldığında hangi faz geçişini yapar?
+
+<Fragment slot="cozum">
+1. **Ortam basıncını üçlü nokta basıncıyla karşılaştır:** $1\ \text{atm} < 5{,}1\ \text{atm}$.
+2. **Yatay çizgiyi izle:** $P = 1\ \text{atm}$ yatay doğrusu üçlü noktanın altından geçtiği için sıvı bölgeyi hiç kesmez; doğrudan **Katı–Gaz (Süblimleşme)** eğrisini keser.
+3. **Sonuç:** Kuru buz erimeden doğrudan gaza geçer (**süblimleşir**). Sıvı $\text{CO}_2$ elde etmek için basıncın en az $5{,}1\ \text{atm}$'nin üzerine çıkarılması gerekir!
+
+**Kontrol:** $1\ \text{atm} < 5{,}1\ \text{atm}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Sınav / Tuzaklı Örnek: Kritik sıcaklık tuzağı ve basınçla sıvılaştırma">
+Bir $X$ maddesinin kritik sıcaklığı $T_k = 31^\circ\text{C}$ ve kritik basıncı $P_k = 73\ \text{atm}$'dir. $X$ gazını **$50^\circ\text{C}$** sıcaklıkta $200\ \text{atm}$ basınç uygulayarak sıvılaştırabilir miyiz? Peki **$20^\circ\text{C}$** sıcaklıkta sıkıştırırsak ne olur?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** $200\ \text{atm}$ çok yüksek bir basınç gibi görünür ($200 > 73$), bu yüzden öğrenci "sıvılaşır" deme eğilimindedir. Ama kritik nokta kuralı önce **sıcaklığa** bakar!
+
+1. **$50^\circ\text{C}$ durumu:** $50^\circ\text{C} > T_k\ (31^\circ\text{C})$ olduğundan madde kritik sıcaklığın **üzerindedir**. Ne kadar yüksek basınç ($200\ \text{atm}$ hatta $2000\ \text{atm}$) uygularsan uygula **sıvılaştırılamaz**; yalnızca **süperkritik akışkan** hâline geçer!
+2. **$20^\circ\text{C}$ durumu:** $20^\circ\text{C} < T_k\ (31^\circ\text{C})$ olduğundan bu sıcaklıkta $X$ bir **buhardır** (gerçek gaz değil, yoğuşturulabilir buhar). Basınç artırıldıkça dikey çizgi sıvı–gaz sınırını keser ve madde **sıvılaşır**!
+
+**Kontrol:** Sıvılaştırma koşulu $T < T_k$: $50^\circ\text{C} > 31^\circ\text{C}$ (sıvılaşmaz), $20^\circ\text{C} < 31^\circ\text{C}$ (sıvılaşır) ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir gazın kritik sıcaklığının ($T_k$) üzerindeki bir sıcaklıkta yüksek basınç uygulandığında ne olur?"
+  options={["Anında donarak katılaşır", "Kolayca sıvılaşır", "Sıvılaştırılamaz; süperkritik akışkan oluşur", "Üçlü noktaya geçer"]}
+  answer={2}
+  explanation="Kritik sıcaklığın üzerinde moleküllerin kinetik enerjisi o kadar yüksektir ki ne kadar basınç uygulanırsa uygulansın sıvı–gaz faz sınırı oluşmaz (süperkritik akışkan)."
+/>
+
+<NumericQuestion
+  question="Gibbs faz kuralına ($F = C - P + 2$) göre saf suyun ($C = 1$) **üçlü noktasında** ($P = 3$ faz bir arada) serbestlik derecesi $F$ kaçtır?"
+  answer={0}
+  unit=""
+  hint="$F = 1 - 3 + 2$"
+  explanation="$F = 1 - 3 + 2 = 0$; üçlü nokta doğanın sabitlediği değişmez tek noktadır."
+/>
+
+<NumericQuestion
+  question="Suyun kritik sıcaklığı yaklaşık $374^\circ\text{C}$'dir. Bu sıcaklık Kelvin cinsinden kaç K'dir? ($T(\text{K}) = T(^\circ\text{C}) + 273$)"
+  answer={647}
+  unit="K"
+  hint="$374 + 273$"
+  explanation="$374 + 273 = 647\ \text{K}$."
+/>
+
+## Özet
+
+- $P$–$T$ faz diyagramında **üçlü nokta** $3$ fazın aynı anda dengede olduğu tek nokta, **kritik nokta** ise sıvı–gaz sınırının sona erdiği noktadır ($T > T_k$ iken gaz basınçla sıvılaştırılamaz).
+- Suyun erime eğrisi buzun sıvı sudan düşük yoğunluklu olması nedeniyle **negatif (sola)** eğimlidir; $\text{CO}_2$ gibi maddelerde ise **pozitif (sağa)** eğimlidir.
+- Dış basınç arttıkça kaynama noktası yükselir (düdüklü tencere), azaldıkça düşer (dağ zirvesi).

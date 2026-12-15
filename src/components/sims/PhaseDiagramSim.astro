@@ -1,0 +1,102 @@
+---
+// P–T Faz Diyagramı: Katı, Sıvı, Gaz, Üçlü Nokta ve Kritik Nokta
+---
+
+<ak-pdiag class="widget">
+  <div class="widget-header">🗺️ Simülasyon: P–T Faz Diyagramı (Üçlü Nokta & Kritik Nokta)</div>
+  <div class="widget-body">
+    <canvas aria-label="Sıcaklık ve basınca göre maddenin katı, sıvı, gaz ve süperkritik akışkan bölgeleri"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Sıcaklık T <output data-for="T" data-unit="°C"></output></label>
+        <input type="range" name="T" min="-50" max="420" step="10" value="50" />
+      </div>
+      <div class="control">
+        <label>Basınç P <output data-for="P" data-unit="atm"></output></label>
+        <input type="range" name="P" min="0.1" max="250" step="5" value="20" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Bulunduğu Faz: <b data-r="ph">Sıvı</b></span>
+      <span class="readout">Referans (Su): <b>Üçlü ≈ 0 °C · Kritik ≈ 374 °C, 218 atm</b></span>
+    </div>
+    <p class="sim-note">Basınç üçlü noktanın altındaysa madde hiç sıvılaşmadan doğrudan katıdan gaza geçer (<b>süblimleşme</b>). Kritik noktanın ötesinde ise sıvı ile gaz ayrımı kaybolur (<b>süperkritik akışkan</b>)!</p>
+  </div>
+</ak-pdiag>
+
+<script>
+  import { fitCanvas, bindRange, themeColors } from '../../scripts/canvas';
+
+  class AkPDiag extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const TIn = bindRange(this, 'T', () => draw(), 0);
+      const PIn = bindRange(this, 'P', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.48);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const padL = 44, padR = 16, padT = 18, padB = 28;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const X = (t: number) => padL + ((t + 50) / 470) * pw;
+        const Y = (p: number) => padT + (1 - p / 250) * ph;
+
+        const tx = X(0), ty = Y(5); // üçlü nokta görsel konumu
+        const kx = X(374), ky = Y(218); // kritik nokta
+
+        // Bölgeler
+        ctx.strokeStyle = c.text; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+        // Faz sınır eğrileri
+        ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(padL, H - padB); ctx.lineTo(tx, ty); ctx.stroke(); // süblimleşme
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(X(-15), padT); ctx.stroke(); // erime (su negatif eğim!)
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(X(220), Y(55), kx, ky); ctx.stroke(); // kaynama
+
+        // Noktalar
+        ctx.fillStyle = '#e03131';
+        ctx.beginPath(); ctx.arc(tx, ty, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(kx, ky, 5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = c.muted; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('KATI', X(-28), Y(130));
+        ctx.fillText('SIVI', X(140), Y(150));
+        ctx.fillText('GAZ (BUHAR)', X(280), Y(35));
+        ctx.font = '10px system-ui';
+        ctx.fillText('Üçlü Nokta', tx + 34, ty + 14);
+        ctx.fillText('Kritik Nokta', kx - 12, ky - 10);
+
+        // Kullanıcı noktası
+        const T = TIn(), P = PIn();
+        const ux = X(T), uy = Y(P);
+        ctx.fillStyle = '#f08c00'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ux, uy, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Faz tespiti (yaklaşık)
+        const boilP = T <= 0 ? 5 : 5 + ((T / 374) ** 2) * 213;
+        const phase =
+          T > 374 && P > 218 ? 'Süperkritik Akışkan 🌌'
+            : T < 0 && P > 5 ? 'Katı (Buz) 🧊'
+            : P < boilP ? 'Gaz / Buhar 💨'
+            : 'Sıvı (Su) 💧';
+
+        out('ph').textContent = phase;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-pdiag')) customElements.define('ak-pdiag', AkPDiag);
+</script>
+
+<style>
+  ak-pdiag { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

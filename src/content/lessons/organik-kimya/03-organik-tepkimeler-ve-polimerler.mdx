@@ -1,0 +1,148 @@
+---
+title: "Organik Tepkimeler ve Polimerler: Küçük Monomerlerden Dev Zincirlere"
+description: Yer değiştirme, katılma, ayrılma ve esterleşme tepkimeleri, Markovnikov kuralı ile katılma ve kondenzasyon polimerleri.
+unit: organik-kimya
+order: 3
+duration: 16
+level: Orta
+objectives:
+  - Yer değiştirme, katılma, ayrılma ve esterleşme organik tepkime türlerini ayırt etmek
+  - Asimetrik alkenlere katılmada Markovnikov kuralını uygulayarak ana ürünü belirlemek
+  - Katılma polimerleşmesinde monomerden tekrar birimini ve polimer kütlesini hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import PolymerSim from '../../../components/sims/PolymerSim.astro';
+
+## Bir plastik şişe ile bir parfüm kokusunun ortak sırrı ne?
+
+Mutfakta kullandığın teflon tava, su içtiğin PET şişe, sırtındaki pamuklu tişört ve çileğe kokusunu veren ester molekülü… Hepsi organik tepkimelerin ürünüdür. İlk bakışta organik kimyada ezberlenecek yüzlerce tepkime varmış gibi görünür ama işin sırrı şudur: neredeyse tüm organik tepkimeler **dört temel harekete** indirgenir!
+
+Bunu bir dans pisti gibi hayal et:
+- **Yer değiştirme (Sübstitüsyon):** Bir grup çıkar, yerine başka bir grup gelir (doymuş alkanların uzmanlığı).
+- **Katılma (Adisyon):** Zayıf $\pi$ bağı kırılır ve iki yeni atom doğrudan moleküle eklenir (doymamış alken ve alkinlerin uzmanlığı).
+- **Ayrılma (Eliminasyon):** Katılmanın tam tersi; molekülden küçük bir parça ($\text{H}_2\text{O}$ gibi) ayrılır ve yeni bir $\pi$ bağı doğar.
+- **Kondenzasyon (Yoğuşma / Esterleşme):** İki molekül el ele verip birleşirken aradan küçük bir molekül (genellikle $\text{H}_2\text{O}$) çıkar.
+
+## Dört temel organik tepkime türü
+
+| Tepkime Türü | Kimler Verir? | Bağ Değişimi | Klasik Örnek |
+| :--- | :--- | :--- | :--- |
+| **Yer Değiştirme** | Alkanlar, aromatikler | $\sigma$ kırılır, yeni $\sigma$ oluşur | $\text{CH}_4 + \text{Cl}_2 \xrightarrow{\text{UV}} \text{CH}_3\text{Cl} + \text{HCl}$ |
+| **Katılma** | Alkenler, alkinler | $1\,\pi$ kırılır, $2\,\sigma$ oluşur | $\text{CH}_2=\text{CH}_2 + \text{Br}_2 \to \text{CH}_2\text{Br}-\text{CH}_2\text{Br}$ |
+| **Ayrılma** | Alkoller, alkil halojenürler | $2\,\sigma$ kırılır, $1\,\pi$ oluşur | $\text{CH}_3\text{CH}_2\text{OH} \xrightarrow{\text{H}_2\text{SO}_4, \Delta} \text{CH}_2=\text{CH}_2 + \text{H}_2\text{O}$ |
+| **Esterleşme** | Karboksilik asit + Alkol | $\text{H}_2\text{O}$ çıkışı ile ester bağı | $\text{RCOOH} + \text{R}'\text{OH} \rightleftharpoons \text{RCOOR}' + \text{H}_2\text{O}$ |
+
+Alkenlerin bromlu suyun ($\text{Br}_2$) kızıl-kahve rengini anında gidermesi laboratuvarda çok meşhur bir testtir: çünkü $\text{Br}_2$, $\pi$ bağını açıp moleküle katılır. Alkanlarda $\pi$ bağı olmadığı için karanlıkta bromlu suyun rengini değiştiremezler!
+
+## Markovnikov kuralı: "Zengin daha zengin olur"
+
+Peki propen ($\text{CH}_3-\text{CH}=\text{CH}_2$) gibi asimetrik bir alkene $\text{HBr}$ veya $\text{H}_2\text{O}$ katıldığında hidrojen hangi karbona gider? Rus kimyacı Vladimir Markovnikov bu soruyu unutulmaz bir kuralla özetlemiştir: **hidrojen, ikili bağ karbonlarından hidrojeni zaten daha fazla olana bağlanır** ("zengin daha zengin olur"); brom veya $-\text{OH}$ ise hidrojeni daha az olan karbona gider!
+
+$$
+\text{CH}_3-\text{CH}=\text{CH}_2 + \text{HBr} \longrightarrow \text{CH}_3-\text{CHBr}-\text{CH}_3 \quad (\text{ana ürün: 2-bromopropan})
+$$
+
+## Polimerler: Vagonları uç uca bağlanan kimyasal trenler
+
+Şimdi katılma tepkimesini binlerce kez tekrarladığını düşün! Küçük molekül vagonlarına **monomer**, bunların uç uca eklenmesiyle oluşan dev zincire **polimer** denir. İki ana polimerleşme yolu vardır:
+
+1. **Katılma polimerleşmesi:** İkili bağ içeren monomerlerin ($\text{CH}_2=\text{CH}_2$, vinil klorür, tetrafloroeten) $\pi$ bağları açılır ve yan ürün çıkmadan dev zincirler oluşur: **Polietilen (PE)**, **PVC**, **Teflon (PTFE)**, **Polistiren (PS)**.
+2. **Kondenzasyon polimerleşmesi:** İki farklı fonksiyonel grup birleşirken her adımda $\text{H}_2\text{O}$ gibi küçük bir molekül ayrılır: **Naylon**, **PET (polyester)** ve vücudumuzdaki **proteinler** ile **nişasta**!
+
+<Callout type="formul" title="Katılma Polimerleşmesi ve Zincir Kütlesi">
+$$
+n\,\text{CH}_2=\text{CH}_2 \longrightarrow -(\text{CH}_2-\text{CH}_2)_n-
+$$
+- **Polimerleşme derecesi ($n$):** Zincirdeki tekrar birimi (monomer) sayısı.
+- **Zincir mol kütlesi:** Katılma polimerinde yan ürün çıkmadığı için $M_{\text{polimer}} = n \cdot M_{\text{monomer}}$.
+- **Açılan $\pi$ bağı sayısı:** Her monomerdeki $1\,\pi$ bağı açılıp zincir içi tekli $\sigma$ bağına dönüşür ($n$ monomer $\to$ $n$ adet açılan $\pi$ bağı).
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Esterleşmede suyu oluşturan –OH kimden gelir?">
+Karboksilik asit ($\text{R}-\text{COOH}$) ile alkol ($\text{R}'-\text{OH}$) birleşip ester ve $\text{H}_2\text{O}$ oluşturduğunda öğrencilerin çoğu $-\text{OH}$ grubunun alkolden geldiğini sanır. İzotop işaretleme ($^{18}\text{O}$) deneyleri tam tersini kanıtlamıştır: **karboksilik asit $-\text{OH}$ grubunu**, **alkol ise yalnızca $-\text{H}$ atomunu** vererek suyu oluşturur!
+</Callout>
+
+## Simülasyonla keşfet: Etenden polietilene
+
+1. Simülasyon başlangıçta **$n = 4$ birim** eten monomeriyle açılır: polietilen zincirinin **$-(\text{CH}_2-\text{CH}_2)_n-$** yapısında olduğunu, zincir kütlesinin **$112\ \text{g/mol}$** ve açılan $\pi$ bağı sayısının **$4$ adet** olduğunu oku.
+2. Sürgüyü **$n = 1$** değerine çekip ardından **$n = 6$** değerine kadar adım adım artır: her yeni monomer eklendiğinde zincirin tekli $\sigma$ bağlarıyla zikzak yaparak uzadığını ve kütlenin tam $28\ \text{g/mol}$ katlarıyla arttığını gör.
+3. **$n = 6$** iken zincir kütlesinin **$168\ \text{g/mol}$** ve açılan $\pi$ bağı sayısının **$6$** olduğunu kontrol et; gerçek bir plastik poşette bu $n$ sayısının on binlere ulaştığını hayal et!
+
+<PolymerSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Katılma polimerleşmesinde hiçbir atom kaybolmaz! Eten gazındaki zayıf $\pi$ bağları açılıp sağlam $\text{C}-\text{C}$ tekli $\sigma$ bağlarına dönüşür; böylece uçucu bir gaz, oda sıcaklığında esnek ve dayanıklı katı **polietilene** dönüşür.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Karbokatyon Kararlılığı ve Markovnikov'un Gerçek Nedeni">
+Markovnikov kuralı aslında bir ezber değil, **ara ürün kararlılığının** doğrudan sonucudur. Alkene önce $\text{H}^+$ elektrofili katıldığında oluşan **karbokatyon ($\text{C}^+$)** ara ürünü, üzerindeki artı yükü dağıtabilen alkil gruplarıyla (indüktif etki ve hiperkonjugasyon) kararlı hâle gelir. Kararlılık sırası $3^\circ > 2^\circ > 1^\circ$ olduğundan, $\text{H}^+$ her zaman daha kararlı (daha çok sübstitüe olmuş) karbokatyonu verecek karbona katılır!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Markovnikov kuralıyla alkol sentezi">
+1-büten ($\text{CH}_2=\text{CH}-\text{CH}_2-\text{CH}_3$) molekülüne asidik ortamda $\text{H}_2\text{O}$ ($\text{H}-\text{OH}$) katıldığında oluşan ana ürünün adını ve yapısını bul.
+
+<Fragment slot="cozum">
+1. İkili bağ yapan karbonlardaki hidrojen sayılarına bakalım:
+   - $1.\text{ C}$ ($\text{CH}_2=$): **$2$ hidrojen** (daha zengin!)
+   - $2.\text{ C}$ ($=\text{CH}-$): **$1$ hidrojen** (daha fakir)
+2. Markovnikov kuralına göre suyun $-\text{H}$ parçası $1.\text{ C}$'ye, $-\text{OH}$ parçası ise $2.\text{ C}$'ye bağlanır; $\pi$ bağı açılır:
+$$
+\text{CH}_2=\text{CH}-\text{CH}_2-\text{CH}_3 + \text{H}-\text{OH} \xrightarrow{\text{H}^+} \text{CH}_3-\text{CH}(\text{OH})-\text{CH}_2-\text{CH}_3
+$$
+3. Ana ürünün IUPAC adı: **2-bütanol** (sekonder alkol).
+
+**Kontrol:** Kapalı formül $\text{C}_4\text{H}_8 + \text{H}_2\text{O} = \text{C}_4\text{H}_{10}\text{O}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Katılma vs. Kondenzasyon polimerinde kütle hesabı">
+A) $n = 500$ adet vinil klorür ($\text{CH}_2=\text{CHCl}$, $M = 62{,}5\ \text{g/mol}$) monomerinden oluşan PVC zincirinin mol kütlesi kaç $\text{g/mol}$'dür?
+B) Eğer $500$ adet glikoz ($\text{C}_6\text{H}_{12}\text{O}_6$, $M = 180\ \text{g/mol}$) kondenzasyonla nişasta zinciri kursaydı kütle $500 \times 180$ mi olurdu?
+
+<Fragment slot="cozum">
+1. **A şıkkı (Katılma polimeri — PVC):** Yan ürün çıkmadığı için kütle doğrudan çarpılır:
+$$
+M_{\text{PVC}} = n \cdot M_{\text{monomer}} = 500 \times 62{,}5 = 31\,250\ \text{g/mol}
+$$
+2. **B şıkkı (Kondenzasyon polimeri — Tuzak!):** $500$ glikoz monomeri uç uca bağlanırken aralarında **$499$ adet bağ** kurulur ve her bağda **$1$ mol $\text{H}_2\text{O}$ ($18\ \text{g/mol}$)** ayrılır!
+$$
+M_{\text{nişasta}} = (500 \times 180) - (499 \times 18) = 90\,000 - 8\,982 = 81\,018\ \text{g/mol}
+$$
+Yani kondenzasyon polimerinin kütlesi monomerlerin toplam kütlesinden **daha küçüktür**!
+
+**Kontrol:** Katılma polimerinde yan ürün $= 0$, kondenzasyonda her yeni bağda $1$ küçük molekül eksilir ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki tepkimelerden hangisi bir **katılma (adisyon)** tepkimesidir?"
+  options={["CH₄ + Cl₂ → CH₃Cl + HCl", "CH₃CH₂OH → CH₂=CH₂ + H₂O", "CH₂=CH₂ + H₂ → CH₃–CH₃", "CH₃COOH + CH₃OH → CH₃COOCH₃ + H₂O"]}
+  answer={2}
+  explanation="Etene H₂ eklenmesiyle ikili bağdaki π bağı açılır ve iki yeni C–H σ bağı oluşur; bu tipik bir katılma (hidrojenasyon) tepkimesidir. Diğerleri sırasıyla yer değiştirme, ayrılma ve esterleşmedir."
+/>
+
+<NumericQuestion
+  question="Eten monomerinin ($M = 28\ \text{g/mol}$) $n = 250$ tekrar biriminden oluşan bir polietilen zincirinin mol kütlesi kaç $\text{g/mol}$'dür?"
+  answer={7000}
+  unit="g/mol"
+  hint="Katılma polimerinde $M_{\text{polimer}} = n \cdot M_{\text{monomer}}$."
+  explanation="$M = 250 \times 28 = 7000\ \text{g/mol}$."
+/>
+
+<NumericQuestion
+  question="1 mol etin ($\text{HC}\equiv\text{CH}$) gazını tamamen doymuş etana ($\text{C}_2\text{H}_6$) dönüştürmek için en az kaç mol $\text{H}_2$ gazı katılmalıdır?"
+  answer={2}
+  unit="mol"
+  hint="Her $\pi$ bağını doyurmak için $1$ mol $\text{H}_2$ gerekir; üçlü bağda kaç $\pi$ bağı vardır?"
+  explanation="Üçlü bağda $2\,\pi$ bağı bulunduğu için $\text{C}_2\text{H}_2 + 2\,\text{H}_2 \to \text{C}_2\text{H}_6$; yani $2$ mol $\text{H}_2$ gerekir."
+/>
+
+## Özet
+
+- Organik tepkimeler temel olarak **yer değiştirme** (alkan), **katılma** (alken/alkin), **ayrılma** ve **esterleşme/kondenzasyon** gruplarına ayrılır.
+- Asimetrik alkenlere katılmada **Markovnikov kuralı** geçerlidir: hidrojen, ikili bağdaki hidrojeni daha fazla olan karbona bağlanır.
+- **Katılma polimerleşmesinde** (PE, PVC, Teflon) $\pi$ bağları açılır ve yan ürün çıkmaz ($M = n \cdot M_{\text{monomer}}$); **kondenzasyon polimerleşmesinde** (PET, naylon, protein) ise her bağda $\text{H}_2\text{O}$ gibi küçük bir molekül ayrılır.

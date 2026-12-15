@@ -1,0 +1,149 @@
+---
+title: "Grafen, Karbon Nanotüpler, MOF ve Akıllı Malzemeler"
+description: Karbonun 0B, 1B ve 2B nano-allotropları (fulleren C60, karbon nanotüp, grafen), gözenekli Metal-Organik Kafesler (MOF) ve iletken/biyobozunur akıllı polimerler.
+unit: polimer-nanomalzeme
+order: 3
+duration: 15
+level: Temel
+objectives:
+  - Grafen (2B), karbon nanotüp (1B) ve fulleren $\text{C}_{60}$ (0B) yapılarını boyutluluk ve $sp^2$ bağ geometrisi açısından karşılaştırmak
+  - Metal-Organik Kafeslerin (MOF) olağanüstü özgül yüzey alanını gaz depolama ve çevre uygulamalarıyla ilişkilendirmek
+  - İletken polimerler ve biyobozunur akıllı polimerlerin çalışma ilkelerini günlük teknolojilerle açıklamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import CarbonNanoSim from '../../../components/sims/CarbonNanoSim.astro';
+
+## Sıradan bir selobant nasıl Nobel Ödülü kazandırdı?
+
+Elindeki kurşun kalemi defterine sürttüğünde bıraktığın o koyu gri iz, aslında üst üste dizilmiş milyonlarca incecik karbon yaprağından — yani **grafitten** — oluşur. 2004 yılında Andre Geim ve Konstantin Novoselov, laboratuvarda sıradan bir **selobant** kullanarak grafitin üzerinden katman katman soyma işlemi yaptılar ve sonunda **tek bir atom kalınlığında** mükemmel bir karbon ağı elde etmeyi başardılar: **Grafen!** Bu buluş onlara 2010 Nobel Fizik Ödülü'nü getirdi.
+
+Karbon, periyodik tablonun en yetenekli mimarıdır. Aynı karbon atomlarını 3 boyutlu $sp^3$ ağında birleştirirsen dünyanın en sert şeffaf yalıtkanı olan **elması** elde edersin. Ama onları $sp^2$ hibritleşmesiyle düzlemsel altıgen bal peteği örgüsüne dizip farklı şekillerde katlarsan, çelikten $200$ kat dayanıklı, bakırdan iyi iletken ve neredeyse tamamen şeffaf nano-harikalar yaratırsın!
+
+### Karbonun Nano-Allotropları: 2B, 1B ve 0B
+
+Karbonun modern malzeme bilimine damga vuran üç nano-allotropu da temel olarak **$sp^2$ hibritleşmiş** karbon atomlarından ve delokalize $\pi$ elektronlarından oluşur; farkları **boyutlulukları** ve geometrileridir:
+
+- **Grafen (2B — İki Boyutlu Levha):** Tek atom kalınlığında ($\sim 0{,}34\ \text{nm}$) dümdüz altıgen bal peteği örgüsüdür. Her karbon atomu $120^\circ$ açıyla $3$ komşusuna $\sigma$ bağıyla bağlanır; dördüncü değerlik elektronu ise yüzey boyunca serbestçe akan $\pi$ elektron denizini oluşturur. Özgül yüzey alanı yaklaşık $2630\ \text{m}^2/\text{g}$'dır; esnek dokunmatik ekranlarda, ultra hızlı sensörlerde ve yeni nesil batarya elektrotlarında kullanılır.
+- **Karbon Nanotüpler (CNT — 1B Silindir):** Bir grafen sayfasını sigara kâğıdı gibi rulo yapıp uçlarını birleştirdiğini hayal et! Tek duvarlı (**SWCNT**, çap $\sim 1\ \text{nm}$) veya iç içe geçmiş çok duvarlı (**MWCNT**) olabilirler. En büyüleyici özellikleri, grafen yaprağının hangi açıyla sarıldığına (**kiralite**) bağlı olarak ya **metalik iletken** ya da **yarı iletken** davranmalarıdır.
+- **Fulleren $\text{C}_{60}$ (0B — Moleküler Kafes):** $60$ karbon atomunun tam **$12$ beşgen ve $20$ altıgen** oluşturacak şekilde kapanmasıyla meydana gelen, klasik bir futbol topu biçimindeki içi boş küresel moleküldür (Buckminsterfulleren, 1996 Nobel Kimya Ödülü). İçi boş kafes yapısı sayesinde hedefli ilaç taşıma, organik güneş pilleri ve nano-yağlayıcılarda değerlendirilir.
+
+### Metal-Organik Kafesler (MOF) ve Akıllı Polimerler
+
+Nanomalzeme dünyası yalnızca saf karbondan ibaret değildir. Kimyacılar moleküler ölçekte âdeta Lego oynayarak iki devrimsel malzeme sınıfı daha geliştirmiştir:
+
+1. **Metal-Organik Kafesler (MOF — 3B Gözenekli Kristaller):** Metal iyon düğümlerinin (ör. $\text{Zn}^{2+}$, $\text{Cu}^{2+}$, $\text{Zr}^{4+}$) sert organik bağlayıcı çubuklarla birbirine bağlandığı, içi devasa nano-gözeneklerle dolu kristal süngerlerdir. Sadece **$1\ \text{gram}$ MOF'un iç yüzey alanı $3000\text{–}7000\ \text{m}^2$'ye** — yani neredeyse bir futbol sahasına! — ulaşabilir. Bu sayede hidrojen ($\text{H}_2$) depolama, bacalardan $\text{CO}_2$ yakalama ve hatta çöl havasından içme suyu hasat etme teknolojilerinde başrol oynarlar.
+2. **İletken ve Biyobozunur Akıllı Polimerler:** Geleneksel plastikler elektrik yalıtkanıdır; ancak **poliasetilen** veya **polianilin** gibi ardışık tek-çift bağlı (**konjuge**) polimerler uygun katkılama (doping) ile elektriği metaller gibi iletebilir (2000 Nobel Kimya Ödülü) — bugün kıvrılabilir OLED ekranlarda ve esnek güneş pillerinde kullanılırlar. Çevre ve tıp cephesinde ise mısır nişastasından üretilen **PLA (polilaktik asit)** gibi **biyobozunur** polimerler, doğada veya insan vücudunda (eriyen ameliyat iplikleri!) zararsız moleküllere parçalanarak plastik kirliliğine çözüm sunar.
+
+| Malzeme | Boyutluluk | Bağ / Hibritleşme | Elektrik İletkenliği | Özgül Yüzey Alanı | Öne Çıkan Uygulama |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Elmas** | 3B (Yığın) | $sp^3$ (Düzgün dörtyüzlü) | Yalıtkan | Çok düşük | Kesici uçlar, optik pencereler |
+| **Grafen** | 2B (Levha) | $sp^2$ (Altıgen ağ) | Çok yüksek | $\sim 2630\ \text{m}^2/\text{g}$ | Esnek ekran, sensör, süperkapasitör |
+| **Karbon Nanotüp** | 1B (Tüp) | $sp^2$ (Kıvrılmış ağ) | Metalik veya yarı iletken | $\sim 1315\ \text{m}^2/\text{g}$ | Hafif kompozit, nano-transistör |
+| **Fulleren $\text{C}_{60}$** | 0B (Kafes) | $sp^2$ (12 beşgen, 20 altıgen) | Yarı iletken | $\sim 400\ \text{m}^2/\text{g}$ | İlaç taşıma, organik güneş pili |
+| **MOF Kafesleri** | 3B (Gözenekli) | Metal düğüm + organik bağ | Genellikle yalıtkan | $3000\text{–}7000\ \text{m}^2/\text{g}$ | $\text{H}_2$ / $\text{CO}_2$ depolama, su hasadı |
+
+<Callout type="formul" title="Özgül Yüzey Alanı ve Karbon Nano-Allotrop Kuralları">
+$$
+A_{\text{toplam}} = m \cdot A_{\text{özgül}}
+$$
+- **Grafen, CNT ve $\text{C}_{60}$:** Her karbon atomu **$sp^2$** hibritleşmesi yapar; toplam $3$ $\sigma$ bağı ve $1$ delokalize $\pi$ elektronu (bağ başına ortalama $0{,}5\ \pi$ bağı) taşır.
+- **Fulleren $\text{C}_{60}$ geometrisi:** $60$ karbon atomu, **$12$ beşgen + $20$ altıgen** yüz, $90$ karbon-karbon bağı ($\frac{60 \times 3}{2} = 90$).
+</Callout>
+
+<Callout type="dikkat" title="Üç sık karıştırılan kavram: Hibritleşme, kiralite ve biyobozunurluk">
+Birincisi, elmas $sp^3$ hibritleşmesi yaparken grafen, karbon nanotüp ve fulleren $\text{C}_{60}$'ın üçü de **$sp^2$** hibritleşmesi yapar (yalnızca $\text{C}_{60}$ ve nanotüplerde eğrilik nedeniyle hafif bir $sp^3$ karakteri karışır). İkincisi, "tüm karbon nanotüpler elektriği metal gibi iletir" ifadesi **yanlıştır**; sarılma geometrisine göre yaklaşık üçte ikisi yarı iletkendir. Üçüncüsü, **biyo-bazlı** (bitkiden üretilmiş) olmak her zaman **biyobozunur** (doğada parçalanabilir) olmak anlamına gelmez; örneğin şeker kamışından yapılan biyo-PE doğada yüzlerce yıl kalır!
+</Callout>
+
+## Simülasyonla keşfet: 0B'den 3B'ye nano-yapıları döndür ve incele
+
+Aşağıdaki etkileşimli keşif aracında 3 adımlı deneyi yaparak farklı nanomalzemelerin geometrisini karşılaştır:
+
+1. **Grafenden nanotüpe geç:** Önce **Grafen (2B)**, ardından **Karbon Nanotüp (1B)** seç ve **Bakış Açısı** sürgüsünü çevir. Düzlemsel bal peteği örgüsünün silindirik bir tüpe nasıl dönüştüğünü ve yüzey alanının yaklaşık yarıya indiğini (tek taraf erişimi) incele.
+2. **Fulleren $\text{C}_{60}$ kafesini incele:** **Fulleren C₆₀ (0B)** butonuna tıkla. $60$ karbon atomunun her birinin tam $3$ komşusuna bağlanarak kapalı bir küresel kafes kurduğunu gör.
+3. **MOF nano-süngerinin içine bak:** **MOF Gözenekli Kafes** seç ve açıyı döndür. Köşelerdeki metal düğümler ile turuncu organik bağlayıcıların oluşturduğu dev boşlukta $\text{H}_2$ ve $\text{CO}_2$ konuk moleküllerinin nasıl tutulduğunu ve özgül yüzey alanının $7000\ \text{m}^2/\text{g}$'a kadar çıkabildiğini fark et.
+
+<CarbonNanoSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Aynı karbon atomunun 2B levha, 1B tüp ve 0B küresel kafes olarak örgütlenmesi malzemenin mekanik, optik ve elektriksel davranışını kökten değiştirdi. MOF'larda ise içi tamamen açık 3B gözenekli mimari sayesinde, bir çay kaşığı kadar toz bir futbol sahasından daha büyük moleküler adsorpsiyon yüzeyi sundu!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Kiralite vektörü ve iletken polimerlerde katkılama">
+Tek duvarlı bir karbon nanotübün sarılma yönü grafen örgü vektörleri cinsinden **kiralite vektörü** $\vec{C}_h = n\vec{a}_1 + m\vec{a}_2$ ile tanımlanır. Elektronik bant yapısı hesaplarına göre $n - m = 3k$ ($k$ tam sayı) koşulunu sağlayan nanotüpler (örneğin koltuk tipi $n = m$) **metalik**, diğerleri ise bant aralığı tüp çapıyla ters orantılı olan **yarı iletken** özellik gösterir. İletken polimerlerde ise (ör. poliasetilen) $\text{I}_2$ ile yükseltgeme (p-tipi katkılama) veya $\text{Na}$ ile indirgeme (n-tipi katkılama) zincir üzerinde hareketli **polaron** ve **bipolaron** yük taşıyıcıları oluşturarak iletkenliği $10^{10}$ kat artırır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Bir avuç MOF kaç futbol sahası eder?">
+Özgül yüzey alanı $A_{\text{özgül}} = 5600\ \text{m}^2/\text{g}$ olan bir MOF örneğinden $2{,}5\ \text{g}$ alınmıştır. Bu örneğin toplam iç yüzey alanı, standart bir futbol sahasının ($7000\ \text{m}^2$) kaç katıdır?
+
+<Fragment slot="cozum">
+**1. Adım — Toplam iç yüzey alanını hesapla:**
+$$
+A_{\text{toplam}} = m \cdot A_{\text{özgül}} = 2{,}5\ \text{g} \times 5600\ \text{m}^2/\text{g} = 14\,000\ \text{m}^2
+$$
+
+**2. Adım — Futbol sahası sayısına böl:**
+$$
+\text{Saha sayısı} = \frac{14\,000\ \text{m}^2}{7000\ \text{m}^2} = 2\ \text{futbol sahası}
+$$
+
+**Kontrol:** Yalnızca $2{,}5\ \text{g}$ (yaklaşık yarım çay kaşığı) MOF tozu, tam $2$ futbol sahası büyüklüğünde gaz tutma yüzeyi sağlar! ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Fulleren C₆₀ molekülündeki karbon-karbon bağ sayısı">
+Tek bir $\text{C}_{60}$ (Buckminsterfulleren) molekülünde toplam kaç adet karbon-karbon ($\text{C}-\text{C}$) kovalent bağı ($\sigma$ bağı) bulunur?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Her karbon atomu $3$ komşu karbonla $\sigma$ bağı yaptığı için aceleyle $60 \times 3 = 180$ demek en yaygın sınav hatasıdır! Oysa her bağ **iki** karbon atomu arasında paylaşıldığı için bu çarpım her bağı iki kez sayar.
+
+**1. Adım — Her karbonun yaptığı $\sigma$ bağı sayısını belirle:**
+$\text{C}_{60}$ yapısında her karbon atomu $sp^2$ hibritleşmesiyle tam **$3$ komşu karbon atomuna** $\sigma$ bağıyla bağlıdır.
+
+**2. Adım — Çift saymayı düzelt (2'ye böl):**
+$$
+\text{Toplam }\sigma\text{ bağı} = \frac{60 \times 3}{2} = 90
+$$
+
+**Kontrol:** Ayrıca $60$ karbon atomunun her birinde $1$ adet $p$ orbitali elektronu kaldığından, $\text{C}_{60}$ molekülünde $60 / 2 = 30$ adet delokalize $\pi$ bağı eşdeğeri (çift bağ karakteri) vardır. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Grafen, karbon nanotüp ve fulleren $\text{C}_{60}$ yapılarının üçü için de ortak olan özellik aşağıdakilerden hangisidir?"
+  options={[
+    "Üçü de 2 boyutlu düzlemsel levha yapısındadır.",
+    "Üçünde de karbon atomları temel olarak $sp^2$ hibritleşmesi yapar.",
+    "Üçü de elektrik akımını hiç iletmeyen yalıtkanlardır.",
+    "Üçü de yalnızca metal iyonları ve organik bağlayıcılardan oluşur."
+  ]}
+  answer={1}
+  explanation="Grafen (2B), karbon nanotüp (1B) ve fulleren $\text{C}_{60}$ (0B) farklı boyutluluklara sahip saf karbon allotroplarıdır; üçünün de ortak yapısal temeli $sp^2$ hibritleşmiş karbon atomlarından oluşan ağlardır."
+/>
+
+<NumericQuestion
+  question="Özgül yüzey alanı $2600\ \text{m}^2/\text{g}$ olan saf grafenden $0{,}5\ \text{g}$ alındığında toplam yüzey alanı kaç $\text{m}^2$ olur?"
+  answer={1300}
+  tolerance={10}
+  unit="m²"
+  hint="$A_{\text{toplam}} = m \cdot A_{\text{özgül}}$ çarpımını yap."
+  explanation="$A_{\text{toplam}} = 0{,}5\ \text{g} \times 2600\ \text{m}^2/\text{g} = 1300\ \text{m}^2$."
+/>
+
+<NumericQuestion
+  question="Fulleren $\text{C}_{60}$ molekülünün kapalı futbol topu geometrisinde toplam kaç adet **beşgen** yüz bulunur?"
+  answer={12}
+  tolerance={0}
+  unit="beşgen"
+  hint="$\text{C}_{60}$'ta $20$ altıgen ile birlikte kapalı bir küre oluşturmak için tam sabit sayıda beşgen gerekir."
+  explanation="Euler çokyüzlü teoremi gereği $\text{C}_{60}$ (ve tüm kapalı fullerenler) tam $12$ beşgen yüz içerir ($\text{C}_{60}$'ta $12$ beşgen + $20$ altıgen)."
+/>
+
+## Özet
+
+- **Grafen (2B)**, **karbon nanotüp (1B)** ve **fulleren $\text{C}_{60}$ (0B)**, $sp^2$ hibritleşmiş karbonun farklı boyutlardaki nano-allotroplarıdır.
+- **Metal-Organik Kafesler (MOF)**, $3000\text{–}7000\ \text{m}^2/\text{g}$'a ulaşan iç yüzey alanlarıyla gaz depolama ($\text{H}_2$, $\text{CO}_2$) ve ayırma teknolojilerinde çığır açar.
+- Konjuge **iletken polimerler** esnek elektroniğin, **PLA** gibi **biyobozunur polimerler** ise sürdürülebilir malzeme ve biyomedikal uygulamaların temelini oluşturur.

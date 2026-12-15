@@ -1,0 +1,149 @@
+---
+title: "İyonik, Metalik, Kovalent Ağ ve Moleküler Katılar"
+description: Dört kristal katı türünün bağ yapıları, erime noktası, elektrik iletkenliği, elmas-grafit allotropları ve örgü enerjisi karşılaştırması.
+unit: kati-hal-kristaller
+order: 2
+duration: 15
+level: Temel
+objectives:
+  - İyonik, kovalent ağ, metalik ve moleküler katıları örgü tanecikleri ve bağ kuvvetlerine göre sınıflandırmak
+  - Katıların erime noktası, sertlik, kırılganlık ve elektrik iletkenliği farklarını mikroskobik yapıyla açıklamak
+  - İyonik katılarda örgü enerjisini ($U \propto q_1 q_2 / r$) kullanarak erime noktalarını karşılaştırmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import IonicCrystalSim from '../../../components/sims/IonicCrystalSim.astro';
+
+## Neden aynı karbon atomları elmas olunca cam kesiyor, grafit olunca kâğıtta iz bırakıyor?
+
+Elinde iki siyah-parlak taş tuttuğunu hayal et: Biri kaleminin ucundaki **grafit**, diğeri kuyumcu vitrinindeki **elmas**. İkisi de yüzde yüz saf **karbon ($\text{C}$)** atomundan oluşur. Ama kalem ucu en ufak baskıda dağılıp kâğıda gri bir çizgi bırakırken, elmas doğadaki en sert maddedir ve $3500\ ^\circ\text{C}$'un üzerinde bile kolay kolay erimez!
+
+Bu devasa farkın sırrı atomların kimliğinde değil, **birbirine nasıl bağlandığında** gizlidir. Kristal katıları anlamak için sorduğumuz tek sihirli soru şudur: *"Bu kristali bir arada tutan yapı taşları nelerdir ve aralarındaki çekim ne kadar güçlüdür?"* Bu soruya verilen cevap, tüm kristal katıları dört büyük aileye ayırır.
+
+### Dört Kristal Katı Ailesinin Karşılaştırması
+
+| Katı Türü | Örgüdeki Tanecikler | Bir Arada Tutan Kuvvet | Erime Noktası | Elektrik İletkenliği | Mekanik Özellik | Tipik Örnekler |
+| :--- | :--- | :--- | :---: | :---: | :--- | :--- |
+| **İyonik Katılar** | Katyonlar ($+$) ve anyonlar ($-$) | Güçlü elektrostatik (iyonik) bağ | Yüksek ($600\text{–}3000\ ^\circ\text{C}$) | Katıda **iletmez**; sıvı ve sulu çözeltide **iletir** | Sert ama **kırılgan** | $\text{NaCl}, \text{MgO}, \text{CaF}_2$ |
+| **Kovalent Ağ Katıları** | Atomlar | Tüm kristali saran kovalent bağ ağı | Çok yüksek ($> 1500\ ^\circ\text{C}$) | Genellikle **yalıtkan** (grafit hariç!) | Aşırı sert | Elmas ($\text{C}$), $\text{SiO}_2$ (kuvars), $\text{SiC}$ |
+| **Metalik Katılar** | Metal katyonları + serbest elektron denizi | Metalik bağ | Orta–Yüksek (Hg hariç) | Katıda ve sıvıda **çok iyi iletir** | İşlenebilir, **tel-levha olur** | $\text{Cu}, \text{Fe}, \text{Au}, \text{Na}$ |
+| **Moleküler Katılar** | Nötr moleküller | Zayıf moleküller arası kuvvetler (H-bağı, dipol, London) | Düşük ($< 200\ ^\circ\text{C}$) | Katıda ve sıvıda **iletmez** | Yumuşak, uçucu | Buz ($\text{H}_2\text{O}$), kuru buz ($\text{CO}_2$), $\text{I}_2$, şeker |
+
+### Elmas ve Grafit: Allotropların Gücü
+
+Aynı elementin uzayda farklı biçimde dizilmiş kristal formlarına **allotrop** denir. **Elmasta** her karbon atomu $sp^3$ hibritleşmesiyle dört komşusuna kusursuz bir üç boyutlu düzgün dörtyüzlü ağ oluşturacak şekilde bağlanır; serbest elektron kalmadığı için elektrik iletmez ve tüm yönlerde aşırı serttir. **Grafitte** ise her karbon $sp^2$ hibritleşmesi yaparak altıgen halkalardan oluşan düzlemsel katmanlar kurar. Katmanlar arasındaki zayıf London kuvvetleri katmanların birbiri üzerinde kaymasını sağlar (bu yüzden kalem ucu kaygandır); katman boyunca serbest dolaşan $\pi$ elektronları ise grafite elektrik iletkenliği kazandırır!
+
+### İyonik Katılarda Örgü Enerjisi (Lattice Energy)
+
+İyonik bir kristalin ne kadar sağlam olduğunu ve erime noktasının ne kadar yüksek olacağını **örgü enerjisi ($U$)** belirler. Örgü enerjisi, $1\ \text{mol}$ katı iyonik bileşiği gaz hâlindeki serbest iyonlarına tamamen ayırmak için gereken enerjidir. Coulomb yasasına göre bu enerji iki değişkene bağlıdır: **iyon yüklerinin çarpımı** ($|q_1 \cdot q_2|$) ve **iyonlar arası uzaklık** ($r = r_+ + r_-$).
+
+<Callout type="formul" title="İyonik Örgü Enerjisi ve Coulomb Orantısı">
+$$
+U \propto \frac{|q_1 \cdot q_2|}{r_+ + r_-}
+$$
+**Karşılaştırma kuralı (öncelik sırası):**
+1. Önce **yük çarpımına** ($|q_1 \cdot q_2|$) bak! Yük çarpımı büyük olanın örgü enerjisi dramatik biçimde daha büyüktür (örneğin $\text{MgO}$'da $2 \times 2 = 4$, $\text{NaCl}$'de $1 \times 1 = 1$).
+2. Yük çarpımları eşitse **iyon yarıçapları toplamına** ($r_+ + r_-$) bak: İyonlar ne kadar küçükse birbirine o kadar yaklaşır, çekim kuvveti ve erime noktası o kadar artar ($\text{LiF} > \text{NaF} > \text{KF}$).
+</Callout>
+
+<Callout type="dikkat" title="Klasik sınav tuzağı: Buz erirken hangi bağ kopar ve tuz neden kırılır?">
+İki tuzağa sakın düşme! Birincisi, **buz ($\text{H}_2\text{O}$) veya iyot ($\text{I}_2$) eridiğinde** molekül içindeki güçlü kovalent bağlar ($\text{O–H}$ veya $\text{I–I}$) **KOPMAZ**; sadece moleküller arasındaki zayıf hidrojen bağları veya London kuvvetleri yenilir. İkincisi, iyonik kristaller çok sert olmalarına rağmen çekiçle vurulunca metal gibi eğilmez, **tuzla buz olur**: Çünkü bir katman bir iyon kaydığında $+$ iyonu $+$ iyonunun, $-$ iyonu $-$ iyonunun karşısına gelir ve ani elektrostatik itme kristali çatlatır!
+</Callout>
+
+## Simülasyonla keşfet: 4 kristal katıyı ısıt ve iletkenliği test et
+
+Aşağıdaki simülasyonda 4 kristal türünü sırayla seçip sıcaklık sürgüsünü oynatarak 3 adımlı deneyi yap:
+
+1. **Buz ve Elmas'ı karşılaştır:** Önce **❄️ Moleküler (Buz)** seçip sıcaklığı $300\ \text{K}$'e getir — buz çoktan erimiştir ($273\ \text{K}$). Şimdi **💎 Kovalent Ağ (Elmas)** seç ve sürgüyü $3500\ \text{K}$'e kadar it: elmas hâlâ dimdik katıdır!
+2. **İyonik tuzun gizli anahtarını aç:** **🧂 İyonik (NaCl)** seç. $300\ \text{K}$'de lamba sönüktür (katıda iyonlar kilitli). Sıcaklığı erime noktası olan $1074\ \text{K}$'in üzerine çıkar ve iyonlar serbest kalır kalmaz lambanın **💡 İLETİYOR** durumuna geçtiğini gör!
+3. **Metallerin farkını gözlemle:** **🪙 Metalik (Cu)** seç. Mavi elektron denizindeki serbest elektronlar sayesinde hem katı ($300\ \text{K}$) hem de sıvı ($1500\ \text{K}$) hâlde elektriğin kesintisiz iletildiğini doğrula.
+
+<IonicCrystalSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Elektrik akımının iletilmesi için ortamda **hareketli yüklü tanecikler** (serbest elektronlar veya serbest iyonlar) şarttır. Metaller katı hâlde bile elektron denizi taşıdığı için her zaman iletkendir. İyonik katılar ise ancak **eritildiklerinde** veya **suda çözündüklerinde** iyonlarını serbest bırakıp elektriği iletir. Moleküler katılar ise nötr moleküllerden oluştuğu için eriseler bile iletken olmazlar.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Born–Haber Çevrimi">
+İyonik bir kristalin örgü enerjisi ($U$) laboratuvarda doğrudan tek bir deneyle ölçülemez. Bunun yerine Hess Yasası'na dayanan **Born–Haber Çevrimi** kullanılır. Örneğin $\text{NaCl}(k)$ için standart oluşum entalpisi ($\Delta H_f^\circ$), şu beş basamağın toplamına eşittir: sodyumun süblimleşmesi ($\Delta H_{\text{süb}}$), $\text{Cl}_2$'nin bağ enerjisinin yarısı ($\frac{1}{2}D$), sodyumun 1. iyonlaşma enerjisi ($IE_1$), klorun elektron ilgisi ($EA$) ve son olarak gaz iyonlarından kristal örgü oluşumu ($-U$):
+$$
+\Delta H_f^\circ = \Delta H_{\text{süb}} + \frac{1}{2}D(\text{Cl–Cl}) + IE_1(\text{Na}) + EA(\text{Cl}) - U
+$$
+Diğer tüm terimler deneysel olarak bilindiğinden örgü enerjisi $U$ buradan hassas biçimde hesaplanır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Örgü enerjisi ve erime noktası sıralaması">
+$\text{NaCl}$, $\text{KCl}$ ve $\text{MgO}$ iyonik katılarının erime noktalarını büyükten küçüğe doğru sıralayınız ve gerekçesini açıklayınız. (İyon yükleri: $\text{Na}^+, \text{K}^+, \text{Cl}^-, \text{Mg}^{2+}, \text{O}^{2-}$)
+
+<Fragment slot="cozum">
+**1. Adım — Yük çarpımlarını ($|q_1 \cdot q_2|$) karşılaştır:**
+- $\text{MgO}$: $|(+2)(-2)| = 4$
+- $\text{NaCl}$: $|(+1)(-1)| = 1$
+- $\text{KCl}$: $|(+1)(-1)| = 1$
+
+$\text{MgO}$'nun yük çarpımı diğerlerinin $4$ katı olduğundan (ayrıca $\text{Mg}^{2+}$ ve $\text{O}^{2-}$ iyonları oldukça küçüktür), örgü enerjisi ve erime noktası açık ara en yüksektir ($T_m \approx 2852\ ^\circ\text{C}$).
+
+**2. Adım — Yük çarpımı eşit olan $\text{NaCl}$ ve $\text{KCl}$'yi yarıçapa göre sırala:**
+Anyonlar ($\text{Cl}^-$) ortaktır. Periyodik tabloda $\text{Na}$ (3. periyot), $\text{K}$'nın (4. periyot) üstündedir; dolayısıyla $r(\text{Na}^+) < r(\text{K}^+)$. İyonlar arası mesafe daha küçük olduğu için $\text{NaCl}$'nin örgü enerjisi $\text{KCl}$'den büyüktür.
+
+**Sonuç:** Erime noktası sırası **$\text{MgO} > \text{NaCl} > \text{KCl}$** şeklindedir. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Bilinmeyen üç katıyı özelliklerinden tanıma">
+Laboratuvarda etiketi düşmüş **X, Y ve Z** katıları hakkında şu bulgular elde edilmiştir:
+- **X:** Erime noktası $801\ ^\circ\text{C}$, katı hâlde elektriği iletmiyor ama suda çözündüğünde iyi iletiyor.
+- **Y:** Erime noktası $114\ ^\circ\text{C}$, katı ve sıvı hâlde elektriği iletmiyor, oda sıcaklığında bile hafifçe süblimleşiyor.
+- **Z:** Erime noktası $1710\ ^\circ\text{C}$, çok sert, ne katı ne de erimiş hâlde elektriği iletiyor, suda çözünmüyor.
+
+Bu katıların kristal türlerini belirleyiniz.
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Hem X hem Z katı hâlde elektriği iletmiyor ve ikisinin de erime noktası yüksek! Bu iki katıyı ayıran belirleyici ipucu **sulu/erimiş iletkenlik** ve **çözünürlüktür**.
+
+**1. Adım — X katısını analiz et:**
+Katıda yalıtkan olup suda çözündüğünde elektriği ileten, yüksek erime noktalı katılar **iyonik katılardır** (bu değerler doğrudan yemek tuzu $\text{NaCl}$'ye aittir).
+
+**2. Adım — Y katısını analiz et:**
+Düşük erime noktası ($114\ ^\circ\text{C}$), uçuculuk (süblimleşme) ve her iki fazda da yalıtkanlık **moleküler katıların** imzasıdır (örneğin iyot, $\text{I}_2$).
+
+**3. Adım — Z katısını analiz et:**
+Aşırı yüksek erime noktası ($1710\ ^\circ\text{C}$), çok sert olması ve eridiğinde dahi yalıtkan kalması **kovalent ağ katısı** olduğunu kanıtlar (örneğin kuvars, $\text{SiO}_2$).
+
+**Sonuç:** X = İyonik, Y = Moleküler, Z = Kovalent Ağ katısı. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki katılardan hangisi katı hâlde elektrik akımını iletmediği hâlde eritildiğinde veya suda çözündüğünde elektriği iyi iletir?"
+  options={["Kuvars ($\\text{SiO}_2$)", "Katı iyot ($\\text{I}_2$)", "Potasyum bromür ($\\text{KBr}$)", "Bakır ($\\text{Cu}$)"]}
+  answer={2}
+  explanation="$\\text{KBr}$ bir iyonik katıdır: katı hâlde iyonlar örgüde sabit olduğu için elektriği iletmez, ancak eritildiğinde veya suda çözündüğünde serbest $\\text{K}^+$ ve $\\text{Br}^-$ iyonları akımı iletir."
+/>
+
+<NumericQuestion
+  question="$\text{CaO}$ iyonik kristalinde katyon ve anyon yüklerinin mutlak değerleri çarpımı $|q_1 \cdot q_2|$ kaçtır?"
+  answer={4}
+  tolerance={0.05}
+  unit=""
+  hint="Kalsiyum 2A grubundadır ($\text{Ca}^{2+}$), oksijen 6A grubundadır ($\text{O}^{2-}$)."
+  explanation="$|(+2) \cdot (-2)| = 4$. Bu yüksek yük çarpımı $\text{CaO}$'nun erime noktasını $2572\ ^\circ\text{C}$ gibi çok yüksek bir değere taşır."
+/>
+
+<NumericQuestion
+  question="Bir Born–Haber hesabında $\Delta H_{\text{süb}} = 108\ \text{kJ}$, $\frac{1}{2}D = 122\ \text{kJ}$, $IE_1 = 496\ \text{kJ}$, $EA = -349\ \text{kJ}$ ve $\Delta H_f^\circ = -411\ \text{kJ}$ verilmiştir. Bu tuzun örgü enerjisi $U$ kaç $\text{kJ/mol}$'dür?"
+  answer={788}
+  tolerance={2}
+  unit="kJ/mol"
+  hint="$U = \Delta H_{\text{süb}} + \frac{1}{2}D + IE_1 + EA - \Delta H_f^\circ$ eşitliğini kullan."
+  explanation="$U = 108 + 122 + 496 - 349 - (-411) = 377 + 411 = 788\ \text{kJ/mol}$."
+/>
+
+## Özet
+
+- Kristal katılar **iyonik**, **kovalent ağ**, **metalik** ve **moleküler** olmak üzere dört sınıfa ayrılır; her sınıfın erime noktası ve iletkenliği, örgüyü tutan bağın doğasından kaynaklanır.
+- **Elmas ($sp^3$)** üç boyutlu kovalent ağıyla aşırı sert ve yalıtkan iken, **grafit ($sp^2$)** katmanlı yapısı ve hareketli $\pi$ elektronlarıyla kaygan ve iletkendir.
+- İyonik katılarda örgü enerjisi $U \propto |q_1 q_2| / (r_+ + r_-)$ ile artar; yük çarpımı her zaman yarıçaptan daha baskın bir etkendir.

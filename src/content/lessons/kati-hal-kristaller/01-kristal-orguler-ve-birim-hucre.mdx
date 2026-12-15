@@ -1,0 +1,152 @@
+---
+title: "Kristal Örgüler, Birim Hücreler ve Paketlenme Verimi"
+description: Kristal ve amorf katıların farkı, SC/BCC/FCC kübik birim hücre geometrisi, atom sayısı, paketlenme verimi ve yoğunluk hesaplamaları.
+unit: kati-hal-kristaller
+order: 1
+duration: 16
+level: Orta
+objectives:
+  - Kristal ve amorf katıları mikroskobik düzen ve erime davranışı açısından ayırt etmek
+  - Basit kübik (SC), hacim merkezli (BCC) ve yüzey merkezli (FCC) birim hücrelerde atom sayısı ($Z$), koordinasyon sayısı ve kenar-yarıçap ($a$–$r$) ilişkisini çıkarmak
+  - Birim hücre verilerini kullanarak bir kristalin yoğunluğunu $d = Z \cdot M_A / (N_A \cdot a^3)$ formülüyle hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import CrystalLatticeSim from '../../../components/sims/CrystalLatticeSim.astro';
+
+## Manavdaki portakal yığını ile altın külçesinin gizli ortaklığı
+
+Hiç bir manav tezgâhında piramit gibi kusursuz dizilmiş portakallara dikkatlice baktın mı? Portakalları bir kasaya gelişigüzel dökersen aralarda kocaman boşluklar kalır; ama onları katman katman, her üst sıradaki portakalı alttaki boşluklara oturtarak dizersen aynı kasaya çok daha fazla meyve sığdırırsın. Doğanın katı hâldeki atomları da milyarlarca yıldır tam olarak bu geometri bulmacasını çözüyor!
+
+Bir katının içindeki atomlar, iyonlar veya moleküller üç boyutta uzun erimli, düzenli ve tekrarlanan bir desen oluşturuyorsa bu maddeye **kristal katı** denir. Yemek tuzu ($\text{NaCl}$), elmas, bakır ve buz birer kristal katıdır; belirli ve keskin bir **erime noktaları** vardır. Buna karşılık cam, plastik, tereyağı ve kauçuk gibi katılarda tanecikler rastgele, düzensiz biçimde donup kalmıştır. Bu tür **amorf (şekilsiz) katıların** net bir erime noktası yoktur; ısıtıldıklarında belirli bir sıcaklık aralığında yavaş yavaş yumuşayıp akışkan hâle gelirler (buna **camsı geçiş sıcaklığı** denir).
+
+### Birim Hücre: Kristalin En Küçük Tekrarlayan Tuğlası
+
+Büyük bir duvar kâğıdının tamamını anlamak için tüm salonu incelemene gerek yoktur; tekrarlanan tek bir deseni bulman yeterlidir. Kristal kimyasında bu en küçük tekrarlayan üç boyutlu yapı taşına **birim hücre (unit cell)** denir. Birim hücreyi sağa, sola, öne, arkaya, yukarı ve aşağı milyonlarca kez kopyalayıp yapıştırdığında kristalin tamamını elde edersin.
+
+Metallerin ve birçok iyonik bileşiğin büyük bölümü üç temel **kübik birim hücre** tipinden birinde kristallenir. Ancak birim hücre içindeki toplam atom sayısını ($Z$) sayarken çok kritik bir paylaşım kuralı işler: Bir küpün **köşesindeki** atom $8$ komşu birim hücrenin ortak malıdır, dolayısıyla bu hücreye yalnızca **$1/8$** atom katkısı yapar. **Yüzey merkezindeki** bir atom $2$ komşu hücre arasında paylaşılır (**$1/2$** katkı). Küpün tam **hacim merkezindeki** atom ise hiçbir komşuyla paylaşılmaz (**$1$** tam katkı).
+
+| Kübik Birim Hücre | Hücredeki Atom Sayısı ($Z$) | Koordinasyon Sayısı | Kenar–Yarıçap İlişkisi | Paketlenme Verimi | Tipik Örnekler |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Basit Kübik (SC)** | $8 \times \frac{1}{8} = 1$ | $6$ | $a = 2r$ | $\%52{,}4$ | Polonyum ($\text{Po}$) |
+| **Hacim Merkezli Kübik (BCC)** | $8 \times \frac{1}{8} + 1 = 2$ | $8$ | $a\sqrt{3} = 4r \implies a = \frac{4r}{\sqrt{3}}$ | $\%68{,}0$ | $\text{Fe}, \text{Na}, \text{K}, \text{Cr}$ |
+| **Yüzey Merkezli Kübik (FCC)** | $8 \times \frac{1}{8} + 6 \times \frac{1}{2} = 4$ | $12$ | $a\sqrt{2} = 4r \implies a = 2\sqrt{2}\,r$ | $\%74{,}0$ | $\text{Cu}, \text{Al}, \text{Au}, \text{Ag}$ |
+
+Burada **koordinasyon sayısı**, bir atomun doğrudan temas hâlinde olduğu en yakın komşu atom sayısıdır. **Paketlenme verimi** ise birim hücrenin hacminin yüzde kaçının atom küreleriyle dolu olduğunu gösterir. Yüzey merkezli kübik (FCC) örgüdeki $\%74{,}0$'lük oran, eş büyüklükteki kürelerin üç boyutlu uzayda ulaşabileceği mutlak maksimum sıkışıklık sınırıdır (Kepler varsayımı)!
+
+<Callout type="formul" title="Birim Hücre Geometrisi ve Kristal Yoğunluğu">
+$$
+\text{Paketlenme Verimi} = \frac{Z \cdot \frac{4}{3}\pi r^3}{a^3} \times 100
+$$
+$$
+d = \frac{m_{\text{hücre}}}{V_{\text{hücre}}} = \frac{Z \cdot M_A}{N_A \cdot a^3}
+$$
+- $d$: Kristalin yoğunluğu ($\text{g/cm}^3$)
+- $Z$: Birim hücredeki atom (veya formül birimi) sayısı ($1, 2$ veya $4$)
+- $M_A$: Mol kütlesi ($\text{g/mol}$), $N_A = 6{,}022 \times 10^{23}\ \text{mol}^{-1}$
+- $a$: Birim hücre kenar uzunluğu (**mutlaka $\text{cm}$** cinsinden: $1\ \text{pm} = 10^{-10}\ \text{cm}$, $1\ \text{Å} = 10^{-8}\ \text{cm}$)
+</Callout>
+
+<Callout type="dikkat" title="Sınavlarda en çok puan kaybettiren iki tuzak: Birim dönüşümü ve temas ekseni!">
+İlk olarak, yoğunluk formülünde $a$ değeri soruda neredeyse her zaman **pikometre ($\text{pm}$)** veya **angström ($\text{Å}$)** verilir. Onu küpünü almadan önce mutlaka santimetreye çevirmelisin: $1\ \text{pm} = 10^{-10}\ \text{cm}$ olduğundan $a^3$ içinde **$10^{-30}$** çarpanı gelir! İkinci tuzak ise BCC ve FCC'de köşe atomlarının küp kenarı boyunca birbirine **değmemesidir**: BCC'de atomlar **cisim köşegeni** ($a\sqrt{3} = 4r$) boyunca, FCC'de ise **yüzey köşegeni** ($a\sqrt{2} = 4r$) boyunca birbirine değer.
+</Callout>
+
+## Simülasyonla keşfet: Kübik birim hücreleri içinden incele
+
+Aşağıdaki etkileşimli birim hücre simülasyonunda 3 adımlı deneyi uygula:
+
+1. **Basit Kübik (SC) ile başla:** Sadece $8$ köşe atomu olduğunu, $Z = 1$ ve paketlenme veriminin yalnızca $\%52{,}4$ olduğunu gözlemle. Hücrenin neredeyse yarısı boştur!
+2. **Hacim Merkezli (BCC) ve Yüzey Merkezli (FCC) modlarına geç:** Merkezdeki kırmızı atom ($+1$) veya yüzeylerdeki yeşil atomlar ($6 \times 1/2 = +3$) eklendikçe koordinasyon sayısının $6 \to 8 \to 12$'ye, paketlenme veriminin ise $\%52{,}4 \to \%68{,}0 \to \%74{,}0$'e fırladığını gör.
+3. **Atom yarıçapı $r$ sürgüsünü oynat:** $r$ büyüdükçe kenar uzunluğu $a$'nın doğrusal olarak arttığını, ancak **paketlenme veriminin yarıçaptan tamamen bağımsız** kaldığını fark et!
+
+<CrystalLatticeSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Atom yarıçapını $100\ \text{pm}$'den $220\ \text{pm}$'ye çıkarsan bile paketlenme verimi FCC için hep $\%74{,}0$ olarak sabit kalır. Çünkü formülde paydaki $r^3$ ile paydadaki $a^3$ (örneğin $(2\sqrt{2}r)^3 = 16\sqrt{2}\,r^3$) birbirini sadeleştirir! Paketlenme verimi atomun ne kadar büyük olduğuna değil, **sadece geometrik dizilime** bağlıdır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: X-Işını Kırınımı ve Bragg Yasası">
+Peki kimyacılar gözle görülemeyecek kadar küçük bir birim hücrenin kenar uzunluğu $a$'yı pikometre hassasiyetinde nasıl ölçüyor? Cevap: **X-ışını kırınımı (XRD)**. X-ışınlarının dalga boyu ($\lambda \approx 0{,}5\text{–}2\ \text{Å}$) atomlar arası mesafeyle aynı mertebededir. Bir kristale $\theta$ açısıyla gönderilen X-ışınları paralel atom düzlemlerinden yansıyıp yapıcı girişim oluşturduğunda **Bragg Yasası** sağlanır:
+$$
+n\lambda = 2d\sin\theta
+$$
+Burada $d$ paralel kristal düzlemleri arası mesafe, $n$ kırınım mertebesidir ($1, 2, 3, \dots$). Ölçülen kırınım açılarından ($2\theta$) hem örgü tipi (SC/BCC/FCC sistematik sönümleriyle) hem de $a$ kenar uzunluğu yüksek doğrulukla belirlenir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Birim hücrede atom sayısı ve kenar uzunluğu">
+Altın ($\text{Au}$), **yüzey merkezli kübik (FCC)** kristal yapıda kristallenir. Altın atomunun yarıçapı $r = 144\ \text{pm}$ olduğuna göre, birim hücredeki atom sayısını ($Z$) ve birim hücre kenar uzunluğunu ($a$) pikometre cinsinden bulunuz. ($\sqrt{2} \approx 1{,}414$)
+
+<Fragment slot="cozum">
+**1. Adım — Birim hücredeki atom sayısını ($Z$) hesapla:**
+FCC yapıda $8$ köşe atomu ($1/8$ katkı) ve $6$ yüzey merkez atomu ($1/2$ katkı) vardır:
+$$
+Z = 8 \times \frac{1}{8} + 6 \times \frac{1}{2} = 1 + 3 = 4\ \text{atom}
+$$
+
+**2. Adım — FCC kenar–yarıçap ilişkisini uygula:**
+FCC birim hücresinde atomlar yüzey köşegeni boyunca birbirine temas eder ($a\sqrt{2} = 4r$):
+$$
+a = 2\sqrt{2}\,r = 2 \times 1{,}414 \times 144\ \text{pm} \approx 407{,}2\ \text{pm}
+$$
+
+**Kontrol:** Kenar uzunluğu $a = 407{,}2\ \text{pm}$, iki atom yarıçapından ($2r = 288\ \text{pm}$) büyük ama $4r$'den ($576\ \text{pm}$) küçüktür; bu da köşe atomlarının kenar boyunca değil yüzey köşegeni boyunca temas ettiğini doğrular. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Birim hücreden metal yoğunluğu hesabı">
+Bir metal, **hacim merkezli kübik (BCC)** yapıda kristallenmektedir. Mol kütlesi $M_A = 56\ \text{g/mol}$ ve birim hücre kenar uzunluğu $a = 287\ \text{pm}$ olduğuna göre bu metalin teorik yoğunluğu kaç $\text{g/cm}^3$'tür? ($N_A = 6{,}02 \times 10^{23}\ \text{mol}^{-1}$, $2{,}87^3 \approx 23{,}64$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Kenar uzunluğu $\text{pm}$ verilmiş, yoğunluk ise $\text{g/cm}^3$ isteniyor. $287\ \text{pm}$'yi küpünü almadan önce mutlaka $\text{cm}$'ye çevirmelisin!
+
+**1. Adım — Birim hücre verilerini düzenle:**
+- BCC olduğu için $Z = 2$ atom/hücre.
+- $a = 287\ \text{pm} = 287 \times 10^{-10}\ \text{cm} = 2{,}87 \times 10^{-8}\ \text{cm}$.
+
+**2. Adım — Birim hücre hacmini ($a^3$) bul:**
+$$
+V = a^3 = (2{,}87 \times 10^{-8}\ \text{cm})^3 = 23{,}64 \times 10^{-24}\ \text{cm}^3 = 2{,}364 \times 10^{-23}\ \text{cm}^3
+$$
+
+**3. Adım — Yoğunluk formülünü uygula:**
+$$
+d = \frac{Z \cdot M_A}{N_A \cdot a^3} = \frac{2 \times 56}{(6{,}02 \times 10^{23}) \times (2{,}364 \times 10^{-23})} = \frac{112}{14{,}23} \approx 7{,}87\ \text{g/cm}^3
+$$
+
+**Kontrol:** $10^{23}$ ile $10^{-23}$ birbirini tam sadeleştirdi! Bulduğumuz $7{,}87\ \text{g/cm}^3$ değeri, gerçekte BCC yapılı demirin ($\text{Fe}$) deneysel yoğunluğuyla birebir örtüşür. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki kübik birim hücrelerden hangisi hem en yüksek koordinasyon sayısına ($12$) hem de en yüksek paketlenme verimine ($\%74{,}0$) sahiptir?"
+  options={["Basit kübik (SC)", "Hacim merkezli kübik (BCC)", "Yüzey merkezli kübik (FCC)", "Amorf yapı"]}
+  answer={2}
+  explanation="Yüzey merkezli kübik (FCC) yapıda her atom $12$ komşu atoma doğrudan temas eder ve birim hücre hacminin $\%74{,}0$'ü doludur (SC: $6, \%52{,}4$; BCC: $8, \%68{,}0$)."
+/>
+
+<NumericQuestion
+  question="Bir iyonik bileşiğin kübik birim hücresinde $8$ köşede $\text{A}$ atomu, $6$ yüzey merkezinde $\text{B}$ atomu ve $1$ hacim merkezinde $\text{C}$ atomu bulunmaktadır. Bu birim hücrede toplam kaç atom vardır?"
+  answer={5}
+  tolerance={0.05}
+  unit="atom"
+  hint="Köşe: $8 \times 1/8$, yüzey: $6 \times 1/2$, hacim merkezi: $1 \times 1$."
+  explanation="Toplam atom sayısı $Z = (8 \times \frac{1}{8}) + (6 \times \frac{1}{2}) + 1 = 1 + 3 + 1 = 5$ atomdur."
+/>
+
+<NumericQuestion
+  question="Atom yarıçapı $r = 150\ \text{pm}$ olan basit kübik (SC) bir metalin birim hücre kenar uzunluğu ($a$) kaç pikometredir?"
+  answer={300}
+  tolerance={1}
+  unit="pm"
+  hint="Basit kübik (SC) yapıda köşe atomları kenar boyunca birbirine değer: $a = 2r$."
+  explanation="SC birim hücresinde $a = 2r = 2 \times 150\ \text{pm} = 300\ \text{pm}$."
+/>
+
+## Özet
+
+- **Kristal katılar** uzun erimli düzenli örgüye ve keskin erime noktasına sahipken, **amorf katılar** düzensizdir ve geniş bir sıcaklık aralığında yumuşar.
+- Kübik birim hücrelerde atom paylaşımı köşe için $1/8$, yüzey için $1/2$, hacim merkezi için $1$'dir; bu da $Z_{\text{SC}} = 1$, $Z_{\text{BCC}} = 2$ ve $Z_{\text{FCC}} = 4$ değerlerini verir.
+- Kristal yoğunluğu $d = Z M_A / (N_A a^3)$ bağıntısıyla bulunur; $a$ uzunluğunu küpünü almadan önce mutlaka santimetreye ($1\ \text{pm} = 10^{-10}\ \text{cm}$) çevir.

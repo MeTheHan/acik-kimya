@@ -1,0 +1,167 @@
+---
+title: "pH, pOH Skalası ve Kuvvetli Asit-Bazlar"
+description: Çözeltilerin asitlik ve bazlık derecesini logaritmik pH ölçeğiyle ölçmek, suyun otoiyonizasyonu ve kuvvetli asit-bazlarda pH hesaplamaları.
+unit: asit-baz-ph
+order: 1
+duration: 15
+level: Temel
+objectives:
+  - Suyun otoiyonizasyonunu ($K_{\text{su}} = 10^{-14}$) ve $\text{pH} + \text{pOH} = 14$ ilişkisini açıklamak
+  - Logaritmik pH ölçeğinin $1$ birimlik değişiminin $[\text{H}^+]$ derişiminde $10$ katlık fark yarattığını kavramak
+  - Kuvvetli asit ve kuvvetli baz çözeltilerinin pH ve pOH değerlerini hatasız hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import PhScaleSim from '../../../components/sims/PhScaleSim.astro';
+
+## Deprem büyüklüğü ile limon suyunun ortak noktası nedir?
+
+Bir limonu ısırıp yüzünü buruşturduğunda dilindeki tat tomurcuklarına çarpan şey, aslında çözeltide serbest dolaşan hidrojen iyonlarıdır ($\text{H}^+$, sulu ortamda $\text{H}_3\text{O}^+$). Sabunlu suya dokunduğunda hissettiğin kayganlık ise hidroksit iyonlarından ($\text{OH}^-$) kaynaklanır. Buraya kadar her şey sade; ancak kimyacıların önünde pratik bir sorun vardır: Günlük hayattaki çözeltilerde $[\text{H}^+]$ derişimi $1\ \text{M}$'den $0{,}00000000000001\ \text{M}$'ye ($10^{-14}\ \text{M}$) kadar akıl almaz bir aralıkta değişir.
+
+Sürekli sıfır saymak yerine, tıpkı deprem enerjisini sade sayılarla anlatan Richter ölçeği gibi **logaritmik bir cetvel** icat edilmiştir: **pH skalası**. Bu cetvelde sayı küçüldükçe ortam daha asidik, büyüdükçe daha bazik olur. Ama Richter ölçeğindeki o kritik kural burada da geçerlidir: **pH değerindeki her $1$ birimlik düşüş, çözeltideki $\text{H}^+$ iyonu derişiminin tam $10$ kat artması demektir!** Yani pH'ı $2$ olan limon suyu, pH'ı $5$ olan siyah kahveden $3$ kat değil, $10^3 = 1000$ kat daha asidiktir.
+
+### Suyun Sessiz Dengesi ve Günlük pH Referansı
+
+Tamamen saf su bile elektrik akımını çok az da olsa iletir; çünkü su molekülleri kendi aralarında çok küçük bir oranda proton alışverişi yapar (otoiyonizasyon):
+
+$$
+\text{H}_2\text{O}(s) \rightleftharpoons \text{H}^+(suda) + \text{OH}^-(suda)
+$$
+
+$25\ ^\circ\text{C}$'ta bu dengenin sabiti $K_{\text{su}} = [\text{H}^+][\text{OH}^-] = 1{,}0 \times 10^{-14}$ değerindedir. Saf suda $[\text{H}^+] = [\text{OH}^-] = 10^{-7}\ \text{M}$ olduğundan su nötrdür ($\text{pH} = 7$). Bir çözeltiye asit eklendiğinde $[\text{H}^+]$ artar; ancak çarpım sabit kalmak zorunda olduğu için $[\text{OH}^-]$ aynı oranda düşer — tıpkı bir tahterevallinin bir ucu yükselirken diğer ucunun inmesi gibi.
+
+| Günlük Madde | Yaklaşık pH | Yaklaşık pOH ($25\ ^\circ\text{C}$) | $[\text{H}^+]$ ($\text{M}$) | $[\text{OH}^-]$ ($\text{M}$) | Ortam |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Mide asidi ($\text{HCl}$)** | $1{,}0$ | $13{,}0$ | $10^{-1}$ | $10^{-13}$ | Kuvvetli Asidik |
+| **Limon suyu** | $2{,}0$ | $12{,}0$ | $10^{-2}$ | $10^{-12}$ | Asidik |
+| **Siyah kahve** | $5{,}0$ | $9{,}0$ | $10^{-5}$ | $10^{-9}$ | Zayıf Asidik |
+| **Saf su ($25\ ^\circ\text{C}$)** | $7{,}0$ | $7{,}0$ | $10^{-7}$ | $10^{-7}$ | Nötr |
+| **İnsan kanı** | $7{,}4$ | $6{,}6$ | $4{,}0 \times 10^{-8}$ | $2{,}5 \times 10^{-7}$ | Hafif Bazik |
+| **Çamaşır suyu** | $12{,}0$ | $2{,}0$ | $10^{-12}$ | $10^{-2}$ | Kuvvetli Bazik |
+
+### Kuvvetli Asit ve Kuvvetli Bazlar: %100 İyonlaşma
+
+**Kuvvetli asitler** ($\text{HCl}, \text{HBr}, \text{HI}, \text{HNO}_3, \text{HClO}_4, \text{H}_2\text{SO}_4$) ve **kuvvetli bazlar** ($\text{LiOH}, \text{NaOH}, \text{KOH}, \text{Ca(OH)}_2, \text{Ba(OH)}_2$) suya atıldıklarında neredeyse **%100 oranında** iyonlarına ayrışırlar. Bu nedenle tek değerli bir kuvvetli asitte $[\text{H}^+]$ doğrudan asidin molaritesine, tek değerli bir kuvvetli bazda $[\text{OH}^-]$ doğrudan bazın molaritesine eşittir.
+
+<Callout type="formul" title="pH, pOH ve Su Otoiyonizasyonu (25 °C)">
+$$
+\text{pH} = -\log[\text{H}^+] \qquad\qquad \text{pOH} = -\log[\text{OH}^-]
+$$
+$$
+K_{\text{su}} = [\text{H}^+][\text{OH}^-] = 1{,}0 \times 10^{-14} \implies \text{pH} + \text{pOH} = 14
+$$
+**Çözüm adımları:**
+1. Maddenin kuvvetli asit mi, kuvvetli baz mı olduğunu ve **tesir değerliğini** ($z$: verdiği $\text{H}^+$ veya $\text{OH}^-$ sayısı) belirle.
+2. $[\text{H}^+] = z_a \cdot M_a$ veya $[\text{OH}^-] = z_b \cdot M_b$ bağıntısıyla iyon derişimini bul.
+3. Baz çözeltisinde önce $\text{pOH} = -\log[\text{OH}^-]$ hesapla, sonra $\text{pH} = 14 - \text{pOH}$ ile pH'a geç!
+</Callout>
+
+<Callout type="dikkat" title="İki klasik sınav tuzağı: Tesir değerliği ve sıcaklık!">
+Birincisi, $\text{Ba(OH)}_2$ veya $\text{Ca(OH)}_2$ gibi iki değerli kuvvetli bazlarda $1\ \text{mol}$ baz suya **$2\ \text{mol}\ \text{OH}^-$** verir; bu $2$ çarpanını unutmak en sık yapılan hatadır! İkincisi, suyun otoiyonizasyonu **endotermiktir**: sıcaklık $25\ ^\circ\text{C}$'ın üzerine çıktığında $K_{\text{su}}$ büyür (örneğin $50\ ^\circ\text{C}$'ta $K_{\text{su}} \approx 5{,}5 \times 10^{-14}$) ve nötr saf suyun pH'ı $7$'nin altına ($6{,}63$'e) iner — buna rağmen $[\text{H}^+] = [\text{OH}^-]$ olduğu için su hâlâ **nötrdür**!
+</Callout>
+
+## Simülasyonla keşfet: pH renk skalası ve 10 katlık sıçramalar
+
+Aşağıdaki pH ölçeğinde sürgüyü ve hazır madde butonlarını kullanarak 3 adımlı deneyi gerçekleştir:
+
+1. **Başlangıç değerini incele:** Sürgü $\text{pH} = 3{,}0$ konumundayken $\text{pOH} = 11{,}0$ ve $[\text{H}^+] = 10^{-3}\ \text{M}$ olduğunu gör.
+2. **Limon suyuna geç:** **🍋 Limon (2)** butonuna tıkla. pH yalnızca $1$ birim düştü ($3 \to 2$), ama $[\text{H}^+]$ derişiminin $10^{-3}$'ten $10^{-2}\ \text{M}$'ye — yani tam **$10$ kat** — yükseldiğini fark et.
+3. **Nötr ve bazik uçları karşılaştır:** Sırasıyla **💧 Saf Su (7)** ve **🧼 Çamaşır Suyu (12)** butonlarına bas. İndikatör rengi kırmızıdan yeşile, oradan koyu mora dönerken $\text{pH} + \text{pOH}$ toplamının her noktada $14{,}0$ kaldığını doğrula.
+
+<PhScaleSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+pH skalası doğrusal değil, **logaritmik** bir ölçektir. $0$'dan $14$'e giderken $[\text{H}^+]$ derişimi $10^{14}$ kat azalır, buna karşılık $[\text{OH}^-]$ tam $10^{14}$ kat artar. Çamaşır suyu ($\text{pH} = 12$) saf sudan ($\text{pH} = 7$) $5$ birim yukarıdadır; bu da hidroksit derişiminin $10^5 = 100\,000$ kat fazla olduğu anlamına gelir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Çok seyreltik kuvvetli asitlerde suyun katkısı">
+$10^{-8}\ \text{M}$ gibi aşırı seyreltik bir $\text{HCl}$ çözeltisinin pH'ını doğrudan $-\log(10^{-8}) = 8$ diye hesaplarsan, asit çözeltisinin **bazik** çıktığı gibi fiziksel olarak imkânsız bir sonuca ulaşırsın! Çünkü asit derişimi $10^{-6}\ \text{M}$'nin altına indiğinde suyun kendi otoiyonizasyonundan gelen $10^{-7}\ \text{M}\ \text{H}^+$ artık ihmal edilemez. Yük denkliği $[\text{H}^+] = [\text{Cl}^-] + [\text{OH}^-] = 10^{-8} + 10^{-14}/[\text{H}^+]$ ikinci dereceden denklemi çözüldüğünde $[\text{H}^+] \approx 1{,}05 \times 10^{-7}\ \text{M}$ ve $\text{pH} \approx 6{,}98$ (çok hafif asidik) bulunur.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Kuvvetli asit çözeltisinin pH ve pOH hesabı">
+$25\ ^\circ\text{C}$'ta $0{,}001\ \text{M}$ derişimli $\text{HCl}$ çözeltisinin $\text{pH}$ ve $\text{pOH}$ değerlerini bulunuz.
+
+<Fragment slot="cozum">
+**1. Adım — İyonlaşma denklemini yaz:**
+$\text{HCl}$ tek değerli kuvvetli bir asittir ve suda %100 iyonlaşır:
+$$
+\text{HCl}(suda) \to \text{H}^+(suda) + \text{Cl}^-(suda)
+$$
+Dolayısıyla $[\text{H}^+] = 0{,}001\ \text{M} = 10^{-3}\ \text{M}$.
+
+**2. Adım — pH değerini hesapla:**
+$$
+\text{pH} = -\log[\text{H}^+] = -\log(10^{-3}) = 3
+$$
+
+**3. Adım — pOH değerini bul:**
+$25\ ^\circ\text{C}$'ta $\text{pH} + \text{pOH} = 14$ olduğundan:
+$$
+\text{pOH} = 14 - 3 = 11
+$$
+
+**Kontrol:** $\text{HCl}$ bir asittir; bulduğumuz $\text{pH} = 3 < 7$ (asidik) ve $3 + 11 = 14$. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İki değerli kuvvetli bazın pH'ı">
+$25\ ^\circ\text{C}$'ta $0{,}005\ \text{M}$ derişimli $\text{Ba(OH)}_2$ çözeltisinin **$\text{pH}$** değeri kaçtır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Soruda iki tuzak birden var: (1) $\text{Ba(OH)}_2$ suya $2$ adet $\text{OH}^-$ iyonu verir, (2) Bulduğumuz ilk logaritma $\text{pH}$ değil **$\text{pOH}$** değeridir!
+
+**1. Adım — Hidroksit iyon derişimini bul:**
+$$
+\text{Ba(OH)}_2(suda) \to \text{Ba}^{2+}(suda) + 2\,\text{OH}^-(suda)
+$$
+$$
+[\text{OH}^-] = 2 \times 0{,}005\ \text{M} = 0{,}01\ \text{M} = 10^{-2}\ \text{M}
+$$
+
+**2. Adım — Önce pOH'ı hesapla:**
+$$
+\text{pOH} = -\log(10^{-2}) = 2
+$$
+
+**3. Adım — pH'a geç:**
+$$
+\text{pH} = 14 - \text{pOH} = 14 - 2 = 12
+$$
+
+**Kontrol:** Kuvvetli bir baz çözeltisi için $\text{pH} = 12 > 7$ (kuvvetli bazik). Eğer $14$'ten çıkarmayı unutup $2$ deseydik, bazı asit yapmış olurduk! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="$25\ ^\circ\text{C}$'ta pH değeri $2$ olan bir çözeltideki $[\text{H}^+]$ derişimi, pH değeri $5$ olan bir çözeltideki $[\text{H}^+]$ derişiminin kaç katıdır?"
+  options={["3 katı", "30 katı", "100 katı", "1000 katı"]}
+  answer={3}
+  explanation="$\text{pH} = 2$ için $[\text{H}^+] = 10^{-2}\ \text{M}$, $\text{pH} = 5$ için $[\text{H}^+] = 10^{-5}\ \text{M}$'dir. Oran: $10^{-2} / 10^{-5} = 10^3 = 1000$ kat."
+/>
+
+<NumericQuestion
+  question="$25\ ^\circ\text{C}$'ta $0{,}01\ \text{M}$ derişimli kuvvetli $\text{HNO}_3$ çözeltisinin pH değeri kaçtır?"
+  answer={2}
+  tolerance={0.05}
+  unit="pH"
+  hint="$[\text{H}^+] = 0{,}01 = 10^{-2}\ \text{M}$, $\text{pH} = -\log(10^{-2})$."
+  explanation="$\text{HNO}_3$ tek değerli kuvvetli asittir: $[\text{H}^+] = 10^{-2}\ \text{M} \implies \text{pH} = 2$."
+/>
+
+<NumericQuestion
+  question="$25\ ^\circ\text{C}$'ta $0{,}001\ \text{M}$ derişimli $\text{NaOH}$ çözeltisinin pH değeri kaçtır?"
+  answer={11}
+  tolerance={0.05}
+  unit="pH"
+  hint="Önce $\text{pOH} = -\log(10^{-3}) = 3$ bul, sonra $14$'ten çıkar."
+  explanation="$[\text{OH}^-] = 10^{-3}\ \text{M} \implies \text{pOH} = 3 \implies \text{pH} = 14 - 3 = 11$."
+/>
+
+## Özet
+
+- **pH skalası** logaritmiktir ($\text{pH} = -\log[\text{H}^+]$); pH'ın $1$ birim azalması $[\text{H}^+]$ derişiminin $10$ kat artması demektir.
+- $25\ ^\circ\text{C}$'ta $K_{\text{su}} = [\text{H}^+][\text{OH}^-] = 10^{-14}$ ve $\text{pH} + \text{pOH} = 14$ eşitlikleri her sulu çözeltide geçerlidir.
+- **Kuvvetli asit ve bazlar** %100 iyonlaşır; hesaplamada tesir değerliğini ($z$) ve bazlarda $\text{pOH} \to \text{pH}$ dönüşümünü asla atlama.

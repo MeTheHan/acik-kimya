@@ -1,0 +1,150 @@
+---
+title: Çözünürlük, Sıcaklık ve Çözünürlük Eğrileri
+description: Soğuk gazoz neden daha gazlı, sıcak çayda şeker neden daha çok çözünür? Katı ve gazların çözünürlük eğrileri.
+unit: cozeltiler
+order: 2
+duration: 14
+level: Temel
+objectives:
+  - Doymamış, doymuş ve aşırı doymuş çözeltileri ayırt etmek
+  - Sıcaklık ve basıncın katıların ve gazların çözünürlüğüne etkisini karşılaştırmak
+  - Çözünürlük–sıcaklık grafiğinden çöken madde miktarını hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import SolubilityCurveSim from '../../../components/sims/SolubilityCurveSim.astro';
+
+## Neden sıcak çayda şeker daha çok çözünür ama sıcak gazozun gazı kaçar?
+
+Mutfakta neredeyse her gün iki zıt doğa olayına tanık oluruz. Kaynar çayın içine kaşık kaşık şeker attığında hepsi kolayca kaybolur; oysa buzlu çaya aynı şekeri atsan bardağın dibinde birikir. Buna karşılık, buzdolabından yeni çıkmış soğuk bir gazoz kapağını açtığında uzun süre köpüklü ve gazlı kalır; ama güneşin altında ısınmış bir gazozun kapağını açar açmaz gazı hızla kaçar ve tadı yavanlaşır.
+
+Bu zıtlığın arkasında çok basit ve sezgisel bir enerji hikâyesi yatar:
+- **Katıların çoğu** (şeker, $\text{KNO}_3$ gibi) düzenli kristal yapısını kırıp suya dağılmak için dışarıdan ısı almak ister (**endotermik çözünme**). Sıcaklığı artırdığında kristale tam da aradığı enerjiyi verirsin; bu yüzden katıların çoğunun çözünürlüğü sıcaklıkla **artar**. (İstisna olarak $\text{Ce}_2(\text{SO}_4)_3$ gibi birkaç katının çözünmesi ekzotermiktir ve ısındıkça çözünürlüğü azalır.)
+- **Tüm gazlar** ($\text{CO}_2, \text{O}_2, \text{N}_2$) suda çözünürken dışarı ısı verir (**ekzotermik çözünme**). Gaz molekülleri zaten çok hareketlidir; suyu ısıttığında kinetik enerjileri iyice artar, su moleküllerinin çekiminden kurtulup havaya kaçarlar. Bu yüzden sıcaklık arttıkça **bütün gazların çözünürlüğü azalır!** Yazın aşırı ısınan sığ göllerde balıkların oksijensiz kalmasının nedeni de tam budur.
+
+### Katılar vs. Gazlar: Çözünürlüğü Etkileyen Faktörler
+
+| Özellik | Katıların Çoğu (örn. $\text{KNO}_3$, Şeker) | Gazlar (örn. $\text{CO}_2$, $\text{O}_2$) |
+| :--- | :--- | :--- |
+| **Çözünme ısısı** | Genellikle endotermik ($\Delta H_{\text{çöz}} > 0$) | Her zaman ekzotermik ($\Delta H_{\text{çöz}} < 0$) |
+| **Sıcaklık artarsa** | Çözünürlük genellikle **artar** | Çözünürlük kesinlikle **azalır** |
+| **Basınç artarsa** | Neredeyse **etkilenmez** (katılar sıkıştırılamaz) | Çözünürlük doğru orantılı **artar** (Henry Yasası) |
+| **Çözünürlük eğrisi** | Sıcaklıkla yukarı tırmanır | Sıcaklıkla aşağı iner |
+| **Günlük örnek** | Sıcak şerbet hazırlamak, sıcak çayda şeker | Soğuk ve kapalı şişede gazlı içecek saklamak |
+
+### Doymamış, Doymuş ve Aşırı Doymuş Ne Demek?
+
+Bir süngerin emebileceği suyun bir sınırı vardır. Benzer şekilde belirli bir sıcaklıktaki $100\ \text{g}$ suyun da çözebileceği maddenin bir üst sınırı vardır; buna **çözünürlük ($S$)** deriz.
+- **Doymamış çözelti:** Su hâlâ kapasitesinin altındadır; biraz daha madde eklersen çözebilir. (Grafikte eğrinin **altında** kalır.)
+- **Doymuş çözelti:** Su o sıcaklıkta taşıyabileceği maksimum maddeyi çözmüştür. Biraz daha eklersen artık çözünmez, dibe çöker. (Grafikte tam **eğrinin üzerinde** yer alır.)
+- **Aşırı doymuş çözelti:** Sıcak suda bolca madde çözüp çözeltiyi hiç sarsmadan, çok yavaş soğuttuğunda bazen fazla madde dibe çökmeden çözeltide "asılı" kalabilir. Bu çok kırılgan, kararsız bir durumdur; içine tek bir tuz kristali attığın anda bütün fazlalık saniyeler içinde kristallenir!
+
+<Callout type="formul" title="Çözünürlük ve Basınç (Henry Yasası)">
+**Çözünürlük ($S$):** Belirli sıcaklık ve basınçta $100\ \text{g}$ çözücüde çözünebilen maksimum madde miktarı ($\text{g} / 100\ \text{g su}$).
+
+**Henry Yasası (Gazlar için):** Sabit sıcaklıkta bir gazın sıvıdaki çözünürlüğü ($C$), sıvı üzerindeki o gazın kısmi basıncıyla ($P$) doğru orantılıdır:
+$$
+C = k_H \cdot P \qquad \text{veya} \qquad \frac{C_1}{P_1} = \frac{C_2}{P_2}
+$$
+**Çözünürlük grafiği problemlerinde 3 adım:**
+1. Grafikten başlangıç ve bitiş sıcaklığındaki $S$ değerlerini ($\text{g} / 100\ \text{g su}$) oku.
+2. Soruda verilenin **su kütlesi** mi yoksa **toplam çözelti kütlesi** mi olduğuna dikkat et ($m_{\text{çözelti}} = m_{\text{su}} + m_{\text{tuz}}$).
+3. $100\ \text{g}$ su için bulduğun farkı, elindeki gerçek su miktarıyla orantıla!
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Dipte katısı olan çözelti 'aşırı doymuş' mudur?">
+**Hayır!** Sınavların en sevdiği tuzak budur. Dipte katısıyla dengede bulunan çözelti **tam doymuş** çözeltidir — çünkü sıvı kısım çözebileceği kadarını çözmüş, fazlasını dibe atmıştır. **Aşırı doymuş** çözelti ise dipte hiç katı olmadan eğrinin üstünde kararsız biçimde bekleyen özel çözeltidir!
+</Callout>
+
+## Simülasyonla keşfet: $\text{KNO}_3$ çözünürlük eğrisi
+
+Aşağıdaki simülasyonda $100\ \text{g}$ su içindeki $\text{KNO}_3$ (potasyum nitrat) çözeltisinin sıcaklığını ve tuz miktarını değiştirerek eğri üzerindeki 3 bölgeyi kendin test et:
+
+1. **Eğrinin tam sınırını bul:** Sıcaklığı **$40^\circ\text{C}$** ve tuz miktarını **$65\ \text{g}$** yap. Noktanın yeşil eğrinin hemen üstünde kaldığını ve kabın dibinde yaklaşık $1\ \text{g}$ çökelti oluştuğunu gör.
+2. **Isıtarak doymamış yap:** Tuz miktarını değiştirmeden sıcaklığı **$70^\circ\text{C}$**'ye çıkar. Çözünürlüğün ~$130\ \text{g}$'a fırladığını, dipteki katının tamamen eriyip kaybolduğunu ve çözeltinin **doymamış** bölgeye geçtiğini izle.
+3. **Soğutarak kristallendir:** Şimdi sıcaklığı **$10^\circ\text{C}$**'ye düşür. Suyun taşıma kapasitesi keskin biçimde azaldığı için fazla tuzun hızla dibe çöktüğünü ve çökelti miktarının büyüdüğünü gözlemle!
+
+<SolubilityCurveSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Çözünürlük eğrisinin **altındaki** her nokta **doymamış**, tam **üzerindeki** nokta **doymuş**, **üstündeki** nokta ise (dengeye ulaştığında) eğriyle arasındaki düşey fark kadar **çökelti** bırakan doymuş çözeltidir!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Vurgun (Dekompresyon) ve Henry Yasası">
+Dalgıçlar derinlere indikçe su basıncı her $10\ \text{metrede}$ yaklaşık $1\ \text{atm}$ artar. Henry yasasına ($C = k_H P$) göre solunan havadaki $\text{N}_2$ gazı kanda ve dokularda normalden çok daha fazla çözünür. Dalgıç yüzeye çok hızlı çıkarsa basınç aniden düşer, çözünmüş $\text{N}_2$ damarlarda gaz kabarcıklarına dönüşür (**vurgun / dekompresyon hastalığı**) — tıpkı sarsılmış bir gazoz kapağını aniden açmak gibi!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Soğutulan çözeltide çöken tuz">
+$60^\circ\text{C}$'de çözünürlüğü $80\ \text{g}/100\ \text{g su}$, $20^\circ\text{C}$'de ise $30\ \text{g}/100\ \text{g su}$ olan bir tuzun $60^\circ\text{C}$'de $200\ \text{g}$ su ile hazırlanan doygun çözeltisi $20^\circ\text{C}$'ye soğutuluyor. Kaç gram tuz çöker?
+
+<Fragment slot="cozum">
+**1. Adım — $100\ \text{g}$ su için çöken miktarı bul:**
+- $60^\circ\text{C}$'de $100\ \text{g}$ su $80\ \text{g}$ tuz çözer.
+- $20^\circ\text{C}$'de $100\ \text{g}$ su en fazla $30\ \text{g}$ tuz tutabilir.
+- Aradaki fark dibe çöker: $80 - 30 = 50\ \text{g}$ tuz (her $100\ \text{g}$ su başına).
+
+**2. Adım — Elimizdeki su miktarına oranla:**
+Çözeltide $200\ \text{g}$ su ($100\ \text{g}$'ın $2$ katı) olduğu için:
+$$
+m_{\text{çöken}} = 2 \times 50 = 100\ \text{g tuz}
+$$
+
+**Kontrol:** $200\ \text{g}$ su $60^\circ\text{C}$'de $160\ \text{g}$, $20^\circ\text{C}$'de $60\ \text{g}$ tuz çözer → $160 - 60 = 100\ \text{g}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Su kütlesi değil, çözelti kütlesi verilirse!">
+$50^\circ\text{C}$'de çözünürlüğü $50\ \text{g}/100\ \text{g su}$, $10^\circ\text{C}$'de ise $20\ \text{g}/100\ \text{g su}$ olan bir tuzun $50^\circ\text{C}$'de hazırlanmış **$300\ \text{g}$ doygun çözeltisi** $10^\circ\text{C}$'ye soğutuluyor. Kaç gram tuz çöker?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Soruda "$300\ \text{g}$ su" değil, **"$300\ \text{g}$ doygun çözelti"** verilmiş! Eğer doğrudan $300 / 100 = 3$ kat alırsan yanlış sonuç çıkar; önce bu $300\ \text{g}$ çözeltinin kaç gramının **su**, kaç gramının **tuz** olduğunu bulmalıyız.
+
+**1. Adım — $50^\circ\text{C}$'deki doygun çözeltinin bileşimini kur:**
+$50^\circ\text{C}$'de $100\ \text{g}$ su + $50\ \text{g}$ tuz = **$150\ \text{g}$ doygun çözelti** eder.
+
+**2. Adım — $300\ \text{g}$ çözeltideki su ve tuzu orantıla:**
+$300\ \text{g}$ çözelti, $150\ \text{g}$'ın tam **$2$ katı**dır! Dolayısıyla elimizdeki çözeltide:
+- Su kütlesi $= 2 \times 100 = 200\ \text{g su}$
+- Başlangıçtaki tuz kütlesi $= 2 \times 50 = 100\ \text{g tuz}$
+
+**3. Adım — $10^\circ\text{C}$'de çöken tuzu hesapla:**
+$10^\circ\text{C}$'de $100\ \text{g}$ su $20\ \text{g}$ tuz çözüyorsa, $200\ \text{g}$ su en fazla $2 \times 20 = 40\ \text{g}$ tuz çözebilir.
+$$
+m_{\text{çöken}} = 100 - 40 = 60\ \text{g tuz}
+$$
+
+**Kontrol:** Başlangıçtaki $200\ \text{g}$ su + $40\ \text{g}$ çözünmüş tuz + $60\ \text{g}$ çöken tuz $= 300\ \text{g}$ (kütle korundu!) ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Gazlı içeceklerin **soğuk** ve **kapalı (yüksek basınçlı)** saklanmasının kimyasal nedeni nedir?"
+  options={["Gazların çözünürlüğü düşük sıcaklık ve yüksek basınçta maksimumdur", "Sıcaklık artınca gaz çözünürlüğü artar", "Basınç gazların çözünürlüğünü etkilemez", "Şeker soğukta daha çok çözünür"]}
+  answer={0}
+  explanation="Gazların suda çözünmesi ekzotermiktir ve Henry yasasına uyar: **düşük sıcaklık + yüksek basınç** gaz çözünürlüğünü en üst düzeye çıkarır."
+/>
+
+<NumericQuestion
+  question="$50^\circ\text{C}$'de çözünürlüğü $40\ \text{g}/100\ \text{g su}$ olan bir tuzdan $250\ \text{g}$ su içinde en fazla kaç gram çözünebilir?"
+  answer={100}
+  unit="g"
+  hint="$250 / 100 = 2{,}5 \implies 2{,}5 \times 40$"
+  explanation="$40 \times (250 / 100) = 100\ \text{g}$."
+/>
+
+<NumericQuestion
+  question="Bir gazın $1\ \text{atm}$ basınçta sudaki çözünürlüğü $0{,}03\ \text{M}$'dir. Henry yasasına ($C = k_H P$) göre $4\ \text{atm}$ basınçta çözünürlüğü kaç M olur?"
+  answer={0.12}
+  tolerance={0.02}
+  unit="M"
+  hint="Basınç 4 katına çıkarsa gaz çözünürlüğü de 4 katına çıkar."
+  explanation="$0{,}03 \times 4 = 0{,}12\ \text{M}$."
+/>
+
+## Özet
+
+- Çoğu katının çözünürlüğü sıcaklıkla **artar**; tüm gazların çözünürlüğü sıcaklıkla **azalır**, basınçla doğru orantılı **artar** (Henry Yasası: $C = k_H P$).
+- Dipte katısı olan çözelti aşırı doymuş değil, **doymuş** çözeltidir; çözelti kütlesi verilen sorularda önce su kütlesini ayırmak kritik adımdır.

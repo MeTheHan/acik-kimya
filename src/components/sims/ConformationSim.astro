@@ -1,0 +1,221 @@
+---
+// Konformasyon Analizi: Etan ve Bütan için Newman İzdüşümü ve Burulma Enerjisi Eğrisi
+---
+
+<ak-conform class="widget">
+  <div class="widget-header">🔄 Simülasyon: Newman İzdüşümü ve Konformasyon Enerji Diyagramı</div>
+  <div class="widget-body">
+    <canvas aria-label="Solda dönen Newman izdüşümü, sağda dihedral açıya bağlı potansiyel enerji grafiği"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Dihedral Açı (θ) <output data-for="angle" data-unit="°"></output></label>
+        <input type="range" name="angle" min="0" max="360" step="5" value="180" />
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-mol="butane">Bütan (C2–C3)</button>
+        <button type="button" class="btn-secondary" data-mol="ethane">Etan (C1–C2)</button>
+        <button type="button" class="btn-secondary" data-jump="180">Anti (180°)</button>
+        <button type="button" class="btn-secondary" data-jump="60">Gauche (60°)</button>
+        <button type="button" class="btn-secondary" data-jump="0">Tam Çakışık (0°)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Açı (θ): <b data-r="ang">180°</b></span>
+      <span class="readout">Konformasyon: <b data-r="conf">Anti (En Kararlı)</b></span>
+      <span class="readout">Bağıl Enerji: <b data-r="en">0,0 kJ/mol</b></span>
+    </div>
+    <p class="sim-note" data-r="note">C–C tekli bağı etrafında dönme serbesttir; ancak büyük –CH₃ grupları birbirine yaklaştıkça sterik ve burulma gerilimi enerjiyi hızla yükseltir.</p>
+  </div>
+</ak-conform>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  type MolType = 'butane' | 'ethane';
+
+  // Bütan için yaklaşık potansiyel enerji (kJ/mol): 0°: 19, 60°: 3.8, 120°: 16, 180°: 0
+  function energyOf(mol: MolType, deg: number): number {
+    const r = (deg * Math.PI) / 180;
+    if (mol === 'ethane') {
+      return 6 * (1 + Math.cos(3 * r)); // 0° -> 12 kJ/mol, 60° -> 0 kJ/mol
+    }
+    // Bütan 3 terimli Fourier yaklaşımı
+    const v = 9.5 + 3.2 * Math.cos(r) + 0.8 * Math.cos(2 * r) + 5.5 * Math.cos(3 * r);
+    return Math.max(0, v - 0.0);
+  }
+
+  function confLabel(mol: MolType, deg: number): string {
+    const a = ((deg % 360) + 360) % 360;
+    if (mol === 'ethane') {
+      const m = a % 120;
+      if (m < 15 || m > 105) return 'Çakışık / Eclipsed (Maks. Enerji)';
+      if (Math.abs(m - 60) < 15) return 'Çapraz / Staggered (En Kararlı)';
+      return 'Ara Konformasyon';
+    }
+    if (a < 15 || a > 345) return 'Tam Çakışık / Syn-periplanar (19 kJ/mol)';
+    if (Math.abs(a - 180) < 15) return 'Anti (En Kararlı, 0 kJ/mol)';
+    if (Math.abs(a - 60) < 15 || Math.abs(a - 300) < 15) return 'Gauche / Çapraz (3,8 kJ/mol)';
+    if (Math.abs(a - 120) < 15 || Math.abs(a - 240) < 15) return 'Kısmi Çakışık / Eclipsed (16 kJ/mol)';
+    return 'Ara Geçiş Konformasyonu';
+  }
+
+  class AkConform extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const slider = this.querySelector<HTMLInputElement>('input[name="angle"]')!;
+      const molBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-mol]'));
+      const jumpBtns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-jump]'));
+
+      let mol: MolType = 'butane';
+      const angleIn = bindRange(this, 'angle', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.5);
+
+      molBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          molBtns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          mol = b.dataset.mol as MolType;
+          draw();
+        });
+      });
+
+      jumpBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          slider.value = b.dataset.jump!;
+          slider.dispatchEvent(new Event('input'));
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const deg = angleIn();
+        const rad = (deg * Math.PI) / 180;
+
+        // SOL PANEL: Newman İzdüşümü
+        const ncx = W * 0.25, ncy = H * 0.52;
+        const R = Math.min(W * 0.12, H * 0.24);
+        const arm = R * 1.65;
+
+        // Arka karbon çemberi
+        ctx.beginPath();
+        ctx.arc(ncx, ncy, R, 0, Math.PI * 2);
+        ctx.fillStyle = c.surface;
+        ctx.fill();
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Arka karbon bağları (θ kadar dönmüş)
+        const backAngles = [-Math.PI / 2 + rad, -Math.PI / 2 + rad + (2 * Math.PI) / 3, -Math.PI / 2 + rad + (4 * Math.PI) / 3];
+        backAngles.forEach((a, idx) => {
+          const isMe = mol === 'butane' && idx === 0;
+          const x1 = ncx + Math.cos(a) * R;
+          const y1 = ncy + Math.sin(a) * R;
+          const x2 = ncx + Math.cos(a) * arm;
+          const y2 = ncy + Math.sin(a) * arm;
+          ctx.strokeStyle = isMe ? c.danger : c.muted;
+          ctx.lineWidth = isMe ? 3.2 : 2;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+          ctx.fillStyle = isMe ? c.danger : c.muted;
+          ctx.font = `bold ${isMe ? 12 : 11}px system-ui, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(isMe ? 'CH₃' : 'H', ncx + Math.cos(a) * (arm + 16), ncy + Math.sin(a) * (arm + 16));
+        });
+
+        // Ön karbon bağları (sabit: 0° yukarı)
+        const frontAngles = [-Math.PI / 2, -Math.PI / 2 + (2 * Math.PI) / 3, -Math.PI / 2 + (4 * Math.PI) / 3];
+        frontAngles.forEach((a, idx) => {
+          const isMe = mol === 'butane' && idx === 0;
+          const x2 = ncx + Math.cos(a) * (arm * 0.88);
+          const y2 = ncy + Math.sin(a) * (arm * 0.88);
+          ctx.strokeStyle = isMe ? c.primary : c.text;
+          ctx.lineWidth = isMe ? 3.5 : 2.2;
+          ctx.beginPath(); ctx.moveTo(ncx, ncy); ctx.lineTo(x2, y2); ctx.stroke();
+
+          ctx.fillStyle = isMe ? c.primary : c.text;
+          ctx.font = `bold ${isMe ? 12 : 11}px system-ui, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(isMe ? 'CH₃' : 'H', ncx + Math.cos(a) * (arm * 0.88 + 15), ncy + Math.sin(a) * (arm * 0.88 + 15));
+        });
+
+        // Ön karbon merkezi
+        ctx.beginPath(); ctx.arc(ncx, ncy, 5, 0, Math.PI * 2);
+        ctx.fillStyle = c.text; ctx.fill();
+
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Newman İzdüşümü', ncx, 20);
+
+        // SAĞ PANEL: Enerji Eğrisi
+        const gx = W * 0.50, gy = 30, gw = W * 0.46, gh = H - 62;
+        const maxE = mol === 'butane' ? 22 : 15;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.fillRect(gx, gy, gw, gh);
+        ctx.strokeRect(gx, gy, gw, gh);
+
+        // Yatay ızgara
+        ctx.strokeStyle = c.border;
+        ctx.setLineDash([3, 3]);
+        for (const degMark of [60, 120, 180, 240, 300]) {
+          const mx = gx + (degMark / 360) * gw;
+          ctx.beginPath(); ctx.moveTo(mx, gy); ctx.lineTo(mx, gy + gh); ctx.stroke();
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${degMark}°`, mx, gy + gh + 14);
+        }
+        ctx.setLineDash([]);
+
+        // Enerji eğrisi
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let a = 0; a <= 360; a += 3) {
+          const e = energyOf(mol, a);
+          const px = gx + (a / 360) * gw;
+          const py = gy + gh - (e / maxE) * (gh - 14) - 6;
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Aktif nokta
+        const curE = energyOf(mol, deg);
+        const cxPt = gx + (deg / 360) * gw;
+        const cyPt = gy + gh - (curE / maxE) * (gh - 14) - 6;
+        ctx.beginPath(); ctx.arc(cxPt, cyPt, 6, 0, Math.PI * 2);
+        ctx.fillStyle = c.danger; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Potansiyel Enerji (kJ/mol)', gx + 8, gy + 14);
+
+        out('ang').textContent = `${deg}°`;
+        out('conf').textContent = confLabel(mol, deg);
+        out('en').textContent = `${fmt(curE, 1)} kJ/mol`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.5); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-conform')) customElements.define('ak-conform', AkConform);
+</script>
+
+<style>
+  ak-conform { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

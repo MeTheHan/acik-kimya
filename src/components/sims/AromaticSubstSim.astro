@@ -1,0 +1,366 @@
+---
+// Benzen Hückel (4n+2) Aromatikliği ve Elektrofilik Aromatik Yer Değiştirme (EAS) Yönlendirici Simülatörü
+---
+
+<ak-aromatic class="widget">
+  <div class="widget-header">⬡ Simülasyon: Benzen Halkası ve EAS Yönlendirici Gruplar (Nitrolama)</div>
+  <div class="widget-body">
+    <canvas aria-label="Benzen halkasında sübstitüent etkisi, orto-para ve meta elektron yoğunluğu ile nitrolama ürünü"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Halkadaki Sübstitüenti (G) Seç</label>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary active" data-g="oh">–OH (Fenol)</button>
+          <button type="button" class="btn-secondary" data-g="ch3">–CH₃ (Toluen)</button>
+          <button type="button" class="btn-secondary" data-g="h">–H (Benzen)</button>
+          <button type="button" class="btn-secondary" data-g="cl">–Cl (Klorobenzen)</button>
+          <button type="button" class="btn-secondary" data-g="no2">–NO₂ (Nitrobenzen)</button>
+        </div>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Grup Tipi: <b data-r="type">Kuvvetli Aktive Edici</b></span>
+      <span class="readout">Yönlendirme: <b data-r="dir">Orto / Para</b></span>
+      <span class="readout">Bağıl Hız: <b data-r="rate">1000×</b></span>
+      <span class="readout">Ana Ürün: <b data-r="prod">o- ve p-Nitrofenol</b></span>
+    </div>
+    <p class="sim-note" data-r="note">–OH grubundaki ortaklanmamış elektron çiftleri rezonansla halkaya akar; orto ve para konumlarını elektronca zenginleştirerek nitrolamayı benzenin 1000 katı hızlandırır.</p>
+  </div>
+</ak-aromatic>
+
+<script>
+  import { fitCanvas, arrow, themeColors } from '../../scripts/canvas';
+
+  type GroupKey = 'oh' | 'ch3' | 'h' | 'cl' | 'no2';
+
+  interface GroupInfo {
+    label: string;
+    name: string;
+    type: string;
+    dir: 'op' | 'meta' | 'none';
+    dirText: string;
+    rate: string;
+    rateLog: number; // -7..3 arası görsel bar için
+    donates: 'strong' | 'weak' | 'none' | 'withdraw-weak' | 'withdraw-strong';
+    prod: string;
+    note: string;
+  }
+
+  const GROUPS: Record<GroupKey, GroupInfo> = {
+    oh: {
+      label: '–OH',
+      name: 'Fenol',
+      type: 'Kuvvetli Aktive Edici',
+      dir: 'op',
+      dirText: 'Orto / Para',
+      rate: '1000× (Çok Hızlı)',
+      rateLog: 3,
+      donates: 'strong',
+      prod: 'o- ve p-Nitrofenol',
+      note: '–OH grubundaki oksijenin ortaklanmamış elektron çiftleri rezonansla halkaya akar (+M); orto ve para konumlarını yoğun biçimde zenginleştirir.',
+    },
+    ch3: {
+      label: '–CH₃',
+      name: 'Toluen',
+      type: 'Zayıf Aktive Edici',
+      dir: 'op',
+      dirText: 'Orto / Para',
+      rate: '25× (Hızlı)',
+      rateLog: 1.4,
+      donates: 'weak',
+      prod: 'o- ve p-Nitrotoluen',
+      note: '–CH₃ grubu indüktif (+I) ve hiperkonjugasyon etkisiyle halkaya elektron verir; benzen halkasını 25 kat hızlandırır ve orto/para yönlendirir.',
+    },
+    h: {
+      label: 'H',
+      name: 'Benzen',
+      type: 'Referans (Nötr)',
+      dir: 'none',
+      dirText: 'Tüm Konumlar Eşdeğer',
+      rate: '1× (Referans)',
+      rateLog: 0,
+      donates: 'none',
+      prod: 'Nitrobenzen',
+      note: 'Benzen 6 delokalize π elektronuyla Hückel kuralına (4n+2, n=1) uyar. Aromatikliği bozmamak için katılma değil, elektrofilik yer değiştirme (EAS) yapar.',
+    },
+    cl: {
+      label: '–Cl',
+      name: 'Klorobenzen',
+      type: 'Zayıf Deaktive (İstisna!)',
+      dir: 'op',
+      dirText: 'Orto / Para',
+      rate: '0,03× (Yavaş)',
+      rateLog: -1.5,
+      donates: 'withdraw-weak',
+      prod: 'o- ve p-Kloronitrobenzen',
+      note: 'KLASİK SINAV İSTİSNASI! Halojenler (–F, –Cl, –Br, –I) elektronegatiflikleri nedeniyle halkayı yavaşlatır (deaktive eder), ama ortaklanmamış elektron çiftleriyle yine de ORTO/PARA yönlendirir!',
+    },
+    no2: {
+      label: '–NO₂',
+      name: 'Nitrobenzen',
+      type: 'Kuvvetli Deaktive Edici',
+      dir: 'meta',
+      dirText: 'Meta',
+      rate: '10⁻⁷× (Çok Yavaş)',
+      rateLog: -6,
+      donates: 'withdraw-strong',
+      prod: 'm-Dinitrobenzen',
+      note: '–NO₂ grubu hem indüktif hem rezonansla halkadan elektron çeker (–M). Orto ve para konumlarını aşırı fakirleştirdiği için elektrofil (NO₂⁺) nispeten daha az fakir olan META konumuna bağlanır.',
+    },
+  };
+
+  class AkAromatic extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let grp: GroupKey = 'oh';
+      let cv = fitCanvas(canvas, 0.48);
+
+      const btns = this.querySelectorAll<HTMLButtonElement>('[data-g]');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          grp = b.dataset.g as GroupKey;
+          btns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      const drawHex = (
+        ctx: CanvasRenderingContext2D,
+        cx: number,
+        cy: number,
+        r: number,
+        c: ReturnType<typeof themeColors>
+      ) => {
+        const pts: { x: number; y: number }[] = [];
+        for (let i = 0; i < 6; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI) / 3;
+          pts.push({ x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) });
+        }
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.closePath();
+        ctx.stroke();
+
+        // Delokalize π halkası
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.62, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        return pts;
+      };
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        const g = GROUPS[grp];
+        ctx.clearRect(0, 0, W, H);
+
+        const r = Math.min(54, H * 0.24, W * 0.09);
+
+        // Sol: Başlangıç halkası ve elektron yoğunluğu haritası
+        const lx = W * 0.23;
+        const ly = H * 0.54;
+        const lPts = drawHex(ctx, lx, ly, r, c);
+
+        // 6 π e- etiketi
+        ctx.fillStyle = c.primary;
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('6 π e⁻', lx, ly);
+
+        // Üst sübstitüent (C1)
+        const top = lPts[0];
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(top.x, top.y);
+        ctx.lineTo(top.x, top.y - 24);
+        ctx.stroke();
+
+        ctx.fillStyle = g.donates.startsWith('withdraw') ? c.danger : g.donates === 'none' ? c.text : c.success;
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText(g.label, top.x, top.y - 34);
+
+        // Elektron akış oku
+        if (g.donates === 'strong' || g.donates === 'weak') {
+          arrow(ctx, top.x + 24, top.y - 28, top.x + 24, top.y - 2, c.success, '', 2.2);
+          ctx.fillStyle = c.success;
+          ctx.font = 'bold 10px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('e⁻ verir', top.x + 30, top.y - 16);
+        } else if (g.donates.startsWith('withdraw')) {
+          arrow(ctx, top.x + 24, top.y - 2, top.x + 24, top.y - 28, c.danger, '', 2.2);
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 10px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('e⁻ çeker', top.x + 30, top.y - 16);
+        }
+        ctx.textAlign = 'center';
+
+        // Orto (1,5), Meta (2,4), Para (3) elektron yoğunluğu vurgusu
+        const highlight = (idx: number, col: string, tag: string) => {
+          const p = lPts[idx];
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 10px system-ui, sans-serif';
+          ctx.fillText(tag, p.x, p.y);
+        };
+
+        if (g.dir === 'op') {
+          const col = g.donates === 'withdraw-weak' ? '#d97706' : c.success;
+          highlight(1, col, 'o');
+          highlight(5, col, 'o');
+          highlight(3, col, 'p');
+        } else if (g.dir === 'meta') {
+          highlight(2, c.primary, 'm');
+          highlight(4, c.primary, 'm');
+          // o/p fakirleşmiş göstergesi
+          [1, 3, 5].forEach((idx) => {
+            const p = lPts[idx];
+            ctx.fillStyle = 'rgba(220, 38, 38, 0.22)';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = c.danger;
+            ctx.font = 'bold 9px system-ui, sans-serif';
+            ctx.fillText('δ⁺', p.x, p.y);
+          });
+        } else {
+          [1, 2, 3, 4, 5].forEach((idx) => highlight(idx, 'rgba(37, 99, 235, 0.55)', '•'));
+        }
+
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText(`${g.name} · Hückel 4n+2 (n=1)`, lx, H - 14);
+
+        // Orta: Nitrolama oku ve bağıl hız göstergesi
+        const ax1 = W * 0.42;
+        const ax2 = W * 0.60;
+        const ay = H * 0.46;
+        arrow(ctx, ax1, ay, ax2, ay, c.accent, '', 2.5);
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.fillText('HNO₃ / H₂SO₄', (ax1 + ax2) / 2, ay - 16);
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText('Elektrofil: NO₂⁺', (ax1 + ax2) / 2, ay + 16);
+
+        // Logaritmik Hız Çubuğu
+        const gx = ax1;
+        const gw = ax2 - ax1;
+        const gy = H * 0.72;
+        ctx.fillStyle = c.surface;
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(gx, gy, gw, 12, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // -6..+3 aralığını 0..1'e normalize et
+        const frac = Math.max(0.06, Math.min(1, (g.rateLog + 6.5) / 10));
+        ctx.fillStyle = g.rateLog > 0 ? c.success : g.rateLog < 0 ? c.danger : c.primary;
+        ctx.beginPath();
+        ctx.roundRect(gx, gy, gw * frac, 12, 6);
+        ctx.fill();
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.fillText(`Hız: ${g.rate}`, (ax1 + ax2) / 2, gy + 24);
+
+        // Sağ: Ana Nitrolama Ürünü
+        const rx = W * 0.79;
+        const ry = H * 0.54;
+        const rPts = drawHex(ctx, rx, ry, r, c);
+
+        // Üstteki G grubu
+        const rTop = rPts[0];
+        ctx.strokeStyle = c.text;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(rTop.x, rTop.y);
+        ctx.lineTo(rTop.x, rTop.y - 22);
+        ctx.stroke();
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.fillText(g.label === 'H' ? 'NO₂' : g.label, rTop.x, rTop.y - 32);
+
+        // Gelen NO2 grubu (para veya meta konumunda gösterim)
+        if (g.dir === 'op') {
+          const pPt = rPts[3]; // para (ana izomer)
+          ctx.strokeStyle = c.danger;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(pPt.x, pPt.y);
+          ctx.lineTo(pPt.x, pPt.y + 22);
+          ctx.stroke();
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 13px system-ui, sans-serif';
+          ctx.fillText('NO₂ (p)', pPt.x, pPt.y + 33);
+
+          // Orto da oluşur notu
+          const oPt = rPts[1];
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.16)';
+          ctx.beginPath();
+          ctx.arc(oPt.x + 14, oPt.y - 6, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 9px system-ui, sans-serif';
+          ctx.fillText('+o', oPt.x + 14, oPt.y - 6);
+        } else if (g.dir === 'meta') {
+          const mPt = rPts[2]; // meta
+          ctx.strokeStyle = c.danger;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(mPt.x, mPt.y);
+          ctx.lineTo(mPt.x + 20, mPt.y + 12);
+          ctx.stroke();
+          ctx.fillStyle = c.danger;
+          ctx.font = 'bold 12px system-ui, sans-serif';
+          ctx.fillText('NO₂ (m)', mPt.x + 42, mPt.y + 16);
+        }
+
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillText(`Ana Ürün: ${g.prod}`, rx, H - 14);
+
+        // Readout güncelle
+        out('type').textContent = g.type;
+        out('dir').textContent = g.dirText;
+        out('rate').textContent = g.rate;
+        out('prod').textContent = g.prod;
+        out('note').textContent = g.note;
+      };
+
+      new ResizeObserver(() => {
+        cv = fitCanvas(canvas, 0.48);
+        draw();
+      }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-aromatic')) customElements.define('ak-aromatic', AkAromatic);
+</script>
+
+<style>
+  ak-aromatic { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-secondary.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

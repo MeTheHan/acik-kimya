@@ -1,0 +1,158 @@
+---
+title: "Kütle Defekti, Bağlanma Enerjisi, Fisyon ve Füzyon"
+description: Atom çekirdeğindeki kütle defekti, Einstein'ın E = Δm·c² bağıntısı, nükleon başına bağlanma enerjisi eğrisi, zincirleme fisyon ve yıldızlarda füzyon.
+unit: nukleer-kimya
+order: 3
+duration: 17
+level: İleri
+objectives:
+  - Bir çekirdeğin gerçek kütlesinin onu oluşturan serbest proton ve nötronların toplam kütlesinden neden küçük olduğunu (kütle defekti) açıklamak
+  - $E = \Delta m c^2$ ve $1\ \text{akb} = 931{,}5\ \text{MeV}$ dönüşümüyle çekirdek bağlanma enerjisini ve nükleon başına bağlanma enerjisini ($E_B/A$) hesaplamak
+  - Bağlanma enerjisi eğrisi üzerinden hem hafif çekirdeklerin füzyonunun hem de ağır çekirdeklerin fisyonunun neden büyük enerji açığa çıkardığını yorumlamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import NuclearBindingSim from '../../../components/sims/NuclearBindingSim.astro';
+
+## 2 + 2 neden bazen 3,97 eder? Kayıp kütlenin sırrı!
+
+Tuhaf bir terazi deneyi hayal et: Terazinin sol kefesine $2$ tane serbest proton ve $2$ tane serbest nötron koyup tartıyorsun; toplam kütle $4{,}03188\ \text{akb}$ çıkıyor. Şimdi bu aynı $4$ parçacığı birleştirip tek bir **helyum-4 ($^4_2\text{He}$) çekirdeği** yapıyorsun ve tekrar tartıyorsun. İnanması güç ama terazi artık **$4{,}00150\ \text{akb}$** gösteriyor! Neredeyse $0{,}0304\ \text{akb}$ kütle ortadan kaybolmuş!
+
+Peki o kayıp kütle nereye gitti? Cevabı $1905$'te Albert Einstein tarihin en ünlü denklemiyle verdi: **$E = mc^2$**. Kütle ve enerji aslında aynı madalyonun iki yüzüdür! Protonlar ve nötronlar birleşip çekirdeği kurarken aradaki o kayıp kütle — yani **kütle defekti ($\Delta m$)** — doğrudan muazzam bir **bağlanma enerjisine ($E_B$)** dönüşüp dışarıya salınmıştır. Bir başka deyişle, helyum çekirdeğini tekrar serbest proton ve nötronlarına parçalamak istesen, o kayıp kütleye karşılık gelen enerjinin tamamını geri ödemek zorundasın!
+
+### Nükleon Başına Bağlanma Enerjisi ($E_B / A$) ve Demir-56 Zirvesi
+
+Bir çekirdeğin ne kadar kararlı olduğunu anlamak için toplam bağlanma enerjisine ($E_B$) değil, **nükleon (proton + nötron) başına düşen bağlanma enerjisine ($E_B / A$)** bakarız. Bu değer ne kadar yüksekse çekirdek o kadar sıkı bağlanmış ve o kadar kararlıdır.
+
+Tüm elementler için $E_B / A$ değerini kütle numarasına ($A$) karşı grafiğe döktüğümüzde, doğanın en ikonik enerji haritası ortaya çıkar:
+- **Zirve ($^{56}\text{Fe}$):** Kütle numarası $A \approx 56$ civarındaki **demir-56** çekirdeği yaklaşık **$8{,}79\ \text{MeV/nükleon}$** ile en kararlı zirvede oturur.
+- **Füzyon Bölgesi ($A < 56$):** Hidrojen ve helyum gibi hafif çekirdekler eğrinin sol yamacındadır. İki hafif çekirdek birleşip (**füzyon**) daha ağır bir çekirdeğe dönüştüğünde $E_B/A$ dik biçimde yükselir ve devasa enerji açığa çıkar. Güneş'in ve tüm yıldızların yakıtı budur!
+- **Fisyon Bölgesi ($A > 56$):** Uranyum-235 gibi çok ağır çekirdekler eğrinin sağında biraz daha düşük kararlılıktadır ($7{,}59\ \text{MeV/nükleon}$). Böyle bir çekirdek nötron yakalayıp iki orta boy çekirdeğe bölündüğünde (**fisyon**) ürünler zirveye doğru tırmanır ve aradaki fark büyük bir enerji olarak salınır!
+
+| Özellik | Nükleer Fisyon (Bölünme) | Nükleer Füzyon (Birleşme) |
+| :--- | :--- | :--- |
+| **Temel Mekanizma** | Ağır çekirdek ($^{235}\text{U}, ^{239}\text{Pu}$) nötronla iki orta çekirdeğe bölünür | Hafif çekirdekler ($^2\text{H}, ^3\text{H}$) birleşerek daha ağır çekirdek ($^4\text{He}$) kurar |
+| **Başlatma Koşulu** | Oda sıcaklığında yavaş (termal) nötron yeterlidir | Çekirdek itmesini yenmek için çok yüksek sıcaklık ($> 10^7\ \text{K}$, plazma) gerekir |
+| **Birim Kütle Başına Enerji** | Çok yüksek (kömürün $\sim 2$ milyon katı) | Fisyondan bile birkaç kat daha yüksek! |
+| **Radyoaktif Atık** | Uzun yarı ömürlü fisyon ürünleri oluşur | Çok az, kısa ömürlü atık (ana ürün zararsız $^4\text{He}$) |
+| **Günümüzdeki Kullanım** | Ticari nükleer enerji santralleri | Güneş, yıldızlar ve deneysel tokamak reaktörleri (ITER) |
+
+<Callout type="formul" title="Kütle Defekti ve Einstein Kütle–Enerji Eşdeğerliği">
+$$
+\Delta m = \left[ Z \cdot m_p + (A - Z) \cdot m_n \right] - m_{\text{çekirdek}}
+$$
+$$
+E_B = \Delta m \cdot c^2 \qquad \Longrightarrow \qquad \mathbf{1\ \text{akb} \equiv 931{,}5\ \text{MeV}}
+$$
+$$
+E_B\ (\text{MeV}) = \Delta m\ (\text{akb}) \times 931{,}5 \qquad\text{ve}\qquad \text{Kararlılık Ölçütü} = \frac{E_B}{A}
+$$
+- $m_p \approx 1{,}00728\ \text{akb}$, $m_n \approx 1{,}00866\ \text{akb}$, $c = 3{,}00 \times 10^8\ \text{m/s}$, $1\ \text{MeV} = 1{,}602 \times 10^{-13}\ \text{J}$
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: Toplam E_B yüksek diye çekirdek daha kararlı DEĞİLDİR!">
+Uranyum-235'in toplam bağlanma enerjisi ($\approx 1784\ \text{MeV}$), demir-56'nın toplam bağlanma enerjisinden ($\approx 492\ \text{MeV}$) çok daha büyüktür. Ama buna aldanıp uranyumu daha kararlı sanma! Çünkü uranyumda $235$ nükleon, demirde ise $56$ nükleon vardır. Nükleon başına böldüğümüzde demir $8{,}79\ \text{MeV}$, uranyum ise $7{,}59\ \text{MeV}$ çıkar — yani **demir-56 çok daha kararlıdır**! Ayrıca fisyon reaksiyonlarında ürünlerin toplam kütlesi girenlerden daima **biraz daha küçüktür** ($\Delta m$ enerjiye dönüşür).
+</Callout>
+
+## Simülasyonla keşfet: Bağlanma enerjisi eğrisinde zirveye tırman
+
+Aşağıdaki Nükleer Bağlanma Enerjisi simülasyonunda 3 adımlı deneyi uygula:
+
+1. **Füzyon yamacını incele:** Önce **$^2\text{H}$ (Döteryum)**, sonra **$^4\text{He}$ (Helyum)** butonuna tıkla. $E_B/A$ değerinin $1{,}11\ \text{MeV}$'den bir anda $7{,}07\ \text{MeV}$'ye nasıl dikey bir sıçrama yaptığına dikkat et — işte Güneş'in parlamasını sağlayan muazzam enerji sıçraması tam budur!
+2. **Demir-56 zirvesi ile Uranyum-235'i kıyasla:** **$^{56}\text{Fe}$** ve **$^{235}\text{U}$** butonlarına sırayla bas. Uranyumun toplam kütle defekti ($\Delta m = 1{,}915\ \text{akb}$) demirden çok büyük olmasına rağmen, nükleon başına enerjisinin ($7{,}59 < 8{,}79\ \text{MeV}$) demirden düşük olduğunu grafikte gör.
+3. **Einstein hesaplayıcısını kullan:** Kütle defekti $\Delta m$ sürgüsünü $1{,}00\ \text{akb}$ değerine getir ve $1\ \text{akb}$ kütlenin tam **$931{,}5\ \text{MeV}$** enerjiye eşdeğer olduğunu doğrula.
+
+<NuclearBindingSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Hem sol taraftaki **füzyon** hem de sağ taraftaki **fisyon**, çekirdekleri nükleon başına bağlanma enerjisinin maksimum olduğu **$^{56}\text{Fe}$ zirvesine** yaklaştırır. Bu yüzden her iki süreç de dışarıya enerji verir (ekzotermiktir); ama demirden daha ağır elementleri füzyonla sentezlemek enerji **harcar** — bu yüzden altın ve uranyum gibi ağır elementler sıradan yıldızlarda değil, yalnızca süpernova patlamalarında ve nötron yıldızı çarpışmalarında üretilebilir!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Zincirleme Fisyon ve Kritik Kütle">
+Bir $^{235}_{92}\text{U}$ çekirdeği yavaş bir nötron soğurduğunda kararsız $^{236}\text{U}^*$ oluşur ve saniyenin trilyonda birinde bölünerek ortalama **$2\text{–}3$ yeni nötron** salar:
+$$
+^{235}_{92}\text{U} + ^1_0n \longrightarrow ^{141}_{56}\text{Ba} + ^{92}_{36}\text{Kr} + 3\,^1_0n + \approx 200\ \text{MeV}
+$$
+Salınan bu nötronların en az birinin başka bir $^{235}\text{U}$ çekirdeğini bölmesi için gereken minimum yakıt miktarına **kritik kütle** denir. Nükleer santrallerde **kontrol çubukları** (bor veya kadmiyum) fazla nötronları soğurarak çoğalma katsayısını $k = 1{,}00$ düzeyinde sabit tutar ve kontrollü, kararlı elektrik üretimi sağlar.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Helyum-4 çekirdeğinin bağlanma enerjisi">
+Bir helyum-4 ($^4_2\text{He}$) çekirdeğinin kütle defekti $\Delta m = 0{,}0304\ \text{akb}$ olarak ölçülmüştür. Buna göre $^4_2\text{He}$ çekirdeğinin **(a) toplam bağlanma enerjisini ($E_B$)** ve **(b) nükleon başına bağlanma enerjisini ($E_B/A$)** $\text{MeV}$ cinsinden bulunuz. ($1\ \text{akb} = 931{,}5\ \text{MeV}$)
+
+<Fragment slot="cozum">
+**1. Adım — Toplam bağlanma enerjisini ($E_B$) hesapla:**
+$$
+E_B = \Delta m \times 931{,}5\ \text{MeV/akb} = 0{,}0304 \times 931{,}5 \approx 28{,}32\ \text{MeV}
+$$
+
+**2. Adım — Nükleon başına bağlanma enerjisini ($E_B/A$) bul:**
+$^4_2\text{He}$ çekirdeğinde toplam $A = 4$ nükleon ($2p^+ + 2n^0$) bulunur:
+$$
+\frac{E_B}{A} = \frac{28{,}32\ \text{MeV}}{4} = 7{,}08\ \text{MeV/nükleon}
+$$
+
+**Kontrol:** $^4\text{He}$, komşuları olan $^2\text{H}$ ($1{,}11\ \text{MeV}$) ve $^6\text{Li}$ ($5{,}33\ \text{MeV}$) çekirdeklerinden olağanüstü derecede kararlıdır; bu yüzden ağır çekirdekler bozunurken tek tek proton değil, bütün bir $^4\text{He}$ (alfa) paketi atar! ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Fisyon tepkimesinde kayıp kütleden Joule hesabı">
+Bir nükleer fisyon tepkimesinde tepkimeye girenlerin toplam kütlesi ile ürünlerin toplam kütlesi arasındaki fark $1\ \text{mol}$ uranyum için $\Delta m = 0{,}20\ \text{g}$ olarak bulunmuştur. Bu süreçte açığa çıkan enerji kaç **gigajoule ($\text{GJ}$)**'dür? ($c = 3{,}0 \times 10^8\ \text{m/s}$, $1\ \text{GJ} = 10^9\ \text{J}$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** $E = \Delta m c^2$ formülünde sonucun **Joule ($\text{J}$)** çıkması için kütle **mutlaka kilogram ($\text{kg}$)** cinsinden yazılmalıdır! $0{,}20\ \text{g}$ değerini doğrudan yazarsan sonucu $1000$ kat büyük bulursun.
+
+**1. Adım — Kütle defektini kilograma çevir:**
+$$
+\Delta m = 0{,}20\ \text{g} = 0{,}20 \times 10^{-3}\ \text{kg} = 2{,}0 \times 10^{-4}\ \text{kg}
+$$
+
+**2. Adım — $E = \Delta m c^2$ bağıntısını uygula:**
+$$
+E = (2{,}0 \times 10^{-4}\ \text{kg}) \times (3{,}0 \times 10^8\ \text{m/s})^2
+$$
+$$
+E = 2{,}0 \times 10^{-4} \times 9{,}0 \times 10^{16} = 1{,}8 \times 10^{13}\ \text{J}
+$$
+
+**3. Adım — Gigajoule ($\text{GJ}$) birimine dönüştür:**
+$$
+E = \frac{1{,}8 \times 10^{13}\ \text{J}}{10^9\ \text{J/GJ}} = 18\,000\ \text{GJ}
+$$
+
+**Kontrol:** Yalnızca $0{,}20$ gramlık (bir pirinç tanesinden hafif!) kütlenin enerjiye dönüşümü, yaklaşık $600$ ton kömürün yakılmasına eşdeğer $18\,000\ \text{GJ}$ enerji üretir! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki ifadelerden hangisi nükleer bağlanma enerjisi eğrisi ($E_B/A$ – $A$) için **yanlıştır**?"
+  options={["Demir-56 ($^{56}\\text{Fe}$) nükleon başına en yüksek bağlanma enerjisine sahip çekirdekler arasındadır", "Hafif çekirdeklerin birleşmesi (füzyon) $E_B/A$ değerini artırarak enerji açığa çıkarır", "Ağır çekirdeklerin bölünmesi (fisyon) $E_B/A$ değerini artırarak enerji açığa çıkarır", "Toplam bağlanma enerjisi ($E_B$) en büyük olan çekirdek her zaman en kararlı çekirdektir"]}
+  answer={3}
+  explanation="Çekirdek kararlılığının ölçütü toplam bağlanma enerjisi ($E_B$) değil, **nükleon başına bağlanma enerjisidir ($E_B/A$)**. Örneğin $^{235}\\text{U}$'in toplam $E_B$'si $^{56}\\text{Fe}$'den büyüktür ama $E_B/A$ değeri daha küçüktür."
+/>
+
+<NumericQuestion
+  question="Bir nükleer tepkimede kütle defekti $\Delta m = 0{,}10\ \text{akb}$ olarak hesaplanmıştır. Bu tepkimede açığa çıkan enerji kaç $\text{MeV}$'dir? ($1\ \text{akb} = 931{,}5\ \text{MeV}$)"
+  answer={93.15}
+  tolerance={0.5}
+  unit="MeV"
+  hint="$\Delta E = \Delta m \times 931{,}5$ işlemini uygula."
+  explanation="$\Delta E = 0{,}10 \times 931{,}5 = 93{,}15\ \text{MeV}$."
+/>
+
+<NumericQuestion
+  question="Bir fisyon tepkimesinde $^{235}_{92}\text{U} + ^1_0n \longrightarrow ^{144}_{56}\text{Ba} + ^{89}_{36}\text{Kr} + x\,^1_0n$ denklemi gerçekleşmektedir. Açığa çıkan serbest nötron sayısı ($x$) kaçtır?"
+  answer={3}
+  tolerance={0.05}
+  unit="nötron"
+  hint="Toplam kütle numarası korunumu: $235 + 1 = 144 + 89 + x$."
+  explanation="$236 = 233 + x \implies x = 3$ serbest nötron açığa çıkar."
+/>
+
+## Özet
+
+- Çekirdeğin gerçek kütlesi ile serbest nükleonlarının toplam kütlesi arasındaki fark **kütle defektidir ($\Delta m$)** ve $E_B = \Delta m c^2$ ($1\ \text{akb} = 931{,}5\ \text{MeV}$) ile bağlanma enerjisini verir.
+- Çekirdek kararlılığını toplam $E_B$ değil, **nükleon başına bağlanma enerjisi ($E_B/A$)** belirler; zirvede **$^{56}\text{Fe}$** ($8{,}79\ \text{MeV}$) bulunur.
+- Hafif çekirdekler **füzyonla**, ağır çekirdekler ise **fisyonla** $^{56}\text{Fe}$ zirvesine yaklaşarak devasa miktarda enerji üretir.

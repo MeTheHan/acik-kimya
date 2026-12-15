@@ -1,0 +1,140 @@
+---
+title: "Alkoller, Eterler ve Seçici Yükseltgenme"
+description: Alkollerin 1°, 2°, 3° sınıflandırılması, PCC ve KMnO4/K2Cr2O7 ile seçici yükseltgenme, alkol dehidrasyonu ve Williamson eter sentezi.
+unit: organik-mekanizmalar
+order: 3
+duration: 16
+level: Temel
+objectives:
+  - Alkolleri α-karbondaki hidrojen sayısına göre $1^\circ, 2^\circ$ ve $3^\circ$ olarak sınıflandırıp yükseltgenme ürünlerini belirlemek
+  - Zayıf yükseltgen (PCC) ile kuvvetli yükseltgenlerin ($\text{KMnO}_4, \text{K}_2\text{Cr}_2\text{O}_7$) $1^\circ$ alkoller üzerindeki seçicilik farkını açıklamak
+  - Asit katalizli alkol dehidrasyonu ve Williamson eter sentezinin ($\text{S}_\text{N}2$) mekanizmasını ve substrat kısıtlamalarını uygulamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import AlcoholOxidationSim from '../../../components/sims/AlcoholOxidationSim.astro';
+
+## Trafik polisinin alkolmetresi nefesindeki etanolü nasıl yakalar?
+
+Eski tip kimyasal alkolmetre tüplerine üflendiğinde, tüpün içindeki **parlak turuncu** kristaller birkaç saniye içinde **koyu yeşile** dönerse sürücünün nefesindeki etanol yakalanmış demektir. Peki o cam tüpün içinde tam olarak ne oluyor? Tüpün içinde asidik **potasyum dikromat ($\text{K}_2\text{Cr}_2\text{O}_7$)** bulunur: turuncu renkli $\text{Cr}^{6+}$ iyonları, nefesteki etanolü ($\text{CH}_3\text{CH}_2\text{OH}$) önce asetaldehite, sonra asetik asite yükseltgerken kendileri yeşil renkli **$\text{Cr}^{3+}$** iyonlarına indirgenir!
+
+Organik kimyada **yükseltgenme**, genellikle bir karbon atomundaki **$\text{C–O}$ bağ sayısının artması** veya **$\text{C–H}$ bağ sayısının azalması** demektir. İşte bu basit kural, alkollerin sınıfına göre neden bambaşka yükseltgenme ürünleri verdiğini tek hamlede açıklar.
+
+### Alkollerin Sınıflandırılması ve Seçici Yükseltgenme
+
+Bir alkolün derecesi ($1^\circ, 2^\circ, 3^\circ$), hidroksil ($\text{–OH}$) grubunun bağlı olduğu karbona (**$\alpha$-karbon**) kaç tane başka karbon bağlı olduğuna bakılarak belirlenir. Yükseltgenmenin gerçekleşebilmesi için $\alpha$-karbonda **en az bir adet $\text{C–H}$ bağı ($\alpha$-hidrojen)** bulunması zorunludur!
+
+| Alkol Sınıfı | Örnek | $\alpha$-Hidrojen Sayısı | Zayıf Yükseltgen (PCC / $\text{CH}_2\text{Cl}_2$) | Kuvvetli Yükseltgen ($\text{K}_2\text{Cr}_2\text{O}_7/\text{H}^+$ veya $\text{KMnO}_4$) | Dikromat Renk Değişimi |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| **Birincil ($1^\circ$)** | Etanol ($\text{CH}_3\text{CH}_2\text{OH}$) | $2$ | **Aldehit** ($\text{CH}_3\text{CHO}$) — durur! | **Karboksilik asit** ($\text{CH}_3\text{COOH}$) | Turuncu $\to$ Yeşil ✓ |
+| **İkincil ($2^\circ$)** | İzopropanol ($(\text{CH}_3)_2\text{CHOH}$) | $1$ | **Keton** ($\text{CH}_3\text{COCH}_3$) | **Keton** ($\text{CH}_3\text{COCH}_3$) — durur! | Turuncu $\to$ Yeşil ✓ |
+| **Üçüncül ($3^\circ$)** | *tert*-Bütanol ($(\text{CH}_3)_3\text{COH}$) | $0$ | **Tepkime yok** | **Tepkime yok** ($\text{C–C}$ kırılmaz) | Turuncu (değişmez) ✗ |
+
+Neden **PCC** (piridinyum klorokromat) $1^\circ$ alkolü aldehit basamağında nazikçe durdurabilirken, sulu $\text{K}_2\text{Cr}_2\text{O}_7$ veya $\text{KMnO}_4$ durduramaz? Sır **suyun varlığındadır**! Sulu ortamda oluşan aldehit hemen suyla birleşip **aldehit hidratına** ($\text{R–CH(OH)}_2$) dönüşür ve kuvvetli yükseltgen bu hidratı kolayca karboksilik aside çevirir. PCC ise susuz diklorometan ($\text{CH}_2\text{Cl}_2$) içinde çalışır; su olmadığı için hidrat oluşmaz ve tepkime tam **aldehit** noktasında fren yapar.
+
+### Alkollerin Dehidrasyonu ve Williamson Eter Sentezi
+
+Alkollerin $\text{–OH}$ grubu tek başına çok kötü bir ayrılan gruptur ($\text{HO}^-$ kuvvetli bir bazdır). Ancak ortama derişik asit ($\text{H}_2\text{SO}_4$) ekleyip ısıttığında $\text{–OH}$ protonlanarak mükemmel bir ayrılan grup olan **suya ($-\text{OH}_2^+$)** dönüşür:
+- **Yüksek sıcaklıkta ($\sim 170\ ^\circ\text{C}$):** Molekül içi su çıkışı (**dehidrasyon**, $\text{E}1/\text{E}2$) gerçekleşir ve **alken** (Zaitsev ürünü) elde edilir. Dehidrasyon kolaylığı karbokatyon kararlılığını izler: $3^\circ > 2^\circ > 1^\circ$.
+- **Daha düşük sıcaklıkta ($\sim 140\ ^\circ\text{C}$, $1^\circ$ alkoller):** İki alkol molekülü arasından $1\ \text{mol}\ \text{H}_2\text{O}$ ayrılarak simetrik **eter** ($\text{R–O–R}$) oluşur.
+
+Asimetrik eterleri ($\text{R–O–R}'$) yüksek verimle sentezlemenin en ünlü yolu ise **Williamson Eter Sentezi**'dir: önce bir alkol $\text{Na}$ veya $\text{NaH}$ ile kuvvetli nükleofil olan **alkoksit iyonuna ($\text{R–O}^-$)** çevrilir, ardından birincil ($1^\circ$) veya metil alkil halojenürle ($\text{R}'\text{–X}$) **$\text{S}_\text{N}2$** tepkimesine sokulur!
+
+<Callout type="formul" title="Alkol Yükseltgenme ve Williamson Eter Sentezi Denklemleri">
+$$
+\text{R–CH}_2\text{OH} \xrightarrow{\text{PCC / CH}_2\text{Cl}_2} \text{R–CHO} \qquad\qquad \text{R–CH}_2\text{OH} \xrightarrow{\text{K}_2\text{Cr}_2\text{O}_7\text{ / H}^+} \text{R–COOH}
+$$
+$$
+\text{Williamson Eter Sentezi ($\text{S}_\text{N}2$):}\quad \text{R–O}^-\text{Na}^+ + \underbrace{\text{R}'\text{–X}}_{\text{Mutlaka metil veya } 1^\circ!} \longrightarrow \text{R–O–R}' + \text{NaX}
+$$
+**Altın kural:** Asimetrik bir eter (örneğin *tert*-bütil metil eter) sentezlerken, **hacimli grubu alkoksit** ($t\text{-BuO}^-$), **küçük/engelsiz grubu ise alkil halojenür** ($\text{CH}_3\text{Br}$) olarak seçmelisin!
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: Williamson sentezinde 3° alkil halojenür seçersen eter değil ALKEN oluşur!">
+Eğer *tert*-bütil metil eter ($\text{(CH}_3)_3\text{C–O–CH}_3$) yapmak için yanlışlıkla $\text{CH}_3\text{O}^- + (\text{CH}_3)_3\text{C–Br}$ yolunu seçersen büyük bir sürprizle karşılaşırsın: $3^\circ$ alkil halojenür + kuvvetli baz ($\text{CH}_3\text{O}^-$) asla $\text{S}_\text{N}2$ vermez, **$\text{E}2$ eliminasyonu** yaparak 2-metilpropen gazına dönüşür! Doğru yol her zaman $(\text{CH}_3)_3\text{C–O}^- + \text{CH}_3\text{Br}$ ikilisidir.
+</Callout>
+
+## Simülasyonla keşfet: Alkol sınıfı, seçici yükseltgenme ve dikromat testi
+
+Aşağıdaki laboratuvar simülasyonunda 3 adımlı deneyi gerçekleştir:
+
+1. **$1^\circ$ alkolde PCC ile $\text{K}_2\text{Cr}_2\text{O}_7$ farkını gör:** **1° Alkol (Etanol)** seçiliyken önce **Zayıf Yükseltgen (PCC)** butonunda ürünün **Asetaldehit** aşamasında durduğunu gör; ardından **Kuvvetli Yükseltgen** butonuna tıklayarak tepkimenin bir adım daha ilerleyip **Asetik Asit** oluşturduğunu ve sağdaki tüpün yeşile ($\text{Cr}^{3+}$) döndüğünü izle.
+2. **$2^\circ$ alkolde her iki yükseltgeni karşılaştır:** **2° Alkol (İzopropanol)** seçip iki yükseltgen arasında geçiş yap. Yalnızca $1$ adet $\alpha$-hidrojen olduğu için her iki durumda da ürünün **Aseton (keton)** aşamasında durduğunu doğrula.
+3. **$3^\circ$ alkolü test et:** **3° Alkol (t-Bütanol)** butonuna tıkla. $\alpha$-hidrojen olmadığı için tepkimenin gerçekleşmediğini ve dikromat çözeltisinin **turuncu ($\text{Cr}^{6+}$)** kaldığını gözlemle.
+
+<AlcoholOxidationSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Alkol yükseltgenmesinde ürünün kaderini iki değişken belirler: **$\alpha$-hidrojen sayısı** ($1^\circ \to 2$, $2^\circ \to 1$, $3^\circ \to 0$) ve **ortamda su bulunup bulunmaması** (susuz PCC aldehitte durur, sulu $\text{K}_2\text{Cr}_2\text{O}_7$ karboksilik aside kadar gider). Dikromat testi, $3^\circ$ alkolleri $1^\circ$ ve $2^\circ$ alkollerden saniyeler içinde ayırır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Alkollerin hidrojen bağı ve Swern yükseltgenmesi">
+Alkollerin kaynama noktaları aynı mol kütleli eterlerden dramatik biçimde yüksektir (örneğin etanol $78\ ^\circ\text{C}$, izomeri dimetil eter $-24\ ^\circ\text{C}$); çünkü eterler kendi aralarında hidrojen bağı kuramaz. Modern organik sentez laboratuvarlarında ise zehirli krom($\text{VI}$) içeren PCC yerine, toksik metal bırakmadan $1^\circ$ alkolleri soğukta ($-78\ ^\circ\text{C}$) tertemiz aldehite çeviren **Swern yükseltgenmesi** ($\text{DMSO} + (\text{COCl})_2$, ardından $\text{Et}_3\text{N}$) veya **Dess–Martin periyodinan (DMP)** tercih edilir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): 1-Propanol ve 2-Propanolün yükseltgenme ürünleri">
+(a) 1-Propanol ($\text{CH}_3\text{CH}_2\text{CH}_2\text{OH}$) + PCC/$\text{CH}_2\text{Cl}_2$, (b) 1-Propanol + $\text{KMnO}_4$/$\text{H}^+$ ve (c) 2-Propanol + $\text{K}_2\text{Cr}_2\text{O}_7$/$\text{H}^+$ tepkimelerinin ana organik ürünlerini yazınız.
+
+<Fragment slot="cozum">
+**1. Adım — Alkol sınıflarını belirle:**
+- 1-Propanol: $\text{–OH}$ uç karbonda ($2$ adet $\alpha$-H) $\implies$ **$1^\circ$ alkol**.
+- 2-Propanol: $\text{–OH}$ orta karbonda ($1$ adet $\alpha$-H) $\implies$ **$2^\circ$ alkol**.
+
+**2. Adım — Yükseltgen gücüne göre ürünleri eşleştir:**
+- **(a)** $1^\circ$ alkol + PCC (zayıf, susuz) $\longrightarrow$ **Propanal** ($\text{CH}_3\text{CH}_2\text{CHO}$, aldehit).
+- **(b)** $1^\circ$ alkol + $\text{KMnO}_4/\text{H}^+$ (kuvvetli, sulu) $\longrightarrow$ **Propanoik asit** ($\text{CH}_3\text{CH}_2\text{COOH}$).
+- **(c)** $2^\circ$ alkol + $\text{K}_2\text{Cr}_2\text{O}_7/\text{H}^+$ $\longrightarrow$ **Propanon / Aseton** ($\text{CH}_3\text{COCH}_3$, keton). ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Etil izopropil eter için en verimli Williamson sentezi">
+Etil izopropil eter ($\text{CH}_3\text{CH}_2\text{–O–CH(CH}_3)_2$) bileşiğini Williamson eter senteziyle en yüksek verimle elde etmek için hangi alkoksit + alkil bromür ikilisini seçmelisin? Neden?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Kağıt üzerinde iki kombinasyon da aynı eteri verir gibi görünür:
+- **Yol A:** $\text{CH}_3\text{CH}_2\text{O}^- + (\text{CH}_3)_2\text{CH–Br}$ ($2^\circ$ alkil halojenür)
+- **Yol B:** $(\text{CH}_3)_2\text{CHO}^- + \text{CH}_3\text{CH}_2\text{Br}$ ($1^\circ$ alkil halojenür)
+
+**1. Adım — Mekanizma kuralını hatırla:**
+Williamson sentezi bir **$\text{S}_\text{N}2$** tepkimesidir; alkil halojenür ne kadar az dallanmışsa (metil veya $1^\circ$) $\text{S}_\text{N}2$ verimi o kadar yüksektir.
+
+**2. Adım — Yan tepkimeyi ($\text{E}2$) ele:**
+Yol A'da $2^\circ$ alkil bromür kuvvetli bir bazla ($\text{EtO}^-$) karşılaştığında yüksek oranda **$\text{E}2$ eliminasyonu** (propen gazı) yan ürünü verir. Yol B'de ise alkil bromür **$1^\circ$ (etil bromür)** olduğundan $\text{S}_\text{N}2$ çok hızlı ve temiz ilerler.
+
+**Sonuç:** **Sodyum izopropoksit ($(\text{CH}_3)_2\text{CHONa}$) + Etil bromür ($\text{CH}_3\text{CH}_2\text{Br}$)** seçilmelidir! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki alkollerden hangisi asidik $\text{K}_2\text{Cr}_2\text{O}_7$ çözeltisinin turuncu rengini yeşile ÇEVİRMEZ (standart koşullarda yükseltgenmez)?"
+  options={["1-Bütanol (1°)", "2-Bütanol (2°)", "2-Metil-2-propanol (3°)", "Metanol (1°)"]}
+  answer={2}
+  explanation="2-Metil-2-propanol (tert-bütanol) bir 3° alkoldür ve –OH taşıyan karbonunda hiç α-hidrojen (C–H bağı) bulunmaz. Bu nedenle standart koşullarda K₂Cr₂O₇ ile yükseltgenmez ve renk turuncu kalır."
+/>
+
+<NumericQuestion
+  question="1-Pentanol ($\text{C}_5\text{H}_{11}\text{OH}$) bileşiği asit katalizli yüksek sıcaklık dehidrasyonuyla alkene dönüştüğünde $1\ \text{mol}$ alkolden kaç mol $\text{H}_2\text{O}$ ayrılır?"
+  answer={1}
+  tolerance={0.01}
+  unit="mol"
+  hint="Molekül içi dehidrasyon: $\text{C}_5\text{H}_{11}\text{OH} \to \text{C}_5\text{H}_{10} + \text{H}_2\text{O}$."
+  explanation="Her $1\ \text{mol}$ alkolden $1\ \text{mol}\ \text{H}_2\text{O}$ ayrılarak $1\ \text{mol}$ alken (penten) oluşur."
+/>
+
+<NumericQuestion
+  question="2-Bütanol ($\text{CH}_3\text{–CH(OH)–CH}_2\text{CH}_3$) molekülünde hidroksil grubunun bağlı olduğu $\alpha$-karbon üzerinde kaç adet hidrojen atomu vardır?"
+  answer={1}
+  tolerance={0.01}
+  unit="adet"
+  hint="2-Bütanol bir $2^\circ$ alkoldür."
+  explanation="İkincil ($2^\circ$) alkollerin $\alpha$-karbonu $2$ karbona, $1$ adet $\text{–OH}$ grubuna ve yalnızca $1$ adet $\text{–H}$ atomuna bağlıdır; bu yüzden yükseltgendiğinde ketona dönüşür ve orada durur."
+/>
+
+## Özet
+
+- Alkollerin yükseltgenmesi $\alpha$-hidrojen sayısına bağlıdır: **$1^\circ$ alkol** PCC ile **aldehite**, $\text{KMnO}_4/\text{K}_2\text{Cr}_2\text{O}_7$ ile **karboksilik aside**; **$2^\circ$ alkol** **ketona** yükseltgenir; **$3^\circ$ alkol** yükseltgenmez.
+- Asidik ortamda alkollerin yüksek sıcaklıkta dehidrasyonu **alken** (Zaitsev ürünü), düşük sıcaklıkta $1^\circ$ alkollerin moleküller arası dehidrasyonu ise **simetrik eter** verir.
+- **Williamson eter sentezi** bir $\text{S}_\text{N}2$ tepkimesidir; yan ürün ($\text{E}2$) oluşmaması için daima **metil veya $1^\circ$ alkil halojenür** seçilmelidir.

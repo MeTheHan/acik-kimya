@@ -1,0 +1,173 @@
+---
+title: "Elektroliz ve Faraday Yasaları"
+description: Dış elektrik enerjisiyle kendiliğinden yürümeyen tepkimeleri gerçekleştirmek, elektroliz hücresi, Faraday sabiti ve metal kaplama hesaplamaları.
+unit: elektrokimya
+order: 3
+duration: 18
+level: İleri
+objectives:
+  - Galvanik pil ile elektroliz hücresi arasındaki temel farkları ve ortak kuralları karşılaştırmak
+  - Faraday yasalarını ($Q = I \cdot t$ ve $1\ \text{F} = 96\,500\ \text{C}$) kullanarak elektrotlarda biriken madde miktarını hesaplamak
+  - Seri bağlı elektroliz kaplarında geçen yük eşitliğinden yararlanarak kütle/mol hesaplamaları yapmak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import ElectrolysisSim from '../../../components/sims/ElectrolysisSim.astro';
+
+## Suyu yokuş yukarı pompalayan kimya: Elektroliz
+
+Galvanik pil, suyun yüksekten alçağa kendiliğinden akıp elektrik üretmesine benziyordu. Peki ya telefonunun bataryası bittiğinde onu prize taktığında ne oluyor? İşte o an işlemi tam tersine çeviriyorsun: dışarıdan elektrik enerjisi (doğru akım, DC) pompalayarak **kendiliğinden yürümeyen** ($E^\circ < 0$, $\Delta G^\circ > 0$) bir kimyasal tepkimeyi zorla gerçekleştiriyorsun!
+
+Kimyada elektrik enerjisini kimyasal enerjiye dönüştüren bu işleme **elektroliz** denir. Endüstriyel hayatımız elektroliz üzerine kuruludur: gümüş veya altın takı kaplamacılığı, boksit cevherinden saf alüminyum üretimi, sofra tuzundan ($\text{NaCl}$) sodyum metali ve klor gazı eldesi, hatta sudan temiz hidrojen yakıtı üretilmesi hep elektroliz hücrelerinde gerçekleşir.
+
+### Galvanik Pil vs. Elektroliz Hücresi Karşılaştırması
+
+Elektrokimyada en çok karıştırılan nokta elektrotların `+` ve `−` işaretleridir. Aşağıdaki tabloyu zihnine kazı: **KİMYA kuralı her iki hücrede de değişmez**, değişen tek şey elektrotların elektrik işaretleridir!
+
+| Özellik | Galvanik Pil (Voltaik Hücre) | Elektroliz Hücresi |
+| :--- | :--- | :--- |
+| **Enerji Dönüşümü** | Kimyasal $\to$ Elektrik | Elektrik $\to$ Kimyasal |
+| **Kendiliğindenlik** | Kendiliğinden ($\Delta G < 0$, $E_{\text{pil}} > 0$) | İstemsiz ($\Delta G > 0$, dış DC kaynak gerekir) |
+| **Anot Tepkimesi ve İşareti** | **Yükseltgenme** · **$(-)$ kutup** | **Yükseltgenme** · **$(+)$ kutup** |
+| **Katot Tepkimesi ve İşareti** | **İndirgenme** · **$(+)$ kutup** | **İndirgenme** · **$(-)$ kutup** |
+| **Elektron Akış Yönü** | Dış devrede Anot $\to$ Katot | Güç kaynağı üzerinden Anot $\to$ Katot |
+| **Günlük Örnek** | Alkali pil, lityum-iyon deşarjı | Metal kaplama, batarya şarjı, $\text{H}_2$ üretimi |
+
+### Michael Faraday'ın Keşfi: Elektronları Tartmak!
+
+1830'larda Michael Faraday şaşırtıcı derecede sade bir yasa keşfetti: Bir elektroliz hücresinde elektrotlarda açığa çıkan veya kaplanan madde miktarı, devreden geçen **toplam elektrik yüküyle ($Q$)** birebir doğru orantılıdır. Çünkü her $1\ \text{mol}$ elektronun taşıdığı elektrik yükü sabit bir sayıdır — buna **1 Faraday ($F$)** denir:
+
+$$
+1\ \text{Faraday} = 1\ \text{mol}\ e^- \approx 96\,500\ \text{Coulomb (C)}
+$$
+
+Örneğin katotta $\text{Cu}^{2+} + 2e^- \to \text{Cu}$ tepkimesiyle $1\ \text{mol}$ bakır ($64\ \text{g}$) kaplamak için devreden tam $2\ \text{mol}$ elektron ($2\ \text{Faraday}$) geçirmemiz gerekir.
+
+<Callout type="formul" title="Faraday Elektroliz Yasaları">
+1. **Toplam elektrik yükü:** $Q = I \cdot t$ *(Akım $I$: Amper, Süre $t$: **SANİYE**)*
+2. **Geçen elektron molü (Faraday sayısı):**
+$$
+n_{e^-} = \frac{Q}{96\,500} = \frac{I \cdot t}{96\,500}
+$$
+3. **Biriken maddenin molü ve kütlesi** ($z$: iyon yükü / alınan-verilen $e^-$ sayısı, $M_A$: mol kütlesi):
+$$
+n_{\text{madde}} = \frac{n_{e^-}}{z} \qquad\implies\qquad m = \frac{I \cdot t \cdot M_A}{z \cdot 96\,500}
+$$
+</Callout>
+
+<Callout type="dikkat" title="Süre birimi (saniye!) ve tesir değerliği (z) tuzağı">
+Faraday sorularında en sık yapılan iki hata şunlardır: (1) Süre $t$ soruda **dakika** veya **saat** verilmişse mutlaka saniyeye çevrilmelidir ($1\ \text{dk} = 60\ \text{s}$, $1\ \text{sa} = 3600\ \text{s}$). (2) İyonun yükünü ($z$) unutmak! $\text{Ag}^+$ için $1\ \text{F}$ yük $1\ \text{mol}\ \text{Ag}$ toplarken, $\text{Cu}^{2+}$ için $1/2\ \text{mol}\ \text{Cu}$, $\text{Al}^{3+}$ için ise yalnızca $1/3\ \text{mol}\ \text{Al}$ toplar!
+</Callout>
+
+## Simülasyonla keşfet: Bakır kaplama ve Faraday sabiti
+
+Aşağıdaki elektroliz kabında $\text{Cu}^{2+}$ çözeltisinden katot elektrodu üzerine bakır ($M_A = 64\ \text{g/mol}$, $z = 2$) kaplanıyor. Akım ($I$) ve süre ($t$) sürgüleriyle 3 adımlı deneyi yap:
+
+1. **Başlangıç değerlerini doğrula:** $I = 5\ \text{A}$ ve $t = 1930\ \text{s}$ iken $Q = 9650\ \text{C} = 0{,}10\ \text{mol}\ e^-$ (Faraday) geçtiğini ve katotta tam **$3{,}20\ \text{g}$ bakır** biriktiğini gör.
+2. **Akımı iki katına çıkar:** Süreyi $1930\ \text{s}$'de sabit tutup akımı **$I = 10\ \text{A}$** yap. Geçen yükün $19\,300\ \text{C}$'a, katotta biriken bakırın ise tam $2$ katına (**$6{,}40\ \text{g}$**) çıktığını ve katot çubuğunun kalınlaştığını izle.
+3. **Tam 1 Faraday yük geçir:** Akım $10\ \text{A}$ iken süreyi **$t = 9650\ \text{s}$** yap. $Q = 96\,500\ \text{C} = 1{,}00\ \text{Faraday}$ yük geçtiğinde katotta tam **$32{,}00\ \text{g}$** (yani $0{,}5\ \text{mol}\ \text{Cu} = M_A / z$) bakır kaplandığını doğrula!
+
+<ElectrolysisSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Biriken kütle hem akımla ($I$) hem süreyle ($t$) birebir doğru orantılıdır. $1\ \text{Faraday}$ ($96\,500\ \text{C}$) yük geçtiğinde hangi element olursa olsun tam **$1\ \text{eşdeğer gram}$ ($M_A / z$)** madde açığa çıkar — bakır için $64 / 2 = 32\ \text{g}$!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Seri bağlı kaplar ve sulu çözeltide suyun rekabeti">
+Birden fazla elektroliz kabı **seri bağlandığında** tüm kaplardan aynı $Q$ yükü ve dolayısıyla **aynı mol sayısında elektron ($n_{e^-}$)** geçer; bu nedenle kaplarda toplanan kütlelerin eşdeğer kütlelerine oranı eşittir ($m_1 / (M_{A1}/z_1) = m_2 / (M_{A2}/z_2)$). Ayrıca erimiş tuz yerine **sulu çözelti** elektroliz edildiğinde su molekülleri de yarışa girer: katotta indirgenme potansiyeli en büyük tür (ör. $\text{Na}^+$ yerine su indirgenip $\text{H}_2$ çıkar!), anotta ise yükseltgenme potansiyeli en büyük tür öncelikle açığa çıkar.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Gümüş kaplama hesabı">
+Erimiş $\text{AgNO}_3$ tuzu $9{,}65\ \text{A}$ sabit akımla $1000\ \text{s}$ boyunca elektroliz ediliyor. Katotta kaç gram gümüş ($\text{Ag}$) kaplanır? ($M_A(\text{Ag}) = 108\ \text{g/mol}$, $1\ \text{F} = 96\,500\ \text{C}$)
+
+<Fragment slot="cozum">
+**1. Adım — Toplam yükü ($Q$) ve geçen elektron molünü bul:**
+$$
+Q = I \cdot t = 9{,}65\ \text{A} \times 1000\ \text{s} = 9650\ \text{C}
+$$
+$$
+n_{e^-} = \frac{9650}{96\,500} = 0{,}10\ \text{mol}\ e^-
+$$
+
+**2. Adım — Katot yarı tepkimesiyle gümüş molünü hesapla:**
+$\text{Ag}^+(s) + e^- \to \text{Ag}(k)$ tepkimesinde $z = 1$ olduğundan $1\ \text{mol}\ e^-$ tam $1\ \text{mol}\ \text{Ag}$ toplar:
+$$
+n_{\text{Ag}} = \frac{0{,}10}{1} = 0{,}10\ \text{mol}
+$$
+
+**3. Adım — Kütleye geç:**
+$$
+m_{\text{Ag}} = n_{\text{Ag}} \cdot M_A = 0{,}10\ \text{mol} \times 108\ \text{g/mol} = 10{,}8\ \text{g}
+$$
+
+**Kontrol:** Formülle doğrudan: $m = (9{,}65 \times 1000 \times 108) / (1 \times 96\,500) = 10{,}8\ \text{g}$. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Seri bağlı iki elektroliz kabı">
+Seri bağlı iki elektroliz kabının birincisinde erimiş $\text{MgCl}_2$, ikincisinde erimiş $\text{AlCl}_3$ bulunmaktadır. Devreden belirli bir süre akım geçirildiğinde birinci kabın katodunda **$4{,}8\ \text{g}\ \text{Mg}$** toplandığına göre, ikinci kabın katodunda kaç gram **$\text{Al}$** toplanır? ($M_A(\text{Mg}) = 24$, $M_A(\text{Al}) = 27\ \text{g/mol}$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Seri bağlı kaplarda toplanan metal **molleri** eşit değildir; eşit olan tek şey her iki kaptan geçen **elektron mol sayısı ($n_{e^-}$)**'dır! $\text{Mg}^{2+}$ için $z = 2$, $\text{Al}^{3+}$ için $z = 3$'tür.
+
+**1. Adım — Birinci kaptan geçen elektron molünü bul:**
+$$
+n_{\text{Mg}} = \frac{4{,}8\ \text{g}}{24\ \text{g/mol}} = 0{,}2\ \text{mol}\ \text{Mg}
+$$
+Katot tepkimesi $\text{Mg}^{2+} + 2e^- \to \text{Mg}$ olduğundan geçen elektron molü:
+$$
+n_{e^-} = 2 \times 0{,}2 = 0{,}4\ \text{mol}\ e^-
+$$
+
+**2. Adım — İkinci kapta toplanan Al molünü ve kütlesini bul:**
+Seri bağlı olduğu için ikinci kaptan da tam **$0{,}4\ \text{mol}\ e^-$** geçer!
+Katot tepkimesi $\text{Al}^{3+} + 3e^- \to \text{Al}$ olduğundan:
+$$
+n_{\text{Al}} = \frac{n_{e^-}}{3} = \frac{0{,}4}{3}\ \text{mol}
+$$
+$$
+m_{\text{Al}} = \frac{0{,}4}{3} \times 27 = 0{,}4 \times 9 = 3{,}6\ \text{g}
+$$
+
+**Kontrol:** Eşdeğer kütle oranıyla: $E_{\text{Mg}} = 24/2 = 12$, $E_{\text{Al}} = 27/3 = 9$. $4{,}8 / 12 = 0{,}4$ eşdeğer; $0{,}4 \times 9 = 3{,}6\ \text{g}\ \text{Al}$! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Galvanik pil ile elektroliz hücresi karşılaştırıldığında aşağıdaki ifadelerden hangisi **her ikisi için de** doğrudur?"
+  options={[
+    "Anot daima negatif (−) yüklü elektrottur.",
+    "Tepkime dışarıdan enerji verilmeden kendiliğinden yürür.",
+    "Anotta yükseltgenme, katotta indirgenme gerçekleşir.",
+    "Kimyasal enerji elektrik enerjisine dönüşür."
+  ]}
+  answer={2}
+  explanation="KİMYA kuralı elektrokimyanın evrensel yasasıdır: hem galvanik pilde hem de elektroliz hücresinde anotta daima yükseltgenme, katotta daima indirgenme olur."
+/>
+
+<NumericQuestion
+  question="Erimiş $\text{CuCl}_2$ tuzu $10\ \text{A}$ akımla $965\ \text{s}$ boyunca elektroliz edilirse katotta kaç gram bakır ($\text{Cu}$) birikir? ($M_A(\text{Cu}) = 64\ \text{g/mol}$, $z = 2$, $1\ \text{F} = 96\,500\ \text{C}$)"
+  answer={3.2}
+  tolerance={0.05}
+  unit="g"
+  hint="$Q = 10 \times 965 = 9650\ \text{C} = 0{,}1\ \text{mol}\ e^-$, $m = (0{,}1 / 2) \times 64$."
+  explanation="$n_{e^-} = 9650 / 96\,500 = 0{,}1\ \text{mol}$. $z = 2$ olduğu için $n_{\text{Cu}} = 0{,}05\ \text{mol} \implies m = 0{,}05 \times 64 = 3{,}2\ \text{g}$."
+/>
+
+<NumericQuestion
+  question="Erimiş $\text{Al}_2\text{O}_3$ elektrolizinde katotta $9\ \text{g}$ alüminyum ($\text{Al}$, $M_A = 27\ \text{g/mol}$, $z = 3$) elde etmek için devreden kaç Faraday (mol elektron) yük geçmelidir?"
+  answer={1}
+  tolerance={0.02}
+  unit="F"
+  hint="$n_{\text{Al}} = 9 / 27 = 1/3\ \text{mol}$; her $1\ \text{mol}\ \text{Al}$ için $3\ \text{mol}\ e^-$ gerekir."
+  explanation="$n_{\text{Al}} = 1/3\ \text{mol}$ ve $\text{Al}^{3+} + 3e^- \to \text{Al}$ olduğundan $n_{e^-} = 3 \times (1/3) = 1\ \text{Faraday}$."
+/>
+
+## Özet
+
+- **Elektroliz**, dışarıdan doğru akım uygulanarak kendiliğinden yürümeyen redoks tepkimelerini gerçekleştirir; anot $(+)$, katot $(-)$ kutuptur ama **anotta yükseltgenme, katotta indirgenme** kuralı değişmez.
+- **Faraday Yasası:** $Q = I \cdot t$ ($t$ saniye!), $1\ \text{Faraday} = 1\ \text{mol}\ e^- \approx 96\,500\ \text{C}$ ve biriken kütle $m = \dfrac{I \cdot t \cdot M_A}{z \cdot 96\,500}$'dür.
+- **Seri bağlı elektroliz kaplarında** tüm kaplardan aynı mol elektron ($n_{e^-}$) geçer; toplanan kütleler eşdeğer kütlelerle ($M_A / z$) orantılıdır.

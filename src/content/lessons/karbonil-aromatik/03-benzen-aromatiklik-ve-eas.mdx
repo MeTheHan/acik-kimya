@@ -1,0 +1,168 @@
+---
+title: "Benzen, Aromatiklik (Hückel) ve Elektrofilik Yer Değiştirme"
+description: Kekulé'den rezonansa benzenin yapısı, Hückel 4n+2 aromatiklik kuralı, benzenin neden katılma değil yer değiştirme (EAS) yaptığı ve aktive/deaktive edici yönlendirici gruplar.
+unit: karbonil-aromatik
+order: 3
+duration: 18
+level: İleri
+objectives:
+  - Benzenin tüm C–C bağlarının neden özdeş olduğunu rezonans ve delokalizasyon enerjisiyle açıklamak
+  - Hückel'in $4n+2$ kuralını kullanarak bir halkanın aromatik olup olmadığını belirlemek
+  - Elektrofilik aromatik yer değiştirme (EAS) tepkimelerinde aktive/deaktive edici ve orto-para/meta yönlendirici grupları öngörmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import AromaticSubstSim from '../../../components/sims/AromaticSubstSim.astro';
+
+## Kuyruğunu ısıran yılan rüyası ve "katılmaya direnen" gizemli halka
+
+1865 yılında Alman kimyager August Kekulé, $\text{C}_6\text{H}_6$ formülüne sahip **benzen** molekülünün yapısını çözerken rivayete göre şömine başında uyukladı ve rüyasında kendi kuyruğunu ısıran bir yılan (Ouroboros) gördü. Uyandığında benzenin düz bir zincir değil, üç çift bağ içeren **altıgen bir halka** olduğunu fark etti!
+
+Ama Kekulé'nin çizdiği bu üç çift bağlı yapı hemen iki büyük gizem doğurdu:
+1. **Bağ uzunlukları:** Bir $\text{C}-\text{C}$ tek bağı $1{,}54\ \text{Å}$, bir $\text{C}=\text{C}$ çift bağı ise $1{,}34\ \text{Å}$'dur. Oysa X-ışını kırınımı benzenin altı bağının tamamının **tam olarak özdeş ($1{,}39\ \text{Å}$)** olduğunu gösterdi!
+2. **Tepkime direnci:** Normal alkenler bromlu suyun ($\text{Br}_2$) kahverengi rengini anında gidererek **katılma** tepkimesi verir. Benzen ise üç çift bağı varmış gibi görünmesine rağmen bromlu suyun rengini **gidermez**!
+
+Çözüm **elektron delokalizasyonudur**: Benzenin $6$ adet $\pi$ elektronu belirli iki karbon arasında hapis değildir; altıgenin hem üstünde hem altında kesintisiz bir **elektron simidi** gibi tüm halka boyunca serbestçe dolaşır. Bu delokalizasyon benzene tam **$152\ \text{kJ/mol}$** ekstra kararlılık (**rezonans / aromatiklik enerjisi**) kazandırır.
+
+### Hückel'in $4n+2$ Aromatiklik Kuralı
+
+Bir organik halkanın benzen gibi olağanüstü kararlı (**aromatik**) sayılabilmesi için dört koşulu birden sağlaması gerekir:
+1. **Halkalı** (siklik) olmalıdır.
+2. **Düzlemsel** (planar) olmalıdır.
+3. Halkadaki her atomda kesintisiz örtüşen bir $p$ orbitali (**tam konjugasyon**) bulunmalıdır.
+4. Delokalize $\pi$ elektron sayısı **Hückel kuralına** uymalıdır: **$4n + 2$** ($n = 0, 1, 2, \dots \implies 2, 6, 10, 14\ \pi$ elektronu).
+
+Örneğin benzen ($6\ \pi\ e^-$, $n=1$) ve naftalin ($10\ \pi\ e^-$, $n=2$) aromatiktir. Buna karşılık düzlemsel ve tam konjuge olsa da $4\ \pi$ elektronlu siklobütadien ($4n$ kuralı) **antiaromatik** olup son derece kararsızdır; siklooktatetraen ($8\ \pi\ e^-$) ise antiaromatik olmaktan kaçınmak için küvet şeklinde bükülerek düzlemselliğini bozar (**non-aromatik**).
+
+### Neden Katılma Değil de Yer Değiştirme (EAS)?
+
+Eğer benzen bir alken gibi $\text{Br}_2$ katılması yapsaydı, o değerli $152\ \text{kJ/mol}$'lük aromatiklik kararlılığını **kalıcı olarak kaybederdi**. Bunun yerine benzen, güçlü bir elektrofil ($\text{E}^+$, örneğin $\text{NO}_2^+$ veya $\text{Br}^+/\text{FeBr}_3$) ile karşılaştığında akıllıca bir iki adımlı strateji izler — **Elektrofilik Aromatik Yer Değiştirme (EAS)**:
+1. **Yavaş (hız belirleyici) adım:** Halkanın $\pi$ bulutu elektrofile ($\text{E}^+$) saldırır; geçici olarak aromatikliği bozulmuş **arenium (sigma) kompleksi** oluşur.
+2. **Hızlı adım:** Bir baz, elektrofilin bağlandığı karbondan $\text{H}^+$ koparır; $\text{C}-\text{H}$ bağı elektronları halkaya geri dönerek **aromatikliği yeniden kurar!** Net sonuç: bir $-\text{H}$ gider, yerine $-\text{E}$ gelir.
+
+### Yönlendirici Gruplar: Halka Üzerindeki Trafik Polisleri
+
+Benzen halkasında zaten bir sübstitüent ($\text{G}$) varsa, ikinci gelen elektrofilin **ne kadar hızlı** ve **hangi konuma** (2,6-**orto**, 3,5-**meta**, 4-**para**) bağlanacağını $\text{G}$ grubu belirler:
+
+| Grup Sınıfı | Örnek Sübstitüentler | Elektronik Etki | Hız (Benzene göre) | Yönlendirme |
+| :--- | :--- | :---: | :---: | :---: |
+| **Kuvvetli Aktive Edici** | $-\text{OH}, -\text{NH}_2, -\text{OR}$ | Rezonansla $e^-$ verir ($+M$) | Çok hızlı ($> 100\times$) | **Orto / Para** |
+| **Zayıf Aktive Edici** | $-\text{CH}_3, -\text{C}_2\text{H}_5$ (alkiller) | İndüktif $e^-$ verir ($+I$) | Hızlı ($\sim 25\times$) | **Orto / Para** |
+| **Referans** | $-\text{H}$ (Benzen) | Nötr | $1\times$ | Tüm konumlar eşit |
+| **Zayıf Deaktive (İstisna!)** | $-\text{F}, -\text{Cl}, -\text{Br}, -\text{I}$ | İndüktif çeker ($-I$), rezonans verir ($+M$) | Yavaş ($< 1\times$) | **Orto / Para** |
+| **Kuvvetli Deaktive Edici** | $-\text{NO}_2, -\text{CN}, -\text{SO}_3\text{H}, -\text{CHO}, -\text{COOH}$ | Rezonans + indüktif çeker ($-M, -I$) | Çok yavaş ($\ll 1\times$) | **Meta** |
+
+<Callout type="formul" title="Hückel Kuralı ve Başlıca EAS Tepkimeleri">
+$$
+\text{Aromatiklik koşulu: } N_{\pi} = 4n + 2 \quad (n = 0, 1, 2, 3, \dots)
+$$
+$$
+\text{Nitrolama: } \text{C}_6\text{H}_6 + \text{HNO}_3 \xrightarrow{\text{H}_2\text{SO}_4} \text{C}_6\text{H}_5\text{NO}_2 + \text{H}_2\text{O} \quad (\text{E}^+ = \text{NO}_2^+)
+$$
+$$
+\text{Halojenleme: } \text{C}_6\text{H}_6 + \text{Br}_2 \xrightarrow{\text{FeBr}_3} \text{C}_6\text{H}_5\text{Br} + \text{HBr}
+$$
+$$
+\text{Friedel–Crafts Alkilleme: } \text{C}_6\text{H}_6 + \text{RCl} \xrightarrow{\text{AlCl}_3} \text{C}_6\text{H}_5\text{R} + \text{HCl}
+$$
+</Callout>
+
+<Callout type="dikkat" title="Sınavların değişmez istisnası: Halojenler (–Cl, –Br) neden hem deaktive hem orto-para?">
+Genel kural "aktive ediciler orto/para, deaktive ediciler meta yönlendirir" şeklindedir — **tek büyük istisna halojenlerdir!** Klor ($-\text{Cl}$) yüksek elektronegatifliğiyle $\sigma$ bağından elektron çektiği için halkayı benzenden yaklaşık $30$ kat **yavaşlatır (deaktive eder)**. Ancak elektrofil orto veya para konumuna saldırdığında klorun ortaklanmamış elektron çiftleri rezonansla pozitif yükü paylaşarak **sigma kompleksini kararlı kılar**; bu yüzden halojenler deaktive edici oldukları hâlde **orto/para** yönlendirir!
+</Callout>
+
+## Simülasyonla keşfet: Sübstitüentler halkayı nasıl yönetir?
+
+Aşağıdaki aromatik EAS simülasyonunda halkadaki grubu değiştirerek 3 adımlı deneyi uygula:
+
+1. **Aktive edicileri incele:** **–OH (Fenol)** ve **–CH₃ (Toluen)** butonlarına sırayla tıkla. Elektronların halkaya aktığını, **o** ve **p** karbonlarının zenginleştiğini ve nitrolama hızının benzenden sırasıyla $1000\times$ ve $25\times$ hızlı olduğunu gör.
+2. **Halojen istisnasını yakala:** **–Cl (Klorobenzen)** butonuna bas. Hız çubuğunun benzenin altına ($0{,}03\times$, yavaş) düştüğünü, ancak ana nitrolama ürününün hâlâ **o- ve p-Kloronitrobenzen** olduğunu gözlemle!
+3. **Kuvvetli deaktive ediciyi test et:** **–NO₂ (Nitrobenzen)** seç. Orto ve para konumlarının $\delta^+$ ile aşırı elektron fakiri kaldığını, bu yüzden gelen $\text{NO}_2^+$ elektrofilinin nispeten daha az fakir olan **meta** konumuna bağlanarak **m-Dinitrobenzen** verdiğini doğrula.
+
+<AromaticSubstSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Elektron veren gruplar ($-\text{OH}, -\text{CH}_3$) halkayı hızlandırıp orto/para konumlarını hedef gösterir. $-\text{NO}_2$ gibi elektron çeken gruplar halkayı yavaşlatır ve orto/para konumlarını aşırı fakirleştirdiği için elektrofili meta konumuna iter. $-\text{Cl}$ ise hızı düşürmesine rağmen yönlendirmede orto/para kalır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Sentez sırası ve Friedel–Crafts sınırları">
+İki sübstitüentli benzen sentezlerken **tepkime sırası** sonucu tamamen değiştirir: Benzeni önce nitrolayıp ($-\text{NO}_2$, meta yönlendirici) sonra bromlarsan **m-bromonitrobenzen** elde edersin; tersine önce bromlayıp ($-\text{Br}$, o/p yönlendirici) sonra nitrolarsan **o- ve p-bromonitrobenzen** oluşur! Ayrıca **Friedel–Crafts alkilleme ve açilleme** tepkimeleri, nitrobenzen gibi kuvvetli deaktive edilmiş halkalarda (ve anilin gibi $\text{AlCl}_3$ ile kompleks yapan bazik halkalarda) **gerçekleşmez**.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Hückel kuralıyla aromatiklik kontrolü">
+Siklopentadienil anyonu ($\text{C}_5\text{H}_5^-$) düzlemsel, halkalı ve tüm karbonları $sp^2$ hibritleşmeli bir iyondur. Yapısında $2$ adet çift bağ ve karbanyon karbonunda $p$ orbitaline yerleşmiş $1$ adet ortaklanmamış elektron çifti bulunur. Bu iyon aromatik midir?
+
+<Fragment slot="cozum">
+**1. Adım — Toplam delokalize $\pi$ elektron sayısını ($N_\pi$) say:**
+- $2$ çift bağdan: $2 \times 2 = 4\ \pi$ elektronu.
+- $p$ orbitalindeki ortaklanmamış elektron çiftinden: $2\ \pi$ elektronu.
+- Toplam: $N_\pi = 4 + 2 = 6\ \pi$ elektronu.
+
+**2. Adım — Hückel $4n+2$ denklemini kontrol et:**
+$$
+4n + 2 = 6 \implies 4n = 4 \implies n = 1 \quad (\text{tam sayı!})
+$$
+
+**3. Adım — Dört koşulu onayla:**
+Halkalı ✓, düzlemsel ✓, tam konjuge ✓, $6\ \pi$ elektronlu ($4n+2$) ✓. Dolayısıyla $\text{C}_5\text{H}_5^-$ iyonu **aromatiktir** (siklopentadienin bir hidrokarbon için şaşırtıcı biçimde düşük olan $\text{p}K_a \approx 16$ değerinin sebebi de budur!). ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Benzenin hidrojenerasyon enerjisi ve rezonans kararlılığı">
+Siklohekzenin ($\text{C}_6\text{H}_{10}$, $1$ çift bağ) siklohekzana hidrojenlenme entalpisi $\Delta H^\circ = -120\ \text{kJ/mol}$'dür. Benzenin ($\text{C}_6\text{H}_6$) siklohekzana tam hidrojenlenme entalpisi ise deneysel olarak $\Delta H^\circ = -208\ \text{kJ/mol}$ ölçülmüştür. Benzenin **rezonans (aromatiklik) kararlılık enerjisini** hesaplayınız.
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Eğer benzen, etkileşimsiz 3 ayrı çift bağ içeren varsayımsal "1,3,5-siklohekzatrien" olsaydı, 3 kat daha fazla ısı açığa çıkarırdı. Gerçek benzenin **daha az ısı çıkarması**, başlangıçta enerji bakımından çok daha aşağıda (kararlı) olduğunu gösterir!
+
+**1. Adım — Varsayımsal 3 çift bağlı halkanın hidrojenlenme entalpisini hesapla:**
+$$
+\Delta H^\circ_{\text{teorik}} = 3 \times (-120\ \text{kJ/mol}) = -360\ \text{kJ/mol}
+$$
+
+**2. Adım — Deneysel değerle farkı al (Rezonans Enerjisi):**
+$$
+E_{\text{rezonans}} = |-360| - |-208| = 152\ \text{kJ/mol}
+$$
+
+**Kontrol:** Benzen, varsayımsal siklohekzatrienden $152\ \text{kJ/mol}$ daha kararlıdır; bu dev enerji bariyeri yüzünden benzen katılma değil, aromatikliğini koruyan EAS tepkimelerini seçer. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Klorobenzenin (C₆H₅Cl) HNO₃ / H₂SO₄ ile nitrolanması hakkında aşağıdakilerden hangisi doğrudur?"
+  options={[
+    "Benzenden daha hızlı tepkime verir ve meta ürünü oluşturur.",
+    "Benzenden daha yavaş tepkime verir ve meta ürünü oluşturur.",
+    "Benzenden daha yavaş tepkime verir ve orto/para ürünleri oluşturur.",
+    "Benzenden daha hızlı tepkime verir ve orto/para ürünleri oluşturur."
+  ]}
+  answer={2}
+  explanation="Halojenler (–Cl) klasik EAS istisnasıdır: elektronegatiflikleriyle (–I) halkayı benzenden daha yavaş hâle getirirler (deaktive edici), ancak ortaklanmamış elektron çiftleriyle sigma kompleksini kararlı kılarak orto ve para konumlarına yönlendirirler."
+/>
+
+<NumericQuestion
+  question="Naftalin (C₁₀H₈) iki kaynaşmış benzen halkasından oluşan düzlemsel ve aromatik bir moleküldür (10 delokalize π elektronu). Hückel'in 4n + 2 = 10 bağıntısındaki n tam sayısı kaçtır?"
+  answer={2}
+  tolerance={0.05}
+  unit=""
+  hint="4n + 2 = 10 denklemini n için çöz."
+  explanation="$4n + 2 = 10 \implies 4n = 8 \implies n = 2$."
+/>
+
+<NumericQuestion
+  question="Benzen halkasında birbirine göre konumlandırılmış iki özdeş –Cl grubu taşıyan diklorobenzenin (C₆H₄Cl₂) toplam kaç farklı konum izomeri vardır?"
+  answer={3}
+  tolerance={0.05}
+  unit="izomer"
+  hint="İki sübstitüentin 1,2- (orto), 1,3- (meta) ve 1,4- (para) dizilişlerini say."
+  explanation="Disübstitüe benzenlerde 3 konum izomeri bulunur: 1,2-diklorobenzen (orto), 1,3-diklorobenzen (meta) ve 1,4-diklorobenzen (para)."
+/>
+
+## Özet
+
+- **Benzen**, $6$ delokalize $\pi$ elektronu ve özdeş $1{,}39\ \text{Å}$ bağlarıyla **$152\ \text{kJ/mol}$** rezonans kararlılığına sahiptir; bu kararlılığı korumak için katılma değil **EAS (yer değiştirme)** yapar.
+- **Hückel kuralına** göre halkalı, düzlemsel ve tam konjuge sistemler **$4n+2$** ($2, 6, 10, 14\dots$) $\pi$ elektronu taşıyorsa aromatiktir.
+- **Aktive ediciler** ($-\text{OH}, -\text{CH}_3$) halkayı hızlandırır ve **orto/para** yönlendirir; **deaktive ediciler** ($-\text{NO}_2$) yavaşlatır ve **meta** yönlendirir; **halojenler** ($-\text{Cl}$) ise yavaşlatmasına rağmen **orto/para** yönlendiren klasik istisnadır.

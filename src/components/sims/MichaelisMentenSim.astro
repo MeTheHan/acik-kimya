@@ -1,0 +1,190 @@
+---
+// Michaelis-Menten Enzim Kinetiği ve Yarışmalı / Yarışmasız İnhibisyon Simülasyonu
+---
+
+<ak-mm class="widget">
+  <div class="widget-header">⚡ Simülasyon: Michaelis–Menten Enzim Kinetiği ve İnhibisyon</div>
+  <div class="widget-body">
+    <canvas aria-label="Substrat derişimine bağlı tepkime hızı Michaelis-Menten eğrisi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary active" data-inh="none">İnhibitörsüz</button>
+        <button type="button" class="btn-secondary" data-inh="comp">Yarışmalı İnhibitör</button>
+        <button type="button" class="btn-secondary" data-inh="noncomp">Yarışmasız İnhibitör</button>
+      </div>
+      <div class="control">
+        <label>Substrat [S] <output data-for="s" data-unit="mM"></output></label>
+        <input type="range" name="s" min="0" max="100" step="1" value="15" />
+      </div>
+      <div class="control">
+        <label>Gerçek Kₘ <output data-for="km" data-unit="mM"></output></label>
+        <input type="range" name="km" min="2" max="30" step="1" value="15" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Hız v = <b data-r="v">50,0</b> µM/s</span>
+      <span class="readout">Görünür Vₘₐₓ = <b data-r="vmax">100,0</b> µM/s</span>
+      <span class="readout">Görünür Kₘ = <b data-r="kma">15,0</b> mM</span>
+    </div>
+    <p class="sim-note"><b>Yarışmalı inhibitör</b> aktif bölge için substratla yarışır: görünür Kₘ artar ama yüksek [S]'de Vₘₐₓ değişmez. <b>Yarışmasız inhibitör</b> aktif bölge dışına bağlanır: Vₘₐₓ düşer, Kₘ sabit kalır!</p>
+  </div>
+</ak-mm>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkMm extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const btns = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-inh]'));
+      let mode: 'none' | 'comp' | 'noncomp' = 'none';
+
+      const sIn = bindRange(this, 's', () => draw(), 0);
+      const kmIn = bindRange(this, 'km', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.52);
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          mode = b.dataset.inh as 'none' | 'comp' | 'noncomp';
+          btns.forEach((x) => x.classList.toggle('active', x === b));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const VMAX = 100;
+        const S = sIn();
+        const Km = kmIn();
+        const vmaxApp = mode === 'noncomp' ? VMAX * 0.5 : VMAX;
+        const kmApp = mode === 'comp' ? Km * 2.5 : Km;
+        const vCur = (vmaxApp * S) / (kmApp + S);
+
+        const padL = 52, padR = 24, padT = 24, padB = 38;
+        const gw = W - padL - padR;
+        const gh = H - padT - padB;
+        const sMax = 100, vMaxAxis = 115;
+
+        const xOf = (s: number) => padL + (s / sMax) * gw;
+        const yOf = (v: number) => padT + gh - (v / vMaxAxis) * gh;
+
+        // Arka plan ve eksenler
+        ctx.fillStyle = c.surface;
+        ctx.fillRect(padL, padT, gw, gh);
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, padT + gh);
+        ctx.lineTo(padL + gw, padT + gh);
+        ctx.stroke();
+
+        // Eksen etiketleri
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('Substrat Derişimi [S] (mM)', padL + gw / 2, H - 10);
+        ctx.save();
+        ctx.translate(15, padT + gh / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Hız v (µM/s)', 0, 0);
+        ctx.restore();
+
+        // Referans (inhibitörsüz) eğri (eğer inhibitör aktifse kesikli göster)
+        if (mode !== 'none') {
+          ctx.save();
+          ctx.strokeStyle = c.muted;
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          for (let s = 0; s <= sMax; s += 1) {
+            const v = (VMAX * s) / (Km + s);
+            if (s === 0) ctx.moveTo(xOf(s), yOf(v));
+            else ctx.lineTo(xOf(s), yOf(v));
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Vmax asimptot çizgisi
+        ctx.save();
+        ctx.strokeStyle = c.accent || '#f59e0b';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(padL, yOf(vmaxApp));
+        ctx.lineTo(padL + gw, yOf(vmaxApp));
+        ctx.stroke();
+        ctx.fillStyle = c.accent || '#f59e0b';
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = 'right';
+        ctx.fillText(`Vₘₐₓ = ${fmt(vmaxApp, 0)}`, padL + gw - 4, yOf(vmaxApp) - 5);
+
+        // Vmax/2 ve Km işareti
+        const halfV = vmaxApp / 2;
+        if (kmApp <= sMax) {
+          ctx.strokeStyle = c.success || '#16a34a';
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(padL, yOf(halfV));
+          ctx.lineTo(xOf(kmApp), yOf(halfV));
+          ctx.lineTo(xOf(kmApp), padT + gh);
+          ctx.stroke();
+          ctx.fillStyle = c.success || '#16a34a';
+          ctx.textAlign = 'left';
+          ctx.fillText('Vₘₐₓ/2', padL + 4, yOf(halfV) - 4);
+          ctx.textAlign = 'center';
+          ctx.fillText(`Kₘ=${fmt(kmApp, 0)}`, xOf(kmApp), padT + gh + 13);
+        }
+        ctx.restore();
+
+        // Aktif Michaelis-Menten eğrisi
+        const curveCol = mode === 'none' ? c.primary : mode === 'comp' ? '#f59e0b' : '#ef4444';
+        ctx.strokeStyle = curveCol;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let s = 0; s <= sMax; s += 1) {
+          const v = (vmaxApp * s) / (kmApp + s);
+          if (s === 0) ctx.moveTo(xOf(s), yOf(v));
+          else ctx.lineTo(xOf(s), yOf(v));
+        }
+        ctx.stroke();
+
+        // Anlık [S], v noktası
+        const px = xOf(S), py = yOf(vCur);
+        ctx.fillStyle = curveCol;
+        ctx.beginPath();
+        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = c.bg;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = c.text;
+        ctx.font = 'bold 11px system-ui';
+        ctx.textAlign = S > 70 ? 'right' : 'left';
+        ctx.fillText(`([S]=${S}, v=${fmt(vCur, 1)})`, px + (S > 70 ? -10 : 10), py - 8);
+
+        out('v').textContent = fmt(vCur, 1);
+        out('vmax').textContent = fmt(vmaxApp, 1);
+        out('kma').textContent = fmt(kmApp, 1);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.52); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-mm')) customElements.define('ak-mm', AkMm);
+</script>
+
+<style>
+  ak-mm { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .btn-row button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

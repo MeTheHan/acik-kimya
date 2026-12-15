@@ -1,0 +1,106 @@
+---
+// Mol Terazisi: Kütle (g) ↔ Mol (n) ↔ Tanecik Sayısı (N) ↔ NŞA Hacim (L)
+---
+
+<ak-mole class="widget">
+  <div class="widget-header">⚖️ Simülasyon: Mol Terazisi ve Avogadro Köprüsü</div>
+  <div class="widget-body">
+    <canvas aria-label="Seçilen maddenin kütlesine göre mol sayısı, tanecik sayısı ve NŞA hacmini gösteren terazi"></canvas>
+    <div class="controls">
+      <div class="control btn-row">
+        <button type="button" class="btn-primary" data-sub="H2O">H₂O (18)</button>
+        <button type="button" class="btn-secondary" data-sub="CO2">CO₂ (44)</button>
+        <button type="button" class="btn-secondary" data-sub="CH4">CH₄ (16)</button>
+        <button type="button" class="btn-secondary" data-sub="O2">O₂ (32)</button>
+      </div>
+      <div class="control">
+        <label>Kütle m <output data-for="m" data-unit="g"></output></label>
+        <input type="range" name="m" min="4" max="176" step="2" value="36" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Mol n = <b data-r="n">2,00</b> mol</span>
+      <span class="readout">Tanecik N = <b data-r="N">12,04</b> ×10²³</span>
+      <span class="readout">NŞA Gaz Hacmi = <b data-r="v">44,8</b> L</span>
+    </div>
+    <p class="sim-note"><b>Mol = Kimyanın düzinesi!</b> Kütleleri farklı olsa da 18 g H₂O, 44 g CO₂ ve 16 g CH₄'ün tamamı tam <b>1 mol</b> (6,02×10²³ molekül) içerir.</p>
+  </div>
+</ak-mole>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  const SUBS: Record<string, { ma: number; col: string; name: string }> = {
+    H2O: { ma: 18, col: '#1971c2', name: 'Su (H₂O)' },
+    CO2: { ma: 44, col: '#868e96', name: 'Karbondioksit (CO₂)' },
+    CH4: { ma: 16, col: '#0ca678', name: 'Metan (CH₄)' },
+    O2: { ma: 32, col: '#e03131', name: 'Oksijen (O₂)' },
+  };
+
+  class AkMole extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      let cur = 'H2O';
+      const mIn = bindRange(this, 'm', () => draw(), 0);
+      let cv = fitCanvas(canvas, 0.44);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-sub]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = b.dataset.sub!;
+          this.querySelectorAll('[data-sub]').forEach((x) => (x.className = x === b ? 'btn-primary' : 'btn-secondary'));
+          draw();
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const s = SUBS[cur];
+        const m = mIn();
+        const n = m / s.ma;
+
+        // 3 sütunlu görsel köprü: Kütle → Mol → Tanecik/Hacim
+        const boxes = [
+          { x: W * 0.17, title: 'KÜTLE (m)', val: `${fmt(m, 0)} g`, sub: `M_A = ${s.ma} g/mol`, col: '#f08c00' },
+          { x: W * 0.5, title: 'MOL (n = m/M_A)', val: `${fmt(n, 2)} mol`, sub: s.name, col: '#0ca678' },
+          { x: W * 0.83, title: 'TANECİK & NŞA', val: `${fmt(n * 6.02, 2)}×10²³`, sub: `Gaz ise ${fmt(n * 22.4, 1)} L`, col: '#1971c2' },
+        ];
+
+        ctx.strokeStyle = c.muted; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(W * 0.31, H * 0.5); ctx.lineTo(W * 0.37, H * 0.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W * 0.63, H * 0.5); ctx.lineTo(W * 0.69, H * 0.5); ctx.stroke();
+
+        const bw = Math.min(160, W * 0.27), bh = H * 0.62;
+        for (const b of boxes) {
+          ctx.fillStyle = c.surface; ctx.strokeStyle = b.col; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.roundRect(b.x - bw / 2, H * 0.5 - bh / 2, bw, bh, 12); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = b.col; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(b.title, b.x, H * 0.5 - bh / 2 + 22);
+          ctx.fillStyle = c.text; ctx.font = '900 20px system-ui';
+          ctx.fillText(b.val, b.x, H * 0.5 + 4);
+          ctx.fillStyle = c.muted; ctx.font = '11px system-ui';
+          ctx.fillText(b.sub, b.x, H * 0.5 + bh / 2 - 14);
+        }
+
+        out('n').textContent = fmt(n, 2);
+        out('N').textContent = fmt(n * 6.02, 2);
+        out('v').textContent = fmt(n * 22.4, 1);
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.44); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-mole')) customElements.define('ak-mole', AkMole);
+</script>
+
+<style>
+  ak-mole { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

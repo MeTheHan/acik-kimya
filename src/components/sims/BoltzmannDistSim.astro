@@ -1,0 +1,206 @@
+---
+// Boltzmann Dağılımı ve Bölüşüm Fonksiyonu (q): 5 Kuantize Enerji Düzeyi
+---
+
+<ak-boltz class="widget">
+  <div class="widget-header">📊 Simülasyon: Boltzmann Dağılımı ve Bölüşüm Fonksiyonu (q)</div>
+  <div class="widget-body">
+    <canvas aria-label="5 enerji düzeyinde Boltzmann nüfus dağılımı ve bölüşüm fonksiyonu"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>Sıcaklık T <output data-for="temp" data-unit="K"></output></label>
+        <input type="range" name="temp" min="100" max="2000" step="25" value="300" />
+      </div>
+      <div class="control">
+        <label>Düzey Aralığı ΔE <output data-for="de" data-unit="kJ/mol"></output></label>
+        <input type="range" name="de" min="0.5" max="5.0" step="0.1" value="2.0" />
+      </div>
+      <div class="control btn-row">
+        <button type="button" class="btn-secondary" data-t="100" data-e="2.0">❄️ Soğuk (100 K)</button>
+        <button type="button" class="btn-secondary" data-t="300" data-e="2.0">🌡️ Oda (300 K)</button>
+        <button type="button" class="btn-secondary" data-t="1500" data-e="2.0">🔥 Sıcak (1500 K)</button>
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">q = <b data-r="q">1,81</b></span>
+      <span class="readout">N₁/N₀ = <b data-r="ratio">0,45</b></span>
+      <span class="readout">⟨E⟩ = <b data-r="eavg">1,54</b> kJ/mol</span>
+      <span class="readout">Temel düzey (p₀): <b data-r="p0">%55,2</b></span>
+    </div>
+    <p class="sim-note"><b>q (bölüşüm fonksiyonu)</b>, o sıcaklıkta moleküller için termal olarak <i>erişilebilir</i> etkili enerji düzeyi sayısını ölçer. Sıcaklık arttıkça veya ΔE küçüldükçe üst düzeyler dolar ve q büyür.</p>
+  </div>
+</ak-boltz>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  const R_KJ = 8.3144626e-3; // kJ / (mol·K)
+  const LEVELS = 5;
+  const LEVEL_COLORS = ['#228be6', '#15aabf', '#40c057', '#fab005', '#f76707'];
+
+  class AkBoltz extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const tSlider = this.querySelector<HTMLInputElement>('input[name="temp"]')!;
+      const eSlider = this.querySelector<HTMLInputElement>('input[name="de"]')!;
+
+      const tempIn = bindRange(this, 'temp', () => draw(), 0);
+      const deIn = bindRange(this, 'de', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.48);
+
+      this.querySelectorAll<HTMLButtonElement>('[data-t]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tSlider.value = btn.dataset.t!;
+          eSlider.value = btn.dataset.e!;
+          tSlider.dispatchEvent(new Event('input'));
+          eSlider.dispatchEvent(new Event('input'));
+        });
+      });
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const T = tempIn();
+        const dE = deIn();
+        const kT = R_KJ * T;
+
+        // Boltzmann ağırlıkları ve bölüşüm fonksiyonu q
+        const weights: number[] = [];
+        let q = 0;
+        for (let i = 0; i < LEVELS; i++) {
+          const w = Math.exp(-(i * dE) / kT);
+          weights.push(w);
+          q += w;
+        }
+        const probs = weights.map((w) => w / q);
+        const ratio = weights[1] / weights[0];
+        let eAvg = 0;
+        for (let i = 0; i < LEVELS; i++) eAvg += probs[i] * (i * dE);
+
+        // Yerleşim koordinatları
+        const padL = 74;
+        const padR = 24;
+        const padT = 26;
+        const padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const barMaxW = plotW * 0.72;
+        const barStartX = padL + 22;
+
+        // Enerji ekseni (sol dikey ok)
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL - 8, H - padB + 4);
+        ctx.lineTo(padL - 8, padT - 10);
+        ctx.stroke();
+        ctx.fillStyle = c.muted;
+        ctx.beginPath();
+        ctx.moveTo(padL - 8, padT - 14);
+        ctx.lineTo(padL - 12, padT - 5);
+        ctx.lineTo(padL - 4, padT - 5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Enerji (Eᵢ)', 8, padT - 14);
+
+        // Sağ üstte termal enerji RT göstergesi
+        ctx.textAlign = 'right';
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(`RT = ${fmt(kT, 2)} kJ/mol  |  ΔE/RT = ${fmt(dE / kT, 2)}`, W - padR, 8);
+
+        // 5 enerji basamağı ve yatay nüfus çubukları
+        const stepY = plotH / (LEVELS - 1);
+        const barH = Math.min(24, stepY * 0.56);
+
+        for (let i = 0; i < LEVELS; i++) {
+          const y = H - padB - i * stepY;
+          const p = probs[i];
+          const bw = Math.max(3, p * barMaxW);
+
+          // Basamak çizgisi (kuantize enerji seviyesi)
+          ctx.strokeStyle = c.border;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padL - 8, y);
+          ctx.lineTo(W - padR, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Düzey etiketi (sol)
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 12px system-ui, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`n = ${i}`, padL - 14, y - 6);
+          ctx.fillStyle = c.muted;
+          ctx.font = '10px system-ui, sans-serif';
+          ctx.fillText(`${fmt(i * dE, 1)} kJ`, padL - 14, y + 7);
+
+          // Nüfus çubuğu
+          ctx.fillStyle = LEVEL_COLORS[i];
+          ctx.beginPath();
+          ctx.roundRect(barStartX, y - barH / 2, bw, barH, 4);
+          ctx.fill();
+
+          // Yüzde ve bağıl ağırlık etiketi
+          ctx.fillStyle = c.text;
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(`%${fmt(p * 100, 1)}`, barStartX + bw + 8, y);
+        }
+
+        // Ortalama enerji <E> yatay kesikli çizgisi
+        const maxE = (LEVELS - 1) * dE;
+        const avgY = H - padB - (eAvg / maxE) * plotH;
+        ctx.strokeStyle = c.danger;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(padL - 8, avgY);
+        ctx.lineTo(W - padR, avgY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = c.danger;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`⟨E⟩ = ${fmt(eAvg, 2)} kJ/mol`, W - padR, avgY - 3);
+
+        // Alt eksen etiketi
+        ctx.fillStyle = c.muted;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('Molekül Nüfus Payı (pᵢ = Nᵢ / N)', barStartX + barMaxW / 2, H - 4);
+
+        // Canlı okumalar
+        out('q').textContent = fmt(q, 2);
+        out('ratio').textContent = ratio < 0.005 ? '< 0,01' : fmt(ratio, 2);
+        out('eavg').textContent = fmt(eAvg, 2);
+        out('p0').textContent = `%${fmt(probs[0] * 100, 1)}`;
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.48); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+
+  if (!customElements.get('ak-boltz')) customElements.define('ak-boltz', AkBoltz);
+</script>
+
+<style>
+  ak-boltz { display: block; }
+  .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: flex-end; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

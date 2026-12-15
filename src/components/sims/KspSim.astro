@@ -1,0 +1,83 @@
+---
+// Çözünürlük Çarpımı (Kçç) ve Ortak İyon Etkisi: AgCl(k) ⇌ Ag+(suda) + Cl-(suda)
+---
+
+<ak-ksp class="widget">
+  <div class="widget-header">💎 Simülasyon: Çözünürlük Dengesi (K_çç) ve Ortak İyon Etkisi</div>
+  <div class="widget-body">
+    <canvas aria-label="Q_çç ile K_çç karşılaştırması ve çökelti oluşumu"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>[Ag⁺] derişimi (×10⁻⁵ M) <output data-for="ag" data-unit=""></output></label>
+        <input type="range" name="ag" min="0.5" max="4.0" step="0.5" value="1.0" />
+      </div>
+      <div class="control">
+        <label>[Cl⁻] derişimi (×10⁻⁵ M) <output data-for="cl" data-unit=""></output></label>
+        <input type="range" name="cl" min="0.5" max="4.0" step="0.5" value="1.0" />
+      </div>
+    </div>
+    <div class="readouts">
+      <span class="readout">Q_çç = [Ag⁺][Cl⁻] = <b data-r="q">1,0</b> ×10⁻¹⁰</span>
+      <span class="readout">K_çç (AgCl) = <b>1,8 ×10⁻¹⁰</b></span>
+      <span class="readout">Sonuç: <b data-r="st">Çökelti Yok (Doymamış)</b></span>
+    </div>
+    <p class="sim-note">İyon derişimleri çarpımı <b>Q_çç &gt; K_çç</b> olduğunda çözelti aşırı doyar ve fazla iyonlar dibe <b>beyaz AgCl katısı</b> olarak çöker! Kaba ortak iyon (NaCl'den Cl⁻) eklemek çözünürlüğü hızla düşürür.</p>
+  </div>
+</ak-ksp>
+
+<script>
+  import { fitCanvas, bindRange, fmt, themeColors } from '../../scripts/canvas';
+
+  class AkKsp extends HTMLElement {
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!;
+      const out = (k: string) => this.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+      const agIn = bindRange(this, 'ag', () => draw(), 1);
+      const clIn = bindRange(this, 'cl', () => draw(), 1);
+      let cv = fitCanvas(canvas, 0.42);
+
+      const draw = () => {
+        const { ctx, width: W, height: H } = cv;
+        const c = themeColors();
+        ctx.clearRect(0, 0, W, H);
+
+        const ag = agIn(), cl = clIn();
+        const Q = ag * cl; // ×10^-10
+        const Ksp = 1.8;
+        const precip = Q > Ksp;
+
+        const bx = W * 0.34, bw = W * 0.32, by = 22, bh = H - 40;
+        ctx.fillStyle = 'rgba(12, 166, 120, 0.14)';
+        ctx.fillRect(bx + 2, by + 24, bw - 4, bh - 26);
+
+        // Dipte beyaz AgCl çökeltisi
+        if (precip) {
+          const ph = Math.min(34, (Q - Ksp) * 3.5 + 8);
+          ctx.fillStyle = '#e9ecef';
+          ctx.fillRect(bx + 3, by + bh - ph, bw - 6, ph - 2);
+          ctx.fillStyle = '#e03131'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('⬇️ AgCl Çökeltisi!', W / 2, by + bh - ph / 2 + 4);
+        }
+
+        ctx.strokeStyle = c.text; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+
+        ctx.fillStyle = c.text; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(precip ? 'Q_çç > K_çç → Çökme Var!' : 'Q_çç ≤ K_çç → Çökme Yok', W / 2, by + 16);
+
+        out('q').textContent = fmt(Q, 2);
+        out('st').textContent = precip ? 'Çökelti Oluşur! ⬇️' : Math.abs(Q - Ksp) < 0.15 ? 'Tam Doymuş Denge' : 'Çökelti Yok (Doymamış)';
+      };
+
+      new ResizeObserver(() => { cv = fitCanvas(canvas, 0.42); draw(); }).observe(canvas);
+      window.addEventListener('af-theme-change', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('ak-ksp')) customElements.define('ak-ksp', AkKsp);
+</script>
+
+<style>
+  ak-ksp { display: block; }
+  .sim-note { font-size: 0.85rem; color: var(--text-muted); margin: 0.8em 0 0; }
+</style>

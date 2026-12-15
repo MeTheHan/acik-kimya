@@ -1,0 +1,154 @@
+---
+title: "Adsorpsiyon ve Langmuir İzotermi"
+description: Adsorpsiyon ile absorpsiyon farkı, fiziksel ve kimyasal adsorpsiyon, aktif karbon filtreleri ve Langmuir tek tabakalı adsorpsiyon izotermi.
+unit: yuzey-kimyasi-kataliz
+order: 1
+duration: 16
+level: Orta
+objectives:
+  - Adsorpsiyon (yüzeye tutunma) ile absorpsiyon (hacme emilme) arasındaki temel farkı ayırt etmek
+  - Fiziksel adsorpsiyon (fizisorpsiyon) ve kimyasal adsorpsiyon (kemisorpsiyon) özelliklerini karşılaştırmak
+  - Langmuir adsorpsiyon izotermini ($\theta = KP/(1+KP)$) kullanarak basınç ve yüzey örtülmesini hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import LangmuirIsothermSim from '../../../components/sims/LangmuirIsothermSim.astro';
+
+## Bir çay kaşığı aktif karbonun içinde bir futbol sahası!
+
+Evindeki su arıtma filtresini, bir gaz maskesinin kartuşunu ya da acil serviste zehirlenme vakalarında hastaya içirilen siyah içeceği hiç merak ettin mi? Hepsinin sırrı aynı mucizevi malzemedir: **aktif karbon**. Görünüşte sıradan bir odun kömürü tozuna benzeyen aktif karbonun yalnızca **$1\ \text{gramının}$** içinde mikroskobik gözenekler nedeniyle **$500$ ile $1500\ \text{m}^2$** arasında akıl almaz bir yüzey alanı gizlidir — yani avucundaki birkaç gram kömür, neredeyse bir futbol sahasının yüzey alanına sahiptir!
+
+Peki neden bu kadar geniş bir yüzeye ihtiyaç duyuyoruz? Çünkü bir katının derinliklerindeki atomlar dört bir yandan komşu atomlarla çevrili ve doygun hâldeyken, **yüzeydeki atomların** dışa bakan bağları açıkta kalır. Bu "dengelenmemiş yüzey kuvvetleri", yüzeyin etraftan geçen gaz veya çözünmüş molekülleri mıknatıs gibi kendine çekip yapıştırmasına neden olur. İşte bir maddenin (adsorbat) bir katı veya sıvının **yalnızca yüzeyinde** birikmesi olayına **adsorpsiyon** denir. Süngerin suyu tüm gövdesinin içine çekmesi ise **absorpsiyon**dur — farkı aklında tutmak için *a**d**sorpsiyon = **d**ış yüzey*, *a**b**sorpsiyon = **b**ütün hacim* diye kodlayabilirsin!
+
+### Fizisorpsiyon mu, Kemisorpsiyon mu?
+
+Bir gaz molekülü katı bir yüzeye tutunduğunda bunu iki farklı şiddette yapabilir: ya zayıf van der Waals çekimleriyle gevşekçe konar (**fiziksel adsorpsiyon / fizisorpsiyon**) ya da yüzey atomlarıyla gerçek bir kimyasal bağ kurar (**kimyasal adsorpsiyon / kemisorpsiyon**).
+
+| Özellik | Fiziksel Adsorpsiyon (Fizisorpsiyon) | Kimyasal Adsorpsiyon (Kemisorpsiyon) |
+| :--- | :--- | :--- |
+| **Etkin Kuvvetler** | Zayıf van der Waals (London / dipol) | Güçlü kovalent veya iyonik **kimyasal bağ** |
+| **Adsorpsiyon Entalpisi ($\Delta H_{\text{ads}}$)** | Düşük ($-5$ ile $-40\ \text{kJ/mol}$) | Yüksek ($-80$ ile $-400\ \text{kJ/mol}$) |
+| **Seçicilik** | Seçici değildir (her gaz her yüzeye tutunabilir) | **Çok seçicidir** (yalnızca uygun yüzey–gaz çifti) |
+| **Tabaka Sayısı** | **Çok tabakalı** (multilayer) olabilir | En fazla **tek tabaka** (monolayer) oluşturur |
+| **Tersinirlik ve Sıcaklık** | Kolayca tersinir; sıcaklık artınca azalır | Çoğunlukla tersinmez; aktivasyon enerjisi gerektirir |
+
+### Langmuir Tek Tabaka Modeli: Dolu Otopark Benzetmesi
+
+1918'de Irving Langmuir (bu çalışmasıyla 1932 Nobel Kimya Ödülü'nü kazandı), kimyasal adsorpsiyonu şaşırtıcı derecede zarif bir modelle açıkladı. Katı yüzeyi, her biri yalnızca **tek bir araba (molekül)** alabilen özdeş park yerlerinden (aktif bölgelerden) oluşan dev bir otopark gibi düşün. Modelin dört temel varsayımı vardır: (1) Yüzey tamamen homojendir, (2) Her aktif bölgeye en fazla **tek bir molekül** bağlanır (tek tabaka sınırı), (3) Tutunan moleküller birbirleriyle etkileşmez, (4) Adsorpsiyon hızı ile yüzeyden ayrılma (**desorpsiyon**) hızı dinamik dengededir.
+
+Yüzeyin dolu olan kesrine **yüzey örtülmesi ($\theta$)** dersek ($0 \le \theta \le 1$), boş kalan kesir $(1 - \theta)$ olur. Dengede adsorpsiyon hızı ($k_a P (1 - \theta)$) desorpsiyon hızına ($k_d \theta$) eşitlenir ve $K = k_a / k_d$ tanımlandığında ünlü **Langmuir izotermi** elde edilir:
+
+<Callout type="formul" title="Langmuir Adsorpsiyon İzotermi">
+$$
+\theta = \frac{K P}{1 + K P} \qquad \text{veya hacim/kütle cinsinden} \qquad \frac{V}{V_m} = \frac{K P}{1 + K P}
+$$
+- **$\theta$:** Yüzey örtülme kesri ($0$ = tamamen boş, $1$ = tam tek tabaka doygunluğu).
+- **$P$:** Adsorbe olan gazın kısmi basıncı ($\text{atm}$ veya $\text{Pa}$).
+- **$K = k_a / k_d$:** Adsorpsiyon denge sabiti ($\text{atm}^{-1}$); $K$ ne kadar büyükse gaz yüzeye o kadar güçlü bağlanır.
+- **İki kritik sınır durumu:**
+  1. **Çok düşük basınç ($KP \ll 1$):** $\theta \approx K P$ (basınçla doğrusal artış — 1. derece).
+  2. **Çok yüksek basınç ($KP \gg 1$):** $\theta \approx 1$ (tüm bölgeler doldu, basınçtan bağımsız — 0. derece).
+</Callout>
+
+<Callout type="dikkat" title="Sınav tuzağı: Adsorpsiyon ekzotermiktir — sıcaklık artarsa ne olur?">
+Gaz molekülleri serbestçe uçarken katı bir yüzeye hapsedildiklerinde düzensizlikleri azalır ($\Delta S_{\text{ads}} < 0$). Sürecin kendiliğinden gerçekleşebilmesi için ($\Delta G = \Delta H - T\Delta S < 0$) adsorpsiyon neredeyse her zaman **ekzotermik** olmak zorundadır ($\Delta H_{\text{ads}} < 0$)! Le Chatelier ilkesine göre sıcaklık artırıldığında denge geri kayar ve **fizisorpsiyon miktarı (ve $K$ sabiti) azalır**.
+</Callout>
+
+## Simülasyonla keşfet: 2B yüzey dolumu ve Langmuir eğrisi
+
+Aşağıdaki Langmuir simülasyonunda 3 adımlı deneyi uygula:
+
+1. **Yarı doygunluk noktasını gör:** $K = 1{,}0\ \text{atm}^{-1}$ iken basınç sürgüsünü $P = 1{,}0\ \text{atm}$ değerine getir. Tam olarak $K P = 1$ olduğunda yüzey örtülmesinin $\theta = 0{,}50$ (%50, yani $18 / 36$ bölge dolu) olduğunu doğrula.
+2. **Yüksek basınçta doygunluğu izle:** Basıncı $P = 10{,}0\ \text{atm}$'ye çıkar. Sağdaki eğrinin $\theta = 1$ kesikli tek tabaka sınırına yaslandığını ve soldaki ızgarada neredeyse hiç boş yer kalmadığını gözlemle.
+3. **Adsorpsiyon sabiti $K$'nın etkisini test et:** Basıncı $P = 1{,}0\ \text{atm}$'ye geri al, ardından $K$ sürgüsünü $0{,}2$'den $4{,}0\ \text{atm}^{-1}$'e yükselt. Aynı düşük basınçta bile yüzeyin %17'den %80'e fırladığını fark et — güçlü adsorbanların sırrı yüksek $K$ değeridir!
+
+<LangmuirIsothermSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Langmuir eğrisi matematiksel olarak bir önceki ünitede gördüğün Michaelis–Menten enzim eğrisiyle tıpatıp aynı hiperbolik biçimdedir! Düşük basınçta boş yer bol olduğu için $\theta$ hızla artar; yüksek basınçta tek tabaka dolduğu için artış durur ve $\theta \to 1$ platosuna oturur.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: BET çok tabakalı adsorpsiyon izotermi">
+Langmuir modeli kimyasal adsorpsiyonda mükemmel çalışır; ancak düşük sıcaklıklarda azot ($\text{N}_2$, $77\ \text{K}$) gazıyla gözenekli katıların yüzey alanını ölçerken ilk tabakanın üzerine ikinci, üçüncü fiziksel tabakalar da yığılır. 1938'de **Brunauer, Emmett ve Teller (BET)**, ilk tabakanın adsorpsiyon ısısı ile üst tabakaların yoğunlaşma ısısını ayıran çok tabakalı **BET izotermini** geliştirdiler:
+$$
+\frac{P}{V(P_0 - P)} = \frac{1}{V_m c} + \frac{c - 1}{V_m c}\left(\frac{P}{P_0}\right)
+$$
+Malzeme biliminde bir katalizörün veya aktif karbonun özgül yüzey alanı ($\text{m}^2/\text{g}$) bugün hâlâ standart olarak bu BET doğrusal grafiğinden elde edilen $V_m$ (tek tabaka hacmi) ile hesaplanır.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Basınç ve K değerinden yüzey örtülmesi">
+Bir metal katalizör yüzeyinde $\text{CO}$ gazının adsorpsiyon sabiti $K = 2{,}5\ \text{atm}^{-1}$'dir. Gaz basıncı $P = 1{,}2\ \text{atm}$ olduğunda yüzeyin yüzde kaçı $\text{CO}$ molekülleriyle kaplıdır?
+
+<Fragment slot="cozum">
+**1. Adım — Langmuir formülünü yaz:**
+$$
+\theta = \frac{K P}{1 + K P}
+$$
+
+**2. Adım — $K P$ çarpımını hesapla:**
+$$
+K P = 2{,}5\ \text{atm}^{-1} \times 1{,}2\ \text{atm} = 3{,}0
+$$
+
+**3. Adım — $\theta$ değerini ve yüzdesini bul:**
+$$
+\theta = \frac{3{,}0}{1 + 3{,}0} = \frac{3{,}0}{4{,}0} = 0{,}75 \implies \%75
+$$
+
+**Kontrol:** $K P = 3 > 1$ olduğu için yüzeyin yarıdan fazlası (%75'i) doludur ve değer $1$'den küçüktür. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): İki farklı basınçtan K ve hedef basınç bulma">
+Belirli bir sıcaklıkta bir gazın katı yüzeydeki Langmuir adsorpsiyonunda $P_1 = 0{,}5\ \text{atm}$ basınçta yüzey örtülmesi $\theta_1 = 0{,}20$ olarak ölçülüyor. Yüzeyin **%80'inin** ($\theta_2 = 0{,}80$) kaplanması için gaz basıncı kaç $\text{atm}$'ye çıkarılmalıdır?
+
+<Fragment slot="cozum">
+**Tuzak nerede?** "Örtülme $4$ katına ($0{,}20 \to 0{,}80$) çıksın diye basıncı da $4$ katına ($2{,}0\ \text{atm}$) çıkarayım" demek büyük bir tuzaktır! Langmuir ilişkisi doğrusal değil hiperboliktir.
+
+**1. Adım — İlk veriden $K$ sabitini bul:**
+$$
+0{,}20 = \frac{K \cdot 0{,}5}{1 + K \cdot 0{,}5} \implies 0{,}20 + 0{,}10\,K = 0{,}50\,K \implies 0{,}40\,K = 0{,}20 \implies K = 0{,}50\ \text{atm}^{-1}
+$$
+
+**2. Adım — $\theta_2 = 0{,}80$ için gereken $P_2$ basıncını çöz:**
+$$
+0{,}80 = \frac{0{,}50\,P_2}{1 + 0{,}50\,P_2} \implies 0{,}80 + 0{,}40\,P_2 = 0{,}50\,P_2 \implies 0{,}10\,P_2 = 0{,}80 \implies P_2 = 8{,}0\ \text{atm}
+$$
+
+**Kontrol:** Örtülmeyi %20'den %80'e çıkarmak için basıncı $4$ kat değil tam **$16$ kat** ($0{,}5 \to 8{,}0\ \text{atm}$) artırmak gerekti — çünkü yüzey doldukça boş aktif bölge bulmak zorlaşır! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Fiziksel adsorpsiyon (fizisorpsiyon) ile kimyasal adsorpsiyon (kemisorpsiyon) karşılaştırıldığında aşağıdaki ifadelerden hangisi DOĞRUDUR?"
+  options={["Fizisorpsiyon yalnızca tek tabaka oluşturur", "Kemisorpsiyonun adsorpsiyon entalpisi fizisorpsiyondan çok daha büyüktür", "Fizisorpsiyon çok seçicidir, kemisorpsiyon seçici değildir", "Adsorpsiyon her zaman endotermiktir"]}
+  answer={1}
+  explanation="Kemisorpsiyonda yüzey ile molekül arasında gerçek kimyasal bağ kurulduğu için adsorpsiyon entalpisi (−80 ila −400 kJ/mol), zayıf van der Waals kuvvetlerine dayanan fizisorpsiyondan (−5 ila −40 kJ/mol) çok daha büyüktür."
+/>
+
+<NumericQuestion
+  question="Adsorpsiyon sabiti $K = 0{,}5\ \text{atm}^{-1}$ olan bir gazın $P = 2{,}0\ \text{atm}$ basınçtaki Langmuir yüzey örtülmesi ($\theta$) kaçtır?"
+  answer={0.5}
+  tolerance={0.02}
+  unit="θ"
+  hint="$\theta = K P / (1 + K P)$ formülünde $K P = 0{,}5 \times 2{,}0 = 1{,}0$ değerini kullan."
+  explanation="$\theta = (0{,}5 \times 2{,}0) / (1 + 0{,}5 \times 2{,}0) = 1{,}0 / 2{,}0 = 0{,}50$."
+/>
+
+<NumericQuestion
+  question="Bir yüzeyde $K = 4{,}0\ \text{atm}^{-1}$ olduğuna göre, yüzeyin tam yarısının ($\theta = 0{,}50$) kaplanması için gereken gaz basıncı $P$ kaç $\text{atm}$'dir?"
+  answer={0.25}
+  tolerance={0.02}
+  unit="atm"
+  hint="$\theta = 0{,}50$ olması için $K P = 1$ olmalıdır; yani $P = 1 / K$."
+  explanation="$0{,}50 = K P / (1 + K P) \implies K P = 1 \implies P = 1 / 4{,}0 = 0{,}25\ \text{atm}$."
+/>
+
+## Özet
+
+- **Adsorpsiyon** bir yüzey olayıdır; **absorpsiyon** ise maddenin katı veya sıvı hacminin tamamına yayılmasıdır.
+- **Fizisorpsiyon** zayıf van der Waals kuvvetleriyle çok tabakalı ve tersinirdir; **kemisorpsiyon** güçlü kimyasal bağlarla seçici ve tek tabakalıdır.
+- **Langmuir izotermi** ($\theta = KP/(1+KP)$) düşük basınçta doğrusal ($\theta \approx KP$), yüksek basınçta ise tek tabaka doygunluğuna ($\theta \to 1$) ulaşır.

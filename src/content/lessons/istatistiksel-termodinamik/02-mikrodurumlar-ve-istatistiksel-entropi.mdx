@@ -1,0 +1,171 @@
+---
+title: "Mikrodurumlar ve İstatistiksel Entropi"
+description: Makrodurum ile mikrodurum farkı, Boltzmann'ın S = kB ln W entropi denklemi, ideal gazın serbest genleşme entropisi, Termodinamiğin 3. Yasası ve artık entropi.
+unit: istatistiksel-termodinamik
+order: 2
+duration: 17
+level: Orta
+objectives:
+  - Bir sistemin makrodurumu ile ona karşılık gelen mikrodurum sayısı ($W$) arasındaki ilişkiyi açıklamak
+  - Boltzmann denklemi ($S = k_B \ln W$) üzerinden serbest genleşme entropisini ($\Delta S = nR\ln(V_2/V_1)$) türetmek
+  - Termodinamiğin 3. Yasası'nı ve $\text{CO}$ gibi kristallerde görülen artık entropiyi ($S_0 = R\ln 2$) hesaplamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import MicrostateEntropySim from '../../../components/sims/MicrostateEntropySim.astro';
+
+## Parfüm molekülleri neden asla şişeye geri dönmez?
+
+Odanın bir köşesinde parfüm sıktığında koku saniyeler içinde tüm odaya yayılır. Peki tüm parfüm moleküllerinin rastgele çarpışmalar sonucu aynı anda şişeye geri dolduğuna hiç tanık oldun mu? Enerji korunumu bunu yasaklamaz; öyleyse doğa neden bu tek yönlü oku izler?
+
+Cevap gizemli bir kuvvet değil, saf **olasılık ve sayma sanatıdır**! $4$ madeni para attığında hepsinin yazı gelmesi için yalnızca **1** yol (`YYYY`), $2$ yazı $2$ tura gelmesi için ise **6** farklı yol vardır. $4$ para yerine $1\ \text{mol}$ ($6{,}02 \times 10^{23}$) gaz molekülü koyduğunda, tüm odaya eşit dağılmanın yol sayısı o kadar astronomiktir ki geri dönüş fiilen imkânsızlaşır.
+
+### Makrodurum, Mikrodurum ($W$) ve Boltzmann'ın Mezar Taşı
+
+İstatistiksel termodinamikte iki kavramı net biçimde ayırırız:
+
+- **Makrodurum:** Sistemin dışarıdan ölçtüğümüz büyük ölçekli görünümüdür (ör. "solda $4$, sağda $4$ molekül").
+- **Mikrodurum ($W$):** Aynı makrodurumu oluşturan, her molekülün konumu tek tek belirtilmiş özgün dizilimlerin sayısıdır.
+
+$N$ molekülü sol ve sağ bölmelere $n_L$ ve $N - n_L$ şeklinde dağıtmanın mikrodurum sayısı binom kombinasyonudur:
+
+$$
+W = \binom{N}{n_L} = \frac{N!}{n_L!\,(N - n_L)!}
+$$
+
+Ludwig Boltzmann, entropinin bu mikrodurum sayısının doğal logaritması olduğunu keşfetti — bu denklem bugün Viyana'daki mezar taşında kazılıdır:
+
+$$
+S = k_B \ln W
+$$
+
+Logaritma kullanılmasının sebebi şudur: Bağımsız iki sistem birleştiğinde mikrodurumlar **çarpılır** ($W_{\text{top}} = W_1 \cdot W_2$), oysa entropi **toplanmalıdır** ($S_{\text{top}} = S_1 + S_2$).
+
+### Serbest Genleşme ve Termodinamiğin 3. Yasası
+
+$N$ gaz molekülü başlangıçta kabın sol yarısında ($V_1$) olsun. Bölme açılıp hacim $V_2$ olduğunda her molekül için erişilebilir konum sayısı $V_2/V_1$ katına, $N$ molekül için $W$ ise $(V_2/V_1)^N$ katına çıkar:
+
+$$
+\Delta S = k_B \ln\left(\frac{W_2}{W_1}\right) = k_B \ln\left(\frac{V_2}{V_1}\right)^N = N k_B \ln\left(\frac{V_2}{V_1}\right) = n R \ln\left(\frac{V_2}{V_1}\right)
+$$
+
+**Termodinamiğin 3. Yasası**, $0\ \text{K}$'de kusursuz bir kristalin tek bir düzenli konumda donduğunu ($W = 1 \implies S = 0$) söyler. Ancak $\text{CO}$ gibi iki ucu çok benzer moleküller kristal örgüde rastgele `CO` veya `OC` yöneliminde donabilir; her molekül için $\omega = 2$ seçenek kaldığından $0\ \text{K}$'de bile sıfırlanmayan **artık entropi** ($S_0 = R\ln 2 \approx 5{,}76\ \text{J/(mol}\cdot\text{K)}$) oluşur!
+
+| Sistem / Durum | Seçenek ($\omega$) | $1\ \text{mol}$ İçin $W$ | Molar Entropi ($S_m = R\ln \omega$) |
+| :--- | :---: | :---: | :---: |
+| **Kusursuz kristal ($0\ \text{K}$)** | $1$ | $1$ | $0\ \text{J/(mol}\cdot\text{K)}$ |
+| **$\text{CO}$ veya $\text{N}_2\text{O}$ kristali ($0\ \text{K}$)** | $2$ (`CO`/`OC`) | $2^{N_A}$ | $R\ln 2 \approx 5{,}76\ \text{J/(mol}\cdot\text{K)}$ |
+| **$\text{CH}_3\text{D}$ kristali ($0\ \text{K}$)** | $4$ ($4$ köşe) | $4^{N_A}$ | $R\ln 4 \approx 11{,}53\ \text{J/(mol}\cdot\text{K)}$ |
+| **İdeal gaz genleşmesi ($V \to 2V$)** | $2\times$ hacim | $2^{N_A}\times$ artış | $\Delta S_m = R\ln 2 \approx +5{,}76\ \text{J/(mol}\cdot\text{K)}$ |
+
+<Callout type="formul" title="Boltzmann Entropisi, Genleşme ve Artık Entropi">
+$$
+S = k_B \ln W \qquad\qquad W = \binom{N}{n_L} = \frac{N!}{n_L!\,(N - n_L)!}
+$$
+$$
+\Delta S_{\text{genleşme}} = n R \ln\left(\frac{V_2}{V_1}\right) \qquad\qquad S_{0,m} = R \ln \omega
+$$
+($k_B = 1{,}381 \times 10^{-23}\ \text{J/K}$, $R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$, $\ln 2 \approx 0{,}693$, $\ln 3 \approx 1{,}099$)
+</Callout>
+
+<Callout type="dikkat" title="Entropi yalnızca 'dağınıklık' değildir!">
+Entropiyi sadece "dağınık oda" benzetmesiyle düşünmek yanıltıcıdır. Entropi, **enerjinin ve taneciklerin erişilebilir mikrodurumlar ($W$) arasında ne kadar geniş dağılabildiğinin** ölçüsüdür. Hacim arttığında, sıcaklık yükseldiğinde veya gaz fazına geçildiğinde $W$ büyüdüğü için entropi artar!
+</Callout>
+
+## Simülasyonla keşfet: $N$ arttıkça geri dönüş neden imkânsızlaşır?
+
+Aşağıdaki iki bölmeli gaz simülasyonunda 3 adımlı deneyi yap:
+
+1. **Bölmeyi aç ($N = 8$):** Başlangıçta $8$ molekül soldadır ($W = 1$). **🔓 Bölmeyi Aç** butonuna bas ve sağdaki binom grafiğinde kırmızı çubuğun en çok $n_{\text{sol}} = 4$ ($W = 70$) civarında dolaştığını gör.
+2. **Küçük ve büyük $N$'yi kıyasla:** Önce **N = 4**, sonra **N = 20** seçip **🎲 Yeniden Dağıt** butonuna tıkla. Hepsinin solda toplanma olasılığının $1/16$'dan $1 / 1\,048\,576$'ya düştüğünü fark et.
+3. **Histogramın keskinleşmesini gözlemle:** $N = 4 \to 20$ geçişinde $W(n_{\text{sol}})$ çan eğrisinin merkeze ($N/2$) doğru nasıl sivrileştiğini ve $\Delta S / k_B = N\ln 2$ değerini doğrula.
+
+<MicrostateEntropySim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$N = 20$'de bile dengeli dağılım ($10 / 10$, $W = 184\,756$), tüm moleküllerin solda olmasından ($W = 1$) neredeyse **iki yüz bin kat** daha olasıdır! $1\ \text{mol}$ gazda ($N \approx 10^{23}$) çan eğrisi keskin bir iğneye dönüşür ve dengeden sapma fiilen sıfırlanır.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Stirling yaklaşımı ve buzun artık entropisi">
+Büyük $N$ değerlerinde **Stirling yaklaşımı** ($\ln N! \approx N\ln N - N$) kullanılır. Ayrıca su buzunun ($\text{H}_2\text{O}$) $0\ \text{K}$'de artık entropisi sıfır değildir: Linus Pauling, hidrojen bağlarındaki yönelim belirsizliğinden molekül başına $\omega = 3/2$ etkili durum kaldığını ve $S_{0,m} = R\ln(3/2) \approx 3{,}37\ \text{J/(mol}\cdot\text{K)}$ olduğunu gösterdi — bu değer deneylerle ($3{,}4\ \text{J/(mol}\cdot\text{K)}$) birebir örtüşür!
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): İdeal gazın serbest genleşmesinde entropi değişimi">
+Sabit sıcaklıkta $2{,}0\ \text{mol}$ ideal gaz, vakuma karşı serbest genleşerek hacmini $5{,}0\ \text{L}$'den $20{,}0\ \text{L}$'ye çıkarıyor. Bu süreçte entropi değişimi $\Delta S$ kaç $\text{J/K}$'dir? ($R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$, $\ln 4 \approx 1{,}386$)
+
+<Fragment slot="cozum">
+**1. Adım — Hacim oranını belirle:**
+$$
+\frac{V_2}{V_1} = \frac{20{,}0\ \text{L}}{5{,}0\ \text{L}} = 4{,}0
+$$
+
+**2. Adım — İstatistiksel serbest genleşme formülünü uygula:**
+$$
+\Delta S = n R \ln\left(\frac{V_2}{V_1}\right) = (2{,}0\ \text{mol}) \times (8{,}314\ \text{J/(mol}\cdot\text{K)}) \times \ln(4{,}0)
+$$
+
+**3. Adım — Sayısal sonucu hesapla:**
+$$
+\Delta S = 16{,}628 \times 1{,}386 \approx +23{,}05\ \text{J/K}
+$$
+
+**Kontrol:** Hacim arttığı için moleküllerin erişebileceği mikrodurum sayısı $4^{2 N_A}$ katına çıkmış ve entropi pozitif ($\Delta S > 0$) olmuştur. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Eşdeğer yönelimler ve artık entropi">
+$\text{FClO}_3$ (perkloril florür) molekülü tetrahedral geometridedir ve kristal örgüde $\text{F}$ atomu $4$ köşeden herhangi birine rastgele yerleşerek donabilmektedir. $0{,}50\ \text{mol}$ $\text{FClO}_3$ kristalinin $0\ \text{K}$'deki teorik artık entropisi ($S_0$) kaç $\text{J/K}$'dir? ($R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$, $\ln 2 \approx 0{,}693$)
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Soruda $1\ \text{mol}$ yerine **$0{,}50\ \text{mol}$** madde soruluyor! $R\ln 4$ değerini bulup $0{,}50$ ile çarpmayı unutmak klasik sınav tuzağıdır.
+
+**1. Adım — Molekül başına yönelim sayısını ($\omega$) belirle:**
+Tetrahedral merkez etrafında $1$ flor ve $3$ oksijen vardır; florun seçebileceği $4$ farklı köşe olduğundan $\omega = 4$.
+
+**2. Adım — Molar artık entropiyi hesapla:**
+$$
+S_{0,m} = R \ln 4 = R \cdot (2\ln 2) = 8{,}314 \times 2 \times 0{,}693 \approx 11{,}52\ \text{J/(mol}\cdot\text{K)}
+$$
+
+**3. Adım — $0{,}50\ \text{mol}$ için toplam entropiyi bul:**
+$$
+S_0 = n \cdot S_{0,m} = 0{,}50 \times 11{,}52 \approx 5{,}76\ \text{J/K}
+$$
+
+**Kontrol:** $0{,}50 \times R\ln 4 = R\ln(4^{0{,}5}) = R\ln 2 \approx 5{,}76\ \text{J/K}$. Matematiksel olarak da tutarlı! ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="$6$ gaz molekülünün iki eşit bölmeli bir kaba dağılımında, $3$ molekülün solda ve $3$ molekülün sağda bulunduğu makroduruma karşılık gelen mikrodurum sayısı ($W$) kaçtır?"
+  options={["6", "12", "20", "64"]}
+  answer={2}
+  explanation="$W = \binom{6}{3} = \frac{6!}{3!\,3!} = \frac{720}{6 \times 6} = 20$ farklı mikrodurum vardır. Toplam mikrodurum sayısı ise $2^6 = 64$'tür."
+/>
+
+<NumericQuestion
+  question="Bir molekülün $0\ \text{K}$ kristalinde $3$ eşdeğer yönelimi ($\omega = 3$) varsa, $1{,}0\ \text{mol}$ kristalin artık entropisi kaç $\text{J/K}$'dir? ($R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$, $\ln 3 \approx 1{,}099$)"
+  answer={9.14}
+  tolerance={0.1}
+  unit="J/K"
+  hint="$S_{0,m} = R \ln 3$ bağıntısını kullan."
+  explanation="$S_{0,m} = 8{,}314 \times 1{,}099 \approx 9{,}14\ \text{J/K}$."
+/>
+
+<NumericQuestion
+  question="$1{,}0\ \text{mol}$ ideal gaz sabit sıcaklıkta hacmini $2$ katına çıkaracak şekilde serbest genleştiğinde $\Delta S$ kaç $\text{J/K}$ olur? ($R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$, $\ln 2 \approx 0{,}693$)"
+  answer={5.76}
+  tolerance={0.1}
+  unit="J/K"
+  hint="$\Delta S = nR\ln(V_2/V_1) = 1{,}0 \times 8{,}314 \times \ln 2$."
+  explanation="$\Delta S = 1{,}0 \times 8{,}314 \times 0{,}693 \approx 5{,}76\ \text{J/K}$."
+/>
+
+## Özet
+
+- **Boltzmann entropisi ($S = k_B \ln W$)**, termodinamik entropiyi aynı makrodurumu veren mikroskobik dizilim sayısına ($W$) bağlar.
+- Molekül sayısı $N$ büyüdükçe dengeli dağılımın mikrodurum sayısı diğer tüm durumları ezer; bu yüzden serbest genleşme tek yönlüdür ($\Delta S = nR\ln(V_2/V_1)$).
+- **Termodinamiğin 3. Yasası** kusursuz kristalde $S(0\ \text{K}) = 0$ öngörür; $\text{CO}$ gibi yönelim belirsizliği kalan kristallerde $S_{0,m} = R\ln\omega$ kadar **artık entropi** oluşur.

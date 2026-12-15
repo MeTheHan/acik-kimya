@@ -1,0 +1,149 @@
+---
+title: Çözünürlük Dengesi (K_çç) ve Ortak İyon Etkisi
+description: Suda az çözünen bir tuz ne zaman çöker? Çözünürlük çarpımı (K_çç), Q_çç karşılaştırması ve ortak iyon etkisi.
+unit: kimyasal-denge
+order: 3
+duration: 15
+level: İleri
+objectives:
+  - Az çözünen iyonik katılar için $K_{\text{çç}}$ ifadesini yazmak ve molar çözünürlük ($s$) hesaplamak
+  - $Q_{\text{çç}}$ ile $K_{\text{çç}}$'yi karşılaştırarak çökelti oluşumunu öngörmek
+  - Ortak iyon etkisinin çözünürlüğü nasıl düşürdüğünü Le Chatelier ilkesiyle açıklamak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import KspSim from '../../../components/sims/KspSim.astro';
+
+## "Suda çözünmez" dediğimiz tuzlar gerçekten hiç mi çözünmez?
+
+Bir çay kaşığı yemek tuzunu ($\text{NaCl}$) suya attığında saniyeler içinde kaybolur; oysa tebeşir tozu ($\text{CaCO}_3$) ya da gümüş klorür ($\text{AgCl}$) suya döküldüğünde beyaz bir tortu hâlinde dibe çöker. Günlük dilde bunlara "suda çözünmez" deriz ama moleküler düzeyde bakıldığında hiçbir iyonik katı suda mutlak sıfır düzeyinde kalmaz!
+
+Suyun polar molekülleri katının yüzeyinden çok az da olsa iyon koparır; çözeltideki iyonlar da zaman zaman tekrar katı kristalin yüzeyine yapışır. Çözünme hızı ile çökelme hızı eşitlendiğinde, dipte katısıyla temas hâlindeki doygun çözeltide **dinamik çözünürlük dengesi** kurulur:
+$$\text{AgCl}(k) \rightleftharpoons \text{Ag}^+(\text{suda}) + \text{Cl}^-(\text{suda})$$
+
+Saf katı $\text{AgCl}$ denge ifadesine yazılmadığı için bu heterojen dengenin sabiti yalnızca çözünmüş iyonların derişimleri çarpımına eşittir ve **Çözünürlük Çarpımı ($K_{\text{çç}}$)** adını alır!
+
+Burada birbirine çok karıştırılan iki kavramı net ayıralım:
+- **Molar çözünürlük ($s$):** Belirli sıcaklıkta $1\ \text{L}$ doygun çözeltide çözünebilen maksimum katı mol sayısıdır ($\text{mol/L}$). Ortama ortak iyon eklendiğinde **$s$ değişir!**
+- **Çözünürlük çarpımı ($K_{\text{çç}}$):** Bir denge sabitidir; bu yüzden yalnızca **sıcaklıkla değişir** (ortak iyon $K_{\text{çç}}$'yi değiştirmez!).
+
+<Callout type="formul" title="Çözünürlük Çarpımı (K_çç) ve Çökme Şartı">
+Genel olarak $X_aY_b(k) \rightleftharpoons aX^{b+}(\text{suda}) + bY^{a-}(\text{suda})$ için $K_{\text{çç}} = [X^{b+}]^a [Y^{a-}]^b$ olur.
+- **$XY$ tipi** ($\text{AgCl} \rightleftharpoons \text{Ag}^+ + \text{Cl}^-$): $K_{\text{çç}} = s \cdot s = s^2$
+- **$XY_2$ tipi** ($\text{PbI}_2 \rightleftharpoons \text{Pb}^{2+} + 2\text{I}^-$): $K_{\text{çç}} = s \cdot (2s)^2 = 4s^3$
+- **Çökme Kriteri ($Q_{\text{çç}}$ vs $K_{\text{çç}}$):**
+  - $Q_{\text{çç}} < K_{\text{çç}}$: Doymamış çözelti (**çökme yok**).
+  - $Q_{\text{çç}} = K_{\text{çç}}$: Tam doymuş denge (çökme sınırında).
+  - **$Q_{\text{çç}} > K_{\text{çç}}$:** Aşırı doygun → $Q_{\text{çç}} = K_{\text{çç}}$ oluncaya kadar **çökelti oluşur!**
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: XY₂ tuzunda K_çç = 2s³ yazmak!">
+$\text{PbI}_2$ suda $s\ \text{M}$ çözündüğünde $[\text{Pb}^{2+}] = s$, $[\text{I}^-] = 2s$ olur. Denge ifadesinde üs olarak $2$ geldiğinden $(2s)^2 = 4s^2$ yapar ve $K_{\text{çç}} = s \cdot 4s^2 = \mathbf{4s^3}$ çıkar — katsayının da karesini almayı sakın unutma!
+</Callout>
+
+## Tuz tipine göre $K_{\text{çç}}$ – molar çözünürlük ($s$) tablosu
+
+Farklı formüllere sahip tuzların $K_{\text{çç}}$ değerlerini kıyaslarken doğrudan sayıya bakıp "büyük olan daha çok çözünür" demek tehlikelidir — farklı tipteki tuzları kıyaslamak için mutlaka $s$ değerini hesaplamalısın!
+
+| Tuz Tipi | İyonlaşma Dengesi | İyon Derişimleri | $K_{\text{çç}}$ İfadesi | Örnek Tuzlar |
+| --- | --- | --- | --- | --- |
+| $XY$ | $XY(k) \rightleftharpoons X^+ + Y^-$ | $s,\ s$ | $K_{\text{çç}} = s^2$ | $\text{AgCl},\ \text{BaSO}_4,\ \text{CaCO}_3$ |
+| $XY_2$ / $X_2Y$ | $XY_2(k) \rightleftharpoons X^{2+} + 2Y^-$ | $s,\ 2s$ | $K_{\text{çç}} = 4s^3$ | $\text{PbI}_2,\ \text{Mg(OH)}_2,\ \text{Ag}_2\text{CrO}_4$ |
+| $XY_3$ / $X_3Y$ | $XY_3(k) \rightleftharpoons X^{3+} + 3Y^-$ | $s,\ 3s$ | $K_{\text{çç}} = 27s^4$ | $\text{Fe(OH)}_3,\ \text{Al(OH)}_3$ |
+| $X_2Y_3$ | $X_2Y_3(k) \rightleftharpoons 2X^{3+} + 3Y^{2-}$ | $2s,\ 3s$ | $K_{\text{çç}} = 108s^5$ | $\text{Bi}_2\text{S}_3,\ \text{Ca}_3(\text{PO}_4)_2$ |
+
+## Ortak iyon etkisi: Dolu otobüse binmek neden zordur?
+
+$\text{AgCl}$ tuzunu saf suya değil de içinde zaten bolca $\text{Cl}^-$ iyonu bulunan tuzlu suya ($\text{NaCl}$ çözeltisine) atarsan ne olur? Ortamda zaten çok sayıda $\text{Cl}^-$ bulunduğu için Le Chatelier ilkesi gereği $\text{AgCl}(k) \rightleftharpoons \text{Ag}^+ + \text{Cl}^-$ dengesi **girenlere (katıya, $\leftarrow$)** kayar. Sonuç: **Ortak iyon, az çözünen tuzun çözünürlüğünü her zaman keskin biçimde azaltır**, ancak sıcaklık sabit olduğu için $K_{\text{çç}}$ değişmez!
+
+## Simülasyonla keşfet: $\text{AgCl}$ ne zaman çöker?
+
+Aşağıdaki simülasyonda iyon derişimlerini değiştirerek çökelti sınırını ($K_{\text{çç}} = 1{,}8 \times 10^{-10}$) bizzat test et:
+
+1. **Doymamış bölgeyi gör:** Başlangıçta $[\text{Ag}^+] = 1{,}0 \times 10^{-5}\ \text{M}$ ve $[\text{Cl}^-] = 1{,}0 \times 10^{-5}\ \text{M}$ iken $Q_{\text{çç}} = 1{,}0 \times 10^{-10} < K_{\text{çç}}$ olduğundan çözeltinin berrak kaldığını ve çökelti oluşmadığını gör.
+2. **Ortak iyonla eşiği aş:** Kaba $\text{NaCl}$ ekleyerek **$[\text{Cl}^-] = 3{,}0 \times 10^{-5}\ \text{M}$** yap. $Q_{\text{çç}} = 3{,}0 \times 10^{-10} > K_{\text{çç}}$ olduğu anda kabın dibinde **beyaz $\text{AgCl}$ çökeltisinin** oluştuğunu izle!
+3. **Çökme sınırını yakala:** $[\text{Ag}^+] = 1{,}0 \times 10^{-5}\ \text{M}$ iken $[\text{Cl}^-]$ değerini yavaşça $1{,}8 \times 10^{-5}\ \text{M}$ civarına getirerek tam doygunluk sınırını ($Q_{\text{çç}} = K_{\text{çç}}$) gözlemle.
+
+<KspSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Kaba ortak bir iyon (ör. $\text{AgCl}$ çözeltisine $\text{Cl}^-$) eklediğinde Le Chatelier ilkesi gereği denge **katı tarafa ($\leftarrow$)** kayar ve tuzun çözünürlüğü keskin biçimde **azalır**! Ama sıcaklık sabit olduğu için $K_{\text{çç}}$ değeri milim değişmez.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Böbrek Taşları ve Seçici Çöktürme">
+Analitik kimyada farklı $K_{\text{çç}}$ değerlerine sahip metal iyonları, çöktürücü reaktif kontrollü damlatılarak tek tek ayrılır (**seçici çöktürme**). Benzer biçimde idrarda $[\text{Ca}^{2+}][\text{C}_2\text{O}_4^{2-}] > K_{\text{çç}}$ olduğunda kalsiyum oksalat böbrek taşları kristallenir — bol su içmek iyon derişimlerini seyrelterek $Q_{\text{çç}} < K_{\text{çç}}$ altında tutar!
+</Callout>
+
+## Problem çözme stratejisi
+
+$K_{\text{çç}}$ sorularında şu 3 adımı izle:
+
+1. **İyonlaşma denklemini doğru yaz:** Katsayıları mutlaka hem iyon derişiminin başına ($2s$) hem de $K_{\text{çç}}$ ifadesinin üssüne ($(2s)^2$) yerleştir.
+2. **Ortak iyon varsa ihmal kuralını uygula:** Ortak iyon derişimi (ör. $0{,}1\ \text{M}$) yanında az çözünen tuzdan gelen $s$ çok küçük olduğundan ($s \ll 0{,}1$), $(0{,}1 + s) \approx 0{,}1$ alınarak işlem saniyeler içinde çözülür.
+3. **İki çözelti karışıyorsa önce seyrelt:** Eşit hacimde iki çözelti karıştırıldığında toplam hacim $2$ katına çıktığı için her iyonun derişimi **yarıya düşer**; $Q_{\text{çç}}$'yi mutlaka bu **yeni derişimlerle** hesapla!
+
+<Example title="Çözümlü Örnek 1 (Temel): K_çç'den molar çözünürlük bulma">
+Belirli bir sıcaklıkta $\text{BaSO}_4$ tuzunun çözünürlük çarpımı $K_{\text{çç}} = 9 \times 10^{-10}$'dur. $\text{BaSO}_4$'ün saf sudaki molar çözünürlüğü ($s$) kaç $\text{M}$'dir?
+
+<Fragment slot="cozum">
+1. $\text{BaSO}_4(k) \rightleftharpoons \text{Ba}^{2+}(\text{suda}) + \text{SO}_4^{2-}(\text{suda})$ olduğundan tuz **$XY$ tipindedir** ($[\text{Ba}^{2+}] = s$, $[\text{SO}_4^{2-}] = s$).
+2. $K_{\text{çç}}$ bağıntısını yazıp $s$'yi çekelim:
+$$
+K_{\text{çç}} = s \cdot s = s^2 = 9 \times 10^{-10} \implies s = \sqrt{9 \times 10^{-10}} = 3 \times 10^{-5}\ \text{M}
+$$
+
+**Kontrol:** $(3 \times 10^{-5})^2 = 9 \times 10^{-10} = K_{\text{çç}}$ ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): Ortak iyonlu çözeltide çözünürlük hesabı">
+Aynı sıcaklıkta $K_{\text{çç}}(\text{AgCl}) = 1{,}8 \times 10^{-10}$'dur. $\text{AgCl}$ katısının **$0{,}1\ \text{M}$ $\text{NaCl}$ çözeltisindeki** molar çözünürlüğü ($s'$) kaç $\text{M}$'dir?
+
+<Fragment slot="cozum">
+1. $\text{NaCl}$ suda tamamen iyonlaşır: $[\text{Cl}^-]_{\text{NaCl}} = 0{,}1\ \text{M}$.
+2. $\text{AgCl}$ bu çözeltide $s'\ \text{M}$ çözünsün:
+   $$[\text{Ag}^+] = s', \qquad [\text{Cl}^-] = 0{,}1 + s'$$
+3. **Tuzak & ihmal:** Sıcaklık sabit olduğundan $K_{\text{çç}}$ değişmez! Ayrıca $s'$ çok küçük olduğu için $0{,}1 + s' \approx 0{,}1$ alırız:
+$$
+K_{\text{çç}} = [\text{Ag}^+][\text{Cl}^-] \implies 1{,}8 \times 10^{-10} = s' \cdot (0{,}1)
+$$
+$$
+s' = \frac{1{,}8 \times 10^{-10}}{10^{-1}} = 1{,}8 \times 10^{-9}\ \text{M}
+$$
+*(Dikkat: Saf sudaki çözünürlüğü $\sqrt{1{,}8 \times 10^{-10}} \approx 1{,}34 \times 10^{-5}\ \text{M}$ iken, $0{,}1\ \text{M}$ $\text{NaCl}$ içinde çözünürlük yaklaşık **7400 kat azaldı**!)*
+
+**Kontrol:** $s' = 1{,}8 \times 10^{-9} \ll 0{,}1$ (ihmal tamamen geçerli) ve $(1{,}8 \times 10^{-9})(0{,}1) = 1{,}8 \times 10^{-10}$ ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Dipte katısıyla dengede bulunan $\text{AgCl}$ çözeltisine aynı sıcaklıkta bir miktar $\text{NaCl}$ (ortak $\text{Cl}^-$ iyonu) eklenirse $\text{AgCl}$'nin **çözünürlüğü** ve **$K_{\text{çç}}$** değeri nasıl değişir?"
+  options={["İkisi de artar", "Çözünürlük azalır, K_çç değişmez", "Çözünürlük artar, K_çç azalır", "İkisi de değişmez"]}
+  answer={1}
+  explanation="Ortak iyon ($\text{Cl}^-$) dengeyi sola (katıya) kaydırarak çözünürlüğü **azaltır**; sıcaklık sabit kaldığı için $K_{\text{çç}}$ **değişmez**."
+/>
+
+<NumericQuestion
+  question="$XY_2$ tipindeki bir tuzun saf sudaki molar çözünürlüğü $s = 1 \times 10^{-2}\ \text{M}$'dir. $K_{\text{çç}} = 4s^3$ değeri $x \times 10^{-6}$ ise $x$ kaçtır?"
+  answer={4}
+  unit=""
+  hint="$4 \cdot (10^{-2})^3 = 4 \times 10^{-6}$"
+  explanation="$K_{\text{çç}} = 4s^3 = 4 \times 10^{-6} \implies x = 4$."
+/>
+
+<NumericQuestion
+  question="Saf sudaki çözünürlük çarpımı $K_{\text{çç}} = 16 \times 10^{-10}$ olan $XY$ tipindeki bir tuzun molar çözünürlüğü $s = y \times 10^{-5}\ \text{M}$ ise $y$ kaçtır?"
+  answer={4}
+  unit=""
+  hint="$s = \sqrt{16 \times 10^{-10}}$"
+  explanation="$s = 4 \times 10^{-5}\ \text{M} \implies y = 4$."
+/>
+
+## Özet
+
+- $K_{\text{çç}}$ yalnızca sıcaklıkla değişir; tuz tipine göre $XY \to s^2$, $XY_2 \to 4s^3$, $XY_3 \to 27s^4$ bağıntıları geçerlidir.
+- Çökme şartı $Q_{\text{çç}} > K_{\text{çç}}$'dir; $Q_{\text{çç}} < K_{\text{çç}}$ iken çökelti oluşmaz.
+- Ortak iyon etkisi dengeyi katıya kaydırarak çözünürlüğü daima **azaltır**, ancak sabit sıcaklıkta $K_{\text{çç}}$ değişmez.

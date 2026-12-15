@@ -1,0 +1,147 @@
+---
+title: Kimyasal Tepkimeler ve Denklem Denkleştirme
+description: Tepkime sırasında atomlar yok olur mu? Kütlenin korunumu, stokiyometrik katsayılar ve adım adım denklem denkleştirme.
+unit: mol-ve-stokiyometri
+order: 2
+duration: 14
+level: Temel
+objectives:
+  - Lavoisier'in Kütlenin Korunumu Yasasını atom düzeyinde açıklamak
+  - Tepkime denklemlerini yalnızca katsayıları değiştirerek denkleştirmek
+  - Yanma, sentez, analiz ve asit–baz tepkime türlerini tanımak
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import BalanceEqSim from '../../../components/sims/BalanceEqSim.astro';
+
+## Odun yanınca kütlesi yok mu olur?
+
+Şöminede $5\ \text{kg}$ odun yaktığında sabah elinde yalnızca bir avuç ($100\ \text{g}$ kadar) kül kalır. İlk bakışta maddenin neredeyse tamamı "yok olmuş" gibi görünür. Hatta 18. yüzyıla kadar insanlar gerçekten de yanmayla bir şeylerin havaya karışıp tükendiğine inanıyordu.
+
+Ta ki Fransız kimyager Antoine Lavoisier yanma deneyini **ağzı sımsıkı kapalı bir cam kapta** tartana kadar! Lavoisier şaşırtıcı bir gerçeği kanıtladı: Kapalı kaptaki girenlerin toplam kütlesi (odun + harcanan $\text{O}_2$), ürünlerin toplam kütlesine (kül + oluşan $\text{CO}_2$ ve $\text{H}_2\text{O}$ buharı) miligramına kadar eşittir.
+
+Bunun nedeni LEGO parçalarıyla birebir aynıdır: Elinde 10 kırmızı ve 20 mavi LEGO parçasıyla bir araba yaptın, sonra onu söküp aynı parçalarla bir ev kurdun. Şekil tamamen değişti ama toplam parça sayısı ve toplam ağırlık **zerre kadar değişmedi**. Kimyasal tepkimelerde de atomlar ne yoktan var olur ne de yok olur; yalnızca aralarındaki eski kimyasal bağlar kopar ve yeni bağlar kurularak farklı moleküller oluşur.
+
+### Başlıca Kimyasal Tepkime Türleri
+
+Denkleştirmeye geçmeden önce karşılaşacağın temel tepkime ailelerini tanımak, ürünleri tahmin etmeni ve denklemi okumanı çok kolaylaştırır:
+
+| Tepkime Türü | Genel Şema | Gerçek Örnek | Nasıl Tanırsın? |
+| :--- | :--- | :--- | :--- |
+| **Yanma** | $\text{Madde} + \text{O}_2 \to \text{Oksitler}$ | $\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}$ | Girenlerde mutlaka $\text{O}_2$ gazı vardır; hidrokarbonlar yanınca $\text{CO}_2$ ve $\text{H}_2\text{O}$ çıkar. |
+| **Sentez (Oluşum)** | $A + B \to AB$ | $\text{N}_2 + 3\text{H}_2 \to 2\text{NH}_3$ | Birden fazla küçük madde birleşip tek bir büyük ürün oluşturur. |
+| **Analiz (Ayrışma)** | $AB \to A + B$ | $2\text{H}_2\text{O} \xrightarrow{\text{elektrik}} 2\text{H}_2 + \text{O}_2$ | Tek bir bileşik ısı veya elektrikle daha küçük parçalara ayrılır. |
+| **Asit–Baz (Nötralleşme)** | $\text{Asit} + \text{Baz} \to \text{Tuz} + \text{H}_2\text{O}$ | $\text{HCl} + \text{NaOH} \to \text{NaCl} + \text{H}_2\text{O}$ | Genellikle $\text{H}^+$ veren asit ile $\text{OH}^-$ veren baz su ve tuz oluşturur. |
+| **Yer Değiştirme** | $A + BC \to AC + B$ | $\text{Zn} + 2\text{HCl} \to \text{ZnCl}_2 + \text{H}_2$ | Daha aktif bir element bileşikteki diğer elementin yerini alır. |
+
+### Katsayı ile Alt İndis Arasındaki Kritik Fark
+
+Bir kimyasal denklemi denkleştirirken öğrencilerin en çok karıştırdığı nokta **katsayı** ile **alt indis** farkıdır. $\text{H}_2\text{O}$ formülündeki küçük $2$ (alt indis), suyun kimliğidir: "Her oksijene 2 hidrojen bağlıdır." Eğer oksijeni eşitlemek için $\text{H}_2\text{O}$'yu $\text{H}_2\text{O}_2$ yaparsan artık içtiğin suyu değil, saç açıcı olarak kullanılan hidrojen peroksiti yazmış olursun! Buna karşılık $2\text{H}_2\text{O}$ yazdığında molekülün kimliğini korur, sadece "2 adet su molekülü" demiş olursun.
+
+<Callout type="formul" title="Denkleştirmenin Altın Kuralı">
+Tepkimenin her iki tarafında **her elementin atom sayısı eşit** olmalıdır:
+$$
+\text{Girenlerdeki Atom Sayısı} = \text{Ürünlerdeki Atom Sayısı}
+$$
+**Asla alt indisleri değiştirme!** Yalnızca moleküllerin **önündeki stokiyometrik katsayıları** değiştir ve sonunda katsayıları en küçük tam sayılara sadeleştir.
+</Callout>
+
+<Callout type="dikkat" title="Sık yapılan hata: Molekül (mol) sayısı her zaman korunur mu?">
+**Hayır!** Toplam kütle ve her elementin atom sayısı her zaman korunur, ama **toplam mol (molekül) sayısı değişebilir!** Örneğin $2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$ tepkimesinde $3\ \text{mol}$ gaz girip $2\ \text{mol}$ ürün çıkar, ama her iki tarafta da $4\ \text{H}$ ve $2\ \text{O}$ atomu vardır!
+</Callout>
+
+### Adım Adım Denkleştirme Stratejisi: MAH-O Kuralı
+
+Rastgele sayı deneyip kısır döngüye girmek yerine şu sırayı izle (**MAH-O**):
+1. **M — Metaller:** Önce $\text{Fe, Al, Na, Ca}$ gibi metalleri eşitle.
+2. **A — Ametaller ($\text{H}$ ve $\text{O}$ hariç):** Sonra $\text{C, N, S, Cl}$ gibi ametalleri eşitle.
+3. **H — Hidrojen:** Ardından $\text{H}$ atomlarını eşitle.
+4. **O — Oksijen:** En son $\text{O}$ atomlarını eşitle (çoğunlukla tek başına duran $\text{O}_2$ en sona kaldığı için diğerlerini bozmaz!).
+5. **Kesir çıkarsa:** Eğer $\frac{5}{2}\text{O}_2$ gibi kesirli bir katsayı çıkarsa, tüm denklemi paydadaki sayıyla (örneğin $2$ ile) çarpıp tam sayılara çevir.
+
+## Simülasyonla keşfet: Su oluşumunu denkleştir!
+
+1. Başlangıçta $1\text{H}_2 + 1\text{O}_2 \to 1\text{H}_2\text{O}$ dengede değil (solda $2\ \text{O}$, sağda $1\ \text{O}$ var).
+2. Sağdaki $\text{O}$ sayısını eşitlemek için **$c = 2$** yap: şimdi $\text{O}$ eşitlendi ama sağda $4\ \text{H}$ oldu!
+3. Son olarak **$a = 2$** yap ve **$2\text{H}_2 + 1\text{O}_2 \to 2\text{H}_2\text{O}$** denkleminin hem $\text{H}$ hem $\text{O}$ için `✓` yeşil dengeye oturduğunu gör!
+
+<BalanceEqSim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+Tek bir katsayıyı değiştirdiğinde o bileşikteki **tüm** elementlerin sayısı aynı oranda değişir. Bu yüzden tek başına bulunan elementleri ($\text{O}_2$, $\text{H}_2$ gibi) en sona bırakmak, dengeyi bozmadan son dokunuşu yapmanı sağlar!
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Lineer Cebirle Denkleştirme">
+Çok bileşenli karmaşık redoks denklemleri doğrudan bir homojen lineer denklem sistemi ($A\vec{x} = \vec{0}$) olarak yazılıp Gauss yok etme yöntemiyle sıfır uzayı (nullspace) bulunarak kesin biçimde denkleştirilebilir.
+</Callout>
+
+<Example title="Temel Örnek: Metan (CH₄) yanması">
+Doğal gazın ana bileşeni metanın yanma tepkimesini en küçük tam sayılarla denkleştir:
+$$\text{CH}_4 + \text{O}_2 \to \text{CO}_2 + \text{H}_2\text{O}$$
+
+<Fragment slot="cozum">
+MAH-O sırasını uygulayalım:
+1. **Karbon ($\text{C}$):** Solda $1$, sağda $1$ → $\text{CO}_2$ katsayısı $1$.
+2. **Hidrojen ($\text{H}$):** Solda $4$, sağda $2$ → $\text{H}_2\text{O}$ önüne **$2$** yaz ($2\text{H}_2\text{O}$).
+3. **Oksijen ($\text{O}$):** Sağda $1(2) + 2(1) = 4$ oksijen var → soldaki $\text{O}_2$ önüne **$2$** yaz:
+$$
+\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}
+$$
+**Kontrol:** Sol ($1\text{C}, 4\text{H}, 4\text{O}$) = Sağ ($1\text{C}, 4\text{H}, 4\text{O}$) ✓
+</Fragment>
+</Example>
+
+<Example title="Sınav / Tuzaklı Örnek: Kesirli katsayı çıkan etan (C₂H₆) yanması">
+Etan gazının yanma tepkimesini **en küçük tam sayılarla** denkleştir ve tüm katsayıların toplamını bul:
+$$\text{C}_2\text{H}_6 + \text{O}_2 \to \text{CO}_2 + \text{H}_2\text{O}$$
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Oksijen sayısı tek sayı çıkacağı için geçici olarak kesirli katsayı kullanıp sonra tüm denklemi $2$ ile genişletmek gerekir!
+
+1. **Karbon ($\text{C}$):** Solda $2$ → $2\text{CO}_2$.
+2. **Hidrojen ($\text{H}$):** Solda $6$ → $3\text{H}_2\text{O}$.
+3. **Oksijen ($\text{O}$):** Sağda $2(2) + 3(1) = 7$ oksijen var. Solda $7$ oksijen elde etmek için geçici olarak $\frac{7}{2}\text{O}_2$ yazarız:
+$$
+\text{C}_2\text{H}_6 + \frac{7}{2}\text{O}_2 \to 2\text{CO}_2 + 3\text{H}_2\text{O}
+$$
+4. **Tam sayıya çevir (tüm katsayıları $2$ ile çarp):**
+$$
+2\text{C}_2\text{H}_6 + 7\text{O}_2 \to 4\text{CO}_2 + 6\text{H}_2\text{O}
+$$
+Katsayılar toplamı: $2 + 7 + 4 + 6 = 19$.
+
+**Kontrol:** Sol ($4\text{C}, 12\text{H}, 14\text{O}$) = Sağ ($4\text{C}, 12\text{H}, 8+6=14\text{O}$) ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Bir kimyasal tepkime kapalı bir kapta gerçekleşirken aşağıdakilerden hangisi **kesinlikle her zaman korunur**?"
+  options={["Toplam molekül (mol) sayısı", "Toplam kütle ve her elementin atom sayısı", "Kabın içindeki basınç", "Maddelerin fiziksel hâli"]}
+  answer={1}
+  explanation="Lavoisier yasasına göre kapalı sistemde toplam kütle ve her tür atomun sayısı her zaman korunur; mol sayısı veya basınç değişebilir."
+/>
+
+<NumericQuestion
+  question="Amonyak sentezi $\text{N}_2 + x\,\text{H}_2 \to 2\,\text{NH}_3$ tepkimesinin denk olması için $x$ katsayısı kaç olmalıdır?"
+  answer={3}
+  unit=""
+  hint="Sağ tarafta $2 \times 3 = 6$ Hidrojen atomu var."
+  explanation="$2x = 6 \implies x = 3$ ($\text{N}_2 + 3\text{H}_2 \to 2\text{NH}_3$)."
+/>
+
+<NumericQuestion
+  question="Propan yanması $\text{C}_3\text{H}_8 + x\,\text{O}_2 \to 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}$ denkleminde $x$ kaç olmalıdır?"
+  answer={5}
+  unit=""
+  hint="Sağdaki toplam Oksijen atomu: $3(2) + 4(1) = 10$."
+  explanation="$2x = 10 \implies x = 5$."
+/>
+
+## Özet
+
+- Lavoisier'in Kütlenin Korunumu Yasasına göre kapalı bir kapta toplam kütle ve her elementin atom sayısı daima korunur (mol sayısı değişebilir).
+- Denkleştirme sadece katsayılarla yapılır, alt indisler asla değiştirilmez; en pratik sıra **MAH-O** (Metal → Ametal → $\text{H}$ → $\text{O}$)'dur.
+- Geçici kesirli katsayı çıktığında tüm denklemi payda ile çarparak en küçük tam sayılara ulaşılır.

@@ -1,0 +1,142 @@
+---
+title: "Nükleofil, Elektrofil ve SN2 / SN1 Mekanizmaları"
+description: Nükleofilik yer değiştirme tepkimelerinde SN2 ve SN1 mekanizmalarının hız yasaları, substrat ve çözücü etkileri, Walden tersinmesi ve rasemizasyon.
+unit: organik-mekanizmalar
+order: 1
+duration: 18
+level: Orta
+objectives:
+  - Organik tepkimelerde nükleofil, elektrofil ve ayrılan grup rollerini tanıyarak elektron akışını yorumlamak
+  - SN2 (tek basamak, tersinme) ve SN1 (iki basamak, karbokatyon, rasemizasyon) mekanizmalarını kinetik ve stereokimya açısından karşılaştırmak
+  - Substrat yapısı ($1^\circ, 2^\circ, 3^\circ$) ve çözücü tipine (polar protik vs aprotik) göre baskın yer değiştirme yolunu öngörmek
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import Quiz from '../../../components/Quiz.astro';
+import NumericQuestion from '../../../components/NumericQuestion.astro';
+import Sn1Sn2Sim from '../../../components/sims/Sn1Sn2Sim.astro';
+
+## Döner kapıdan aynı anda geçmek mi, sıranı beklemek mi?
+
+Kalabalık bir alışveriş merkezinin tek kişilik döner kapısını düşün. İki farklı geçiş stratejisi vardır: Birinci senaryoda sen arka taraftan kapıyı iterken içerideki kişi aynı anda ön taraftan dışarı çıkar — tek bir kesintisiz hareket! İkinci senaryoda ise kapı çok sıkışıktır; önce içerideki kişi tamamen çıkıp kapıyı boşaltır, sonra sen rahatça içeri girersin.
+
+Organik kimyanın en temel tepkime ailesi olan **nükleofilik yer değiştirme (sübstitüsyon)** tepkimeleri de tam olarak bu iki koreografiden biriyle gerçekleşir:
+- **$\text{S}_\text{N}2$ (Bimoleküler Nükleofilik Sübstitüsyon):** Tek basamaklı "döner kapı" dansı! Nükleofil karbona arkadan bağlanırken ayrılan grup aynı anda kopar.
+- **$\text{S}_\text{N}1$ (Unimoleküler Nükleofilik Sübstitüsyon):** İki basamaklı "önce boşalsın" dansı! Önce ayrılan grup koparak bir **karbokatyon** oluşturur, ikinci adımda nükleofil bu boş merkeze bağlanır.
+
+### Üç Başrol Oyuncusu: Nükleofil, Elektrofil ve Ayrılan Grup
+
+Her yer değiştirme tepkimesinde elektronlar her zaman **elektronca zengin** bir türden **elektronca fakir** bir merkeze doğru akar:
+- **Nükleofil ($\text{Nu}^-$ veya $\text{Nu:}$):** "Çekirdek seven", ortaklanmamış elektron çiftine veya negatif yüke sahip elektron verici türdür ($\text{HO}^-, \text{CN}^-, \text{I}^-, \text{RS}^-, \text{H}_2\text{O}$).
+- **Elektrofil ($\text{R}^{\delta+}\text{–X}^{\delta-}$):** "Elektron seven", halojen gibi elektronegatif bir atoma bağlı olduğu için kısmi pozitif yük ($\delta^+$) taşıyan karbon merkezidir.
+- **Ayrılan grup ($\text{X}^-$):** Bağ elektronlarını alarak kopup giden gruptur. Ne kadar **zayıf baz** ise o kadar iyi ayrılan gruptur: $\text{I}^- > \text{Br}^- > \text{Cl}^- \gg \text{F}^-$ (ve $\text{H}_2\text{O} \gg \text{HO}^-$).
+
+### $\text{S}_\text{N}2$ ve $\text{S}_\text{N}1$ Karşılaştırma Tablosu
+
+| Özellik | $\text{S}_\text{N}2$ Mekanizması | $\text{S}_\text{N}1$ Mekanizması |
+| :--- | :--- | :--- |
+| **Basamak sayısı** | $1$ basamak (ara ürün yok, tek geçiş hâli) | $2$ basamak (düzlemsel karbokatyon ara ürünü) |
+| **Hız yasası** | $r = k\,[\text{RX}][\text{Nu}^-]$ (2. derece) | $r = k\,[\text{RX}]$ (1. derece, $\text{Nu}$'dan bağımsız!) |
+| **Substrat hız sırası** | $\text{Metil} > 1^\circ > 2^\circ \gg 3^\circ$ (sterik engel!) | $3^\circ > 2^\circ \gg 1^\circ > \text{Metil}$ (karbokatyon kararlılığı!) |
+| **Nükleofil etkisi** | Kuvvetli ve yüksek derişimli $\text{Nu}^-$ şart | Zayıf nükleofil ($\text{H}_2\text{O}$, alkol) yeterlidir |
+| **Tercih edilen çözücü** | **Polar aprotik** (DMSO, aseton, DMF) | **Polar protik** ($\text{H}_2\text{O}$, $\text{MeOH}$, $\text{EtOH}$) |
+| **Stereokimya** | **%100 Walden tersinmesi** (rüzgârda ters dönen şemsiye) | **Rasemizasyon** ($\sim\%50\ R + \%50\ S$) |
+
+### Çözücü Neden Bu Kadar Önemli?
+
+**Polar protik çözücüler** ($\text{H}_2\text{O}$, alkoller) hidrojen bağı yapabilen $\text{O–H}$ veya $\text{N–H}$ bağları taşır. Bu moleküller negatif yüklü nükleofilin etrafını sıkı bir hidrojen bağı kafesiyle sararak onu yavaşlatır ($\text{S}_\text{N}2$ yavaşlar); buna karşılık hem karbokatyonu hem de ayrılan $\text{X}^-$ anyonunu kararlılaştırarak **$\text{S}_\text{N}1$'i hızlandırır**. **Polar aprotik çözücüler** (DMSO, aseton, asetonitril) ise hidrojen bağı kuramaz; katyonu sarar ama anyonik nükleofili tamamen "çıplak ve çılgın" bırakır, bu da **$\text{S}_\text{N}2$ hızını binlerce kat artırır**.
+
+<Callout type="formul" title="Hız Yasaları ve Kinetik Test">
+$$
+\text{S}_\text{N}2:\quad r = k\,[\text{R–X}][\text{Nu}^-] \qquad\qquad \text{S}_\text{N}1:\quad r = k\,[\text{R–X}]
+$$
+**Deneysel ayırt etme testi:** Eğer deneyde $[\text{Nu}^-]$ derişimini **$2$ katına** çıkardığında tepkime hızı da $2$ katına çıkıyorsa mekanizma **$\text{S}_\text{N}2$**'dir. Hız hiç değişmiyorsa (sadece $[\text{R–X}]$ iki katına çıkınca hız iki katına çıkıyorsa) mekanizma **$\text{S}_\text{N}1$**'dir; çünkü yavaş (hız belirleyen) basamakta nükleofil henüz sahneye çıkmamıştır!
+</Callout>
+
+<Callout type="dikkat" title="İki klasik sınav tuzağı: Tersinme her zaman (R)→(S) demek midir?">
+Birincisi, $\text{S}_\text{N}2$ mekanizmasında **geometrik konfigürasyon her zaman %100 tersine döner** (Walden tersinmesi); ancak gelen nükleofilin CIP önceliği ayrılan gruptan farklıysa etiket şans eseri $(R)$'den $(R)$'ye de kalabilir — bu yüzden "tersinme olur" ifadesi her zaman doğru, "etiket mutlaka $R$'den $S$'ye döner" ifadesi ise öncelik sırasına bağlıdır! İkincisi, $\text{S}_\text{N}1$ tepkimelerinde karbokatyon oluştuğu için $2^\circ$ bir substratta komşu karbon üzerinden **hidrür veya metil kayması (düzenlenme)** gerçekleşebilir; $\text{S}_\text{N}2$'de ise asla düzenlenme olmaz.
+</Callout>
+
+## Simülasyonla keşfet: $\text{S}_\text{N}2$ ve $\text{S}_\text{N}1$ enerji profili ve çözücü seçimi
+
+Aşağıdaki mekanizma karşılaştırıcısında 3 adımlı deneyi gerçekleştir:
+
+1. **$1^\circ$ substrat + Polar aprotik ortamı incele:** Başlangıçta tek tepeli (eşzamanlı) $\text{S}_\text{N}2$ enerji diyagramını, $r = k[\text{RX}][\text{Nu}^-]$ hız yasasını ve **%100 Walden tersinmesini** gözlemle.
+2. **$3^\circ$ substrata ve Polar protik çözücüye geç:** **3° Substrat (t-BuBr)** ve **Polar Protik (H₂O / EtOH)** butonlarına tıkla. Enerji profilinin **iki tepeli** hâle geldiğini, ortada düzlemsel $3^\circ$ karbokatyon çukurunun oluştuğunu ve ürünün **rasemik karışım** (%50 R + %50 S) verdiğini gör.
+3. **Kararsız $2^\circ$ substratta çözücünün gücünü test et:** **2° Substrat (i-PrBr)** seçiliyken çözücüyü **Polar Aprotik** ile **Polar Protik** arasında değiştir. Aynı substratın yalnızca çözücü değiştirilerek $\text{S}_\text{N}2$'den $\text{S}_\text{N}1$'e nasıl kaydığını doğrula.
+
+<Sn1Sn2Sim />
+
+<Callout type="ipucu" title="Ne gözlemledin?">
+$1^\circ$ substratlar sterik olarak açık olduğundan $\text{S}_\text{N}2$'yi, $3^\circ$ substratlar arka tarafı tıkalı ama karbokatyonu çok kararlı olduğundan $\text{S}_\text{N}1$'i seçer. $2^\circ$ substratlar ise tam ortadadır: **kuvvetli nükleofil + polar aprotik çözücü** $\text{S}_\text{N}2$'ye, **zayıf nükleofil + polar protik çözücü** $\text{S}_\text{N}1$'e yönlendirir.
+</Callout>
+
+<Callout type="not" title="Üniversite öğrencileri için: Sıkı iyon çifti ve tam olmayan rasemizasyon">
+Ders kitaplarında $\text{S}_\text{N}1$ ürününün kusursuz $50:50$ rasemik karışım verdiği söylenir; ancak hassas polarimetre ölçümleri çoğu $\text{S}_\text{N}1$ tepkimesinde hafifçe **tersinme fazlası** (örneğin %55 tersinme, %45 korunma) olduğunu gösterir. Bunun nedeni **sıkı iyon çifti** etkisidir: ayrılan $\text{X}^-$ iyonu koptuktan hemen sonra birkaç pikosaniye boyunca karbokatyonun ayrıldığı yüzünü kısmen perdeler, bu yüzden nükleofilin karşı yüzden saldırması bir miktar daha olası hâle gelir.
+</Callout>
+
+<Example title="Çözümlü Örnek 1 (Temel): Kinetik veriden mekanizma ve hız değişimi tahmini">
+Bir alkil bromürün ($\text{R–Br}$) sodyum siyanür ($\text{NaCN}$) ile DMSO içindeki tepkimesinde $[\text{R–Br}]$ derişimi $2$ katına, $[\text{CN}^-]$ derişimi $3$ katına çıkarıldığında tepkime hızı **$6$ katına** çıkıyor. Mekanizma hangisidir? Aynı substrat su içinde ısıtılıp yalnızca $[\text{H}_2\text{O}]$ artırılsaydı ve hız değişmeseydi mekanizma ne olurdu?
+
+<Fragment slot="cozum">
+**1. Adım — İlk deneyin hız yasasını çıkar:**
+$[\text{R–Br}]$ $2$ katına ve $[\text{CN}^-]$ $3$ katına çıktığında hız $2 \times 3 = 6$ katına çıkmıştır:
+$$
+r = k\,[\text{R–Br}]^1\,[\text{CN}^-]^1
+$$
+Hız her iki türün derişimine de birinci dereceden bağlıdır (toplam $2.$ derece) ve çözücü polar aprotik (DMSO) olduğundan mekanizma kesinlikle **$\text{S}_\text{N}2$**'dir.
+
+**2. Adım — İkinci senaryoyu yorumla:**
+Nükleofilin derişimi hızı değiştirmiyorsa, hız belirleyen (yavaş) basamakta yalnızca substrat vardır: $r = k\,[\text{R–Br}]$. Bu ise **$\text{S}_\text{N}1$** mekanizmasının imzasıdır. ✓
+</Fragment>
+</Example>
+
+<Example title="Çözümlü Örnek 2 (Sınav / Tuzaklı): (R)-2-Bromobütanın DMSO içinde NaSH ile tepkimesi">
+Saf $(R)$-2-bromobütan, polar aprotik **DMSO** çözücüsü içinde kuvvetli nükleofil **$\text{NaSH}$** ile tepkimeye sokuluyor. Oluşan ürünün mekanizmasını, stereokimyasal konfigürasyonunu ($(R)$ mi, $(S)$ mi?) ve optikçe aktif olup olmadığını belirleyiniz.
+
+<Fragment slot="cozum">
+**Tuzak nerede?** Öğrenciler 2-bromobütanı görünce "$2^\circ$ substrat, karbokatyon oluşturur ve rasemik karışım verir" tuzağına düşer! Oysa reaktif **kuvvetli nükleofil ($\text{HS}^-$)** ve çözücü **polar aprotik (DMSO)** olduğundan tepkime **$\text{S}_\text{N}2$** ile ilerler!
+
+**1. Adım — Mekanizmayı belirle:**
+$2^\circ$ substrat + kuvvetli nükleofil ($\text{HS}^-$) + polar aprotik çözücü (DMSO) $\implies$ **$\text{S}_\text{N}2$**.
+
+**2. Adım — CIP önceliklerini karşılaştır:**
+Başlangıçta: $\text{–Br}\ (1) > \text{–CH}_2\text{CH}_3\ (2) > \text{–CH}_3\ (3) > \text{–H}\ (4)$.
+Üründe $\text{–Br}$ yerine $\text{–SH}$ ($Z_\text{S} = 16$) gelir: $\text{–SH}\ (1) > \text{–CH}_2\text{CH}_3\ (2) > \text{–CH}_3\ (3) > \text{–H}\ (4)$. Öncelik sırası değişmedi!
+
+**3. Adım — Walden tersinmesini uygula:**
+Arkadan saldırı nedeniyle konfigürasyon %100 tersine döner: **$(R)$-2-bromobütan $\longrightarrow$ $(S)$-bütan-2-tiyol**. Tek enantiyomer oluştuğu için ürün **optikçe aktiftir**. ✓
+</Fragment>
+</Example>
+
+<Quiz
+  question="Aşağıdaki alkil bromürlerden hangisi polar aprotik aseton çözücüsü içinde $\text{NaI}$ ile $\text{S}_\text{N}2$ mekanizması üzerinden EN HIZLI tepkime verir?"
+  options={["tert-Bütil bromür (3°)", "İzopropil bromür (2°)", "Metil bromür (CH₃Br)", "2-Bromo-2-metilbütan (3°)"]}
+  answer={2}
+  explanation="SN2 tepkimelerinde nükleofil karbona arkadan saldırdığı için sterik engel ne kadar azsa tepkime o kadar hızlıdır: Metil > 1° > 2° >> 3°. Metil bromür (CH₃Br) en hızlı tepkimeyi verir."
+/>
+
+<NumericQuestion
+  question="Bir $\text{S}_\text{N}2$ tepkimesinde başlangıç hızı $4{,}0 \times 10^{-3}\ \text{M/s}$'dir. Substrat derişimi $2$ katına, nükleofil derişimi $2{,}5$ katına çıkarılırsa yeni tepkime hızı kaç $\times 10^{-3}\ \text{M/s}$ olur?"
+  answer={20}
+  tolerance={0.2}
+  unit="× 10⁻³ M/s"
+  hint="$r = k[\text{RX}][\text{Nu}^-]$ olduğundan hız $2 \times 2{,}5 = 5$ katına çıkar."
+  explanation="$r_{\text{yeni}} = 4{,}0 \times 2 \times 2{,}5 = 20 \times 10^{-3}\ \text{M/s}$."
+/>
+
+<NumericQuestion
+  question="Bir $\text{S}_\text{N}1$ tepkimesinde başlangıç hızı $6{,}0 \times 10^{-4}\ \text{M/s}$'dir. Nükleofil derişimi $4$ katına çıkarılırken substrat derişimi yarıya indirilirse yeni hız kaç $\times 10^{-4}\ \text{M/s}$ olur?"
+  answer={3}
+  tolerance={0.1}
+  unit="× 10⁻⁴ M/s"
+  hint="$\text{S}_\text{N}1$ hız yasası $r = k[\text{RX}]$ şeklindedir; nükleofil derişimi hızı ETKİLEMEZ!"
+  explanation="$\text{S}_\text{N}1$ nükleofilden bağımsızdır; yalnızca $[\text{RX}]$ yarıya indiği için hız $6{,}0 / 2 = 3{,}0 \times 10^{-4}\ \text{M/s}$ olur."
+/>
+
+## Özet
+
+- **$\text{S}_\text{N}2$** tek basamaklı, ikinci dereceden ($r = k[\text{RX}][\text{Nu}^-]$) bir mekanizmadır; $\text{metil}/1^\circ$ substratları, kuvvetli nükleofilleri ve **polar aprotik** çözücüleri sever; **%100 Walden tersinmesi** verir.
+- **$\text{S}_\text{N}1$** iki basamaklı, birinci dereceden ($r = k[\text{RX}]$) bir mekanizmadır; $3^\circ$ substratları ve **polar protik** çözücüleri sever; düzlemsel karbokatyon üzerinden **rasemizasyon** verir.
+- $2^\circ$ substratlarda yönü belirleyen anahtar, nükleofilin kuvveti ve çözücünün protik/aprotik karakteridir.

@@ -4,11 +4,12 @@
 > Lise (TYT/AYT) ve üniversite (Genel Kimya, Organik, Anorganik, Analitik, Biyokimya, Fizikokimya, Yeşil Kimya) öğrencileri için **%100 ücretsiz, reklamsız ve açık kaynak** Türkçe kimya öğrenme platformu.
 
 [![Canlı Site](https://img.shields.io/badge/Canl%C4%B1%20Site-methehan.github.io%2Facik--kimya-0ca678?style=for-the-badge)](https://methehan.github.io/acik-kimya/)
+[![Açık Bilim Portalı](https://img.shields.io/badge/🌌_Açık_Bilim-Ana_Portal-2563eb?style=for-the-badge)](https://methehan.github.io/acik-bilim/)
 [![Ünite](https://img.shields.io/badge/25%20%C3%9Cnite-75%20Derin%20Ders-1971c2?style=for-the-badge)](#müfredat-25-ünite)
 [![Simülasyon](https://img.shields.io/badge/75%20Canvas-Sim%C3%BClasyon-7048e8?style=for-the-badge)](#öne-çıkan-özellikler)
 [![Lisans](https://img.shields.io/badge/Kod%3A%20MIT%20%7C%20%C4%B0%C3%A7erik%3A%20CC--BY--SA%204.0-f08c00?style=for-the-badge)](#lisans)
 
-Kardeş proje: **[⚡ Açık Fizik](https://methehan.github.io/acik-fizik/)**
+Ana Portal: **[🌌 Açık Bilim](https://methehan.github.io/acik-bilim/)** · Kardeş projeler: **[⚡ Açık Fizik](https://methehan.github.io/acik-fizik/)** · **[📐 Açık Matematik](https://methehan.github.io/acik-matematik/)** · **[🧬 Açık Biyoloji](https://methehan.github.io/acik-biyoloji/)**
 
 ---
 
@@ -55,6 +56,18 @@ Kardeş proje: **[⚡ Açık Fizik](https://methehan.github.io/acik-fizik/)**
 
 ---
 
+## 🌐 Açık Bilim Ekosistemi & Kardeş Platformlar
+
+Tüm kardeş platformları, 100 ünitelik ortak aramayı ve birleşik ilerleme panelini tek yerden keşfetmek için **[🌌 Açık Bilim Ana Portalı](https://methehan.github.io/acik-bilim/)** adresini ziyaret edebilirsin:
+
+- 🌌 **[Açık Bilim Ana Portalı](https://methehan.github.io/acik-bilim/)** — 4 Platform · 100 Ünite · 303 Ders · 303 Simülasyon Tek Çatı Altında
+- ⚡ **[Açık Fizik](https://methehan.github.io/acik-fizik/)** — 25 Ünite · 78 Ders · 78 Fizik Simülasyonu
+- 🧪 **[Açık Kimya](https://methehan.github.io/acik-kimya/)** — 25 Ünite · 75 Ders · 75 Kimya Simülasyonu *(Buradasınız)*
+- 📐 **[Açık Matematik](https://methehan.github.io/acik-matematik/)** — 25 Ünite · 75 Ders · 75 Matematik Simülasyonu
+- 🧬 **[Açık Biyoloji](https://methehan.github.io/acik-biyoloji/)** — 25 Ünite · 75 Ders · 75 Biyoloji Simülasyonu
+
+---
+
 ## 🚀 Yerelde Çalıştırma
 
 ```bash
@@ -77,7 +90,7 @@ npm run preview
 
 - **Astro 5+ & MDX** — Hızlı statik üretim, sıfır gereksiz JS
 - **KaTeX** (`remark-math` + `rehype-katex`) — Kusursuz kimya & matematik tipografisi
-- **HTML5 Canvas Web Components** — Kütüphanesiz, hafif, tema uyumlu (Açık/Koyu) 66 interaktif simülasyon
+- **HTML5 Canvas Web Components** — Kütüphanesiz, hafif, tema uyumlu (Açık/Koyu) 75 interaktif simülasyon
 
 ---
 

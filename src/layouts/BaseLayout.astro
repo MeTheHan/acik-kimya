@@ -59,6 +59,7 @@ const path = Astro.url.pathname;
             <a href={url('/ilerleme/')} class:list={{ active: path.includes('/ilerleme') }}>İlerlemem</a>
           </div>
           <div class="nav-icons">
+            <a class="portal-btn" href="https://methehan.github.io/acik-bilim/" title="Açık Bilim Ana Portalı" aria-label="Açık Bilim Ana Portalı">🌌</a>
             <button class="search-btn" type="button" data-open-search aria-label="Ara (Ctrl+K)" title="Ara (Ctrl+K)">🔍</button>
             <button class="theme-toggle" type="button" aria-label="Temayı değiştir" title="Açık/Koyu tema">
               <span class="sun">☀️</span><span class="moon">🌙</span>
@@ -80,7 +81,10 @@ const path = Astro.url.pathname;
           <span class="muted">Kod MIT, içerik <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a> lisanslıdır. Reklam yok, üyelik yok, ücret yok.</span>
         </div>
         <div class="footer-links">
-          <a href="https://methehan.github.io/acik-fizik/" target="_blank" rel="noopener">⚛️ Açık Fizik</a>
+          <a href="https://methehan.github.io/acik-bilim/">🌌 Açık Bilim</a>
+          <a href="https://methehan.github.io/acik-fizik/">⚡ Açık Fizik</a>
+          <a href="https://methehan.github.io/acik-matematik/">📐 Açık Matematik</a>
+          <a href="https://methehan.github.io/acik-biyoloji/">🧬 Açık Biyoloji</a>
           <a href={REPO_URL} target="_blank" rel="noopener">Katkıda bulun</a>
           <a href={url('/hakkinda/')}>Hakkında</a>
         </div>
@@ -257,7 +261,8 @@ const path = Astro.url.pathname;
   }
   .theme-toggle,
   .search-btn,
-  .menu-toggle {
+  .menu-toggle,
+  .portal-btn {
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
@@ -266,15 +271,19 @@ const path = Astro.url.pathname;
     height: 36px;
     cursor: pointer;
     font-size: 1rem;
+    padding: 0;
     display: grid;
     place-items: center;
     transition: transform 0.22s var(--ease-spring), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
   }
   .theme-toggle:hover,
   .search-btn:hover,
-  .menu-toggle:hover {
+  .menu-toggle:hover,
+  .portal-btn:hover {
     border-color: var(--primary);
+    background: var(--primary-soft);
     transform: translateY(-1px);
+    text-decoration: none;
   }
   .theme-toggle:active,
   .search-btn:active,
@@ -312,7 +321,8 @@ const path = Astro.url.pathname;
   }
   .footer-links {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
   }
   .muted {
     color: var(--text-muted);
